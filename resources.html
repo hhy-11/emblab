@@ -16,6 +16,9 @@
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+.res-lang-en { display:inline-block; margin-left:6px; padding:0 7px; font-size:11px; line-height:17px; border-radius:999px; border:1px solid rgba(245,158,11,.55); color:#fbbf24; background:rgba(245,158,11,.10); white-space:nowrap; vertical-align:1px; }
+</style>
 </head>
 <body data-page="resources">
 <section id="debug" class="section">
@@ -336,14 +339,28 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
 
     <div class="tpl-note" style="margin-bottom:16px"><strong>新手选型：</strong>RTOS 先学 FreeRTOS，找工作够用；小屏用 u8g2、彩屏用 LVGL；SD 卡用 FatFs、SPI Flash 用 LittleFS；WiFi 产品直接上 ESP-IDF；调试工具链用 PlatformIO + OpenOCD，跨平台且不用装一堆 IDE。</div>
 
+<div class="tpl-note" style="margin-bottom:16px;border-left-color:#f59e0b">
+  <strong>🌐 语言提示：</strong>下面 43 个开源项目大多来自国外，点开后的 GitHub / 官网页面是英文的（链接末尾已标「英文站」）。卡片上的中文说明就是给你看的「它是什么、适不适合现在的你」；<strong>决定要学某个项目时，不必硬啃英文 README</strong>：先看下面的中文入口，或者把「项目名 + 教程」交给 B 站 / 搜索引擎找中文讲解；GitHub 页面也可以右键「翻译成中文」。只有 3 个链接本身是中文页面：EasyLogger、SFUD、lwIP 项目页。
+</div>
+
+<div class="tpl-note" style="margin-bottom:16px;border-left-color:#22c55e">
+  <strong>🇨🇳 中文怎么学（按方向找中文资料）：</strong><br>
+  · RTOS：<a href="https://www.freertos.org/zh-cn-cmn-s" target="_blank" rel="noopener" style="color:#7de6ff;">FreeRTOS 中文官网</a>、<a href="https://www.rt-thread.org/document/site/" target="_blank" rel="noopener" style="color:#7de6ff;">RT-Thread 中文文档中心</a><br>
+  · ESP32 / Wi-Fi：<a href="https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/index.html" target="_blank" rel="noopener" style="color:#7de6ff;">ESP-IDF 中文编程指南</a><br>
+  · STM32 与 FreeRTOS 教程：<a href="https://doc.embedfire.com/" target="_blank" rel="noopener" style="color:#7de6ff;">野火中文文档中心</a>；本站 <a href="tutorial.html" style="color:#7de6ff;">15 天 STM32 速通营</a>（全中文）<br>
+  · 嵌入式 Linux：<a href="linux.html" style="color:#7de6ff;">本站 Linux 专题</a>；入门视频见 <a href="videos.html" style="color:#7de6ff;">视频课程精选</a>（B 站中文）<br>
+  · 协议 / 驱动 / 调试：<a href="protocols.html" style="color:#7de6ff;">通信协议</a>、<a href="drivers.html" style="color:#7de6ff;">外设驱动</a>、<a href="hardware.html" style="color:#7de6ff;">硬件速查</a><br>
+  · 电子基础与面包板：<a href="hardware-start.html" style="color:#7de6ff;">硬件零基础 3 课</a>、<a href="hardware-start.html#simulate" style="color:#7de6ff;">中文视频课推荐</a>
+</div>
+
     <div class="resources-grid">
       <div class="res-card">
         <h3>🧠 RTOS 与内核</h3>
         <div class="res-links">
-          <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel" target="_blank">FreeRTOS · 最流行的轻量 RTOS，MIT 协议，STM32 入门与商用首选</a>
-          <a href="https://github.com/RT-Thread/rt-thread" target="_blank">RT-Thread · 国产 IoT OS，组件与软件包丰富，适合做完整产品</a>
-          <a href="https://github.com/zephyrproject-rtos/zephyr" target="_blank">Zephyr · Linux 基金会维护，跨芯片、设备树 + Kconfig，适合中大型项目</a>
-          <a href="https://github.com/apache/nuttx" target="_blank">NuttX · POSIX 兼容的 RTOS，适合想从 RTOS 过渡到 Linux 的人</a>
+          <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel" target="_blank">FreeRTOS · 最流行的轻量 RTOS，MIT 协议，STM32 入门与商用首选<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/RT-Thread/rt-thread" target="_blank">RT-Thread · 国产 IoT OS，组件与软件包丰富，适合做完整产品<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/zephyrproject-rtos/zephyr" target="_blank">Zephyr · Linux 基金会维护，跨芯片、设备树 + Kconfig，适合中大型项目<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/apache/nuttx" target="_blank">NuttX · POSIX 兼容的 RTOS，适合想从 RTOS 过渡到 Linux 的人<span class="res-lang-en">英文站</span></a>
         </div>
       </div>
 
@@ -351,48 +368,48 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
         <h3>🌐 网络 / 文件系统 / 序列化</h3>
         <div class="res-links">
           <a href="https://savannah.nongnu.org/projects/lwip/" target="_blank">lwIP · 轻量 TCP/IP 协议栈，跑在裸机或 RTOS 上，嵌入式联网必读</a>
-          <a href="http://elm-chan.org/fsw/ff/00index_e.html" target="_blank">FatFs · 通用 FAT 文件系统，SD 卡读写事实标准，代码不到 1 万行</a>
-          <a href="https://github.com/littlefs-project/littlefs" target="_blank">LittleFS · 掉电安全的日志型文件系统，适合 SPI Flash 与磨损均衡</a>
-          <a href="https://github.com/DaveGamble/cJSON" target="_blank">cJSON · 800 行的 C JSON 解析库，对接云平台 API 首选</a>
-          <a href="https://github.com/nanopb/nanopb" target="_blank">nanopb · Protocol Buffers 的 C 实现，二进制协议比 JSON 省带宽</a>
-          <a href="https://github.com/Mbed-TLS/mbedtls" target="_blank">Mbed TLS · 轻量 TLS/加密库，MQTT over TLS 与安全启动常用</a>
+          <a href="http://elm-chan.org/fsw/ff/00index_e.html" target="_blank">FatFs · 通用 FAT 文件系统，SD 卡读写事实标准，代码不到 1 万行<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/littlefs-project/littlefs" target="_blank">LittleFS · 掉电安全的日志型文件系统，适合 SPI Flash 与磨损均衡<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/DaveGamble/cJSON" target="_blank">cJSON · 800 行的 C JSON 解析库，对接云平台 API 首选<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/nanopb/nanopb" target="_blank">nanopb · Protocol Buffers 的 C 实现，二进制协议比 JSON 省带宽<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/Mbed-TLS/mbedtls" target="_blank">Mbed TLS · 轻量 TLS/加密库，MQTT over TLS 与安全启动常用<span class="res-lang-en">英文站</span></a>
         </div>
       </div>
 
       <div class="res-card">
         <h3>🎨 GUI 与显示</h3>
         <div class="res-links">
-          <a href="https://github.com/lvgl/lvgl" target="_blank">LVGL · 最主流的嵌入式 GUI，控件全、有可视化设计器，适合彩屏产品</a>
-          <a href="https://github.com/olikraus/u8g2" target="_blank">u8g2 · 单色 OLED/LCD 图形库，支持上百种屏，资源占用极小</a>
-          <a href="https://github.com/idea4good/GuiLite" target="_blank">GuiLite · 5 千行超轻量 GUI，适合 RAM 只有几 KB 的 MCU</a>
-          <a href="https://github.com/Immediate-Mode-UI/Nuklear" target="_blank">Nuklear · 单头文件即时模式 GUI，适合做调试面板与工具界面</a>
+          <a href="https://github.com/lvgl/lvgl" target="_blank">LVGL · 最主流的嵌入式 GUI，控件全、有可视化设计器，适合彩屏产品<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/olikraus/u8g2" target="_blank">u8g2 · 单色 OLED/LCD 图形库，支持上百种屏，资源占用极小<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/idea4good/GuiLite" target="_blank">GuiLite · 5 千行超轻量 GUI，适合 RAM 只有几 KB 的 MCU<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/Immediate-Mode-UI/Nuklear" target="_blank">Nuklear · 单头文件即时模式 GUI，适合做调试面板与工具界面<span class="res-lang-en">英文站</span></a>
         </div>
       </div>
 
       <div class="res-card">
         <h3>🔌 USB / 调试 / 烧录</h3>
         <div class="res-links">
-          <a href="https://github.com/hathach/tinyusb" target="_blank">TinyUSB · 跨平台 USB 协议栈，HID/CDC/MSC 都有例程，RP2040 官方使用</a>
-          <a href="https://github.com/cherry-embedded/CherryUSB" target="_blank">CherryUSB · 国产 USB 协议栈，文档中文、支持主机+从机，适合学习</a>
-          <a href="https://github.com/probe-rs/probe-rs" target="_blank">probe-rs · Rust 写的调试器与烧录工具，支持 CMSIS-DAP/J-Link，命令行友好</a>
-          <a href="https://github.com/openocd-org/openocd" target="_blank">OpenOCD · 开源调试器后台，配 GDB 可断点/单步，几乎支持所有 ARM 芯片</a>
-          <a href="https://github.com/pyocd/pyOCD" target="_blank">pyOCD · Python 调试库，写自动化烧录脚本很方便</a>
-          <a href="https://github.com/SEGGERMicro/RTT" target="_blank">SEGGER RTT · 用 J-Link 做毫秒级日志，不占串口、不影响实时性</a>
-          <a href="https://github.com/SEGGERMicro/SystemView" target="_blank">SystemView · 可视化 RTOS 任务切换与中断，调调度问题神器</a>
-          <a href="https://github.com/ARMmbed/DAPLink" target="_blank">DAPLink · CMSIS-DAP 固件，可把开发板变成调试器</a>
+          <a href="https://github.com/hathach/tinyusb" target="_blank">TinyUSB · 跨平台 USB 协议栈，HID/CDC/MSC 都有例程，RP2040 官方使用<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/cherry-embedded/CherryUSB" target="_blank">CherryUSB · 国产 USB 协议栈，文档中文、支持主机+从机，适合学习<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/probe-rs/probe-rs" target="_blank">probe-rs · Rust 写的调试器与烧录工具，支持 CMSIS-DAP/J-Link，命令行友好<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/openocd-org/openocd" target="_blank">OpenOCD · 开源调试器后台，配 GDB 可断点/单步，几乎支持所有 ARM 芯片<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/pyocd/pyOCD" target="_blank">pyOCD · Python 调试库，写自动化烧录脚本很方便<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/SEGGERMicro/RTT" target="_blank">SEGGER RTT · 用 J-Link 做毫秒级日志，不占串口、不影响实时性<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/SEGGERMicro/SystemView" target="_blank">SystemView · 可视化 RTOS 任务切换与中断，调调度问题神器<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/ARMmbed/DAPLink" target="_blank">DAPLink · CMSIS-DAP 固件，可把开发板变成调试器<span class="res-lang-en">英文站</span></a>
         </div>
       </div>
 
       <div class="res-card">
         <h3>🛠️ 构建 / 框架 / EDA</h3>
         <div class="res-links">
-          <a href="https://github.com/platformio/platformio-core" target="_blank">PlatformIO · VS Code 插件式构建系统，统一管理芯片/框架/库，强烈推荐</a>
-          <a href="https://github.com/arduino/ArduinoCore-avr" target="_blank">Arduino · AVR 核心，生态最大，适合快速验证想法与教学</a>
-          <a href="https://github.com/espressif/esp-idf" target="_blank">ESP-IDF · 乐鑫官方框架，WiFi/BLE 功能完整，ESP32 产品开发必学</a>
-          <a href="https://github.com/STMicroelectronics/STM32CubeF4" target="_blank">STM32Cube HAL/LL · ST 官方驱动，HAL 易用、LL 高效，CubeMX 可生成工程</a>
-          <a href="https://github.com/libopencm3/libopencm3" target="_blank">libopencm3 · 轻量开源 HAL，代码比 Cube 干净，适合想理解寄存器的人</a>
-          <a href="https://gitlab.com/kicad/code/kicad" target="_blank">KiCad · 免费开源 PCB 设计，插件与 3D 预览完善，适合长期使用</a>
-          <a href="https://easyeda.com" target="_blank">立创EDA · 在线 PCB + 元器件商城，打样便宜，适合国内快速出板</a>
+          <a href="https://github.com/platformio/platformio-core" target="_blank">PlatformIO · VS Code 插件式构建系统，统一管理芯片/框架/库，强烈推荐<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/arduino/ArduinoCore-avr" target="_blank">Arduino · AVR 核心，生态最大，适合快速验证想法与教学<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/espressif/esp-idf" target="_blank">ESP-IDF · 乐鑫官方框架，WiFi/BLE 功能完整，ESP32 产品开发必学<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/STMicroelectronics/STM32CubeF4" target="_blank">STM32Cube HAL/LL · ST 官方驱动，HAL 易用、LL 高效，CubeMX 可生成工程<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/libopencm3/libopencm3" target="_blank">libopencm3 · 轻量开源 HAL，代码比 Cube 干净，适合想理解寄存器的人<span class="res-lang-en">英文站</span></a>
+          <a href="https://gitlab.com/kicad/code/kicad" target="_blank">KiCad · 免费开源 PCB 设计，插件与 3D 预览完善，适合长期使用<span class="res-lang-en">英文站</span></a>
+          <a href="https://lceda.cn/" target="_blank">立创EDA · 在线 PCB + 元器件商城，打样便宜，适合国内快速出板</a>
         </div>
       </div>
 
@@ -401,24 +418,24 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
         <div class="res-links">
           <a href="https://github.com/armink/EasyLogger" target="_blank">EasyLogger · 超轻量日志库，支持分级、颜色与 Flash 后端</a>
           <a href="https://github.com/armink/SFUD" target="_blank">SFUD · 串行 SPI Flash 通用驱动，自动识别芯片型号</a>
-          <a href="https://github.com/0x1abin/MultiButton" target="_blank">MultiButton · 事件驱动按键库，单击/双击/长按几行代码搞定</a>
-          <a href="https://github.com/ThrowTheSwitch/Unity" target="_blank">Unity · 轻量 C 单元测试框架，能在 MCU 上跑，适合驱动回归测试</a>
-          <a href="https://github.com/ARM-software/CMSIS-DSP" target="_blank">CMSIS-DSP · ARM 官方 DSP 库，FFT/滤波/矩阵，Cortex-M 上做信号处理必用</a>
-          <a href="https://github.com/mcu-tools/mcuboot" target="_blank">MCUboot · 安全 Bootloader，支持签名校验与 A/B 升级，量产必备</a>
-          <a href="https://github.com/cwalter-at/freemodbus" target="_blank">FreeModbus · Modbus RTU/TCP 从机实现，工控项目常用</a>
-          <a href="https://sigrok.org" target="_blank">sigrok / PulseView · 逻辑分析仪开源软件，支持上百种硬件与协议解码</a>
+          <a href="https://github.com/0x1abin/MultiButton" target="_blank">MultiButton · 事件驱动按键库，单击/双击/长按几行代码搞定<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/ThrowTheSwitch/Unity" target="_blank">Unity · 轻量 C 单元测试框架，能在 MCU 上跑，适合驱动回归测试<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/ARM-software/CMSIS-DSP" target="_blank">CMSIS-DSP · ARM 官方 DSP 库，FFT/滤波/矩阵，Cortex-M 上做信号处理必用<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/mcu-tools/mcuboot" target="_blank">MCUboot · 安全 Bootloader，支持签名校验与 A/B 升级，量产必备<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/cwalter-at/freemodbus" target="_blank">FreeModbus · Modbus RTU/TCP 从机实现，工控项目常用<span class="res-lang-en">英文站</span></a>
+          <a href="https://sigrok.org" target="_blank">sigrok / PulseView · 逻辑分析仪开源软件，支持上百种硬件与协议解码<span class="res-lang-en">英文站</span></a>
         </div>
       </div>
 
       <div class="res-card">
         <h3>🚀 完整固件 / 参考实现</h3>
         <div class="res-links">
-          <a href="https://github.com/betaflight/betaflight" target="_blank">Betaflight · 成熟飞控固件，PID、滤波、黑匣子都有，做无人机必读</a>
-          <a href="https://github.com/PX4/PX4-Autopilot" target="_blank">PX4 · 完整无人机飞控生态，模块化架构，适合进阶与就业</a>
-          <a href="https://github.com/ArduPilot/ardupilot" target="_blank">ArduPilot · 大型开源飞控，代码量大，适合学工程组织方式</a>
-          <a href="https://github.com/MarlinFirmware/Marlin" target="_blank">Marlin · 3D 打印机固件，运动规划与温控 PID 的实战参考</a>
-          <a href="https://github.com/grbl/grbl" target="_blank">Grbl · 几千行的 G 代码解析 + 步进控制，小而完整的典范</a>
-          <a href="https://github.com/esphome/esphome" target="_blank">ESPHome · YAML 配置生成固件，智能家居快速落地，适合做产品原型</a>
+          <a href="https://github.com/betaflight/betaflight" target="_blank">Betaflight · 成熟飞控固件，PID、滤波、黑匣子都有，做无人机必读<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/PX4/PX4-Autopilot" target="_blank">PX4 · 完整无人机飞控生态，模块化架构，适合进阶与就业<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/ArduPilot/ardupilot" target="_blank">ArduPilot · 大型开源飞控，代码量大，适合学工程组织方式<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/MarlinFirmware/Marlin" target="_blank">Marlin · 3D 打印机固件，运动规划与温控 PID 的实战参考<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/grbl/grbl" target="_blank">Grbl · 几千行的 G 代码解析 + 步进控制，小而完整的典范<span class="res-lang-en">英文站</span></a>
+          <a href="https://github.com/esphome/esphome" target="_blank">ESPHome · YAML 配置生成固件，智能家居快速落地，适合做产品原型<span class="res-lang-en">英文站</span></a>
         </div>
       </div>
     </div>

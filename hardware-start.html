@@ -212,9 +212,9 @@
             </header>
 
             <div class="hs-video">
-                <div class="hs-video-head"><b>先看别人怎么接</b><span>Adafruit 经典 LED 课 · 英文图文</span></div>
-                <a class="hs-video-link" href="https://learn.adafruit.com/adafruit-arduino-lesson-2-leds/breadboard-layout" target="_blank" rel="noopener">打开实物接线图：LED + 270Ω 电阻 →</a>
-                <p>它用开发板的 5V 供电，所以电阻是 270Ω；我们下面用 3V 电池盒和 220Ω，<b>不要把两份接线图的电压混在一起</b>。重点看“电阻与 LED 串联、LED 另一端回到 GND”。</p>
+                <div class="hs-video-head"><b>先看内部怎么连</b><span>本站 · 面包板与接线示意（中文）</span></div>
+                <a class="hs-video-link" href="#bb-diagram">回看上面的白色面包板示意图 →</a>
+                <p>重点看“电阻与 LED 串联、LED 另一端回到 GND”。下面用 3V 电池盒和 220Ω 电阻；<b>不要把这里的电压和开发板 5V 接法混在一起</b>（5V 时通常用 270Ω）。</p>
             </div>
 
             <h3 class="tpl-sub">先认识三个零件</h3>
@@ -226,7 +226,7 @@
 
             <h3 class="tpl-sub">先看整张接线图</h3>
             <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">彩色线表示外接导线；浅绿色竖条表示同一组 5 个孔在内部相通。电阻接在第 5、10 列之间，LED 跨在第 10、15 列之间。</p>
-            <figure class="hs-wiring-figure">
+            <figure class="hs-wiring-figure" id="bb-diagram">
                 <div class="hs-diagram-scroll">
                     <svg viewBox="0 0 920 420" role="img" aria-labelledby="hsWiringTitle hsWiringDesc" xmlns="http://www.w3.org/2000/svg">
                         <title id="hsWiringTitle">面包板点亮 LED 的接线示意图</title>
@@ -433,14 +433,14 @@ LED 两端电压：______ V
         <h2>没有器材？先在免费仿真里接一次</h2>
         <div class="hs-sim-grid">
             <div class="hs-resource">
-                <b>推荐：EEMENTOR 第 3、5、13 课</b>
-                <p>每课都有零件清单、图示接线表、在线实验和“故意接错会怎样”。先做第 3 课面包板，再做第 5 课 LED，最后做第 13 课万用表。页面为英文，可用浏览器翻译。</p>
-                <a href="https://stem.eementor.co/pages/learning-paths/electronics-basics" target="_blank" rel="noopener">打开 14 节免费电子基础课 →</a>
+                <b>推荐：杜洋工作室 · 面包板入门电子制作（中文视频）</b>
+                <p>中文讲解，约 30 集，每集一个小制作，从面包板、电阻、LED 讲到万用表。零基础先看前几集，再回来做本站 3 课。</p>
+                <a href="http://doyoung.net/DY/video/class1/index.html" target="_blank" rel="noopener">打开中文视频课 →</a>
             </div>
             <div class="hs-resource">
-                <b>备选：SparkFun 面包板教程</b>
-                <p>看内部连接、电源轨和第一个按键 LED 电路。它是英文图文，但图片很直观，适合对照自己的面包板。</p>
-                <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/all" target="_blank" rel="noopener">打开 SparkFun 面包板教程 →</a>
+                <b>推荐：B 站系统课（中文，免费）</b>
+                <p>第 3 课已嵌入这套系统课的视频，可以先挑「面包板 / 电子基础」相关集数看；也可以直接去 B 站搜「面包板 入门」「STM32 入门」找中文讲解。</p>
+                <a href="https://www.bilibili.com/video/BV1TPqgYrEXK/" target="_blank" rel="noopener">打开 B 站系统课 →</a>
             </div>
         </div>
         <p class="hs-small">仿真是帮你理解连接关系，不能替代真实器材的接触不良、电池电压变化和故障排查。无需在本站内嵌第三方模拟器，也不用注册或购买对应套件。</p>
@@ -453,7 +453,7 @@ LED 两端电压：______ V
             <table>
                 <thead><tr><th>阶段</th><th>看什么 / 做什么</th><th>完成标准</th></tr></thead>
                 <tbody>
-                    <tr><td>第 1 周<br>电子手感</td><td>完成上面 3 课；再用 <a href="https://stem.eementor.co/blogs/learn/switch-a-light-with-a-push-button" target="_blank" rel="noopener">按键控制 LED</a> 和 <a href="https://stem.eementor.co/blogs/learn/read-a-circuit-diagram" target="_blank" rel="noopener">看原理图接线</a> 练两次</td><td>不照抄全部步骤，也能独立完成“电源—电阻—LED—GND”，并会量电压</td></tr>
+                    <tr><td>第 1 周<br>电子手感</td><td>完成上面 3 课；再用 <a href="hardware.html#p6">面包板布线规则</a> 和 <a href="tutorial.html#lesson-day3">按键控制 LED（Day 3 预览）</a> 对照两次</td><td>不照抄全部步骤，也能独立完成“电源—电阻—LED—GND”，并会量电压</td></tr>
                     <tr><td>第 2–3 周<br>单片机</td><td>C 语言与硬件并行：每天 1 小时补 <a href="roadmap.html#stage-1">嵌入式 C</a>（指针 / 位运算 / <code>volatile</code>），同时走本站 <a href="tutorial.html#lesson-day0">Day 0–1</a>，让板载 LED 闪烁；再学 <a href="tutorial.html#lesson-day3">按键</a> 和 <a href="tutorial.html#lesson-day5">串口</a>。不要只抄例程</td><td>能烧录程序，用按键控制灯，并让串口打印一行数据；能说清每一行配置在做什么</td></tr>
                     <tr><td>第 4–6 周<br>看懂 / 画出小电路</td><td>结合 <a href="hardware.html#p2">最小系统</a> 看自己开发板的电源、复位、时钟和下载口；再学立创 EDA 或 KiCad，画 LED + 按键 + 排针的简单板</td><td>能解释每个接口的作用；原理图和 PCB 经有经验的人检查后再打样</td></tr>
                     <tr><td>第 7–8 周<br>上电测试</td><td>先断电测短路，再上电测各路电压、复位、下载和串口；记录现象、数据、原因和复测结果</td><td>交出一份带测量数据的测试报告，而不是只写“已测试、正常”</td></tr>
