@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式硬件知识速查：STM32、ESP32 等 MCU 选型、最小系统、26 种传感器、电机与执行器驱动、电源设计与 PCB 布局规则。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="硬件模块速查 · EmbLab">
+<meta property="og:description" content="嵌入式硬件知识速查：STM32、ESP32 等 MCU 选型、最小系统、26 种传感器、电机与执行器驱动、电源设计与 PCB 布局规则。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>硬件模块速查 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="hardware">
+<section id="hardware" class="section section-alt">
+    <div class="container">
+        <h1 class="section-title">硬件选型与速查手册</h1>
+        <p class="section-subtitle">买什么、怎么接、为什么会炸——一页讲完</p>
+
+        <div class="tpl-success" style="max-width:900px;margin:0 auto 20px;text-align:left;">
+            <b>第一次接触硬件、连电压和 GND 都不太熟？</b>不要先啃下面的选型表。请先走 <a href="hardware-start.html" style="color:var(--accent-primary);font-weight:700;">硬件零基础跟做第一课 →</a>，看实操视频、点亮 LED、用万用表验证；这页作为边做边查的手册。
+        </div>
+
+        <p style="max-width:900px;margin:0 auto 20px;font-size:14.5px;color:var(--text-secondary);line-height:1.85;">
+            这一页不重复教科书里的原理，只回答三个实际问题：<strong style="color:var(--text-primary);">该买哪颗芯片</strong>、<strong style="color:var(--text-primary);">外围电路怎么搭</strong>、<strong style="color:var(--text-primary);">为什么别人的板子好好的，你的上电就冒烟</strong>。
+            所有价格都按散买、单件计算，属于<strong style="color:var(--accent-warning);">参考价，2026 年淘宝</strong>；立创商城、得捷这类正品渠道通常再贵 20%–100%，但省心。
+        </p>
+
+        <div class="kn-tip" style="max-width:900px;margin:0 auto 8px;">
+            <strong style="color:var(--accent-primary);">目录：</strong>
+            <a href="#p1" style="color:var(--accent-primary);text-decoration:none;">01 主控怎么选</a> ·
+            <a href="#p2" style="color:var(--accent-primary);text-decoration:none;">02 最小系统</a> ·
+            <a href="#p3" style="color:var(--accent-primary);text-decoration:none;">03 传感器大全</a> ·
+            <a href="#p4" style="color:var(--accent-primary);text-decoration:none;">04 执行器与驱动</a> ·
+            <a href="#p5" style="color:var(--accent-primary);text-decoration:none;">05 电源设计</a> ·
+            <a href="#p6" style="color:var(--accent-primary);text-decoration:none;">06 布线规则</a> ·
+            <a href="#p7" style="color:var(--accent-primary);text-decoration:none;">07 采购清单</a>
+        </div>
+
+        <!-- ==================== 01 MCU ==================== -->
+        <h2 class="section-title" id="p1" style="text-align:left;font-size:26px;margin:64px 0 6px;">01 · 主控芯片怎么选</h2>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">
+            先看下面这张表。选型不是"性能越强越好"，而是<strong style="color:var(--text-primary);">电压、生态、封装、供货</strong>四件事同时满足。表里最后一列的星级只代表"新手第一次点亮它的难度"，不代表芯片好坏——nRF52840 只给两星，但它是低功耗蓝牙里最省心的选择之一。
+        </p>
+
+        <div class="kn-table" style="overflow-x:auto;margin-bottom:12px;">
+            <div class="kn-tr header" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;">
+                <div>型号</div>
+                <div>内核与主频</div>
+                <div>Flash / RAM</div>
+                <div>供电</div>
+                <div>无线</div>
+                <div>封装</div>
+                <div>参考价</div>
+                <div>适合什么项目</div>
+                <div>新手友好度</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;">
+                <div><strong>STM32F103C8T6</strong></div>
+                <div>Cortex-M3，72MHz</div>
+                <div>64KB / 20KB</div>
+                <div>2.0–3.6V，板载 3.3V</div>
+                <div>无</div>
+                <div>LQFP48</div>
+                <div>8–12 元（蓝 pill 板 12–18）</div>
+                <div>教学、电机控制、USB HID、老项目维护</div>
+                <div>★★★★☆ 资料最多，HAL/标准库都能找到</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;background:rgba(255,255,255,0.02);">
+                <div><strong>STM32F407VET6</strong></div>
+                <div>Cortex-M4F，168MHz，带 FPU/DSP</div>
+                <div>512KB / 192KB</div>
+                <div>1.8–3.6V</div>
+                <div>无（可外挂）</div>
+                <div>LQFP100</div>
+                <div>25–40 元（核心板 45–70）</div>
+                <div>浮点运算、多路串口、以太网、OV2640 摄像头</div>
+                <div>★★★☆☆ 引脚多，接错一次就查半天</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;">
+                <div><strong>STM32G030F6P6</strong></div>
+                <div>Cortex-M0+，64MHz</div>
+                <div>32KB / 8KB</div>
+                <div>2.0–3.6V</div>
+                <div>无</div>
+                <div>TSSOP20</div>
+                <div>3–5 元</div>
+                <div>低成本量产、替代 8 位机做简单开关控制</div>
+                <div>★★★☆☆ 只有 HAL，中文例程偏少</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;background:rgba(255,255,255,0.02);">
+                <div><strong>ESP32-S3</strong></div>
+                <div>Xtensa LX7 双核，240MHz</div>
+                <div>8MB Flash / 512KB SRAM（可选 8MB PSRAM）</div>
+                <div>3.0–3.6V，峰值 500mA</div>
+                <div>WiFi 4 + BLE 5.0</div>
+                <div>模组 18×25.5mm</div>
+                <div>15–25 元（DevKitC 30–45）</div>
+                <div>摄像头、语音唤醒、TFT 屏、边缘 AI 推理</div>
+                <div>★★★★☆ Arduino 与 ESP-IDF 都能跑</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;">
+                <div><strong>ESP32-C3</strong></div>
+                <div>RISC-V 单核，160MHz</div>
+                <div>4MB / 400KB</div>
+                <div>3.0–3.6V，峰值 350mA</div>
+                <div>WiFi 4 + BLE 5.0</div>
+                <div>模组 13.2×16.6mm</div>
+                <div>8–12 元</div>
+                <div>低成本联网开关、传感器上报、ESP8266 升级替代</div>
+                <div>★★★★☆ 单核简单，Arduino 核心成熟</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;background:rgba(255,255,255,0.02);">
+                <div><strong>RP2040</strong></div>
+                <div>双核 Cortex-M0+，133MHz</div>
+                <div>2MB 外挂 QSPI / 264KB SRAM</div>
+                <div>1.8–3.3V（Pico 板载 3.3V）</div>
+                <div>无</div>
+                <div>QFN56，7×7mm</div>
+                <div>6–10 元（Pico 板 20–28）</div>
+                <div>PIO 自定义时序、双核、WS2812 长灯带、教学</div>
+                <div>★★★★★ USB 拖拽烧录，不用下载器</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;">
+                <div><strong>CH32V307</strong></div>
+                <div>RISC-V 青稞 V4F，144MHz</div>
+                <div>256KB / 64KB</div>
+                <div>3.3V</div>
+                <div>内置 10M 以太网 PHY</div>
+                <div>LQFP100</div>
+                <div>10–15 元</div>
+                <div>国产替代、以太网、USB 高速设备</div>
+                <div>★★★☆☆ 生态在追赶，串口下载要按 BOOT 组合</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;background:rgba(255,255,255,0.02);">
+                <div><strong>GD32F103</strong></div>
+                <div>Cortex-M3，108MHz</div>
+                <div>64KB / 20KB</div>
+                <div>2.6–3.6V</div>
+                <div>无</div>
+                <div>LQFP48</div>
+                <div>5–7 元</div>
+                <div>与 STM32F103 引脚兼容的降本方案</div>
+                <div>★★★☆☆ 时序更快，Flash 等待周期要改</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;">
+                <div><strong>nRF52840</strong></div>
+                <div>Cortex-M4F，64MHz</div>
+                <div>1MB / 256KB</div>
+                <div>1.7–5.5V</div>
+                <div>BLE 5、Thread、Zigbee</div>
+                <div>aQFN73 / 模组</div>
+                <div>25–40 元</div>
+                <div>低功耗穿戴、蓝牙 Mesh、电池供电标签</div>
+                <div>★★☆☆☆ nRF Connect SDK 学习曲线陡</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:132px 160px 138px 118px 108px 108px 126px 1fr 110px;min-width:1080px;background:rgba(255,255,255,0.02);">
+                <div><strong>ATmega328P</strong></div>
+                <div>AVR 8 位，16MHz</div>
+                <div>32KB / 2KB</div>
+                <div>1.8–5.5V（常用 5V）</div>
+                <div>无</div>
+                <div>DIP-28 / TQFP32</div>
+                <div>8–12 元（DIP 直插 12–15）</div>
+                <div>5V 系统、Arduino Uno 教学、面包板验证</div>
+                <div>★★★★★ 直插面包板，烧坏了换一颗不心疼</div>
+            </div>
+        </div>
+        <div class="kn-tip" style="margin-bottom:28px;">价格均为<strong>参考价，2026 年淘宝</strong>；带开发板的价格会明显高于裸片，因为板子包含 USB 转串口、LDO、排针和 PCB 成本。</div>
+
+        <div class="hw-category">
+            <h3>四条选型建议（都是踩过坑总结的）</h3>
+            <div class="kn-item"><strong>先定电压域，再定芯片。</strong>手上传感器全是 5V 的（比如老的 MQ 系列、L298N 模块），要么选 ATmega328P 这种 5V 主控，要么老老实实做电平转换；别指望"3.3V 引脚能扛 5V"，F103 的 PA 口 5V 灌进去，轻则漏电，重则永久损坏。</div>
+            <div class="kn-item"><strong>要联网就直接上 ESP32-C3/S3。</strong>用 STM32 外挂 ESP8266 的方案，多一颗芯片、多 100–300mA 峰值、多一套 AT 指令解析，还要处理模组死机重连——2026 年了，没有理由再这么干。同一块板子把 WiFi 协议栈跑在主核里，省下的调试时间够你多做两个项目。</div>
+            <div class="kn-item"><strong>Flash 和 RAM 按 3 倍余量估。</strong>HAL 库 + FreeRTOS + 带浮点的 <code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">printf</code> 很容易吃掉 40KB Flash；F103C8 的 64KB 在开了 USB + FatFS 之后只剩 20KB 左右。RAM 更紧张：20KB 里 FreeRTOS 每个任务栈 512B 起，几个任务加缓冲区就见底。</div>
+            <div class="kn-item"><strong>新手第一块板子选"能一键下载 + 有调试器"的。</strong>RP2040 Pico 按住 BOOTSEL 插 USB 就是一个 U 盘，拖进去就烧完；ESP32 DevKit 用 USB 直接烧；F103 蓝 pill 需要 ST-Link（15 元）。只有串口 ISP、没有调试口的裸片，第一次点灯就能耗掉你一晚上。</div>
+        </div>
+
+        <div class="kn-tip" style="margin-top:8px;">
+            <strong style="color:var(--accent-primary);">一句话速记：</strong>点灯学原理 → ATmega328P / F103；要 WiFi → ESP32-C3；要摄像头和 AI → ESP32-S3；要高精度时序或双核 → RP2040；要低功耗蓝牙 → nRF52840；要便宜量产 → STM32G030 或 GD32。
+        </div>
+
+        <!-- ==================== 02 MINIMAL SYSTEM ==================== -->
+        <h2 class="section-title" id="p2" style="text-align:left;font-size:26px;margin:72px 0 6px;">02 · 最小系统是什么</h2>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
+            最小系统指的是：<strong style="color:var(--text-primary);">除了 MCU 芯片本身，还必须焊上去、少一样就跑不起来</strong>的那几个元件。很多人画第一块板，芯片焊得漂漂亮亮，上电毫无反应，90% 的原因都在这五样东西里。按顺序检查，基本能定位。
+        </p>
+
+        <div class="hw-category">
+            <h3>① 电源：不是"接个 3.3V"这么简单</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">为什么需要：</strong>MCU 内部所有电路都围绕一个稳定的参考电压工作，电压跌落 0.3V 就可能触发欠压复位（BOR），表现为"程序跑着跑着突然从头开始"。
+            </p>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">实际参数：</strong>F103 要求 2.0–3.6V，官方推荐 3.3V ±10%；每个 VDD 引脚旁必须有 100nF 瓷片电容，整板再放 10µF 钽电容或电解电容做储能。5V 输入经 AMS1117-3.3 降压时，注意它的压差约 1.1V——输入低于 4.4V 输出就开始往下掉，所以 USB 供电（4.75–5.25V）勉强够，锂电池（3.7V）直接喂 AMS1117 是错的，要换 ME6211 这类低压差 LDO（压差约 100mV）。
+            </p>
+            <div class="kn-item">VDDA 是模拟电源，必须单独经 10Ω + 1µF 滤波后再进芯片，否则 ADC 读数会跳十几个 LSB。</div>
+            <div class="kn-item">VBAT 接 3.3V 或纽扣电池；不用 RTC 时可以接 VDD，但不能悬空。</div>
+            <div class="kn-item">所有 VSS 引脚都要接地，别只接一个——F103 的 LQFP48 有 3 个 VSS，只接一个会让回流路径变长、地噪声变大。</div>
+        </div>
+
+        <div class="hw-category">
+            <h3>② 复位电路：一颗电容 + 一个按键</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">为什么需要：</strong>上电瞬间电源是缓慢爬升的，MCU 需要在电压稳定之前保持复位状态，等时钟稳定后再释放。芯片内部虽然有 POR/PDR，但外部 RC 能提供更长的复位脉冲和抗干扰能力，也给你一个手动复位按键。
+            </p>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">电路描述（文字版）：</strong>NRST 引脚 —— 100nF 电容到 GND —— 轻触按键并联在电容两端（按下即把 NRST 拉到 GND）—— 可选 100Ω 串联电阻接 NRST。STM32 的 NRST 内部已有约 40kΩ 上拉，所以<strong style="color:var(--accent-warning);">外部不需要再并一个 10kΩ 上拉</strong>，并了反而让 RC 时间常数变小。
+            </p>
+            <div class="kn-table" style="margin-bottom:10px;">
+                <div class="kn-tr header"><div>元件</div><div>取值 / 说明</div></div>
+                <div class="kn-tr"><div>复位电容</div><div>100nF（0.1µF）到 GND，时间常数 τ = 40kΩ × 100nF ≈ 4ms</div></div>
+                <div class="kn-tr"><div>复位按键</div><div>6×6 轻触开关，一端 NRST、一端 GND，按下拉低复位</div></div>
+                <div class="kn-tr"><div>串联电阻</div><div>可选 100Ω，抑制 ESD 尖峰和按键抖动电流</div></div>
+                <div class="kn-tr"><div>不要用</div><div>1µF 以上的电容——上电复位太慢，SWD 经常连不上，表现为"下载器找不到目标"</div></div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>③ 晶振 / 时钟：芯片的心跳</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">为什么需要：</strong>MCU 内部有 8MHz 的 RC 振荡器（HSI），精度只有 ±1%，温漂大，做串口通信勉强能用，做 USB、CAN、精确延时就不行。外部无源晶振（HSE）精度可达 ±20ppm，是 72MHz 主频和 USB 通信的前提。
+            </p>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">负载电容怎么算：</strong>C1 = C2 ≈ 2 × (CL − Cstray)，其中 CL 是晶振规格书里的负载电容，Cstray 是 PCB 杂散电容，一般取 3–5pF。举例：8MHz 晶振 CL = 20pF，则 C1 = C2 ≈ 2 × (20 − 5) = 30pF，实际取 22–27pF 常见。
+            </p>
+            <div class="kn-table" style="margin-bottom:10px;">
+                <div class="kn-tr header"><div>项目</div><div>8MHz HSE（主时钟） / 32.768kHz LSE（RTC）</div></div>
+                <div class="kn-tr"><div>晶振类型</div><div>无源石英晶振（两脚，需 MCU 内部驱动）/ 音叉晶振（两脚）</div></div>
+                <div class="kn-tr"><div>负载电容 CL</div><div>常见 8–20pF / 12.5pF</div></div>
+                <div class="kn-tr"><div>匹配电容</div><div>C1 = C2 ≈ 2×(CL−Cstray)，即 18–30pF / 6–10pF</div></div>
+                <div class="kn-tr"><div>串联电阻</div><div>一般 0Ω；驱动过强时可串 220Ω 抑制过驱（用示波器看波形削顶就加）</div></div>
+                <div class="kn-tr"><div>布局</div><div>距引脚 &lt; 5mm，两侧包地，下方不走任何信号线 / 远离发热源和高速线</div></div>
+                <div class="kn-tr"><div>不起振排查</div><div>先补焊、再换电容、最后换晶振；示波器必须用 10× 探头，1× 探头的寄生电容会把晶振"压死"</div></div>
+            </div>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;">
+                <strong style="color:var(--text-primary);">电路描述（文字版）：</strong>OSC_IN —— 晶振一脚；OSC_OUT —— 晶振另一脚；两只匹配电容分别从 OSC_IN、OSC_OUT 接到 GND，容值相等。晶振外壳（如果是金属壳）单独接地。注意：<strong style="color:var(--accent-warning);">不要把有源晶振（四脚，带 VCC）当无源晶振用</strong>，接上去不但不起振，还可能短路。
+            </p>
+        </div>
+
+        <div class="hw-category">
+            <h3>④ BOOT 引脚：决定芯片从哪里启动</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">为什么需要：</strong>MCU 上电那一刻要判断"从内部 Flash 跑用户程序，还是从系统存储器跑出厂 bootloader（串口下载），还是从 SRAM 跑调试代码"。这个判断完全由 BOOT 引脚的电平决定，悬空 = 随机，随机 = 时好时坏。
+            </p>
+            <div class="kn-item"><strong>STM32F103：</strong>BOOT0 经 10kΩ 下拉到 GND 表示从 Flash 启动（正常工作）；要串口 ISP 下载时，把 BOOT0 接 3.3V，按一下复位，再用 FlyMcu / STM32CubeProgrammer 烧录。</div>
+            <div class="kn-item"><strong>STM32F4：</strong>BOOT0 同样 10kΩ 下拉；额外注意 PB2（BOOT1）也要下拉，很多核心板漏了这颗电阻。</div>
+            <div class="kn-item"><strong>ESP32 / ESP32-S3：</strong>IO0 低电平 = 下载模式。板子上已有 10kΩ 上拉和自动下载电路，自己画板时 EN 需要 10kΩ 上拉 + 1µF 到地做上电延时，否则 USB 枚举会失败。</div>
+            <div class="kn-item"><strong>RP2040：</strong>没有 BOOT 引脚，靠 QSPI_SS（Flash 片选）在复位时被拉低进入 USB 大容量存储模式，也就是 Pico 上的 BOOTSEL 按键。</div>
+        </div>
+
+        <div class="hw-category">
+            <h3>⑤ 调试口：SWD 四根线，别省</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">为什么需要：</strong>串口只能打印，不能打断点、不能看变量、不能单步。SWD 是 ARM 的两线调试协议，只需要 SWDIO、SWCLK 两根信号线，配合 GND 和 3.3V 一共四根，是所有 STM32/GD32/CH32 项目的标配。
+            </p>
+            <div class="kn-item">接线：3.3V、GND、SWDIO（PA13）、SWCLK（PA14），四根线对应 ST-Link 的 1/2/4/6 脚附近丝印，具体以模块标注为准。</div>
+            <div class="kn-item">走线长度控制在 10cm 以内；超过 20cm 时把 SWCLK 降到 1.8MHz 以下，否则握手失败。</div>
+            <div class="kn-item">SWDIO 内部一般有上拉，外部可省；但如果你把 PA13/PA14 复用成了普通 IO，就必须在代码里保留调试功能，否则下一次连不上（只能用 BOOT0 方式救）。</div>
+            <div class="kn-item">调试口旁放一个 100nF 去耦电容，并在 PCB 上留 4 个测试点，比排针更省空间。</div>
+        </div>
+
+        <div class="code-block" style="margin:18px 0;">
+            <div class="code-header"><span class="lang-tag">C</span> STM32F103：HSE 8MHz → PLL ×9 → 72MHz</div>
+            <pre><code>RCC_OscInitTypeDef osc = {0};
+osc.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+osc.HSEState      = RCC_HSE_ON;
+osc.PLL.PLLState  = RCC_PLL_ON;
+osc.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+osc.PLL.PLLMUL    = RCC_PLL_MUL9;          /* 8MHz × 9 = 72MHz */
+HAL_RCC_OscConfig(&amp;osc);
+
+RCC_ClkInitTypeDef clk = {0};
+clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;      /* HCLK  = 72MHz */
+clk.APB1CLKDivider = RCC_HCLK_DIV2;        /* APB1  = 36MHz，上限 36MHz */
+clk.APB2CLKDivider = RCC_HCLK_DIV1;        /* APB2  = 72MHz */
+HAL_RCC_ClockConfig(&amp;clk, FLASH_LATENCY_2);/* 48–72MHz 需 2 个等待周期 */</code></pre>
+        </div>
+
+        <div class="kn-tip">
+            <strong style="color:var(--accent-primary);">最小系统自查清单（照着量）：</strong>VDD 对 GND 3.3V ✅ ｜ 每个 VDD 旁 100nF ✅ ｜ NRST 对 GND 约 3.3V、按下变 0V ✅ ｜ 8MHz 晶振两端对地约 1.2–1.6V 且有波形 ✅ ｜ BOOT0 对 GND 0V ✅ ｜ SWDIO/SWCLK 对 3.3V 有 3.3V 电平 ✅。六项全过还不跑，再怀疑芯片本身。
+        </div>
+
+        <!-- ==================== 03 SENSORS ==================== -->
+        <h2 class="section-title" id="p3" style="text-align:left;font-size:26px;margin:72px 0 6px;">03 · 常见传感器大全</h2>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
+            下面 26 个模块，覆盖了 90% 的课程设计和 DIY 项目。每张卡片的六行信息分别是：<strong style="color:var(--text-primary);">量程、接口、供电、参考价、用途、一句话注意事项</strong>。买之前先看清楚"接口"和"供电"这两行——很多模块标着 5V 能用，实际是板载了 LDO，裸芯片并不耐 5V。
+        </p>
+
+        <div class="hw-category">
+            <h3>🌡️ 温湿度与气压</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>DHT11 · 温湿度</strong>
+                    <small>量程：0–50°C（±2°C）；20–90%RH（±5%RH）</small>
+                    <small>接口：单总线私有协议，数据脚需 4.7k–10k 上拉</small>
+                    <small>供电：3.3–5.5V，测量时约 0.5mA，待机 50µA</small>
+                    <small>参考价：3–5 元（裸传感器 2 元）</small>
+                    <small>用途：室内温湿度显示、教学第一课</small>
+                    <small>注意：采样间隔必须 ≥1s，上电后 1s 内的数据是无效的；湿度长期高于 80% 会漂移且不可恢复。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>DHT22 / AM2302 · 温湿度</strong>
+                    <small>量程：−40–80°C（±0.5°C）；0–100%RH（±2–5%RH）</small>
+                    <small>接口：单总线，时序与 DHT11 兼容但位数不同（16 位）</small>
+                    <small>供电：3.3–6V，测量峰值 1.5mA，平均 0.5mA</small>
+                    <small>参考价：9–14 元</small>
+                    <small>用途：温室、机房、需要负温度的场合</small>
+                    <small>注意：比 DHT11 贵 3 倍但精度高一个档；采样间隔 ≥2s，读太快会返回全 0。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>SHT30 · 温湿度</strong>
+                    <small>量程：−40–125°C（±0.3°C）；0–100%RH（±2%RH）</small>
+                    <small>接口：I²C（0x44 / 0x45），最高 1MHz；也可选 SPI 版本</small>
+                    <small>供电：2.15–5.5V，测量 600µA，平均 2µA</small>
+                    <small>参考价：8–15 元（带外壳的探头 20–30 元）</small>
+                    <small>用途：需要真实精度的地方，校准过的产品级方案</small>
+                    <small>注意：I²C 地址由 ADDR 脚决定，接 GND 是 0x44；焊接后需 5 分钟回潮，否则湿度读数偏低。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>BMP280 · 气压 + 温度</strong>
+                    <small>量程：300–1100hPa（±1hPa）；−40–85°C</small>
+                    <small>接口：I²C（0x76 / 0x77）或 SPI，3.3V 逻辑</small>
+                    <small>供电：1.71–3.6V，测量 2.7µA @1Hz</small>
+                    <small>参考价：5–9 元</small>
+                    <small>用途：海拔估算、天气站、室内导航的高度变化</small>
+                    <small>注意：只能测气压和温度，<b style="color:var(--accent-warning);">没有湿度</b>；海拔换算要用当地海平面气压，否则差几十米。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>BME280 · 温湿压三合一</strong>
+                    <small>量程：300–1100hPa；−40–85°C；0–100%RH</small>
+                    <small>接口：I²C（0x76 / 0x77）或 SPI</small>
+                    <small>供电：1.71–3.6V，湿度测量时约 350µA</small>
+                    <small>参考价：8–14 元（国产替代 BMP280+湿度约 6 元）</small>
+                    <small>用途：气象站、环境监测、室内舒适度</small>
+                    <small>注意：和 BMP280 引脚兼容但寄存器不同，代码不能直接套；模块上的 3.3V LDO 决定它能不能接 5V。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>DS18B20 · 单点温度</strong>
+                    <small>量程：−55–125°C（±0.5°C，−10–85°C 内）</small>
+                    <small>接口：1-Wire 单总线，需 4.7k 上拉，可一条线挂多个</small>
+                    <small>供电：3.0–5.5V（寄生供电模式只需两根线）</small>
+                    <small>参考价：3–6 元（防水探头 8–12 元）</small>
+                    <small>用途：水温、土壤温度、多点测温</small>
+                    <small>注意：12 位分辨率转换需 750ms，转换期间读会拿到上一次的值；每个器件有唯一 64 位 ROM 地址。</small>
+                </div>
+            </div>
+            <div class="kn-table" style="margin-top:16px;overflow-x:auto;">
+                <div class="kn-tr header" style="grid-template-columns:120px 1fr 1fr 1fr 1fr;min-width:820px;"><div>对比项</div><div>DHT11</div><div>DHT22</div><div>SHT30</div><div>BME280</div></div>
+                <div class="kn-tr" style="grid-template-columns:120px 1fr 1fr 1fr 1fr;min-width:820px;"><div>温度精度</div><div>±2°C</div><div>±0.5°C</div><div>±0.3°C</div><div>±1°C（典型）</div></div>
+                <div class="kn-tr" style="grid-template-columns:120px 1fr 1fr 1fr 1fr;min-width:820px;"><div>湿度精度</div><div>±5%RH</div><div>±2–5%RH</div><div>±2%RH</div><div>±3%RH</div></div>
+                <div class="kn-tr" style="grid-template-columns:120px 1fr 1fr 1fr 1fr;min-width:820px;"><div>接口</div><div>单总线</div><div>单总线</div><div>I²C / SPI</div><div>I²C / SPI</div></div>
+                <div class="kn-tr" style="grid-template-columns:120px 1fr 1fr 1fr 1fr;min-width:820px;"><div>采样率</div><div>1Hz</div><div>0.5Hz</div><div>10Hz 以上</div><div>25Hz 以上</div></div>
+                <div class="kn-tr" style="grid-template-columns:120px 1fr 1fr 1fr 1fr;min-width:820px;"><div>参考价</div><div>3–5 元</div><div>9–14 元</div><div>8–15 元</div><div>8–14 元</div></div>
+            </div>
+            <div class="kn-tip" style="margin-top:10px;">结论：只做演示选 DHT11；要负温度选 DHT22；要精度和速度选 SHT30；要气压顺带测温度选 BMP280；三个都要就 BME280。价格均为<strong>参考价，2026 年淘宝</strong>。</div>
+        </div>
+
+        <div class="hw-category">
+            <h3>🧭 姿态、运动与磁场</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>MPU6050 · 六轴 IMU</strong>
+                    <small>量程：加速度 ±2/4/8/16g；陀螺 ±250/500/1000/2000°/s</small>
+                    <small>接口：I²C（0x68，AD0 接高变 0x69），400kHz</small>
+                    <small>供电：芯片 2.375–3.46V；GY-521 模块板载 LDO，可接 5V</small>
+                    <small>参考价：6–10 元</small>
+                    <small>用途：平衡车、姿态角、摔倒检测、云台</small>
+                    <small>注意：陀螺零偏随温度漂移，必须上电静止校准 1–2 秒取平均；只有 6 轴，没有磁力计，偏航角（Yaw）会随时间漂。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>ICM-42688-P · 六轴 IMU</strong>
+                    <small>量程：±16g；±2000°/s，16 位 ADC</small>
+                    <small>接口：SPI 最高 24MHz / I²C 最高 1MHz（0x68 / 0x69）</small>
+                    <small>供电：1.71–3.6V（模块多为 3.3V，逻辑不耐 5V）</small>
+                    <small>参考价：12–20 元</small>
+                    <small>用途：无人机飞控、机器人里程计、高动态姿态</small>
+                    <small>注意：SPI 读数据要 1µs 以上的 CS 建立时间；比 MPU6050 噪声低约一个数量级，但寄存器配置复杂得多。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>HMC5883L · 三轴磁力计</strong>
+                    <small>量程：±1.3 至 ±8.1 高斯（可配置增益）</small>
+                    <small>接口：I²C（0x1E），400kHz</small>
+                    <small>供电：2.16–3.6V，模块常带 3.3V LDO</small>
+                    <small>参考价：8–12 元（原装已停产，市面多为库存或兼容片）</small>
+                    <small>用途：电子罗盘、航向角、与 MPU6050 组成 9 轴</small>
+                    <small>注意：必须做椭圆校准（硬磁 + 软磁），否则航向误差能到 30°；远离电机、扬声器、大电流走线。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>QMC5883L · 三轴磁力计</strong>
+                    <small>量程：±2 / ±8 高斯，16 位输出</small>
+                    <small>接口：I²C（0x0D），寄存器与 HMC5883L <b style="color:var(--accent-warning);">完全不同</b></small>
+                    <small>供电：2.16–3.6V，功耗约 75µA</small>
+                    <small>参考价：5–8 元</small>
+                    <small>用途：HMC5883L 的便宜替代，电子罗盘</small>
+                    <small>注意：网上大量代码是 HMC5883L 的，直接烧到 QMC 上读出来全是 0xFF——先确认芯片丝印再选库。</small>
+                </div>
+            </div>
+            <div class="kn-tip" style="margin-top:14px;">
+                <strong style="color:var(--accent-primary);">9 轴怎么搭：</strong>MPU6050（加速度 + 陀螺）+ QMC5883L（磁力）是最便宜的方案，约 15 元。融合算法先用互补滤波（陀螺积分 + 加速度修正，系数 0.98/0.02）就够教学用；要更稳再上 Mahony 或 Madgwick。注意两颗芯片的 I²C 地址不冲突（0x68 与 0x0D），可以挂在同一条总线上。
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>💡 光与气体</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>BH1750 · 数字光照</strong>
+                    <small>量程：1–65535 lx（16 位），分辨率 1lx</small>
+                    <small>接口：I²C（0x23，ADDR 接高为 0x5C），100–400kHz</small>
+                    <small>供电：2.4–3.6V，工作电流约 120µA，待机 1µA</small>
+                    <small>参考价：5–8 元</small>
+                    <small>用途：自动调光、植物补光、照度计</small>
+                    <small>注意：光谱响应接近人眼但略偏红外，测 LED 会比专业照度计低 10%–20%；模块若带 5V 兼容电阻，仍建议按 3.3V 接。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>LDR 光敏电阻（GL5528）</strong>
+                    <small>量程：亮阻约 1–2kΩ @10lx，暗阻约 1MΩ</small>
+                    <small>接口：模拟量，必须与固定电阻分压后接 ADC</small>
+                    <small>供电：无极性，分压电路电流 &lt; 1mA</small>
+                    <small>参考价：0.2–0.5 元／只</small>
+                    <small>用途：光控开关、循迹小车、最简单的亮度检测</small>
+                    <small>注意：响应慢（几十 ms）、一致性差、受温度影响大；分压电阻取 10kΩ 时，3.3V 下 ADC 读数约 0–3V，够用但要自己标定阈值。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>MQ-2 · 可燃气体 / 烟雾</strong>
+                    <small>量程：300–10000ppm（LPG、丙烷、氢气、烟雾）</small>
+                    <small>接口：模拟 AO + 数字 DO（板载比较器，电位器调阈值）</small>
+                    <small>供电：5V，加热丝约 150mA（必须 5V，3.3V 加热不足）</small>
+                    <small>参考价：4–7 元</small>
+                    <small>用途：烟雾报警、燃气泄漏提示</small>
+                    <small>注意：<b style="color:var(--accent-warning);">首次使用要预热 24–48 小时</b>，否则读数一路往下掉；不能测 CO（对一氧化碳不敏感），测 CO 要用 MQ-7。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>MQ-135 · 空气质量</strong>
+                    <small>量程：10–1000ppm（NH₃、苯、烟雾、CO₂ 趋势）</small>
+                    <small>接口：模拟 AO + 数字 DO，5V 供电</small>
+                    <small>供电：5V，加热约 150mA，预热 24 小时以上</small>
+                    <small>参考价：5–8 元</small>
+                    <small>用途：室内空气质量趋势、通风控制</small>
+                    <small>注意：它对 CO₂ 只是"有反应"，不能当 CO₂ 传感器用；要真实 CO₂ 数值用 SCD40/SCD41（150 元以上）。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>MQ-3 · 酒精</strong>
+                    <small>量程：0.04–4mg/L 酒精蒸气</small>
+                    <small>接口：模拟 AO + 数字 DO，5V 供电</small>
+                    <small>供电：5V，加热约 150mA</small>
+                    <small>参考价：5–8 元</small>
+                    <small>用途：酒驾模拟演示、酒精检测小装置</small>
+                    <small>注意：对汽油、香水、漱口水同样敏感，只能做"有无"判断；吹气距离和时长会显著影响读数，重复性差。</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>📏 距离与人体感应</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>HC-SR04 · 超声波测距</strong>
+                    <small>量程：2–400cm，精度约 3mm，波束角 15°</small>
+                    <small>接口：Trig 触发 + Echo 回响脉宽（GPIO 或输入捕获）</small>
+                    <small>供电：5V，工作电流 15mA</small>
+                    <small>参考价：3–5 元</small>
+                    <small>用途：避障小车、液位、停车提示</small>
+                    <small>注意：Echo 是 5V 输出，接 3.3V MCU 必须分压（1kΩ + 2kΩ）；测距周期 ≥60ms，否则会收到上一次的回波。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>VL53L0X · 激光测距</strong>
+                    <small>量程：3–200cm（长距离模式可达 2m），精度 ±3%</small>
+                    <small>接口：I²C（0x29），默认 400kHz；XSHUT 可改地址挂多颗</small>
+                    <small>供电：2.6–3.5V，平均 20mW，峰值 40mA</small>
+                    <small>参考价：10–18 元</small>
+                    <small>用途：精确避障、手势识别、料位检测</small>
+                    <small>注意：940nm 激光 Class 1，别用放大镜直视；黑色绒面、透明玻璃会测不准，室外强光下量程大幅缩水。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>HC-SR501 · PIR 人体感应</strong>
+                    <small>量程：7m 以内，视角约 100°（可换透镜）</small>
+                    <small>接口：数字输出，高电平 3.3V，持续 2.2s 起</small>
+                    <small>供电：4.5–20V，静态 50µA（模块常标 3mA）</small>
+                    <small>参考价：3–6 元</small>
+                    <small>用途：人来灯亮、安防报警、自动门</small>
+                    <small>注意：上电后需要 30–60s 初始化，期间会误触发；两个电位器分别调灵敏度和延时，H 模式可重复触发。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>VS1838B · 红外接收头</strong>
+                    <small>量程：载波 38kHz，接收距离 10–15m，视角 ±45°</small>
+                    <small>接口：数字输出，<b style="color:var(--accent-warning);">无信号时为高，收到为低</b></small>
+                    <small>供电：2.7–5.5V，静态 0.5mA</small>
+                    <small>参考价：0.8–1.5 元</small>
+                    <small>用途：红外遥控解码、NEC 协议接收</small>
+                    <small>注意：电源脚必须并 100Ω + 100µF 的 RC 滤波，否则日光灯和电源纹波会让它输出乱码；解码用 GPIO 中断 + 定时器量脉宽。</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>💧 液体、土壤与液位</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>土壤湿度（电容式）</strong>
+                    <small>量程：0–100% 相对湿度（输出 1.2–3.0V 左右）</small>
+                    <small>接口：模拟量接 ADC；比较器版本输出数字量</small>
+                    <small>供电：3.3–5.5V，工作电流约 5mA</small>
+                    <small>参考价：5–9 元</small>
+                    <small>用途：自动浇水、盆栽监测</small>
+                    <small>注意：<b style="color:var(--accent-success);">优先买电容式</b>，电阻式（两片裸铜）通电后几周就被电解腐蚀，越用越不准。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>土壤湿度（电阻式）</strong>
+                    <small>量程：仅相对值，干湿差异大但无绝对标定</small>
+                    <small>接口：模拟量分压，需串联 10kΩ</small>
+                    <small>供电：3.3–5V，长期通电会加速腐蚀</small>
+                    <small>参考价：2–4 元</small>
+                    <small>用途：一次性实验、短期演示</small>
+                    <small>注意：只能间歇供电（测量前 1 秒上电，测完断电），否则探针几个月就烂断在土里。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>水位传感器</strong>
+                    <small>量程：0–4cm 左右（10 段平行电极）</small>
+                    <small>接口：模拟量，水位越高导通越多、电压越高</small>
+                    <small>供电：3.3–5V，电流 &lt; 5mA</small>
+                    <small>参考价：2–4 元</small>
+                    <small>用途：水箱高低水位、漏水检测</small>
+                    <small>注意：同样怕电解腐蚀，只适合"有/无"判断，不适合长期泡在水里测连续液位；连续液位用投入式压力传感器或超声波。</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>⚡ 电流、心率与高温</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>MAX30102 · 心率 / 血氧</strong>
+                    <small>量程：心率 30–200bpm，SpO₂ 70–100%（参考值）</small>
+                    <small>接口：I²C（0x57），400kHz，中断脚 INT</small>
+                    <small>供电：1.8V 核心 + 3.3V LED（模块板载 LDO，接 3.3V 或 5V）</small>
+                    <small>参考价：8–15 元</small>
+                    <small>用途：心率手环、血氧演示、健康监测</small>
+                    <small>注意：结果高度依赖贴合度和环境光，手指要盖住窗口且别用力压；它输出的是原始 PPG 波形，心率和血氧要自己跑算法（Maxim 有参考算法）。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>ACS712 · 霍尔电流</strong>
+                    <small>量程：±5A（185mV/A）/ ±20A（100mV/A）/ ±30A（66mV/A）</small>
+                    <small>接口：模拟输出，静态为 VCC/2，需接 ADC</small>
+                    <small>供电：5V（芯片要求 4.5–5.5V）</small>
+                    <small>参考价：6–12 元</small>
+                    <small>用途：直流电机电流、负载检测、过流保护</small>
+                    <small>注意：输出以 2.5V 为零点，双向电流会高于或低于 2.5V；接 3.3V ADC 前要分压或选 3.3V 版本，否则超过量程。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>INA219 · 电压电流功率</strong>
+                    <small>量程：总线 0–26V，电流由采样电阻决定（板载 0.1Ω，±3.2A）</small>
+                    <small>接口：I²C（0x40–0x4F），12 位 ADC</small>
+                    <small>供电：3.0–5.5V（逻辑侧），共地测量</small>
+                    <small>参考价：7–12 元</small>
+                    <small>用途：功耗分析、太阳能板监测、电池电量估算</small>
+                    <small>注意：高边采样，被测电流要真的流过板子上的采样电阻；测量范围外的电压会直接损坏芯片。</small>
+                </div>
+                <div class="hw-chip">
+                    <strong>MAX6675 · K 型热电偶</strong>
+                    <small>量程：0–1024°C，分辨率 0.25°C，精度 ±3°C</small>
+                    <small>接口：SPI（只读），SCK 最高 4MHz</small>
+                    <small>供电：3.0–5.5V，工作 1.5mA</small>
+                    <small>参考价：12–20 元（带 K 型探头 25–35 元）</small>
+                    <small>用途：回流焊炉、烤箱、3D 打印机热端</small>
+                    <small>注意：冷端补偿在芯片内部，芯片本身要远离热源；转换时间 220ms，读太快会拿到旧值；探头引线要用同种热电偶线延长。</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>🔖 I²C 地址速查（挂总线前先对一遍）</h3>
+            <div class="kn-table">
+                <div class="kn-tr header"><div>地址</div><div>器件</div></div>
+                <div class="kn-tr"><div>0x23 / 0x5C</div><div>BH1750 光照（ADDR 低 / 高）</div></div>
+                <div class="kn-tr"><div>0x29</div><div>VL53L0X 激光测距（XSHUT 可改地址）</div></div>
+                <div class="kn-tr"><div>0x3C / 0x3D</div><div>SSD1306 OLED（常见 0x3C）</div></div>
+                <div class="kn-tr"><div>0x40–0x4F</div><div>INA219 电流监测（A0/A1 决定低两位）</div></div>
+                <div class="kn-tr"><div>0x44 / 0x45</div><div>SHT30 温湿度（ADDR 低 / 高）</div></div>
+                <div class="kn-tr"><div>0x48–0x4B</div><div>ADS1115 16 位 ADC（ADDR 决定）</div></div>
+                <div class="kn-tr"><div>0x57</div><div>MAX30102 心率血氧</div></div>
+                <div class="kn-tr"><div>0x68 / 0x69</div><div>MPU6050、ICM-42688（AD0 低 / 高）</div></div>
+                <div class="kn-tr"><div>0x76 / 0x77</div><div>BMP280、BME280（SDO 低 / 高）</div></div>
+                <div class="kn-tr"><div>0x0D / 0x1E</div><div>QMC5883L / HMC5883L 磁力计</div></div>
+            </div>
+            <div class="kn-tip" style="margin-top:10px;">
+                <strong style="color:var(--accent-primary);">排查口诀：</strong>总线上只挂一个器件还读不到 → 先查上拉（4.7kΩ 到 3.3V）和共地；能读到但地址是 0x00 或 0xFF → SDA/SCL 接反或器件没上电；多个器件冲突 → 用 I²C 扫描程序（Arduino 的 i2c_scanner）把地址全列出来，比猜快十倍。
+            </div>
+        </div>
+
+        <!-- ==================== 04 ACTUATORS ==================== -->
+        <h2 class="section-title" id="p4" style="text-align:left;font-size:26px;margin:72px 0 6px;">04 · 执行器与驱动</h2>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
+            传感器是"读"，执行器是"动"。这一节的共同主题只有一个：<strong style="color:var(--text-primary);">MCU 的 GPIO 只能输出 3.3V / 几 mA，任何需要"大电流"的东西都必须经过驱动器件</strong>。把舵机、电机、继电器直接接到 IO 上，是新手烧板的第一大原因。
+        </p>
+
+        <div class="hw-category">
+            <h3>💡 指示与发声</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>LED · 指示灯</strong>
+                    <small>驱动：GPIO 输出高电平 + 限流电阻，电流 2–20mA；PWM 1kHz 以上调光，人眼看不到闪烁</small>
+                    <small>注意：电阻必须有。3.3V 驱动红色 LED（Vf≈1.8V）取 10mA：R = (3.3−1.8)/0.01 = 150Ω；蓝色 LED 的 Vf≈3.0V，3.3V 下只剩 0.3V 余量，亮度很不稳定。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>WS2812B · 全彩灯带</strong>
+                    <small>驱动：单线归零码，800kHz，每位 1.25µs；一颗灯全白约 60mA，30 颗就是 1.8A</small>
+                    <small>注意：数据线 3.3V 驱动 5V 灯带处于临界状态，串 300Ω 电阻并在数据线上加 74AHCT125 电平转换最稳；灯带两端各并 470µF 电解电容，防止上电浪涌。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">leds[i] = CRGB(255, 0, 0); FastLED.show();</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>有源蜂鸣器</strong>
+                    <small>驱动：内部自带振荡电路，给直流电压就响，5V 型约 30mA，用 NPN（S8050）或 AO3400 低边开关</small>
+                    <small>注意：不能直接用 IO 灌 30mA（F103 单脚上限 25mA，整组 150mA）；基极串 1kΩ，蜂鸣器两端反并一只 1N4148 续流。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">digitalWrite(BUZ_PIN, HIGH); // 响</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>无源蜂鸣器</strong>
+                    <small>驱动：需要 2–5kHz 方波（谐振点通常在 2.7kHz），50% 占空比最响；PWM 频率决定音调</small>
+                    <small>注意：给直流只会"咔"一声，这是无源和有源最直观的区别；音量靠占空比和频率调，不要用高于 5kHz 的频率（超出人耳且效率低）。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">tone(BUZ_PIN, 2700); // Arduino</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>振动马达 · 扁平/柱状</strong>
+                    <small>驱动：3V 型号约 60–100mA，必须用 MOSFET 低边开关 + PWM 调强度</small>
+                    <small>注意：马达是感性负载，必须反并续流二极管（1N4148 / SS34），否则关断瞬间的几十伏反峰会击穿 MOS 和 IO。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">analogWrite(VIB_PIN, 180);</code></small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>🦾 舵机：50Hz 的方波，别用错电源</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>SG90 · 9g 塑料舵机</strong>
+                    <small>驱动：50Hz PWM，脉宽 0.5–2.5ms 对应 0–180°；空载 100–250mA，堵转约 700mA</small>
+                    <small>注意：<b style="color:var(--accent-danger);">绝对不要从 MCU 的 3.3V 取电</b>，也不要从 USB 转串口的 5V 取电；单独 5V/2A 供电，并且必须与 MCU 共地，否则舵机乱抖、MCU 复位。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">__HAL_TIM_SET_COMPARE(&amp;htim2, TIM_CHANNEL_1, 25 + angle); // 1µs 计数</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>MG996R · 金属齿大扭矩</strong>
+                    <small>驱动：同样 50Hz，脉宽 0.5–2.5ms；4.8–7.2V，堵转电流可达 2.5A</small>
+                    <small>注意：峰值 2.5A 意味着电源和走线都要按 3A 设计，杜邦线（约 0.5A）会直接发热变色；机械臂静止时也要考虑齿轮间隙和舵机"吱吱"抖动（死区 5–10µs）。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">servo.write(90); // 中位</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>舵机供电模块 · 降压到 6V</strong>
+                    <small>驱动：12V 输入经 MP1584 / LM2596 降到 6V，输出能力 ≥3A，与 MCU 共地</small>
+                    <small>注意：LM2596 空载纹波大，输出端并 470µF；多舵机同时动作时，电源要按"数量 × 堵转电流 × 0.3"估算。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">// 硬件配置，无代码</code></small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>⚙️ 步进与直流电机</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>28BYJ-48 + ULN2003</strong>
+                    <small>驱动：4 相 5V 减速步进，每相约 200mA；内部减速比 1:64，输出轴一圈 = 4096 个半步，转速约 1–15rpm</small>
+                    <small>注意：ULN2003 是达林顿阵列，只负责"开/关"，不能调速；<b style="color:var(--accent-warning);">通电时不要用手拧输出轴</b>，会打齿。5V 供电时建议用独立 5V，不要走 MCU 板载 LDO。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">stepper.step(2048); // 半圈（半步模式）</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>N20 直流减速电机 + TB6612</strong>
+                    <small>驱动：PWM 20kHz（避开人耳可听频段），TB6612 每路持续 1.2A、峰值 3.2A；待机脚 STBY 必须拉高</small>
+                    <small>注意：方向由 AIN1/AIN2 两个 IO 决定，禁止同时为高（刹车）和同时为低（滑行）搞混；电机两端并 0.1µF 瓷片 + 续流二极管，否则换向火花会干扰 MCU。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">analogWrite(PWMA, 180); digitalWrite(AIN1, HIGH); digitalWrite(AIN2, LOW);</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>L298N · 双路电机驱动</strong>
+                    <small>驱动：5–35V，每路 2A（需散热片），PWM 建议 10–20kHz；板载 5V 稳压可给 MCU 供电（电流小时）</small>
+                    <small>注意：内部双 H 桥压降约 1.8–2V，12V 供电到电机只剩 10V，效率明显低于 TB6612；<b style="color:var(--accent-danger);">不要用它驱动 3.3V 逻辑的 5V 小电机还指望满速</b>。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">digitalWrite(IN1, HIGH); analogWrite(ENA, 200);</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>编码器电机 · 测速闭环</strong>
+                    <small>驱动：电机 + 霍尔编码器（常见 11 线 / 13 线），A/B 两相正交输出，需定时器编码器模式或外部中断</small>
+                    <small>注意：编码器电源一般 5V，输出可能也是 5V，接 3.3V MCU 要确认电平；AB 相要接 10kΩ 上拉并加 100nF 滤波，否则高速时丢脉冲。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">int pps = __HAL_TIM_GET_COUNTER(&amp;htim3); // 每 10ms 读一次</code></small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>🔌 开关与功率输出</h3>
+            <div class="hw-row">
+                <div class="hw-chip">
+                    <strong>5V 继电器模块</strong>
+                    <small>驱动：线圈约 70mA，光耦隔离版为低电平触发；触点常见 10A/250VAC</small>
+                    <small>注意：<b style="color:var(--accent-danger);">控制 220V 市电有生命危险</b>，没有经验就用成品智能插座；继电器线圈两端必须有续流二极管（模块一般已带），触点侧加 RC 吸收。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">digitalWrite(RELAY_PIN, LOW); // 低电平吸合</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>MOSFET 低边开关</strong>
+                    <small>驱动：AO3400（SOT-23，5.7A）或 IRLZ44N（TO-220，47A，逻辑电平）；栅极串 100Ω、下拉 10kΩ</small>
+                    <small>注意：必须选"逻辑电平"MOS（Vgs(th) &lt; 2.5V），老式 IRF540 在 3.3V 栅压下只是"半开"，会发热烧毁；感性负载必须加续流二极管。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">analogWrite(MOS_PIN, 200); // 0–255</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>水泵 / 电磁阀</strong>
+                    <small>驱动：5V 或 12V，电流 0.3–1A，属于典型感性负载；用 MOSFET 或继电器控制，独立电源供电</small>
+                    <small>注意：启动瞬间电流是额定的 2–3 倍；水泵与 MCU 必须共地但电源分开，否则启动时 MCU 必复位；电磁阀断电反峰要用 1N4007 吸收。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">digitalWrite(PUMP_PIN, HIGH); delay(2000); digitalWrite(PUMP_PIN, LOW);</code></small>
+                </div>
+                <div class="hw-chip">
+                    <strong>风扇 PWM 调速</strong>
+                    <small>驱动：两线风扇用 MOSFET 低边 PWM 20–25kHz；四线风扇直接给 25kHz PWM 到 PWM 脚，电源常通</small>
+                    <small>注意：两线风扇低频 PWM 会有"哒哒"声和启动困难，频率要高于 20kHz；四线风扇不能断开电源只给 PWM，否则不转。</small>
+                    <small>代码：<code style="font-family:'JetBrains Mono',monospace;color:#d2a8ff;">analogWrite(FAN_PIN, 128); // 50% 转速</code></small>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block" style="margin:18px 0;">
+            <div class="code-header"><span class="lang-tag">C</span> STM32：TIM2 输出 50Hz 舵机 PWM（72MHz，预分频 71，周期 20000）</div>
+            <pre><code>/* PSC = 71  → 计数时钟 1MHz，即 1µs 一个 tick
+ * ARR = 19999 → 周期 20ms = 50Hz
+ * CCR = 500…2500 → 脉宽 0.5ms…2.5ms → 0°…180° */
+htim2.Instance = TIM2;
+htim2.Init.Prescaler   = 71;
+htim2.Init.Period      = 19999;
+htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+HAL_TIM_PWM_Init(&amp;htim2);
+
+HAL_TIM_PWM_Start(&amp;htim2, TIM_CHANNEL_1);
+__HAL_TIM_SET_COMPARE(&amp;htim2, TIM_CHANNEL_1, 500 + angle * 2000 / 180);</code></pre>
+        </div>
+
+        <div class="kn-tip">
+            <strong style="color:var(--accent-danger);">执行器三条铁律：</strong>① 大电流负载一律独立供电，只把 GND 连在一起（共地）；② 所有感性负载（电机、继电器、电磁阀、蜂鸣器）都要有续流二极管；③ 电机类负载的 PWM 频率要么低于 100Hz（有刷电机低速），要么高于 20kHz（避开听觉），中间的 1–5kHz 会叫得很难听。
+        </div>
+
+        <!-- ==================== 05 POWER ==================== -->
+        <h2 class="section-title" id="p5" style="text-align:left;font-size:26px;margin:72px 0 6px;">05 · 电源设计必读</h2>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
+            电源是唯一"设计错了就整板报废"的部分。这一节不推导公式，只给结论和数字：<strong style="color:var(--text-primary);">什么时候用 LDO、什么时候必须上 DC-DC、电池怎么算能用多久、为什么 WiFi 一发射就复位</strong>。
+        </p>
+
+        <div class="hw-category">
+            <h3>🔋 LDO 还是 DC-DC：看压差，不看潮流</h3>
+            <div class="kn-table" style="overflow-x:auto;margin-bottom:12px;">
+                <div class="kn-tr header" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>对比项</div><div>LDO 线性稳压（如 AMS1117）</div><div>DC-DC 开关稳压（Buck）</div></div>
+                <div class="kn-tr" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>效率</div><div>≈ Vout / Vin。5V→3.3V 为 66%；12V→3.3V 只有 27%，其余全变成热</div><div>85%–95%，与压差关系不大；12V→3.3V 仍是 88% 左右</div></div>
+                <div class="kn-tr" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>发热</div><div>P = (Vin−Vout)×I。12V→3.3V/1A 要烧掉 8.7W，TO-252 封装几秒就烫手</div><div>损耗约 0.4–1W，需要电感但不夸张</div></div>
+                <div class="kn-tr" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>输出纹波</div><div>µV 级，非常干净，适合 ADC、音频、射频</div><div>10–50mV 开关纹波，需要在输出端加 LC 或 LDO 二次滤波</div></div>
+                <div class="kn-tr" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>外围元件</div><div>输入 1µF + 输出 10µF，两个电容就够</div><div>电感 + 输入/输出电容 + 续流二极管（同步整流可省）</div></div>
+                <div class="kn-tr" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>成本</div><div>0.3–1 元</div><div>1.5–5 元（含电感电容）</div></div>
+                <div class="kn-tr" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>静态电流</div><div>几十 µA 到几 mA（AMS1117 约 5mA，电池供电很致命）</div><div>现代芯片 10–100µA，但轻载效率会掉</div></div>
+                <div class="kn-tr" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>典型型号</div><div>AMS1117-3.3、ME6211C33、HT7333</div><div>MP1584EN、MP2315、TPS5430、XL6009（升压）</div></div>
+                <div class="kn-tr" style="grid-template-columns:130px 1fr 1fr;min-width:760px;"><div>什么时候用</div><div>压差 &lt; 1.5V、电流 &lt; 500mA、对噪声敏感</div><div>压差大、电流 &gt; 500mA、电池供电要效率</div></div>
+            </div>
+            <div class="kn-item"><strong>判断口诀：</strong>Vin − Vout &gt; 2V 且电流 &gt; 300mA，就用 DC-DC；否则 LDO 更简单、更干净。12V 转 3.3V 还在用 AMS1117 的板子，基本都是"能亮但烫手"的教学板。</div>
+            <div class="kn-item"><strong>压差（Dropout）别忽略：</strong>AMS1117 压差约 1.1V，所以 3.7V 锂电池供电时，电池一旦降到 4.4V 以下输出就开始跌；用 ME6211（压差 100mV）可以一直用到 3.4V，续航多出 20%–30%。</div>
+            <div class="kn-item"><strong>混合供电的正确顺序：</strong>5V 先给电机、舵机、继电器，再经 LDO 给 3.3V MCU。反过来（3.3V 经升压给电机）效率低且电流不够。</div>
+        </div>
+
+        <div class="hw-category">
+            <h3>🔀 3.3V 与 5V 混着用：电平怎么接</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                这是新手最容易忽略、也最容易"时好时坏"的地方。规则只有三条，但每条都有人踩：
+            </p>
+            <div class="kn-item"><strong>5V 输出 → 3.3V 输入：必须降压。</strong>F103 的 IO 不是 5V 容忍（FT 引脚除外），5V 直接灌进去会通过内部 ESD 二极管倒灌到 3.3V 电源轨，轻则 ADC 乱跳，重则烧芯片。简单信号用 1kΩ + 2kΩ 分压（5V → 3.33V），双向信号用 TXS0108E 或 74LVC1T45。</div>
+            <div class="kn-item"><strong>3.3V 输出 → 5V 输入：通常可以直接接。</strong>5V TTL 的输入高电平阈值是 2.0V，3.3V 已经够了；但 5V CMOS（阈值 0.7×VDD = 3.5V）就不行，要加电平转换或上拉电阻。</div>
+            <div class="kn-item"><strong>I²C 上拉一定拉到 3.3V，不要拉到 5V。</strong>很多 5V 传感器模块自带 4.7kΩ 上拉到 5V，直接和 3.3V MCU 接，SCL/SDA 会被拉到 5V——先拆掉模块上的上拉电阻，或者在中间加 I²C 隔离/电平转换芯片。</div>
+            <div class="kn-tip" style="margin-top:10px;"><strong style="color:var(--accent-primary);">快速判断模块能不能接 5V：</strong>看板上有没有 3.3V 稳压芯片（SOT-23 三脚，丝印如 662K、XC6206）。有，说明它自己能吃 5V；没有，就只有裸芯片，必须按 3.3V 供。</div>
+        </div>
+
+        <div class="hw-category">
+            <h3>🔌 电池与充电：18650、锂电、干电池</h3>
+            <div class="kn-table" style="overflow-x:auto;margin-bottom:12px;">
+                <div class="kn-tr header" style="grid-template-columns:140px 1fr 1fr 1fr;min-width:820px;"><div>类型</div><div>标称电压 / 容量</div><div>优点</div><div>坑</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1fr 1fr;min-width:820px;"><div>18650 锂电</div><div>3.7V / 2000–3500mAh</div><div>能量密度高，可反复充 500 次以上</div><div>必须带保护板；劣质货标 4000mAh 实测只有 800mAh</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1fr 1fr;min-width:820px;"><div>软包锂聚合物</div><div>3.7V / 300–5000mAh</div><div>轻薄、形状自由，适合穿戴</div><div>鼓包后必须报废；穿刺会起火，绝对不能弯折</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1fr 1fr;min-width:820px;"><div>4×AA 干电池</div><div>6V / 2000mAh 左右</div><div>便宜、安全、不需要充电电路</div><div>内阻大，电机启动瞬间电压会塌；用完就扔</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1fr 1fr;min-width:820px;"><div>9V 方块电池</div><div>9V / 500mAh</div><div>接口方便，老式玩具常见</div><div>容量极小，带舵机十分钟就没电，不推荐</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1fr 1fr;min-width:820px;"><div>CR2032 纽扣</div><div>3V / 220mAh</div><div>给 RTC 或超低功耗待机供电</div><div>内阻大（几十 Ω），只能出几 mA，不能带负载</div></div>
+            </div>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">TP4056 充电模块：</strong>输入 5V，恒流恒压充电，最大 1A（由 PROG 电阻设定：1.2kΩ ≈ 1A，4.7kΩ ≈ 250mA），充满截止 4.2V。带 DW01 + 8205A 的版本才有过充/过放/过流保护，<strong style="color:var(--accent-danger);">几块钱的"TP4056 裸板"没有保护</strong>，电池过放到 2.5V 就再也充不回来了。
+            </p>
+            <div class="kn-item">充电时如果系统同时在用电，充电电流会被负载"抢走"，导致永远充不满、甚至误判充满。正确做法是用带 power path 的模块（如 IP5306），或者在充电时切断负载。</div>
+            <div class="kn-item">电池接反一次，TP4056 立刻冒烟。焊接前用万用表确认红黑线，模块的 B+ / B− 丝印很小，别靠颜色猜。</div>
+            <div class="kn-item">3.3V 系统用锂电时，建议在 ADC 上做电池电压检测（100k + 100k 分压，并联 100nF），低于 3.3V 报警、低于 3.0V 关机，别等 DW01 强制断电。</div>
+        </div>
+
+        <div class="hw-category">
+            <h3>📊 电流估算：先算峰值，再算平均</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                电源选型最常见的错误是"按平均电流选"。真正让板子复位的是<strong style="color:var(--text-primary);">峰值电流</strong>，而决定电池能用多久的是<strong style="color:var(--text-primary);">平均电流</strong>，两个都要算。
+            </p>
+            <div class="kn-table" style="overflow-x:auto;margin-bottom:12px;">
+                <div class="kn-tr header" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>器件</div><div>典型电流</div><div>峰值 / 备注</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>STM32F103 @72MHz</div><div>30–40mA</div><div>外设全开约 50mA</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>ESP32-S3 正常运行</div><div>80–120mA</div><div>WiFi 发射瞬时 350–500mA</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>ESP32-C3</div><div>50–80mA</div><div>WiFi 峰值约 350mA</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>WS2812B（单颗）</div><div>20mA（单色）</div><div>全白 60mA，30 颗全白 1.8A</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>SG90 舵机</div><div>100–250mA</div><div>堵转 700mA</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>MG996R 舵机</div><div>500–900mA</div><div>堵转 2.5A</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>28BYJ-48 步进</div><div>200mA</div><div>每相 200mA，双相励磁更高</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>N20 减速电机</div><div>100–300mA</div><div>堵转 1–2A</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>5V 继电器</div><div>70mA</div><div>吸合瞬间略高</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:640px;"><div>有源蜂鸣器</div><div>30mA</div><div>—</div></div>
+            </div>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin-bottom:10px;">
+                <strong style="color:var(--text-primary);">为什么 WiFi 模块旁边要放 470µF：</strong>WiFi 发射不是持续电流，而是一段约 1–2ms 的脉冲。假设你的 LDO 只能稳定输出 150mA，而模块峰值要 300mA，缺额 150mA 就由电容补。按 ΔV = I×t / C 估算：150mA × 100µs / 470µF ≈ 32mV，电压几乎不动；如果把电容换成 10µF，同样条件下 ΔV ≈ 1.5V，直接跌破 BOR 阈值，板子当场复位。这就是"不加电容时，一联网就重启"的真正原因。
+            </p>
+            <div class="kn-item"><strong>选电源的公式：</strong>电源额定电流 ≥ 峰值电流 × 1.5。ESP32 项目至少 5V/1A；带两个 MG996R 至少 5V/5A；带 30 颗 WS2812 至少 5V/3A。</div>
+            <div class="kn-item"><strong>算续航的公式：</strong>小时数 = 电池容量(mAh) ÷ 平均电流(mA) × 0.8（老化与转换损耗）。2000mAh 电池带 20mA 的传感器节点，理论 100 小时，实际约 80 小时；如果每秒唤醒一次 WiFi 上报，平均电流会涨到 30–50mA，续航直接砍半。</div>
+            <div class="kn-item"><strong>走线也要按峰值算：</strong>1A 至少 1mm 线宽（外层 1oz 铜，温升约 10°C），杜邦线按 0.5A 保守估。用 0.2mm 的 PCB 走线过 2A，压降和发热都会让你怀疑人生。</div>
+        </div>
+
+        <div class="hw-category">
+            <h3>🔥 常见烧板原因（按发生频率排序）</h3>
+            <div class="kn-item"><strong>5V 接到 3.3V 引脚。</strong>最常见，没有之一。上电前用万用表量一遍每个电源脚对 GND 的电压，30 秒能省 30 元。</div>
+            <div class="kn-item"><strong>电源反接。</strong>没有防反二极管或 MOS 防反电路，电池一接反，LDO 和 MCU 一起走。加一只 SS34 串联（压降 0.4V）或 P-MOS 防反，成本 0.3 元。</div>
+            <div class="kn-item"><strong>电机不独立供电。</strong>舵机、水泵启动瞬间把 5V 拉到 3V，MCU 反复复位，久了 Flash 也会出问题。独立供电 + 共地是唯一正解。</div>
+            <div class="kn-item"><strong>感性负载没有续流二极管。</strong>继电器、电磁阀、电机断电瞬间产生几百伏反峰，先击穿驱动管，再顺着 IO 打进 MCU。</div>
+            <div class="kn-item"><strong>USB 和外部电源同时接。</strong>两个 5V 对着顶，谁电压高谁灌电流，轻则 USB 口保护，重则烧电脑主板。要么加二极管"或"电路，要么拔一个。</div>
+            <div class="kn-item"><strong>LDO 输入输出接反。</strong>AMS1117 反接会通过内部体二极管大电流直通，几秒冒烟。PCB 丝印一定要标清 IN/OUT。</div>
+            <div class="kn-item"><strong>带电插拔电机 / 舵机。</strong>插拔瞬间的电弧和反峰最容易打坏 IO。断电再改线，养成习惯。</div>
+            <div class="kn-item"><strong>静电与烙铁漏电。</strong>冬天手上带电摸芯片、或劣质烙铁头带电，都会击穿栅极。焊台接地，拿芯片前先摸一下接地金属。</div>
+            <div class="kn-item"><strong>9V 电池带舵机。</strong>9V 方块电池只有 500mAh、内阻大，舵机一动电压就塌，还容易让舵机欠压堵转烧毁。</div>
+        </div>
+
+        <!-- ==================== 06 PCB ==================== -->
+        <h2 class="section-title" id="p6" style="text-align:left;font-size:26px;margin:72px 0 6px;">06 · PCB 与面包板布线规则</h2>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
+            下面 12 条，每一条后面都写了"违反会怎样"。这些不是美学建议，而是能直接对应到"板子不亮 / 复位 / 花屏 / 测不准"的因果关系。画板前读一遍，能少打两次样。
+        </p>
+
+        <div class="pcb-box" style="margin-bottom:24px;">
+            <h3>📐 PCB 布线 12 条铁律（立创 EDA / KiCad 通用）</h3>
+            <div class="pcb-rules">
+                <div class="pcb-rule"><strong>1. 去耦电容 0.1µF 贴着电源引脚</strong>，距离 &lt; 2mm，电容地端就近打过孔到地平面。违反后果：高频瞬态电流要绕远路，走线电感让芯片本地电压瞬间跌落，表现为随机复位、ADC 读数跳变、通信偶发错误。</div>
+                <div class="pcb-rule"><strong>2. 每 3–5 个 IC 配一颗 10µF 储能电容</strong>，电解或钽电容均可。违反后果：整板在负载突变时（继电器吸合、WiFi 发射）电压塌陷，0.1µF 补不上这种毫秒级的缺口。</div>
+                <div class="pcb-rule"><strong>3. 晶振走线越短越好（&lt; 5mm），两侧包地，下方不走任何信号线</strong>，晶振外壳接地。违反后果：起振困难、频率偏移、温漂变大；严重时示波器一碰就停振。</div>
+                <div class="pcb-rule"><strong>4. 模拟地与数字地单点连接</strong>，连接点放在 ADC 芯片下方，用 0Ω 电阻或磁珠。违反后果：电机和数字开关电流在地平面上产生压差，ADC 底噪抬高几十个 LSB，称重、测温数据一直抖。</div>
+                <div class="pcb-rule"><strong>5. 电源线按电流算宽度</strong>：外层 1oz 铜，0.5A 用 0.5mm，1A 用 1mm，2A 用 2mm；普通信号 0.15–0.2mm 足够。违反后果：压降大（0.2mm 走 1A 可掉 0.3V 以上）、发热、长期运行铜箔变色甚至开路。</div>
+                <div class="pcb-rule"><strong>6. I²C 上拉电阻按速率选</strong>：100kHz 用 4.7kΩ，400kHz 用 2.2kΩ，并且只拉到 3.3V。违反后果：上拉太大 → 上升沿变圆，波形爬不上去；上拉到 5V → 直接灌进 3.3V 引脚，烧 IO 或拉高整条电源轨。</div>
+                <div class="pcb-rule"><strong>7. 电机、继电器与 MCU 分开供电，地线星型单点汇合</strong>，大电流回路不要穿过 MCU 下方。违反后果：电机启动瞬间的地弹让 MCU 复位，或者编码器计数乱跳；这是"一开机就重启"的头号原因。</div>
+                <div class="pcb-rule"><strong>8. 高速信号线尽量短</strong>：SPI &gt; 10MHz、I²C 400kHz、WS2812 800kHz 这类信号，杜邦线超过 20cm 就开始出问题，超过 30cm 基本靠运气。违反后果：数据错位、屏幕花屏、灯带后半段颜色乱闪。</div>
+                <div class="pcb-rule"><strong>9. 无线模组天线区域全层挖空</strong>，天线伸出板边或下方净空，周围 15mm 内不放电池、金属、排针。违反后果：ESP32 的 WiFi 距离从 100m 掉到 10m，蓝牙断连；这是"信号差"最常见的原因。</div>
+                <div class="pcb-rule"><strong>10. 复位、BOOT、SWD 走线要短</strong>：NRST 旁 100nF，SWD 总长 &lt; 10cm，SWCLK 与 SWDIO 尽量并行等长。违反后果：下载器时连时不连，或者现场偶发复位（NRST 拾取噪声）。</div>
+                <div class="pcb-rule"><strong>11. 大电流回路的环路面积要小</strong>：电源与地成对走线，电机线双绞，续流二极管靠近负载。违反后果：环路变成天线，辐射干扰自己：无线丢包、ADC 噪声、甚至把 nearby 的 AM 收音机搞响。</div>
+                <div class="pcb-rule"><strong>12. 丝印必须标极性和 1 脚</strong>：LED 阴阳极、电解电容负极、排针 1 脚、连接器方向。违反后果：装反一次就烧一次；调试时靠猜引脚，效率极低，还容易把 5V 接到数据脚。</div>
+            </div>
+        </div>
+
+        <div class="hw-category">
+            <h3>📏 两张必须记住的查表</h3>
+            <div class="kn-table" style="overflow-x:auto;margin-bottom:16px;">
+                <div class="kn-tr header" style="grid-template-columns:180px 1fr 1fr;min-width:620px;"><div>走线宽度（外层 1oz）</div><div>可承载电流（温升 10°C）</div><div>典型用途</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:620px;"><div>0.15–0.2mm</div><div>0.3–0.5A</div><div>普通信号、I²C、SPI</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:620px;"><div>0.5mm</div><div>约 1A</div><div>3.3V 主电源、小电机</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:620px;"><div>1mm</div><div>约 2A</div><div>5V 主电源、舵机供电</div></div>
+                <div class="kn-tr" style="grid-template-columns:180px 1fr 1fr;min-width:620px;"><div>2mm 以上 / 铺铜</div><div>3A 以上</div><div>电池输入、电机驱动、大电流汇流</div></div>
+            </div>
+            <div class="kn-table" style="overflow-x:auto;margin-bottom:12px;">
+                <div class="kn-tr header" style="grid-template-columns:170px 1fr 1fr;min-width:620px;"><div>杜邦线长度</div><div>还能跑的信号</div><div>现象</div></div>
+                <div class="kn-tr" style="grid-template-columns:170px 1fr 1fr;min-width:620px;"><div>&lt; 10cm</div><div>SPI 20MHz、I²C 400kHz 都没问题</div><div>正常</div></div>
+                <div class="kn-tr" style="grid-template-columns:170px 1fr 1fr;min-width:620px;"><div>10–20cm</div><div>SPI 建议 ≤10MHz，I²C 400kHz 勉强</div><div>偶尔通信失败</div></div>
+                <div class="kn-tr" style="grid-template-columns:170px 1fr 1fr;min-width:620px;"><div>20–30cm</div><div>SPI ≤4MHz，I²C 降到 100kHz</div><div>屏幕花屏、传感器偶尔读不到</div></div>
+                <div class="kn-tr" style="grid-template-columns:170px 1fr 1fr;min-width:620px;"><div>&gt; 50cm</div><div>只建议 UART 9600、普通 GPIO</div><div>高速信号基本不可用，改差分或加缓冲</div></div>
+            </div>
+            <div class="kn-tip">杜邦线还有一个隐形问题：<strong>接触电阻</strong>。便宜的排线用铜包铝，插拔几十次后单根电阻能到 1–2Ω，5V/1A 时压降 1–2V。电机类负载一定要用端子或焊接，不要用杜邦线。</div>
+        </div>
+
+        <div class="hw-category">
+            <h3>🍞 面包板专属规则（和 PCB 不是一回事）</h3>
+            <div class="kn-item"><strong>电源轨不是贯通的。</strong>大多数 830 孔面包板，上下的红蓝电源轨在中间是断开的。用万用表通断档量一下，左半和右半各接一组电源线。</div>
+            <div class="kn-item"><strong>大电流别走面包板。</strong>面包板簧片额定约 1A，电机、舵机、灯带的电流请直接从电源端子引线，面包板只取信号。</div>
+            <div class="kn-item"><strong>高频电路别用面包板。</strong>孔间寄生电容 2–5pF、电感几 nH，SPI 超过 10MHz 或晶振电路放在面包板上，基本不可能稳定工作。</div>
+        </div>
+
+        <!-- ==================== 07 SHOPPING ==================== -->
+        <h2 class="section-title" id="p7" style="text-align:left;font-size:26px;margin:72px 0 6px;">07 · 新手采购清单</h2>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
+            下面这张表按"没有它就没法开始 / 有了会顺很多 / 以后再说"分三档。<strong style="color:var(--text-primary);">必买档合计约 150 元，控制在 200 元以内</strong>，足够点亮第一个 LED、读完第一个传感器、烧完第一块板。价格为<strong style="color:var(--accent-warning);">参考价，2026 年淘宝</strong>。
+        </p>
+
+        <div class="kn-table" style="overflow-x:auto;margin-bottom:12px;">
+            <div class="kn-tr header" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>档位</div><div>型号</div><div>数量</div><div>参考价</div><div>用途</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>必买</div><div>STM32F103C8T6 最小系统板（蓝 pill）</div><div>×1</div><div>12 元</div><div>主控，资料最多，坏了不心疼</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>必买</div><div>ST-Link V2 下载器（或 DAPLink）</div><div>×1</div><div>15–25 元</div><div>下载、调试、看变量，别买 9.9 包邮的</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>必买</div><div>830 孔面包板</div><div>×1</div><div>8 元</div><div>免焊接搭电路，电源轨中间要跳线</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>必买</div><div>杜邦线（公对公 / 公对母 / 母对母）</div><div>各 40 根</div><div>10 元</div><div>建议 20cm，太长会有信号问题</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>必买</div><div>USB 转 TTL（CH340）</div><div>×1</div><div>8 元</div><div>串口打印、ESP8266/蓝牙模块调试</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>必买</div><div>元件包：0.1µF/10µF 电容、1k/10k 电阻、LED、按键</div><div>×1 套</div><div>15 元</div><div>去耦、限流、上拉、输入，天天要用</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>必买</div><div>万用表（UT136B+ 或 DT9205A）</div><div>×1</div><div>50–90 元</div><div>测电压、通断、二极管档，排查问题的眼睛</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>必买</div><div>5V/2A 电源适配器 + Type-C 线</div><div>×1</div><div>15 元</div><div>比电脑 USB 口稳，带得动舵机和灯带</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>推荐</div><div>ESP32-S3 DevKitC</div><div>×1</div><div>35–45 元</div><div>联网、蓝牙、摄像头，USB 直接烧录</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>推荐</div><div>RP2040 Pico</div><div>×1</div><div>25 元</div><div>双核 + PIO，拖拽烧录，最适合练手</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>推荐</div><div>SG90 舵机 / HC-SR04 / DHT22 / MPU6050</div><div>各 1–2</div><div>合计 35 元</div><div>覆盖"动、测距、温湿度、姿态"四类入门实验</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>推荐</div><div>0.96 寸 I²C OLED（SSD1306）</div><div>×1</div><div>10–14 元</div><div>不用电脑就能看数据，调试效率翻倍</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>推荐</div><div>8 通道逻辑分析仪（24MHz）</div><div>×1</div><div>25 元</div><div>看 I²C/SPI/UART 波形，比猜协议快得多</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>推荐</div><div>恒温烙铁（T12 或黄花 907）</div><div>×1</div><div>80–150 元</div><div>焊排针、补焊、做小模块必备</div></div>
+            <div class="kn-tr" style="grid-template-columns:70px 250px 90px 110px 1fr;min-width:760px;"><div>可选</div><div>入门示波器（100MHz 带宽）</div><div>×1</div><div>300–1400 元</div><div>看 PWM、纹波、晶振波形，进阶再买</div></div>
+        </div>
+        <div class="kn-tip" style="margin-bottom:26px;">
+            <strong style="color:var(--accent-primary);">预算建议：</strong>必买档约 150 元（ST-Link 买 15 元版、万用表买 50 元档）；加推荐档约 350 元；全部买齐约 550 元（不含示波器）。第一次不用买齐，缺什么补什么，比一次性囤一堆用不上的模块更省钱。
+        </div>
+
+        <div class="hw-category">
+            <h3>🚫 哪些东西千万别买</h3>
+            <div class="kn-item"><strong>9.9 元包邮的 ST-Link V2。</strong>识别方法：外壳无 ST 丝印或丝印模糊、USB 头晃动、插上能识别但固件版本停在 V2J20 无法升级；连 F4 系列经常握手失败，给目标板供电时 3.3V 只有 2.6V。预算紧就买 20 元的 DAPLink，稳定得多。</div>
+            <div class="kn-item"><strong>标称 4000mAh 的 18650。</strong>2026 年量产 18650 的上限约 3500mAh，标 4000 以上的基本是虚标；用容量测试仪一放电就露馅（实测常在 800–1200mAh）。买之前看评价里的放电曲线，别只看标题。</div>
+            <div class="kn-item"><strong>无保护的 TP4056 裸板。</strong>只有充电功能，没有 DW01 + 8205A，电池过放一次就报废，还有鼓包风险。差 2 元，别省。</div>
+            <div class="kn-item"><strong>3 元 100 根的杜邦线。</strong>线芯是铜包铝，电阻大、易断；插拔几次就接触不良，排查问题时能把你逼疯。买 22AWG 的镀锡铜线，10 元 40 根的那档。</div>
+            <div class="kn-item"><strong>拆机 / 翻新的 MPU6050。</strong>丝印被打磨、陀螺零偏大、I²C 地址不对，初始化就失败。GY-521 新片只要 6–10 元，没必要买二手。</div>
+            <div class="kn-item"><strong>"AMS1117 3A 大电流"模块。</strong>AMS1117 标称 1A，实际不加散热片 500mA 就很烫；标 3A 的是换了个大封装，压差和发热问题一点没解决。真要 2A 以上，用 MP1584 这类 DC-DC。</div>
+            <div class="kn-item"><strong>十几块的"防水超声波"。</strong>便宜的多是 JSN-SR04T 兼容货，盲区 25cm、精度差；真要防水测距，认准原厂 JSN-SR04T-2.0 或直接上工业超声波。</div>
+        </div>
+
+
+    </div>
+</section>
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

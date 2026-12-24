@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EmbLab 嵌入式学习实验室：15 天手把手 STM32 教程、编程与架构、硬件、通信协议、外设驱动、RTOS、嵌入式 Linux、实战项目、在线计算工具箱与 B 站配套视频。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="EmbLab · 嵌入式学习实验室">
+<meta property="og:description" content="EmbLab 嵌入式学习实验室：15 天手把手 STM32 教程、编程与架构、硬件、通信协议、外设驱动、RTOS、嵌入式 Linux、实战项目、在线计算工具箱与 B 站配套视频。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>EmbLab · 嵌入式学习实验室</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+.home-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; padding:0 32px; max-width:1200px; margin:40px auto; }
+.home-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; text-decoration:none; color:inherit; transition:all 0.3s; display:block; }
+.home-card:hover { border-color:rgba(0,212,255,0.4); transform:translateY(-4px); background:rgba(0,212,255,0.06); box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+.home-card .hc-icon { font-size:36px; margin-bottom:12px; }
+.home-card h3 { font-size:17px; margin-bottom:8px; color:#f1f5f9; }
+.home-card p { font-size:13px; color:#94a3b8; line-height:1.5; }
+.home-card .hc-tag { display:inline-block; margin-top:12px; padding:3px 10px; background:rgba(0,212,255,0.15); border:1px solid rgba(0,212,255,0.3); border-radius:20px; font-size:11px; color:#00d4ff; font-weight:600; }
+.home-cta { text-align:center; padding:30px; margin:0 32px 60px; max-width:1200px; margin-left:auto; margin-right:auto; background:linear-gradient(135deg, rgba(0,212,255,0.12), rgba(124,58,237,0.12)); border:1px solid rgba(0,212,255,0.3); border-radius:20px; }
+.home-cta h3 { font-size:22px; margin-bottom:8px; color:#fff; }
+.home-cta p { color:#94a3b8; margin-bottom:16px; }
+.home-cta .big-btn { display:inline-block; padding:14px 40px; background:linear-gradient(135deg,#00d4ff,#7c3aed); color:white; border-radius:12px; text-decoration:none; font-weight:600; font-size:16px; transition:transform 0.3s; }
+.home-cta .big-btn:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(0,212,255,0.4); }
+@media(max-width:480px) { .home-cards { padding:0 16px; } .home-cta { margin:0 16px 40px; } }
+</style>
+</head>
+<body data-page="home">
+
+<section id="home" class="section hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="hero-badge">🛠️ 嵌入式系统开发学习平台</div>
+        <h1 class="hero-title">
+            从裸机到 RTOS<br>
+            <span class="highlight">系统掌握</span> 嵌入式开发
+        </h1>
+        <p class="hero-desc">单片机 · 外设驱动 · 通信协议 · FreeRTOS · 嵌入式Linux · IoT —— 一站式学习路径，先看 <a href="roadmap.html" style="color:#7de6ff;text-decoration:underline;">7 阶段学习路线图</a> 选你的起点</p>
+        <div class="hero-stats">
+            <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">知识点</span></div>
+            <div class="stat-item"><span class="stat-num">80+</span><span class="stat-label">代码示例</span></div>
+            <div class="stat-item"><span class="stat-num">15天</span><span class="stat-label">实战教程</span></div>
+            <div class="stat-item"><span class="stat-num">40+</span><span class="stat-label">硬件模块</span></div>
+        </div>
+        <div class="hero-actions">
+            <a href="hardware-start.html" class="btn btn-primary">🔌 硬件零基础，从这里开始 →</a>
+            <a href="roadmap.html" class="btn btn-outline">🗺️ 完整学习路线图</a>
+            <a href="tutorial.html" class="btn btn-outline">🎯 单片机 15 天速通营</a>
+        </div>
+    </div>
+    <div class="hero-terminal">
+        <div class="terminal-header">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="terminal-title">stm32@bluepill ~/blink</span>
+        </div>
+        <div class="terminal-body">
+<pre><code><span class="t-comment">// STM32F103：寄存器版 PA5 LED 闪烁（Blue Pill）</span>
+<span class="t-kw">#define</span> RCC_APB2ENR (*(<span class="t-type">volatile</span> uint32_t*)<span class="t-num">0x40021018</span>)
+<span class="t-kw">#define</span> GPIOA_CRL   (*(<span class="t-type">volatile</span> uint32_t*)<span class="t-num">0x40010800</span>)
+<span class="t-kw">#define</span> GPIOA_ODR   (*(<span class="t-type">volatile</span> uint32_t*)<span class="t-num">0x4001080C</span>)
+
+<span class="t-type">int</span> <span class="t-fn">main</span>(<span class="t-type">void</span>) {
+    RCC_APB2ENR |= <span class="t-num">1u</span> << <span class="t-num">2</span>;                 <span class="t-comment">// 开 GPIOA 时钟</span>
+    GPIOA_CRL = (GPIOA_CRL & ~(<span class="t-num">0xF</span> << <span class="t-num">20</span>))
+              | (<span class="t-num">0x3</span> << <span class="t-num">20</span>);              <span class="t-comment">// PA5 推挽输出 50MHz</span>
+    <span class="t-kw">while</span> (<span class="t-num">1</span>) {
+        GPIOA_ODR ^= (<span class="t-num">1u</span> << <span class="t-num">5</span>);           <span class="t-comment">// 翻转 PA5 输出</span>
+        <span class="t-kw">for</span> (<span class="t-type">volatile</span> uint32_t i = <span class="t-num">0</span>; i &lt; <span class="t-num">200000</span>; i++);
+    }
+}</code></pre>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Entry Cards -->
+<div class="home-cards">
+    <a href="roadmap.html" class="home-card" style="border-color:rgba(0,212,255,.38);background:linear-gradient(135deg,rgba(0,212,255,.07),rgba(124,58,237,.07));">
+        <div class="hc-icon">🗺️</div>
+        <h3>学习路线图 · 2026</h3>
+        <p>从电子基础、C 语言、STM32 外设、协议调试到 FreeRTOS 与方向分流：7 个阶段、4 种起点路线、可勾选的出关标准，并诚实说明 15 天教程在整条路线里的位置。</p>
+        <span class="hc-tag" style="color:#7de6ff;border-color:rgba(0,212,255,.35);background:rgba(0,212,255,.12);">先看路线 · 不再迷路</span>
+    </a>
+    <a href="hardware-start.html" class="home-card" style="border-color:rgba(34,197,94,.32);background:rgba(34,197,94,.045);">
+        <div class="hc-icon">🔌</div>
+        <h3>硬件零基础 · 跟做第一课</h3>
+        <p>先看 5 分钟实操视频，再照接线表用面包板点亮 LED、换电阻看亮度、用万用表验证。3 节小课，不用先学模电或编程；之后再进入单片机、PCB 和上电测试。</p>
+        <span class="hc-tag" style="color:#86efac;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.12);">新人首选 · 看演示 + 动手做</span>
+    </a>
+    <a href="tutorial.html" class="home-card">
+        <div class="hc-icon">🎯</div>
+        <h3>15天 STM32 速通营</h3>
+        <p>15 节速通课：从环境搭建到 FreeRTOS、Bootloader 和综合项目，每课有完整代码、接线图、常见坑。建议先过路线图的阶段 0–1，再按 4–6 周节奏学。</p>
+        <span class="hc-tag">先补 C 与硬件 · 再学单片机</span>
+    </a>
+    <a href="tools.html" class="home-card">
+        <div class="hc-icon">🧮</div>
+        <h3>计算工具箱</h3>
+        <p>定时器/PWM 的 PSC·ARR·CCR、串口波特率误差、ADC 电压换算、LED 限流电阻、分压、I²C 上拉、进制换算，输入即出结果。</p>
+        <span class="hc-tag">做项目时边算边用</span>
+    </a>
+    <a href="videos.html" class="home-card">
+        <div class="hc-icon">📺</div>
+        <h3>视频课程精选</h3>
+        <p>B 站与抖音上看哪些课、按什么顺序看、配本站哪几天看。含江协科技 50 集主线、正点原子、野火、韦东山 Linux 线。</p>
+        <span class="hc-tag">看书看不进去时用</span>
+    </a>
+    <a href="nic.html" class="home-card">
+        <div class="hc-icon">🌐</div>
+        <h3>网卡与网络硬件</h3>
+        <p>一张网卡的结构、PCIe 带宽计算、电口光口与光模块、主流控制芯片对照、DMA 与多队列、硬件设计与开发流程、ethtool/iPerf 调试手册。</p>
+        <span class="hc-tag">硬件开发 · 网卡方向</span>
+    </a>
+    <a href="nic-dev.html" class="home-card">
+        <div class="hc-icon">🛠️</div>
+        <h3>网卡实战（小白版）</h3>
+        <p>用公司常见的网卡类型做例子（双口千兆、双口万兆、四口 25G 等）：规格书怎么读、板子上 8 个器件在哪、硬件 4 周上手、驱动 6 步最小实践。</p>
+        <span class="hc-tag">拿公司产品练手</span>
+    </a>
+    <a href="courses.html" class="home-card">
+        <div class="hc-icon">⚡</div>
+        <h3>编程与架构</h3>
+        <p>电路基础（欧姆定律、上拉电阻、推挽开漏、驱动能力）、数据手册怎么读、ARM Cortex-M 架构、C 语言与 FreeRTOS。</p>
+        <span class="hc-tag">MCU + 语言 + RTOS</span>
+    </a>
+    <a href="hardware.html" class="home-card">
+        <div class="hc-icon">🔧</div>
+        <h3>硬件模块</h3>
+        <p>STM32/ESP32/RISC-V 主流芯片、传感器大全、执行器驱动、PCB 设计基础与去耦电容规则。</p>
+        <span class="hc-tag">硬件速查</span>
+    </a>
+    <a href="protocols.html" class="home-card">
+        <div class="hc-icon">📡</div>
+        <h3>通信协议</h3>
+        <p>UART/SPI/I²C/CAN/MQTT/1-Wire 波形图、时序详解、速率规格与推荐驱动库。</p>
+        <span class="hc-tag">6大协议</span>
+    </a>
+    <a href="drivers.html" class="home-card">
+        <div class="hc-icon">⚙️</div>
+        <h3>外设驱动</h3>
+        <p>ADC + DMA 连续采样、PWM 呼吸灯、EXTI 中断防抖 + 状态机、Flash 读写、编码器。</p>
+        <span class="hc-tag">6种驱动</span>
+    </a>
+    <a href="linux.html" class="home-card">
+        <div class="hc-icon">🐧</div>
+        <h3>嵌入式 Linux</h3>
+        <p>Bootloader + Buildroot/Yocto、内核字符驱动代码、设备树、文件系统裁剪、常见硬件板子。</p>
+        <span class="hc-tag">进阶方向</span>
+    </a>
+    <a href="projects.html" class="home-card">
+        <div class="hc-icon">🎯</div>
+        <h3>实战项目</h3>
+        <p>智能小夜灯、蓝牙遥控小车、LoRa GPS 追踪器、简易示波器、无人机飞控 —— 8 个完整方案。</p>
+        <span class="hc-tag">从入门到专家</span>
+    </a>
+    <a href="resources.html" class="home-card">
+        <div class="hc-icon">📚</div>
+        <h3>资源与面试</h3>
+        <p>30+ 开源项目速查、调试技巧、7 大常见 Bug 速查表、6 道高频嵌入式面试题附答案。</p>
+        <span class="hc-tag">查漏补缺</span>
+    </a>
+</div>
+
+<!-- CTA -->
+<div class="home-cta">
+    <h3>🤔 我完全是零基础？</h3>
+    <p>没关系！先看 <a href="roadmap.html" style="color:#7de6ff;">学习路线图</a> 选你的起点：零基础先做硬件零基础 3 课建手感，再花 3–4 周补 C 语言；有基础可直接进 <strong>15 天 STM32 速通营</strong>（Day 0 从环境安装和硬件清单开始）</p>
+    <a href="roadmap.html" class="big-btn">🗺️ 先选我的路线</a>
+    <a href="tutorial.html" class="big-btn" style="margin-left:10px;">🚀 开始你的第一天</a>
+</div>
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

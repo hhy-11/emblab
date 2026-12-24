@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="网卡（NIC）与硬件开发：一张网卡的结构、PCIe 接口与带宽计算、电口光口与 SFP 光模块、Intel/Realtek/Broadcom/Mellanox 方案对照、DMA 与多队列、硬件设计要点、开发流程、ethtool/iPerf 调试手册与故障排查。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="网卡与网络硬件 · EmbLab">
+<meta property="og:description" content="从一颗控制芯片到一根网线：网卡结构、PCIe 带宽计算、光模块选型、主流芯片方案对照、DMA 与多队列、硬件设计要点、开发流程与调试手册。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>网卡与网络硬件 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="nic">
+
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero">
+            <div class="tpl-hero-badge">硬件开发 · 网卡方向</div>
+            <h1 class="tpl-title">网卡：从一颗芯片到一根网线</h1>
+            <p class="tpl-desc">网卡（NIC，Network Interface Card）是服务器、工控机、防火墙里最常见的一块扩展卡。<b>它看起来只是一块 PCB，实际上把 PCIe、以太网、电源、信号完整性、驱动软件全串在了一起。</b>这一页按"结构 → 接口 → 芯片 → 数据通路 → 硬件设计 → 开发流程 → 调试验证"的顺序讲，最后给出这个行业里常见岗位的能力地图。</p>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#nic-arch">一张网卡由什么组成</a></td><td>控制芯片、PHY、变压器、RJ45 各自干什么</td></tr>
+                    <tr><td>2</td><td><a href="#nic-form">接口与形态</a></td><td>PCIe 通道数与带宽怎么算、电口光口怎么选、bypass 是什么</td></tr>
+                    <tr><td>3</td><td><a href="#nic-chip">主流芯片方案对照</a></td><td>Intel / Realtek / Broadcom / Mellanox 各适合什么场景</td></tr>
+                    <tr><td>4</td><td><a href="#nic-datapath">数据怎么从网线进内存</a></td><td>DMA 描述符、多队列、中断合并、offload、SR-IOV</td></tr>
+                    <tr><td>5</td><td><a href="#nic-design">硬件设计要点</a></td><td>电源树、差分与阻抗、参考时钟、隔离与 ESD、MAC 地址存储</td></tr>
+                    <tr><td>6</td><td><a href="#nic-process">硬件开发完整流程</a></td><td>从需求到量产，每一阶段交付什么、最容易死在哪</td></tr>
+                    <tr><td>7</td><td><a href="#nic-debug">调试与测试手册</a></td><td>lspci / ethtool / iPerf3 怎么用，9 类故障怎么查</td></tr>
+                    <tr><td>8</td><td><a href="#nic-career">岗位与技能地图</a></td><td>网卡公司里 7 类岗位分别要会什么</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-success" style="margin-bottom:16px;">
+            <b>想直接上手？</b> 另有一页按常见产品类型讲网卡实战：<a href="nic-dev.html" style="color:var(--accent-primary);font-weight:700;">→ 网卡实战：硬件开发与驱动开发入门</a>
+        </div>
+
+        <div class="tpl-note" style="margin-bottom:16px;">
+            <b>如果完全没有硬件基础：</b>先从 <a href="hardware-start.html" style="color:var(--accent-primary);font-weight:700;">硬件零基础跟做第一课</a> 看视频、搭 LED 电路、学电压和 GND，不必现在就啃 PCIe 与高速信号。
+        </div>
+
+        <div class="tpl-note">
+            <b>如果你刚入职网卡公司：</b>建议先看第 1、2、7 章（能看懂手上的板子和测试报告），再回头补第 4、5 章（理解设计为什么这么做）。第 3 章的芯片对照可以在选型或对标时反复查。
+        </div>
+    </div>
+</section>
+
+<section id="nic-arch" class="section">
+    <div class="container">
+        <h2 class="section-title">一张网卡由什么组成</h2>
+        <p class="section-subtitle">看懂框图，就看得懂原理图</p>
+
+        <div class="tpl-code">
+            <pre class="ascii"><code>┌──────────────┐  PCIe    ┌────────────────┐ SerDes  ┌───────────┐         ┌───────┐
+│   主机 CPU    │◄────────►│  网卡控制器     │◄───────►│  PHY /    │◄───────►│ 变压器 │◄──► RJ45
+│   内存 / IOMMU│  x1~x16  │ (MAC + DMA)    │         │  光模块    │         └───────┘
+└──────────────┘          └────────────────┘         └───────────┘             │
+                                  │                                          │
+                                  ├── EEPROM / Flash（MAC 地址、配置）
+                                  ├── 25MHz / 100MHz 参考时钟
+                                  └── 电源树：12V → 3.3V / 1.8V / 1.2V / 0.9V</code></pre>
+        </div>
+
+        <table class="tpl-table">
+            <thead><tr><th>模块</th><th>作用</th><th>出问题时的表现</th></tr></thead>
+            <tbody>
+                <tr><td>网卡控制器</td><td>做 MAC 层收发、DMA 搬数据、算校验和、跑多队列；一颗芯片里集成 PCIe 端点和以太网 MAC</td><td>设备能识别但收发全挂、吞吐只有预期一成</td></tr>
+                <tr><td>PHY / SerDes</td><td>把数字信号变成适合线缆传输的模拟信号；电口用 PHY，光口用 SerDes 驱动光模块</td><td>链路不 up、速率协商不到、误码率高</td></tr>
+                <tr><td>网络变压器</td><td>电气隔离（典型耐压 1.5kV）、共模抑制、阻抗匹配</td><td>能通但一碰就断、雷击/静电后损坏</td></tr>
+                <tr><td>RJ45 / SFP 笼子</td><td>物理接口。RJ45 走双绞线，SFP 插光模块或 DAC 线</td><td>接触不良、插拔几次才识别</td></tr>
+                <tr><td>EEPROM / Flash</td><td>存 MAC 地址、厂商 ID、PCIe 配置；有的芯片用内部 iNVM</td><td>MAC 显示全 0 或全 F、地址冲突</td></tr>
+                <tr><td>参考时钟</td><td>PCIe 需要 100MHz，以太网 MAC 常需 25MHz</td><td>设备枚举不到、链路随机掉</td></tr>
+                <tr><td>电源树</td><td>从 PCIe 取 12V / 3.3V，再降压给各电压域</td><td>上电不识别、满载掉链、发热异常</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>新手最容易忽略的一点：</b>网卡不是"插上就能用"的即插即用设备。它同时依赖 PCIe 枚举、参考时钟、EEPROM 里的配置、驱动加载，任何一环出问题，现象都可能是"设备根本不出现"。所以排查永远从"最靠近主机的一层"开始。
+        </div>
+    </div>
+</section>
+
+<section id="nic-form" class="section">
+    <div class="container">
+        <h2 class="section-title">接口与形态</h2>
+        <p class="section-subtitle">带宽先算清楚，再谈选型</p>
+
+        <h3 class="tpl-sub">① PCIe 带宽：先算，别猜</h3>
+        <table class="tpl-table">
+            <thead><tr><th>代数</th><th>单 lane 速率</th><th>单 lane 有效带宽</th><th>x4</th><th>x8</th><th>x16</th></tr></thead>
+            <tbody>
+                <tr><td>PCIe 2.0</td><td>5 GT/s</td><td>约 500 MB/s</td><td>2 GB/s</td><td>4 GB/s</td><td>8 GB/s</td></tr>
+                <tr><td>PCIe 3.0</td><td>8 GT/s</td><td>约 985 MB/s</td><td>3.9 GB/s</td><td>7.9 GB/s</td><td>15.8 GB/s</td></tr>
+                <tr><td>PCIe 4.0</td><td>16 GT/s</td><td>约 1.97 GB/s</td><td>7.9 GB/s</td><td>15.8 GB/s</td><td>31.5 GB/s</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment">// 以太网速率先换算成字节：1 Gb/s = 125 MB/s</span>
+1G   → 125 MB/s
+10G  → 1.25 GB/s
+25G  → 3.125 GB/s
+40G  → 5 GB/s
+100G → 12.5 GB/s
+
+<span class="t-comment">// 例：双口 10G 网卡，双向总吞吐 2 × 1.25 = 2.5 GB/s</span>
+<span class="t-comment">// PCIe 3.0 x4 单向约 3.9 GB/s → 够用，但余量不大</span>
+<span class="t-comment">// 工程上通常选 x8，留出突发和协议开销的余量</span></code></pre>
+        </div>
+
+        <div class="tpl-note">
+            实际可用带宽还要扣掉 PCIe 的编码开销（128b/130b）和 TLP 头，通常按标称值的 80% 估算。所以"刚好够"就等于不够。
+        </div>
+
+        <h3 class="tpl-sub">② 电口还是光口</h3>
+        <table class="tpl-table">
+            <thead><tr><th>对比项</th><th>电口（RJ45）</th><th>光口（SFP / SFP+ / QSFP）</th></tr></thead>
+            <tbody>
+                <tr><td>常见速率</td><td>1G / 2.5G / 5G / 10G</td><td>1G / 10G / 25G / 40G / 100G</td></tr>
+                <tr><td>传输距离</td><td>100m 以内（Cat6a 可跑 10G）</td><td>多模几百米、单模几公里到几十公里</td></tr>
+                <tr><td>成本</td><td>线便宜，卡上要变压器</td><td>卡上省变压器，但光模块贵</td></tr>
+                <tr><td>抗干扰</td><td>怕电磁干扰，长距离需屏蔽线</td><td>天然抗电磁干扰</td></tr>
+                <tr><td>典型场景</td><td>办公网、工控机、短距互联</td><td>机房上联、跨楼、服务器汇聚</td></tr>
+            </tbody>
+        </table>
+
+        <table class="tpl-table">
+            <thead><tr><th>封装</th><th>速率</th><th>常见模块</th></tr></thead>
+            <tbody>
+                <tr><td>SFP</td><td>1G</td><td>1000BASE-SX（多模）/ LX（单模）</td></tr>
+                <tr><td>SFP+</td><td>10G</td><td>10GBASE-SR / LR；也插 DAC 直连铜缆</td></tr>
+                <tr><td>SFP28</td><td>25G</td><td>25GBASE-SR / LR</td></tr>
+                <tr><td>QSFP+</td><td>40G</td><td>40GBASE-SR4 / LR4</td></tr>
+                <tr><td>QSFP28</td><td>100G</td><td>100GBASE-SR4 / LR4</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>波长不匹配是最常见的"光口不亮"：</b>多模模块（850nm）配单模光纤、或者 SR 模块接 LR 模块，链路都起不来。选型时务必成对确认：速率、波长、距离、光纤类型（单模 9/125µm、多模 50/125µm）。
+        </div>
+
+        <h3 class="tpl-sub">③ 常见形态与特殊功能</h3>
+        <table class="tpl-table">
+            <thead><tr><th>形态 / 功能</th><th>说明</th><th>典型用途</th></tr></thead>
+            <tbody>
+                <tr><td>单口 / 双口 / 四口</td><td>一块卡上几个独立网口，各自独立 MAC</td><td>双口做冗余或内外网分离</td></tr>
+                <tr><td>Bypass（旁路）</td><td>掉电或系统宕机时，用继电器把两个口直通，业务不断</td><td>防火墙、IDS、网关</td></tr>
+                <tr><td>PoE</td><td>网口同时供电（802.3af 15.4W / at 30W / bt 90W）</td><td>接摄像头、AP</td></tr>
+                <tr><td>OCP 网卡</td><td>OCP NIC 3.0 规范，插在服务器主板的 OCP 槽位</td><td>整机厂、云服务器</td></tr>
+                <tr><td>SR-IOV</td><td>一张物理网卡虚拟出多个 VF 直通给虚拟机</td><td>虚拟化、云主机</td></tr>
+                <tr><td>RDMA / RoCE</td><td>绕过 CPU 直接读写对端内存，微秒级延迟</td><td>分布式存储、AI 训练集群</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            <b>Bypass 怎么验证：</b>断电状态下用万用表通断档量 port1 的 1/2/3/6 与 port2 对应脚是否导通；上电后应断开。这一步是产线必测项，也是现场故障最常见的点（继电器驱动电路失效）。
+        </div>
+    </div>
+</section>
+
+<section id="nic-chip" class="section">
+    <div class="container">
+        <h2 class="section-title">主流芯片方案对照</h2>
+        <p class="section-subtitle">选型时先看这张表，再去看 datasheet</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>厂商</th><th>代表型号</th><th>速率</th><th>PCIe</th><th>驱动</th><th>常见场景</th></tr></thead>
+            <tbody>
+                <tr><td>Intel</td><td>i210 / i211</td><td>1G 单口</td><td>2.1 x1</td><td>igb</td><td>工控机、嵌入式、低功耗</td></tr>
+                <tr><td>Intel</td><td>i350</td><td>1G 双/四口</td><td>2.1 x4</td><td>igb</td><td>服务器千兆、虚拟化</td></tr>
+                <tr><td>Intel</td><td>X550</td><td>10G 双口</td><td>3.0 x8</td><td>ixgbe</td><td>电口/光口通用万兆</td></tr>
+                <tr><td>Intel</td><td>X710 / XL710</td><td>10G / 40G</td><td>3.0 x8</td><td>i40e</td><td>多口万兆、SR-IOV</td></tr>
+                <tr><td>Intel</td><td>E810</td><td>25G / 100G</td><td>4.0</td><td>ice</td><td>云数据中心、DPDK</td></tr>
+                <tr><td>Realtek</td><td>RTL8168 / 8111</td><td>1G 单口</td><td>1.1 x1</td><td>r8169</td><td>消费级主板板载</td></tr>
+                <tr><td>Realtek</td><td>RTL8125</td><td>2.5G 单口</td><td>2.0 x1</td><td>r8169</td><td>家用/电竞主板</td></tr>
+                <tr><td>Broadcom</td><td>BCM5741x</td><td>10G / 25G</td><td>3.0 x8</td><td>bnxt_en</td><td>企业服务器</td></tr>
+                <tr><td>NVIDIA (Mellanox)</td><td>ConnectX-4 Lx</td><td>25G 双口</td><td>3.0 x8</td><td>mlx5_core</td><td>存储、RoCE</td></tr>
+                <tr><td>NVIDIA (Mellanox)</td><td>ConnectX-5 / 6</td><td>100G / 200G</td><td>3.0 x16 / 4.0</td><td>mlx5_core</td><td>AI 集群、高性能计算</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            表中型号与规格仅用于理解产品分层，<b>具体速率、通道数、支持的 offload 必须以官方 datasheet 为准</b>。同一型号常有多个变体（比如是否带光口、是否支持 SR-IOV），选型时要看完整料号。
+        </div>
+
+        <h3 class="tpl-sub">怎么按需求选一颗芯片</h3>
+        <table class="tpl-table">
+            <thead><tr><th>需求</th><th>筛选条件</th><th>容易忽略的点</th></tr></thead>
+            <tbody>
+                <tr><td>工控/嵌入式的千兆</td><td>1G、PCIe 2.0 x1、宽温、低功耗</td><td>是否要支持 PXE 无盘启动、是否要 TSN</td></tr>
+                <tr><td>服务器万兆</td><td>10G 双口、PCIe 3.0 x8、SR-IOV</td><td>电口功耗高（每口 3–5W），散热要算</td></tr>
+                <tr><td>防火墙/网关</td><td>多口、bypass、硬件加速</td><td>bypass 是继电器还是模拟开关，掉电时序</td></tr>
+                <tr><td>云 / DPDK</td><td>多队列、RSS、支持 vfio-pci</td><td>队列数要和 CPU 核数匹配</td></tr>
+                <tr><td>AI / 存储集群</td><td>25G 以上、RoCEv2、PFC/ECN</td><td>交换机侧要同步支持无损以太网</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="nic-datapath" class="section">
+    <div class="container">
+        <h2 class="section-title">数据怎么从网线进内存</h2>
+        <p class="section-subtitle">理解这条通路，才能理解"为什么我的吞吐上不去"</p>
+
+        <h3 class="tpl-sub">① 一次收包的完整路径</h3>
+        <div class="tpl-code">
+            <pre class="ascii"><code>网线 → 变压器 → PHY（模拟转数字）→ MAC（去前导码、校验 FCS）
+   → 描述符环里的下一个空闲缓冲区
+   → DMA 直接把整包写进内存（CPU 不参与搬运）
+   → 写回描述符状态位
+   → 触发中断（或被中断合并延迟）
+   → 驱动把 skb 交给协议栈</code></pre>
+        </div>
+
+        <div class="tpl-note">
+            <b>关键点：</b>CPU 从头到尾没有"逐字节拷贝"过数据包，真正搬数据的是 DMA 引擎。CPU 只负责准备缓冲区、处理描述符、跑协议栈。这就是为什么一块好网卡能把 CPU 占用压到很低。
+        </div>
+
+        <h3 class="tpl-sub">② 描述符环（Descriptor Ring）</h3>
+        <table class="tpl-table">
+            <thead><tr><th>概念</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>RX Ring</td><td>驱动预先挂好一批空缓冲区，网卡收到包就取一个填进去</td></tr>
+                <tr><td>TX Ring</td><td>驱动把待发数据包的地址写进描述符，网卡自己取</td></tr>
+                <tr><td>DD 位</td><td>Done 标志，网卡写完后置位，驱动据此回收</td></tr>
+                <tr><td>Ring 大小</td><td>太小易丢包，太大吃内存且增加延迟；常见 256–4096</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment"># 查看和调整环形缓冲区（需要驱动支持）</span>
+ethtool -g eth0
+ethtool -G eth0 rx 4096 tx 4096
+
+<span class="t-comment"># 查看丢包与错误计数，定位是"没收到"还是"收到但处理不过来"</span>
+ethtool -S eth0 | grep -Ei 'drop|err|miss|no_buf'</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">③ 多队列与 RSS</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            单个队列只能由一个 CPU 核处理，网卡再快也顶不住。RSS（Receive Side Scaling）用哈希把不同数据流分到不同队列，每个队列绑一个 CPU 核，吞吐才能线性扩展。
+        </p>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment"># 查看队列数</span>
+ethtool -l eth0
+<span class="t-comment"># 设置合并后的队列数（不超过 CPU 核数）</span>
+ethtool -L eth0 combined 8
+
+<span class="t-comment"># 查看每个队列的中断分布，判断是否集中在单核</span>
+grep eth0 /proc/interrupts</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">④ 中断合并与 NAPI</h3>
+        <table class="tpl-table">
+            <thead><tr><th>机制</th><th>作用</th><th>代价</th></tr></thead>
+            <tbody>
+                <tr><td>中断合并</td><td>攒够 N 个包或等 T 微秒再中断一次</td><td>延迟变大；小包场景要调小</td></tr>
+                <tr><td>NAPI 轮询</td><td>第一个包触发中断，之后改为轮询批量收</td><td>CPU 占用上升，但避免中断风暴</td></tr>
+                <tr><td>大页 + 批量</td><td>一次处理一批描述符，摊薄单包开销</td><td>需要驱动与内核支持</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment"># 调整中断合并参数：微秒 / 帧数</span>
+ethtool -C eth0 rx-usecs 20 rx-frames 32
+ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
+        </div>
+
+        <h3 class="tpl-sub">⑤ 硬件 offload：把活交给网卡</h3>
+        <table class="tpl-table">
+            <thead><tr><th>功能</th><th>缩写</th><th>省掉什么</th></tr></thead>
+            <tbody>
+                <tr><td>校验和卸载</td><td>rx/tx checksum</td><td>CPU 逐包算 IP/TCP 校验和</td></tr>
+                <tr><td>大包分片</td><td>TSO / GSO</td><td>CPU 把大块数据切成 MSS 小包</td></tr>
+                <tr><td>接收聚合</td><td>LRO / GRO</td><td>CPU 合并连续小包</td></tr>
+                <tr><td>VLAN 标记</td><td>VLAN offload</td><td>CPU 处理 802.1Q 头</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>排查"抓包看到的包很奇怪"时：</b>先关 offload 再抓。TSO/LRO 会让 tcpdump 看到超过 MTU 的"巨包"，不是真的链路上有巨帧。<code>ethtool -K eth0 tso off gso off lro off gro off</code>
+        </div>
+
+        <h3 class="tpl-sub">⑥ SR-IOV 与 RDMA</h3>
+        <table class="tpl-table">
+            <thead><tr><th>技术</th><th>一句话</th><th>典型命令 / 检查</th></tr></thead>
+            <tbody>
+                <tr><td>SR-IOV</td><td>一张物理卡虚拟出多个 VF，直通给虚拟机，绕过虚拟交换机</td><td><code>sriov_numvfs</code>、<code>lspci</code> 看 Virtual Function</td></tr>
+                <tr><td>RDMA / RoCEv2</td><td>网卡直接读写对端内存，CPU 不参与，延迟微秒级</td><td><code>ibv_devinfo</code>、<code>rping</code></td></tr>
+                <tr><td>无损以太网</td><td>PFC 防丢包 + ECN 拥塞标记，RoCE 的前提</td><td>交换机与网卡两侧都要配</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            SR-IOV 不是"开了就快"：VF 数量受限于网卡和主板 ACS 支持，虚拟机迁移也会变复杂。生产环境要权衡。
+        </div>
+    </div>
+</section>
+
+<section id="nic-design" class="section">
+    <div class="container">
+        <h2 class="section-title">硬件设计要点</h2>
+        <p class="section-subtitle">原理图和 PCB 上最容易翻车的地方</p>
+
+        <h3 class="tpl-sub">① 电源树</h3>
+        <table class="tpl-table">
+            <thead><tr><th>电压域</th><th>给谁供电</th><th>注意</th></tr></thead>
+            <tbody>
+                <tr><td>12V（PCIe）</td><td>主输入、PoE 升压</td><td>金手指载流有限，多口高功率要看 slot 供电能力</td></tr>
+                <tr><td>3.3V</td><td>PHY、LED、EEPROM、部分 IO</td><td>PCIe 3.3V 辅助电（3.3Vaux）用于待机唤醒</td></tr>
+                <tr><td>1.8V / 1.2V</td><td>控制器 IO、SerDes</td><td>上电时序要按手册，顺序错了可能锁死</td></tr>
+                <tr><td>0.9V / 1.0V</td><td>控制器核心</td><td>大电流，纹波和散热都要算</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>上电时序</b>是很多"偶发不识别"的根因。多数控制器要求 core 先于 IO 或按特定顺序建立，手册里通常有一张 Power Sequencing 表。用示波器多通道同时抓几路电压，比反复换卡有效得多。
+        </div>
+
+        <h3 class="tpl-sub">② PCIe 差分与阻抗</h3>
+        <table class="tpl-table">
+            <thead><tr><th>项目</th><th>要求</th><th>不满足的后果</th></tr></thead>
+            <tbody>
+                <tr><td>差分阻抗</td><td>100Ω ±10%</td><td>反射、眼图闭合、链路降速或训练失败</td></tr>
+                <tr><td>对内等长</td><td>通常 ±5 mil 以内</td><td>共模噪声、抖动变大</td></tr>
+                <tr><td>差分对间距</td><td>≥ 4 倍线宽，避免串扰</td><td>邻道干扰</td></tr>
+                <tr><td>参考平面</td><td>完整地平面，不跨分割</td><td>回流路径断裂，EMI 变差</td></tr>
+                <tr><td>AC 耦合电容</td><td>TX 侧 100nF，靠近发送端</td><td>直流偏置冲突</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">③ 参考时钟</h3>
+        <table class="tpl-table">
+            <thead><tr><th>时钟</th><th>频率</th><th>用途</th></tr></thead>
+            <tbody>
+                <tr><td>PCIe RefClk</td><td>100MHz</td><td>PCIe 链路训练；主板通常经金手指提供</td></tr>
+                <tr><td>以太网 MAC 时钟</td><td>25MHz（常见）</td><td>由板上晶振提供，精度要求通常在 ±30ppm 内</td></tr>
+                <tr><td>RGMII 时钟</td><td>125MHz / 25MHz</td><td>MAC 与 PHY 之间的接口时钟，要走等长</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            晶振选型要看负载电容和精度，别只看频率。频偏超标的典型现象：能 link 上但跑一会儿掉链，或者高低温下才出问题。
+        </div>
+
+        <h3 class="tpl-sub">④ 隔离、ESD 与防护</h3>
+        <table class="tpl-table">
+            <thead><tr><th>项目</th><th>做法</th><th>为什么</th></tr></thead>
+            <tbody>
+                <tr><td>网络变压器</td><td>1:1 隔离，中心抽头接匹配/供电</td><td>隔离地环路、共模抑制、保护 PHY</td></tr>
+                <tr><td>共模扼流圈</td><td>差分对串共模电感</td><td>压制共模辐射，帮过 EMC</td></tr>
+                <tr><td>ESD 保护</td><td>RJ45 侧加 TVS，走线短而粗</td><td>IEC 61000-4-2 接触放电常要求 ±8kV</td></tr>
+                <tr><td>Bob Smith 端接</td><td>未用线对经 75Ω + 1nF 到机壳地</td><td>抑制共模噪声，改善 EMI</td></tr>
+                <tr><td>PoE 隔离</td><td>中心抽头取电 + 隔离 DC-DC</td><td>供电与信号共线，必须隔离</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">⑤ MAC 地址与配置存储</h3>
+        <table class="tpl-table">
+            <thead><tr><th>存储方式</th><th>说明</th><th>产线要做的事</th></tr></thead>
+            <tbody>
+                <tr><td>外部 EEPROM</td><td>93C46 / 93C56 等，存 MAC、厂商 ID</td><td>烧录 + 回读校验 + 贴标</td></tr>
+                <tr><td>Flash</td><td>存固件或更大配置</td><td>烧录固件版本、记录序列号</td></tr>
+                <tr><td>芯片内部 iNVM</td><td>Intel 部分型号内部存配置</td><td>用厂商工具烧写，注意不可逆项</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>MAC 地址必须是全球唯一的 48 位</b>：前 3 字节是 OUI（厂商向 IEEE 申请），后 3 字节由厂商自己分配。产线漏烧会出现全 00/全 FF；重复烧会出现地址冲突，表现为网络时通时断、交换机 MAC 表频繁抖动。
+        </div>
+
+        <h3 class="tpl-sub">⑥ 指示灯与面板</h3>
+        <table class="tpl-table">
+            <thead><tr><th>灯</th><th>含义</th><th>常见接法</th></tr></thead>
+            <tbody>
+                <tr><td>Link/Act</td><td>常亮=链路建立，闪烁=有流量</td><td>控制器 LED 引脚直驱，串限流电阻</td></tr>
+                <tr><td>Speed</td><td>颜色或亮灭表示 1G / 10G</td><td>部分型号由控制器输出，部分需逻辑</td></tr>
+                <tr><td>Bypass</td><td>旁路已生效</td><td>继电器状态回读</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="nic-process" class="section">
+    <div class="container">
+        <h2 class="section-title">硬件开发完整流程</h2>
+        <p class="section-subtitle">每个阶段交付什么，最容易死在哪</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>阶段</th><th>主要工作</th><th>交付物</th><th>最容易出问题</th></tr></thead>
+            <tbody>
+                <tr><td>1 需求</td><td>速率、口数、形态、功耗、温度、认证</td><td>需求规格书</td><td>漏掉 EMC/安规要求，后期返工</td></tr>
+                <tr><td>2 选型</td><td>控制器、PHY、光模块、电源、连接器</td><td>选型表 + 供货周期</td><td>只看性能不看交期和生命周期</td></tr>
+                <tr><td>3 原理图</td><td>电源树、时钟、接口、防护、LED</td><td>原理图 + BOM 初版</td><td>上电时序、复位电路、参考时钟</td></tr>
+                <tr><td>4 PCB</td><td>叠层、阻抗、等长、散热、丝印</td><td>Gerber + 阻抗报告</td><td>差分阻抗不达标，链路训练失败</td></tr>
+                <tr><td>5 打样</td><td>投板、贴片、首件检查</td><td>样卡 3–5 片</td><td>BOM 错料、极性反、虚焊</td></tr>
+                <tr><td>6 上电调试</td><td>先测电源再插主机，逐级验证</td><td>调试记录</td><td>直接插主板烧毁整机</td></tr>
+                <tr><td>7 功能测试</td><td>枚举、link、吞吐、多口并发、bypass</td><td>测试报告</td><td>只测单口，忽略并发和长时间稳定性</td></tr>
+                <tr><td>8 信号完整性</td><td>眼图、误码、回波损耗</td><td>SI 报告</td><td>只看"能通"，不看余量</td></tr>
+                <tr><td>9 可靠性与认证</td><td>高低温、老化、EMC、安规</td><td>认证报告</td><td>EMC 整改拖到量产前</td></tr>
+                <tr><td>10 小批与量产</td><td>治具、烧录、测试脚本、良率</td><td>产线作业指导书</td><td>缺少自动化测试，良率靠人眼</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>第 6 步的顺序千万不要跳：</b>先不插主机的 PCIe 槽，用外部供电测各路电压和时序；确认正常后再插槽。曾有人把 12V 和 3.3V 短接的板子直接插进服务器，主板和 CPU 一起报废。
+        </div>
+
+        <div class="tpl-success">
+            一个判断团队成熟度的小技巧：看他们有没有"上电检查清单"和"产线自动化测试脚本"。有这两样，说明踩过的坑已经沉淀成流程；没有，就说明还在靠个人经验救火。
+        </div>
+    </div>
+</section>
+
+<section id="nic-debug" class="section">
+    <div class="container">
+        <h2 class="section-title">调试与测试手册</h2>
+        <p class="section-subtitle">先分层定位，再动手换件</p>
+
+        <h3 class="tpl-sub">① 分层排查顺序</h3>
+        <div class="tpl-code">
+            <pre class="ascii"><code>第 1 层 物理：供电 → 时钟 → 金手指 → 连接器 → 线缆/模块
+第 2 层 枚举：lspci 能不能看到设备、链路宽度/速率对不对
+第 3 层 驱动：驱动有没有加载、固件版本、dmesg 有没有报错
+第 4 层 链路：ethtool 看 Link detected、协商速率、双工
+第 5 层 数据：收发计数、错误计数、iPerf 吞吐
+第 6 层 应用：协议栈、offload、队列绑定、防火墙规则</code></pre>
+        </div>
+
+        <div class="tpl-note">
+            永远从第 1 层往上查。跳过物理层去调驱动，90% 是白费时间。
+        </div>
+
+        <h3 class="tpl-sub">② 必备命令</h3>
+        <table class="tpl-table">
+            <thead><tr><th>目的</th><th>命令</th><th>看什么</th></tr></thead>
+            <tbody>
+                <tr><td>找设备</td><td><code>lspci -nn | grep -i ethernet</code></td><td>有没有出现、厂商/设备 ID</td></tr>
+                <tr><td>看链路</td><td><code>lspci -vvv -s 03:00.0</code></td><td>LnkSta 的 Speed / Width</td></tr>
+                <tr><td>看链路状态</td><td><code>ethtool eth0</code></td><td>Link detected、Speed、Duplex</td></tr>
+                <tr><td>看驱动</td><td><code>ethtool -i eth0</code></td><td>driver、version、firmware-version</td></tr>
+                <tr><td>看统计</td><td><code>ethtool -S eth0</code></td><td>rx_errors / rx_crc_errors / drops</td></tr>
+                <tr><td>看内核日志</td><td><code>dmesg | grep -i eth</code></td><td>探测失败、固件加载失败</td></tr>
+                <tr><td>吞吐</td><td><code>iperf3 -c &lt;server&gt; -t 30 -P 4</code></td><td>是否接近线速</td></tr>
+                <tr><td>误码压力</td><td><code>iperf3 -c &lt;server&gt; -u -b 9G -t 60</code></td><td>UDP 打满看丢包分布</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment"># 一次完整的"体检"</span>
+lspci -nn | grep -i ethernet
+ethtool eth0
+ethtool -i eth0
+ethtool -S eth0 | grep -Ei 'err|drop|crc|miss'
+dmesg | grep -iE 'eth|nic|pcie' | tail -30
+iperf3 -c 192.168.1.100 -t 30 -P 4</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">③ 九类常见故障速查</h3>
+        <table class="tpl-faq">
+            <thead><tr><th>现象</th><th>可能原因</th><th>怎么确认</th></tr></thead>
+            <tbody>
+                <tr><td>lspci 完全看不到设备</td><td>供电缺失、参考时钟没有、金手指脏、插槽/BIOS 问题</td><td>换槽换机；量 12V/3.3V；示波器看 100MHz RefClk</td></tr>
+                <tr><td>设备在，但链路只有 x1</td><td>金手指接触不良、差分阻抗超标、插槽本身是 x1</td><td><code>LnkSta</code> 对比 <code>LnkCap</code>；清洁金手指；换 x8/x16 槽</td></tr>
+                <tr><td>能识别但 Link detected: no</td><td>网线/对端/光模块不匹配、变压器虚焊</td><td>换线换对端；换已知good模块；量变压器通断</td></tr>
+                <tr><td>协商不到 10G</td><td>线缆类别不够（Cat5e）、模块波长不匹配、对端端口限速</td><td>看 ethtool 显示的实际 Speed；换 Cat6a/换模块</td></tr>
+                <tr><td>跑一段时间掉链</td><td>散热不足、电源余量不够、时钟频偏</td><td>摸温度；满载测 12V 纹波；高低温复现</td></tr>
+                <tr><td>吞吐只有线速一成</td><td>队列数为 1、中断全压在一个核、PCIe 降速</td><td><code>ethtool -l</code>、<code>/proc/interrupts</code>、<code>LnkSta</code></td></tr>
+                <tr><td>有丢包但链路正常</td><td>环形缓冲区太小、ring 满、offload 与抓包干扰</td><td><code>ethtool -S</code> 看 no_buf/drop；加大 ring</td></tr>
+                <tr><td>dmesg 报固件加载失败</td><td>内核缺 firmware 文件、版本不匹配</td><td>确认 <code>/lib/firmware</code> 下是否有对应文件</td></tr>
+                <tr><td>MAC 全 0 或地址冲突</td><td>EEPROM 未烧录 / 重复烧录</td><td><code>ip link show eth0</code> 看 MAC；回读 EEPROM</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">④ 硬件侧还要测什么</h3>
+        <table class="tpl-table">
+            <thead><tr><th>测试项</th><th>工具</th><th>合格标准（示例）</th></tr></thead>
+            <tbody>
+                <tr><td>电源纹波</td><td>示波器 + 弹簧地</td><td>核心电压纹波通常要求 &lt; 3%</td></tr>
+                <tr><td>上电时序</td><td>多通道示波器</td><td>各电压域顺序与间隔符合手册</td></tr>
+                <tr><td>差分眼图</td><td>示波器 + 夹具</td><td>眼高眼宽留足余量，符合规范模板</td></tr>
+                <tr><td>误码率</td><td>误码仪 / 长时间打流</td><td>通常要求优于 1e-12</td></tr>
+                <tr><td>ESD</td><td>静电枪</td><td>接触 ±8kV、空气 ±15kV 后功能正常</td></tr>
+                <tr><td>高低温</td><td>温箱</td><td>工作温度范围内链路与吞吐不降级</td></tr>
+                <tr><td>Bypass</td><td>万用表 + 断电测试</td><td>断电导通、上电断开、切换时间达标</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-exercise">
+            <span class="ex-badge">动手练习</span>
+            <ol>
+                <li><b>算带宽：</b>一块四口 25G 网卡，PCIe 3.0 x8 够不够？给出计算过程与余量判断。</li>
+                <li><b>查链路：</b>在 Linux 上找出你机器的网卡，记录 LnkCap 与 LnkSta 的速率和宽度，判断有没有降速。</li>
+                <li><b>做一次体检：</b>用本章命令跑一遍，把 rx_errors / drops 的前后对比记录下来。</li>
+                <li><b>模拟故障：</b>把网线换成 Cat5e 接 10G 口，观察 ethtool 协商结果，解释现象。</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section id="nic-career" class="section">
+    <div class="container">
+        <h2 class="section-title">岗位与技能地图</h2>
+        <p class="section-subtitle">网卡/网络硬件公司里，活是怎么分的</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>岗位</th><th>日常在做什么</th><th>核心技能</th><th>建议的入门项目</th></tr></thead>
+            <tbody>
+                <tr><td>硬件工程师</td><td>原理图设计、器件选型、调试样机、写测试报告</td><td>电源设计、接口时序、看 datasheet、焊接与示波器</td><td>做一块 USB 转千兆网卡</td></tr>
+                <tr><td>PCB Layout</td><td>叠层、布线、阻抗与等长、散热铺铜</td><td>高速差分、回流路径、EMC 意识、EDA 工具</td><td>照参考设计重画一版 PCIe x4 卡</td></tr>
+                <tr><td>SI / PI 仿真</td><td>前仿真、后仿真、眼图与阻抗优化</td><td>传输线理论、S 参数、HFSS/ADS 类工具</td><td>对一对 PCIe 差分做阻抗与串扰扫描</td></tr>
+                <tr><td>测试工程师</td><td>功能/性能/可靠性测试、搭建测试环境、写脚本</td><td>Linux 命令、iPerf、自动化脚本、故障定位</td><td>写一套自动跑吞吐与误码的 Python 脚本</td></tr>
+                <tr><td>驱动/软件</td><td>适配驱动、调优队列与 offload、DPDK/RDMA</td><td>C、Linux 内核网络栈、性能分析</td><td>用 DPDK 跑通一个收包程序</td></tr>
+                <tr><td>FAE / 技术支持</td><td>客户现场问题定位、兼容性验证、方案推荐</td><td>排障经验、表达沟通、跨平台知识</td><td>整理一份"网卡不识别"排查手册</td></tr>
+                <tr><td>产品 / 项目经理</td><td>需求定义、成本与交期、认证与量产节奏</td><td>行业理解、BOM 成本、供应链</td><td>做一个竞品参数对照表</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            网卡这个品类有个好处：它把<b>模拟（PHY/变压器/EMC）、数字（PCIe/MAC）、软件（驱动/协议栈）、生产（烧录/测试/良率）</b>全串起来了。做完一款完整的卡，几乎把硬件开发的全流程都走了一遍，这些经验可以直接迁移到交换机、存储卡、采集卡等任何 PCIe 板卡。
+        </div>
+
+        <h3 class="tpl-sub">给新人的三个月路线</h3>
+        <table class="tpl-table">
+            <thead><tr><th>时间</th><th>目标</th><th>具体动作</th></tr></thead>
+            <tbody>
+                <tr><td>第 1 月</td><td>看懂手上的产品</td><td>把公司主推的 3 款卡的框图、BOM、关键芯片 datasheet 各读一遍；会用 lspci/ethtool/iPerf</td></tr>
+                <tr><td>第 2 月</td><td>能独立调试</td><td>跟着做一次打样上电；独立完成一轮功能测试并写报告；学会用示波器量电源和时钟</td></tr>
+                <tr><td>第 3 月</td><td>能定位问题</td><td>接一个真实客诉，按分层排查法走完一遍，输出根因与改进建议</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-success">
+            这个行业里最值钱的能力不是"会画图"，而是<b>能把现象拆成层次、再用最少的手段定位到根因</b>。布线可以外包，定位问题不行。
+        </div>
+    </div>
+</section>
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

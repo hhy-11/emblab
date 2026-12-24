@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式学习路线图（2026）：从电子基础、C 语言、STM32 外设、通信协议与调试、FreeRTOS 到方向分流与求职作品集，含四种起点路线、可勾选的出关标准、15 天教程的定位与节奏、参考来源。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="嵌入式学习路线图 · EmbLab">
+<meta property="og:description" content="从零基础到能独立做项目：阶段 0–6 路线、出关标准、四种起点走法、15 天教程怎么用、参考来源。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>学习路线图 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/roadmap.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="roadmap">
+<main class="rm-page">
+<div class="rm-container">
+
+    <!-- ==================== HERO ==================== -->
+    <header class="rm-hero">
+        <div class="rm-hero-badge">🗺️ 2026 版 · 参考 5 份公开路线整理</div>
+        <h1>嵌入式<span class="rm-grad">学习路线图</span><br>从零基础到能独立做项目</h1>
+        <p>网上的路线很多，但共识其实很清楚：<strong>先补电子手感与 C 语言 → 用一块板子吃透外设与调试 → 学 RTOS 与工程化 → 再选一个方向深耕</strong>。这一页把共识、本站资源、每一步的出关标准和参考出处放在一起，你可以边学边勾选进度。</p>
+        <div class="rm-meta">
+            <span>📅 全职节奏约 5–6 个月到能独立做项目</span>
+            <span>⏱️ 建议每周 10–15 小时</span>
+            <span>🧭 7 个阶段 · 4 种起点路线</span>
+            <span>💾 进度只保存在本机浏览器</span>
+        </div>
+    </header>
+
+    <div class="rm-position">
+        <b>先说清楚：</b>本站的 <a href="tutorial.html">《跟我学 · 15 天 STM32 教程》</a> 是一套<b>速通营 / 索引</b>，不是从零到就业的全部课程。公开的 24 周路线按每周 12–15 小时，也只到"可投递初级岗位"的水平；嵌入式 Linux 方向还要再加数月。如果你连 C 语言指针和数组都还不熟，请先走下面的<b>阶段 0 与阶段 1</b>，再打开 15 天教程，否则 Day 2 之后会越来越吃力。<a href="#howto">15 天教程怎么用 →</a>
+    </div>
+
+    <!-- ==================== PROGRESS ==================== -->
+    <div class="rm-progress-card" id="rmProgressCard">
+        <span class="rm-pg-label">🏁 我的出关进度</span>
+        <div class="rm-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rmProgressTrack"><div class="rm-progress-fill" id="rmProgressFill"></div></div>
+        <span class="rm-progress-num" id="rmProgressNum">已完成 0 / 0 项</span>
+        <button type="button" class="rm-reset" id="rmReset">清空进度</button>
+    </div>
+
+    <!-- ==================== OVERVIEW ==================== -->
+    <section class="rm-block" id="overview">
+        <h2 class="rm-h2">🗺️ 路线总览 <span class="rm-h2-sub">点卡片跳到对应阶段</span></h2>
+        <p class="rm-lead">阶段 0–4 是所有人的共同主干，阶段 5 开始分流。时间估算按"每周 10–15 小时、边学边动手"计算，仅供排期参考，不是硬性期限。</p>
+        <div class="rm-overview">
+            <a class="rm-ov" href="#stage-0" data-ov="0"><div class="rm-ov-n">Stage 0</div><div class="rm-ov-t">电子手感与工具</div><div class="rm-ov-w">约 1 周 · 先会测再会写</div></a>
+            <a class="rm-ov" href="#stage-1" data-ov="1"><div class="rm-ov-n">Stage 1</div><div class="rm-ov-t">C 语言与嵌入式 C</div><div class="rm-ov-w">约 3–4 周 · 指针与位运算</div></a>
+            <a class="rm-ov" href="#stage-2" data-ov="2"><div class="rm-ov-n">Stage 2</div><div class="rm-ov-t">STM32 核心外设</div><div class="rm-ov-w">约 4–5 周 · GPIO 到 DMA</div></a>
+            <a class="rm-ov" href="#stage-3" data-ov="3"><div class="rm-ov-n">Stage 3</div><div class="rm-ov-t">通信协议与调试</div><div class="rm-ov-w">约 3–4 周 · 看波形定位</div></a>
+            <a class="rm-ov" href="#stage-4" data-ov="4"><div class="rm-ov-n">Stage 4</div><div class="rm-ov-t">FreeRTOS 与工程化</div><div class="rm-ov-w">约 4–5 周 · 多任务项目</div></a>
+            <a class="rm-ov" href="#stage-5" data-ov="5"><div class="rm-ov-n">Stage 5</div><div class="rm-ov-t">选一个方向深耕</div><div class="rm-ov-w">3–6 个月 · 不要都学</div></a>
+            <a class="rm-ov" href="#stage-6" data-ov="6"><div class="rm-ov-n">Stage 6</div><div class="rm-ov-t">作品集与求职复盘</div><div class="rm-ov-w">贯穿全程 · 一个讲透的项目</div></a>
+        </div>
+    </section>
+
+    <!-- ==================== ROUTES ==================== -->
+    <section class="rm-block" id="routes">
+        <h2 class="rm-h2">🧭 选你的起点 <span class="rm-h2-sub">四条走法，不必从同一处出发</span></h2>
+        <p class="rm-lead">同样是学嵌入式，零基础、学过 C、玩过 51/Arduino、目标是 Linux，走法完全不同。点一下看属于你的那条：</p>
+        <div class="rm-routes" role="tablist" aria-label="按起点选择路线">
+            <button type="button" class="rm-route-btn" role="tab" id="rmTab-zero" aria-controls="rmPanel-zero" aria-selected="true" data-route="zero"><b>🌱 完全零基础</b><span>没写过代码，也没碰过电路和开发板</span></button>
+            <button type="button" class="rm-route-btn" role="tab" id="rmTab-c" aria-controls="rmPanel-c" aria-selected="false" data-route="c"><b>💻 学过 C 语言</b><span>计算机 / 电子专业，或刷过 C 语法课</span></button>
+            <button type="button" class="rm-route-btn" role="tab" id="rmTab-mcu" aria-controls="rmPanel-mcu" aria-selected="false" data-route="mcu"><b>🔌 玩过 51 / Arduino</b><span>点过灯、接过传感器，想系统升级</span></button>
+            <button type="button" class="rm-route-btn" role="tab" id="rmTab-linux" aria-controls="rmPanel-linux" aria-selected="false" data-route="linux"><b>🐧 目标是嵌入式 Linux</b><span>想做 Linux 应用、驱动或 BSP</span></button>
+        </div>
+
+        <div class="rm-route-panel" role="tabpanel" id="rmPanel-zero" aria-labelledby="rmTab-zero" data-route-panel="zero">
+            <h3>从零开始：先建手感，再上芯片</h3>
+            <div class="rm-chain"><span>阶段 0 电子手感（1 周）</span><i>→</i><span>阶段 1 C 语言（3–4 周）</span><i>→</i><span>阶段 2 外设（4–5 周）</span><i>→</i><span>阶段 3 协议调试（3–4 周）</span><i>→</i><span>阶段 4 RTOS（4–5 周）</span><i>→</i><span>阶段 5 选方向</span></div>
+            <p>零基础最容易犯的错，是第一天就抱着 HAL 库例程照抄。正确顺序是：先能独立点亮一颗 LED 并量出它的电压电流，再花 3–4 周把 C 的指针、结构体、位运算练熟，然后打开本站 15 天教程——这时你会是在"理解"而不是在"抄写"。</p>
+            <p><b>15 天教程怎么排：</b>把 Day 0–9 拆成 3–4 周来学（每 2–3 天学 1 天内容 + 1 天脱稿复现），Day 2 的 C 速通只当复习提纲；Day 10–14 的 RTOS 部分放到阶段 4。全程预计 5–6 个月能独立完成一个多任务小项目。</p>
+            <small>📌 建议第一块板：STM32F103C8T6 最小系统板 + ST-Link + 面包板 + 万用表 + USB 转串口；可选逻辑分析仪（几十元）。不要同时买三块板。</small>
+        </div>
+
+        <div class="rm-route-panel" role="tabpanel" id="rmPanel-c" aria-labelledby="rmTab-c" data-route-panel="c" hidden>
+            <h3>学过 C：跳过语法课，但别跳过硬件与嵌入式 C</h3>
+            <div class="rm-chain"><span>阶段 0 只做硬件实操（3–5 天）</span><i>→</i><span>阶段 1 查漏（1 周）</span><i>→</i><span>阶段 2 → 3 → 4</span><i>→</i><span>阶段 5 选方向</span></div>
+            <p>"学过 C"通常意味着会写循环和数组，但嵌入式真正用的是这些：指针与数组的关系、结构体与函数指针表、位运算（置位/清位/翻转/读位）、<code>volatile</code>/<code>const</code>/<code>static</code>/<code>extern</code>、栈/堆/全局区/Flash 常量区、回调与状态机。</p>
+            <p><b>查漏方法：</b>直接翻到阶段 1 的出关标准，能不打磕巴讲清并手写出来就跳过，否则针对那一项补 1–2 天。硬件部分不能跳：至少亲手接一次 LED 限流电阻、量一次电压、用一次万用表通断档。</p>
+            <small>📌 有 C 基础的人走完阶段 2–4 通常需要 3–4 个月；可以更早开始看 RTOS 源码和工程化内容，但外设和调试不能省。</small>
+        </div>
+
+        <div class="rm-route-panel" role="tabpanel" id="rmPanel-mcu" aria-labelledby="rmTab-mcu" data-route-panel="mcu" hidden>
+            <h3>玩过 51 / Arduino：从"会调用"升级到"会配置、会排查"</h3>
+            <div class="rm-chain"><span>阶段 0 快过</span><i>→</i><span>阶段 1 查漏（重点指针/位运算/volatile）</span><i>→</i><span>阶段 2 快速推进</span><i>→</i><span>阶段 3 补协议与调试</span><i>→</i><span>阶段 4 RTOS</span><i>→</i><span>阶段 5 选方向</span></div>
+            <p>你已经有"GPIO、延时、串口"的直觉，这是优势。缺的通常是三件事：<b>自己查数据手册配寄存器</b>（而不是调库）、<b>用逻辑分析仪/示波器定位时序问题</b>、<b>把裸机代码组织成可维护的工程</b>。</p>
+            <p><b>建议：</b>阶段 2 至少挑一个外设（推荐 GPIO 或定时器 PWM）用寄存器级写法做一遍，再切回 HAL；阶段 3 的 I²C/SPI 波形分析不要跳；阶段 4 用 FreeRTOS 重做你以前用 <code>delay</code> 轮询做过的项目，体会任务与队列的价值。</p>
+            <small>📌 51 不是必修课：现在有路线主张直接学 STM32，也有路线坚持 51 → STM32。你已经玩过 51，直接进入 STM32 即可，不必回头补。</small>
+        </div>
+
+        <div class="rm-route-panel" role="tabpanel" id="rmPanel-linux" aria-labelledby="rmTab-linux" data-route-panel="linux" hidden>
+            <h3>目标是嵌入式 Linux：两条入口，别一上来就啃驱动</h3>
+            <div class="rm-chain"><span>阶段 0–1（电子 + C，1–1.5 个月）</span><i>→</i><span>阶段 2–3 的 UART / I²C / SPI / 调试（约 2 个月）</span><i>→</i><span>阶段 5B：Linux 系统编程 → 驱动 → BSP</span></div>
+            <p><b>入口一 · 零基础直接学 Linux：</b>可以先只学 Linux 应用开发（命令、Shell、Makefile、进程线程、Socket、IPC、交叉编译），驱动可以晚一点；C 语言基础必看，否则连指针和内存都吃不透。多动手做项目，而不是只看视频。</p>
+            <p><b>入口二 · 从单片机转 Linux：</b>先把阶段 2–3 的外设与调试打牢（UART、I²C、SPI、看波形），再补 Linux 系统编程与驱动基础；不要跳过应用层直接看内核源码。Linux 部分通常还要 3–6 个月，不属于"15 天"能覆盖的范围。</p>
+            <small>📌 本站对应：<a href="linux.html">嵌入式 Linux 导览</a>（命令、交叉编译、驱动、设备树概念）与 <a href="courses.html#rtos">RTOS 对比</a>；完整实操请配合韦东山等系统课程（见页面底部出处）。</small>
+        </div>
+    </section>
+
+    <!-- ==================== STAGES ==================== -->
+    <section class="rm-block" id="stages">
+        <h2 class="rm-h2">📚 七个阶段详解 <span class="rm-h2-sub">每阶段都有"学什么 / 本站怎么学 / 动手做 / 出关标准 / 常见坑"</span></h2>
+        <p class="rm-lead">"出关标准"是可以打勾的硬指标：全部勾上再进入下一阶段。勾选会保存在本机浏览器里，下次打开还在（换浏览器或清缓存会丢）。</p>
+
+        <!-- Stage 0 -->
+        <article class="rm-stage" id="stage-0" data-stage="0">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">0</div>
+                <div class="rm-stage-title"><h3>电子手感与工具</h3><div class="rm-stage-sub">先会测、会接、会算，再写第一行点灯代码</div></div>
+                <div class="rm-stage-time">约 1 周</div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box"><h4>📖 学什么</h4><ul>
+                    <li>电压 / 电流 / 电阻、欧姆定律、功率、LED 限流电阻计算</li>
+                    <li>串联 / 并联、上拉 / 下拉电阻、推挽 / 开漏输出</li>
+                    <li>3.3V 与 5V 电平、共地、去耦电容、三极管 / MOS 驱动</li>
+                    <li>万用表（电压 / 通断 / 电流串测）、面包板孔位与电源轨、最小系统四要素</li>
+                </ul></div>
+                <div class="rm-box rm-links"><h4>🔗 本站怎么学</h4><ul>
+                    <li><a href="hardware-start.html">硬件零基础 3 课</a>：万用表 → 面包板 → 最小系统，配实拍图与检查点</li>
+                    <li><a href="tools.html">工具箱</a>：LED 限流电阻、分压、欧姆定律计算器</li>
+                    <li><a href="courses.html">编程与架构</a> 的电路基础小节：上拉下拉、推挽开漏、去耦</li>
+                </ul></div>
+                <div class="rm-box"><h4>🛠️ 动手做</h4><p>在面包板上用 3.3V 电源串限流电阻点亮一颗 LED；再加一个按键（上拉输入）控制 LED；用万用表分别量 LED 两端电压、电阻两端电压，并用电流档串入回路测电流，和欧姆定律算出的值对一对。</p></div>
+                <div class="rm-box rm-pitfall"><h4>⚠️ 常见坑</h4><ul>
+                    <li>LED 不串电阻直接接 3.3V——轻则烧 LED，重则拉垮电源</li>
+                    <li>5V 传感器输出直接进 3.3V 的 STM32 引脚——先查容忍电压</li>
+                    <li>电流档当电压档用（并联在电源上）——会短路烧表笔保险</li>
+                    <li>面包板上下两排电源轨没搞清是否整条相通——用通断档确认</li>
+                </ul></div>
+            </div>
+            <div class="rm-check-title">✅ 出关标准（全部勾上再进入阶段 1）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s0-1"><span>不看教程能独立接出 电源 → 限流电阻 → LED → GND，并算对电阻值</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s0-2"><span>能用万用表测通断、测电压，并说出为什么测电流要串联</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s0-3"><span>能解释上拉 / 下拉、推挽 / 开漏各用在什么场合</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s0-4"><span>能说出最小系统四要素，并知道 3.3V 引脚为什么怕 5V</span></label>
+            </div>
+        </article>
+
+        <!-- Stage 1 -->
+        <article class="rm-stage" id="stage-1" data-stage="1">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">1</div>
+                <div class="rm-stage-title"><h3>C 语言与嵌入式 C</h3><div class="rm-stage-sub">语法只是入场券，指针、位运算、内存布局才是嵌入式 C</div></div>
+                <div class="rm-stage-time">约 3–4 周</div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box"><h4>📖 学什么</h4><ul>
+                    <li>基础：类型、运算符、流程控制、函数、数组、字符串、结构体 / 枚举 / typedef</li>
+                    <li>指针：指针与数组、二级指针、函数指针与回调、指针表（状态机 / 命令表）</li>
+                    <li>位运算：置位、清位、翻转、读位、字段掩码；寄存器写法 <code>REG |= (1u &lt;&lt; n)</code></li>
+                    <li>限定符与生命周期：<code>volatile</code>、<code>const</code>、<code>static</code>、<code>extern</code>；栈 / 堆 / 全局区 / Flash 常量</li>
+                    <li>宏与条件编译、<code>#pragma pack</code> 与字节对齐、常见未定义行为</li>
+                </ul></div>
+                <div class="rm-box rm-links"><h4>🔗 本站怎么学</h4><ul>
+                    <li><a href="courses.html#programming">编程与架构 · C / C++ / Python / Rust 对比</a>：知道为什么嵌入式以 C 为主</li>
+                    <li><a href="tutorial.html">15 天教程 Day 2</a>：C 语言速通提纲——<b>只用来复习，不能替代 3–4 周训练</b></li>
+                    <li><a href="resources.html">资源页</a>：C 语言经典书目与在线练习</li>
+                </ul></div>
+                <div class="rm-box"><h4>🛠️ 动手做</h4><p>在电脑上（gcc / VS Code）脱离开发板写：① 一个按键消抖函数（带去抖状态机）；② 一个环形缓冲区（环形队列）；③ 一套寄存器位操作宏；④ 一张"命令 → 函数指针"表；⑤ 用结构体 + 枚举描述一个传感器数据包并做序列化。每题先自己写再看答案。</p></div>
+                <div class="rm-box rm-pitfall"><h4>⚠️ 常见坑</h4><ul>
+                    <li>只看视频不动手：看懂 ≠ 写得出，指针必须自己调过才长记性</li>
+                    <li>指针和数组没搞懂就上 HAL 库，只会复制粘贴，遇到 <code>*(uint32_t *)</code> 就发懵</li>
+                    <li>以为 <code>volatile</code> 是"多线程安全"——它只保证每次都从内存重新读</li>
+                    <li>局部数组越界、返回局部变量地址、忘记初始化——在 PC 上不一定崩，在单片机上是玄学死机</li>
+                </ul></div>
+            </div>
+            <div class="rm-check-title">✅ 出关标准（全部勾上再进入阶段 2）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s1-1"><span>能解释 <code>volatile</code> / <code>const</code> / <code>static</code> / <code>extern</code> 各自解决什么问题</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s1-2"><span>能说清 <code>*p++</code> 与 <code>(*p)++</code> 的区别，以及指针与数组的本质关系</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s1-3"><span>不查资料能写出置位、清位、翻转、读位四个位操作宏并解释为什么用 <code>1u</code></span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s1-4"><span>手写过环形缓冲区 + 函数指针表 + 一个结构体数据包，并能讲清每行为什么这么写</span></label>
+            </div>
+        </article>
+
+        <!-- Stage 2 -->
+        <article class="rm-stage" id="stage-2" data-stage="2">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">2</div>
+                <div class="rm-stage-title"><h3>STM32 核心外设</h3><div class="rm-stage-sub">一块板子吃透：GPIO → 时钟 → 中断 / 定时器 → 串口 / ADC → DMA / 低功耗</div></div>
+                <div class="rm-stage-time">约 4–5 周</div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box"><h4>📖 学什么</h4><ul>
+                    <li>GPIO 输入输出（推挽 / 开漏 / 上下拉）、时钟树与 RCC 外设使能、SysTick 延时</li>
+                    <li>中断与 NVIC 优先级、EXTI 外部中断、中断服务函数的写法与禁忌</li>
+                    <li>定时器：PSC / ARR / CCR、更新中断、PWM 输出与占空比、输入捕获（选学）</li>
+                    <li>UART 收发、中断 / DMA 接收、<code>printf</code> 重定向、环形缓冲收包</li>
+                    <li>ADC 单次 / 连续 / DMA 采样与电压换算；IWDG 独立看门狗；RTC 与 Stop / Standby 低功耗</li>
+                    <li>DMA 原理与配置；Flash 读写（页擦除、寿命、对齐）</li>
+                </ul></div>
+                <div class="rm-box rm-links"><h4>🔗 本站怎么学</h4><ul>
+                    <li><a href="tutorial.html">15 天教程 Day 0–9</a>：环境搭建、点灯、8LED + 按键、定时器 / PWM / 舵机、UART、I²C + OLED、ADC、外部中断 + 状态机、DMA</li>
+                    <li><a href="drivers.html">外设驱动</a>：GPIO / 定时器 / UART / I²C / SPI / ADC / DMA 等驱动要点</li>
+                    <li><a href="courses.html">编程与架构</a>：寄存器、时钟树、中断、DMA、数据手册怎么读</li>
+                    <li><a href="tools.html">工具箱</a>：定时器分频、波特率误差、ADC 换算、LED 限流计算器</li>
+                </ul></div>
+                <div class="rm-box"><h4>🛠️ 动手做</h4><p>① 按键切换跑马灯方向与速度；② 定时器中断做呼吸灯（不用 <code>delay</code>）；③ 串口命令行控制 LED 并回显状态；④ ADC 读电位器 / 光敏电阻并在 OLED 上显示电压；⑤ DMA 连续采样并打印，观察 CPU 占用变化；⑥ 故意把波特率配错 / 拔掉上拉电阻，记录现象与排查过程。</p></div>
+                <div class="rm-box rm-pitfall"><h4>⚠️ 常见坑</h4><ul>
+                    <li>用 <code>delay</code> 轮询做所有事：一旦加中断 / 多任务就全乱</li>
+                    <li>中断里写死等延时、<code>printf</code> 或浮点运算——拖慢甚至卡死系统</li>
+                    <li>不先使能外设时钟就配寄存器，写半天没反应</li>
+                    <li>串口乱码只会重烧程序，不去查晶振 / 时钟树 / 波特率</li>
+                    <li>ADC 引脚没配成模拟输入，或参考电压 / 采样时间没搞清</li>
+                </ul></div>
+            </div>
+            <div class="rm-check-title">✅ 出关标准（全部勾上再进入阶段 3）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s2-1"><span>不看例程能配置出 1kHz、50% 占空比的 PWM，并能手算 PSC / ARR</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s2-2"><span>能写出串口中断 / DMA 接收 + 环形缓冲 + 命令行解析的小框架</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s2-3"><span>能用定时器中断 + 状态机实现按键短按 / 长按 / 双击，全程无 <code>delay</code></span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s2-4"><span>串口乱码、程序跑飞、看门狗复位时，能按"供电 → 时钟 → 配置 → 接线"顺序自查并定位</span></label>
+            </div>
+        </article>
+
+        <!-- Stage 3 -->
+        <article class="rm-stage" id="stage-3" data-stage="3">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">3</div>
+                <div class="rm-stage-title"><h3>通信协议与调试</h3><div class="rm-stage-sub">会看波形、会读手册、会定位问题，才算真正入门</div></div>
+                <div class="rm-stage-time">约 3–4 周</div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box"><h4>📖 学什么</h4><ul>
+                    <li>UART / SPI / I²C 的时序、速率、线与 / 推挽差异、多从机寻址与上拉电阻</li>
+                    <li>CAN 帧格式、终端电阻、仲裁（选学）；1-Wire、Modbus / MQTT 按方向选学</li>
+                    <li>逻辑分析仪抓取与协议解码、示波器看边沿 / 毛刺（选学）、万用表辅助判断</li>
+                    <li>调试手段：断点、变量观察、寄存器视图、HardFault 定位、串口日志分级</li>
+                    <li>读数据手册：绝对最大额定、引脚定义、复用功能表、时序参数、寄存器位域、勘误表</li>
+                </ul></div>
+                <div class="rm-box rm-links"><h4>🔗 本站怎么学</h4><ul>
+                    <li><a href="protocols.html">通信协议</a>：UART / I²C / SPI / CAN / USB 等协议原理与对比</li>
+                    <li><a href="drivers.html">外设驱动</a>：I²C / SPI 驱动要点、常见 NACK / 无响应排查</li>
+                    <li><a href="courses.html">编程与架构</a>：数据手册五张必查表、型号解码</li>
+                    <li><a href="resources.html">资源页</a>：调试技巧与工具清单</li>
+                </ul></div>
+                <div class="rm-box"><h4>🛠️ 动手做</h4><p>① I²C 读 OLED / 温湿度传感器，故意用错地址看 NACK 现象；② SPI 读外部 Flash 的 JEDEC ID；③ 用逻辑分析仪抓一帧 I²C 并对照时序图逐位解释；④ 写一份真实的故障排查记录（现象 → 假设 → 测量 → 结论）。</p></div>
+                <div class="rm-box rm-pitfall"><h4>⚠️ 常见坑</h4><ul>
+                    <li>I²C 没接上拉电阻 / 上拉太大——波形上升沿圆钝、偶发失败</li>
+                    <li>SPI 四种模式（CPOL / CPHA）没对齐——数据整体错位一位</li>
+                    <li>只靠"重新烧录"碰运气，不量波形、不看寄存器、不读手册</li>
+                    <li>把 3.3V 与 5V 器件直接连在一起通信——先查电平兼容性</li>
+                </ul></div>
+            </div>
+            <div class="rm-check-title">✅ 出关标准（全部勾上再进入阶段 4）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s3-1"><span>能说出 UART / SPI / I²C 各自的速度、线数、典型场景与优缺点</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s3-2"><span>看着逻辑分析仪波形，能判断是地址错、上拉缺失、时钟过快还是时序模式不对</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s3-3"><span>能用数据手册查到引脚复用、最大额定和时序参数，而不是只搜例程</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s3-4"><span>独立写过至少一份故障排查记录，并讲得出根因</span></label>
+            </div>
+        </article>
+
+        <!-- Stage 4 -->
+        <article class="rm-stage" id="stage-4" data-stage="4">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">4</div>
+                <div class="rm-stage-title"><h3>FreeRTOS 与工程化</h3><div class="rm-stage-sub">从"能跑"到"可靠、可维护、可交付"</div></div>
+                <div class="rm-stage-time">约 4–5 周</div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box"><h4>📖 学什么</h4><ul>
+                    <li>任务、调度、优先级、时间片、阻塞延时、空闲任务；栈大小与高水位检测</li>
+                    <li>队列、二值 / 计数信号量、互斥锁、事件组、任务通知；中断与任务通信（<code>FromISR</code>）</li>
+                    <li>优先级反转与互斥锁优先级继承、临界区、死锁的常见成因</li>
+                    <li>工程化：模块分层、状态机、错误码、分级日志、看门狗与超时重试、Bootloader + OTA 思路</li>
+                    <li>Git 版本管理、Makefile / CMake、单元测试（PC 上测逻辑）、README 与引脚表</li>
+                </ul></div>
+                <div class="rm-box rm-links"><h4>🔗 本站怎么学</h4><ul>
+                    <li><a href="tutorial.html">15 天教程 Day 10–14</a>：FreeRTOS 入门、队列 / 信号量 / 互斥锁、Stop + RTC、Bootloader + OTA、智能小夜灯综合项目</li>
+                    <li><a href="courses.html">编程与架构</a> 的 RTOS 对比小节：裸机 / RTOS / Linux 怎么选</li>
+                    <li><a href="projects.html">项目</a>：把综合项目扩展成可写进简历的作品</li>
+                    <li><a href="resources.html">资源页</a>：FreeRTOS 官方文档与工程实践书目</li>
+                </ul></div>
+                <div class="rm-box"><h4>🛠️ 动手做</h4><p>做一个多任务环境监测仪：采集任务（ADC + DMA）→ 队列 → 处理任务（滤波 / 阈值判断）→ 显示任务（OLED）+ 通信任务（串口 / 上位机）；按键中断用任务通知唤醒；加看门狗与超时重试；加 Bootloader 支持串口 / OTA 升级；最后补 README、架构图、引脚表和已知问题清单。</p></div>
+                <div class="rm-box rm-pitfall"><h4>⚠️ 常见坑</h4><ul>
+                    <li>中断里调用普通 <code>vTaskDelay</code> / 非 <code>FromISR</code> API——会断言或卡死</li>
+                    <li>任务栈给太小，跑一段时间才莫名死机——用高水位检测，别靠猜</li>
+                    <li>在多个任务里直接改同一个全局变量——要么加锁，要么用队列 / 通知</li>
+                    <li>为了用 RTOS 而用 RTOS：简单裸机状态机能搞定的，别硬上多任务</li>
+                    <li>不做版本管理、不留日志、不写 README——出了问题无法复现，别人也看不懂</li>
+                </ul></div>
+            </div>
+            <div class="rm-check-title">✅ 出关标准（全部勾上再进入阶段 5）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s4-1"><span>能解释为什么中断里不能调用普通 <code>vTaskDelay</code>，以及 <code>FromISR</code> 版本的区别</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s4-2"><span>能画出自己项目的任务 / 队列 / 中断数据流图，并说清每个任务优先级与栈大小的依据</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s4-3"><span>项目接入看门狗、分级日志和 Bootloader / OTA 中的至少两项，并实际验证过异常恢复</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s4-4"><span>能用 Git 管理代码，仓库里有 README、架构图、引脚表和测试 / 验证记录</span></label>
+            </div>
+        </article>
+
+        <!-- Stage 5 -->
+        <article class="rm-stage" id="stage-5" data-stage="5">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">5</div>
+                <div class="rm-stage-title"><h3>选一个方向深耕</h3><div class="rm-stage-sub">3–6 个月，只选一条主线；其他方向了解即可</div></div>
+                <div class="rm-stage-time">3–6 个月</div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box"><h4>📖 五个主流方向</h4><ul>
+                    <li><b>A · MCU / 固件 / RTOS：</b>启动文件、链接脚本、寄存器级外设、CAN、USB、低功耗、Bootloader / OTA、Zephyr / RT-Thread。项目：数据记录仪、电机控制。</li>
+                    <li><b>B · 嵌入式 Linux：</b>先 Linux 系统编程（进程 / 线程 / Socket / IPC / Makefile / 交叉编译），再 U-Boot、内核裁剪、设备树、Buildroot / Yocto、字符设备驱动。项目：串口网卡驱动、按键 LED 驱动。</li>
+                    <li><b>C · 硬件 / PCB：</b>原理图、电源树、选型、去耦、布局、打样与上电测试。项目：最小系统板、传感器扩展板。</li>
+                    <li><b>D · 物联网 / ESP32：</b>Wi-Fi / BLE、MQTT / HTTP、云平台、低功耗。项目：环境数据上云 + 远程控制。</li>
+                    <li><b>E · 汽车电子 / 工业控制：</b>CAN / CAN FD、LIN、UDS、AUTOSAR 概念、功能安全；需先打牢 C 与 CAN。</li>
+                </ul></div>
+                <div class="rm-box rm-links"><h4>🔗 本站对应入口</h4><ul>
+                    <li><a href="linux.html">嵌入式 Linux</a>：命令、交叉编译、驱动、设备树概念导览</li>
+                    <li><a href="drivers.html">外设驱动</a> 与 <a href="protocols.html">通信协议</a>：A / B / E 方向的基础</li>
+                    <li><a href="hardware.html">硬件模块</a> 与 <a href="nic.html">网卡</a> / <a href="nic-dev.html">网卡开发</a>：C 方向与 B 方向的硬件视角</li>
+                    <li><a href="projects.html">项目</a>：选一个方向的项目做到能演示、能讲透</li>
+                    <li><a href="resources.html">资源</a>：各方向书目、工具与社区</li>
+                </ul></div>
+                <div class="rm-box"><h4>🛠️ 动手做</h4><p>选定一个方向后，用 4–8 周做一个"主项目"：需求自己写、架构自己画、每一步能独立复现。比如 B 方向：在开发板上交叉编译一个串口数据转发程序，再写一个字符设备驱动把按键 / LED 暴露到 <code>/dev</code>，用设备树描述硬件资源，最后写清从 U-Boot 到根文件系统的启动链路。</p></div>
+                <div class="rm-box rm-pitfall"><h4>⚠️ 常见坑</h4><ul>
+                    <li>同时学 MCU、Linux、硬件、ESP32——每样都停在点灯水平</li>
+                    <li>一上来就啃 Linux 内核源码，没学过系统编程和驱动基础</li>
+                    <li>只做教程项目，没有自己加需求、改需求、踩坑并修复</li>
+                    <li>把"看过某课程"当能力：面试问的是你亲手解决过什么问题</li>
+                </ul></div>
+            </div>
+            <div class="rm-check-title">✅ 出关标准（全部勾上再进入阶段 6）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s5-1"><span>已经选定一个方向，并能说出它 3 个核心技能和对应岗位的招聘关键词</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s5-2"><span>完成一个该方向的主项目，能现场演示并讲清架构、难点和取舍</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s5-3"><span>读过该方向至少一本系统教材 / 官方文档的关键章节，并做过笔记</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s5-4"><span>能说出该方向自己还不会的 3 件事，以及接下来 3 个月的学习计划</span></label>
+            </div>
+        </article>
+
+        <!-- Stage 6 -->
+        <article class="rm-stage" id="stage-6" data-stage="6">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">6</div>
+                <div class="rm-stage-title"><h3>作品集与求职复盘</h3><div class="rm-stage-sub">一个能讲透的项目，胜过五个抄来的 demo</div></div>
+                <div class="rm-stage-time">贯穿全程 · 求职前 4–8 周集中整理</div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box"><h4>📖 准备什么</h4><ul>
+                    <li>主项目仓库：需求、架构图、引脚表、接线图、测试记录、已知问题、演示视频</li>
+                    <li>第二项目（可选）：偏协议 / 驱动 / 低功耗 / 硬件之一，用来展示广度</li>
+                    <li>C 语言手写题：指针、字符串、位运算、环形缓冲、内存拷贝、大小端、结构体对齐</li>
+                    <li>八股与原理：中断与异常、RTOS 调度与 IPC、UART / I²C / SPI / CAN 对比、ADC / PWM / DMA、看门狗</li>
+                    <li>项目 STAR 表达：背景 → 目标 → 我做了什么 → 结果与量化指标（功耗、延迟、稳定性）</li>
+                </ul></div>
+                <div class="rm-box rm-links"><h4>🔗 本站怎么学</h4><ul>
+                    <li><a href="resources.html">资源页</a>：嵌入式面试题、调试技巧、工具与书目</li>
+                    <li><a href="projects.html">项目</a>：挑一个升级为主项目，补文档与测试</li>
+                    <li><a href="courses.html">编程与架构</a>：面试常问的寄存器 / 时钟 / 中断 / DMA / RTOS 对比</li>
+                    <li><a href="protocols.html">通信协议</a> 与 <a href="drivers.html">外设驱动</a>：协议对比与驱动细节速查</li>
+                </ul></div>
+                <div class="rm-box"><h4>🛠️ 动手做</h4><p>每周：5 道 C 手写题（限时、先在纸上写）+ 2 道口述原理题 + 画 1 张项目框图；把主项目 README 按"别人能不能照着复现"的标准重写一遍；录一段 3 分钟演示视频，强迫自己把项目讲清楚。</p></div>
+                <div class="rm-box rm-pitfall"><h4>⚠️ 常见坑</h4><ul>
+                    <li>简历写"熟悉 STM32 / FreeRTOS"，但问一句"为什么用队列不用全局变量"就答不上来</li>
+                    <li>项目是跟着视频一字不改敲的，面试官一问"你改过什么、踩过什么坑"就露馅</li>
+                    <li>只背八股不做题：手写 <code>strcpy</code> / 环形缓冲时边界条件全错</li>
+                    <li>没有版本管理、没有文档、代码一团乱——这本身就是减分项</li>
+                </ul></div>
+            </div>
+            <div class="rm-check-title">✅ 出关标准（求职前全部勾上）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s6-1"><span>主项目能从零复现，仓库有 README、架构图、引脚表、测试 / 验证记录</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s6-2"><span>能不看稿用 3 分钟讲清主项目：需求、架构、难点、取舍、结果</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s6-3"><span>能限时手写环形缓冲区、字符串处理、位操作和结构体对齐相关题目</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s6-4"><span>整理过至少 20 道自己答不上来的面试题，并逐条补上了答案</span></label>
+            </div>
+        </article>
+    </section>
+
+    <!-- ==================== HOWTO ==================== -->
+    <section class="rm-block" id="howto">
+        <h2 class="rm-h2">🎯 本站 15 天教程怎么用 <span class="rm-h2-sub">诚实定位：它是阶段 2–4 的速通营与索引</span></h2>
+        <p class="rm-lead">15 天教程的内容量足够扎实（15 课、代码与接线图齐全），但"15 天从零掌握嵌入式"是一个营销式说法。正确的用法是把它当作主干上的加速带：前置在阶段 0–1，学完后按阶段 3–6 继续走。</p>
+        <div class="rm-table-wrap">
+            <table class="rm-table">
+                <thead><tr><th>15 天教程</th><th>对应路线阶段</th><th>建议节奏</th><th>如果跟不动</th></tr></thead>
+                <tbody>
+                    <tr><td><b>Day 0</b> 工具链与环境搭建</td><td>阶段 0 / 阶段 2 准备</td><td>1 天，装好并点亮点灯</td><td>先完成阶段 0 的万用表与面包板实操</td></tr>
+                    <tr><td><b>Day 1</b> GPIO 点灯与时钟</td><td>阶段 2</td><td>1–2 天，脱稿重写一遍</td><td>补 C 的宏、位运算、指针</td></tr>
+                    <tr><td><b>Day 2</b> C 语言速通</td><td>阶段 1（复习提纲）</td><td><span class="rm-tag review">不要按 1 天学</span> 先花 3–4 周系统学 C，再回来当复习</td><td>停下来，回到阶段 1，直到能手写指针与位运算题</td></tr>
+                    <tr><td><b>Day 3</b> 8LED + 按键</td><td>阶段 2</td><td>2 天，加按键消抖与状态机</td><td>补 C 数组、函数、结构体</td></tr>
+                    <tr><td><b>Day 4</b> 定时器中断 / PWM / 舵机</td><td>阶段 2</td><td>2 天，手算 PSC / ARR</td><td>先搞懂时钟树与中断概念（courses.html）</td></tr>
+                    <tr><td><b>Day 5</b> UART 串口</td><td>阶段 2 / 3</td><td>1–2 天，补环形缓冲收包</td><td>补指针与回调函数</td></tr>
+                    <tr><td><b>Day 6</b> I²C + OLED</td><td>阶段 3</td><td>2 天，配合逻辑分析仪看波形</td><td>先读 protocols.html 的 I²C 时序</td></tr>
+                    <tr><td><b>Day 7</b> ADC 采样</td><td>阶段 2</td><td>1–2 天，做电压换算与滤波</td><td>补模拟输入配置与参考电压概念</td></tr>
+                    <tr><td><b>Day 8</b> 外部中断 + 状态机</td><td>阶段 2 / 3</td><td>2 天，实现短按 / 长按 / 双击</td><td>补 NVIC 优先级与函数指针表</td></tr>
+                    <tr><td><b>Day 9</b> DMA 数据搬运</td><td>阶段 2</td><td>1–2 天，对比轮询 / 中断 / DMA</td><td>先理解 Day 5 的串口与 Day 7 的 ADC</td></tr>
+                    <tr><td><b>Day 10</b> FreeRTOS 入门</td><td>阶段 4</td><td>2 天，画任务调度图</td><td>确认阶段 2–3 的裸机外设已过关</td></tr>
+                    <tr><td><b>Day 11</b> 队列 / 信号量 / 互斥锁</td><td>阶段 4</td><td>2–3 天，做生产者–消费者</td><td>先理解阻塞、优先级与临界区</td></tr>
+                    <tr><td><b>Day 12</b> Stop 低功耗 + RTC</td><td>阶段 2 低功耗 / 阶段 4</td><td>2 天，用万用表 / 电流表测功耗变化</td><td>补 RTC 与唤醒源配置</td></tr>
+                    <tr><td><b>Day 13</b> Bootloader + OTA</td><td>阶段 4 工程化</td><td>2 天，理解 Flash 分区与跳转</td><td>补 Flash 读写与链接地址概念</td></tr>
+                    <tr><td><b>Day 14</b> 智能小夜灯综合项目</td><td>阶段 4 综合</td><td>3–5 天，自己加功能、写 README</td><td>回到前面补没吃透的模块，不要硬赶</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="rm-two" style="margin-top:16px">
+            <div class="rm-card">
+                <h3>⏱️ 推荐节奏：15 节，4–6 周走完</h3>
+                <ul>
+                    <li><b>不要连续 15 天赶完：</b>每天 1–2 小时，每学 1 天内容配 1 天脱稿复现（合上书从空工程重写）。</li>
+                    <li><b>先修检查：</b>打开 Day 2，如果能轻松讲清指针、结构体、位运算和 <code>volatile</code>，可以直接从 Day 0 开始；否则先回阶段 1 补 2–3 周。</li>
+                    <li><b>学完的标志不是"看完"：</b>是能不看教程独立做出 Day 14 的小夜灯，并说清每一行配置为什么这么写。</li>
+                    <li><b>每课都做一次"故意搞坏"：</b>接错线、改错波特率、拔掉上拉、把栈改小——看现象、量波形、记下来。</li>
+                </ul>
+            </div>
+            <div class="rm-card">
+                <h3>🧩 本站没覆盖、需要另补的</h3>
+                <ul>
+                    <li><b>C 语言系统训练：</b>本站只有 Day 2 提纲，缺指针 / 内存布局 / 链接脚本的系统练习。</li>
+                    <li><b>模拟与数字电路：</b>本站讲到欧姆定律、上下拉、推挽开漏、驱动与去耦，未展开模电 / 数电。</li>
+                    <li><b>SPI 外设实战、CAN、USB、独立看门狗实验：</b>protocols / drivers 页有原理与要点，缺 15 天式的跟做课。</li>
+                    <li><b>RTOS 原理深入：</b>调度器源码、优先级反转实验、死锁复现未覆盖。</li>
+                    <li><b>Linux 系统编程与驱动实操：</b><a href="linux.html">linux.html</a> 是导览，不是完整课程。</li>
+                    <li><b>工程化：</b>Git、Makefile / CMake、单元测试、CI、代码规范需要自己补。</li>
+                    <li><b>进阶方向：</b>电机控制、电源、FPGA、汽车电子等需另找专门资料。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== METHOD ==================== -->
+    <section class="rm-block" id="method">
+        <h2 class="rm-h2">🔁 怎么学：一个闭环，而不是收藏夹 <span class="rm-h2-sub">来自公开 24 周路线的"学 → 做 → 拆 → 调 → 讲 → 记"</span></h2>
+        <p class="rm-lead">同样的时间，有人学完能做项目，有人学完只会复述。差别不在看了多少课，而在有没有走完这个闭环：</p>
+        <div class="rm-loop"><span>① 学 Learn</span><i>→</i><span>② 做 Implement</span><i>→</i><span>③ 故意搞坏 Break</span><i>→</i><span>④ 调试 Debug</span><i>→</i><span>⑤ 讲清楚 Explain</span><i>→</i><span>⑥ 写文档 Document</span></div>
+        <div class="rm-two" style="margin-top:16px">
+            <div class="rm-card">
+                <h3>📅 每周怎么排（10–15 小时）</h3>
+                <ul>
+                    <li><b>工作日：</b>每天 1–1.5 小时，看一个知识点 + 立刻写代码验证，不囤课。</li>
+                    <li><b>周末：</b>4–6 小时整块时间做小项目、调波形、写实验记录。</li>
+                    <li><b>每周留半天复盘：</b>把这周卡住的问题、根因和正确做法各写三行；下周先解决遗留问题再学新内容。</li>
+                    <li><b>70% 动手 / 30% 看资料：</b>视频看完必须关掉重写；例程跑通后必须改一个功能。</li>
+                    <li><b>一次只学一块板、一个主线：</b>不要同时开 STM32、ESP32、Linux 三条线。</li>
+                </ul>
+            </div>
+            <div class="rm-card">
+                <h3>📝 实验记录模板 & 卡住时怎么办</h3>
+                <ul>
+                    <li><b>记录四行：</b>现象（我看到了什么）→ 假设（可能的原因，按概率排序）→ 测量（万用表 / 波形 / 日志）→ 结论与下一步。</li>
+                    <li><b>卡住 30 分钟：</b>先查接线与供电 → 再查时钟与配置 → 再查手册时序 → 再单步 / 看寄存器 → 最后才搜例程。</li>
+                    <li><b>用 AI 的正确姿势：</b>先自己读手册和报错，再让 AI 帮你核对思路；不要让它直接给你一整份没读过的代码。</li>
+                    <li><b>能讲出来才算会：</b>每周挑一个概念，合上资料给同学或空气讲 2 分钟，讲不清的地方就是没懂的地方。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOURCES ==================== -->
+    <section class="rm-block" id="sources">
+        <h2 class="rm-h2">📚 参考来源与延伸阅读 <span class="rm-h2-sub">外部链接，访问于 2026-12-24</span></h2>
+        <p class="rm-lead">本页路线是对以下公开资料的归纳与改写，不是任何一家机构的官方课程表。时间估算、阶段划分与"出关标准"为本站在共识基础上做的整理，欢迎按自己的基础调整。</p>
+        <div class="rm-sources">
+            <a class="rm-source" href="https://github.com/m3y54m/Embedded-Engineering-Roadmap/" target="_blank" rel="noopener noreferrer"><b>m3y54m · Embedded Engineering Roadmap</b><span>GitHub 高星路线图：电子基础、语言、MCU、接口协议、OS / RTOS、嵌入式 Linux、调试与测试。</span><em>github.com/m3y54m/Embedded-Engineering-Roadmap</em></a>
+            <a class="rm-source" href="https://github.com/manoharpeddinti-embedded-engineer/embedded-systems-hub/blob/main/24-WEEK-EMBEDDED-ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>24-Week Embedded Roadmap</b><span>按周排期的 24 周计划（每周 12–15 小时）：阶段 0–8、"学 → 做 → 拆 → 调 → 讲 → 记"闭环、六个分流方向。</span><em>github.com/manoharpeddinti-embedded-engineer/embedded-systems-hub</em></a>
+            <a class="rm-source" href="https://linux.100ask.net/docs/Learn-Linux/LearnStudyPath/" target="_blank" rel="noopener noreferrer"><b>韦东山 · Linux 学习路线指南</b><span>嵌入式 Linux 方向的系统学习路径：基础、APP、驱动、BSP 的阶段划分与资源建议。</span><em>linux.100ask.net/docs/Learn-Linux/LearnStudyPath</em></a>
+            <a class="rm-source" href="https://linux.100ask.net/docs/Learn-Linux/FromMCU-Linux/Introduction/" target="_blank" rel="noopener noreferrer"><b>韦东山 · 从单片机转 Linux</b><span>强调先补 APP 开发基础与驱动基础，再通过多做项目上手；C 语言基础必看。</span><em>linux.100ask.net/docs/Learn-Linux/FromMCU-Linux/Introduction</em></a>
+            <a class="rm-source" href="https://linux.100ask.net/docs/Learn-Linux/ZeroLearning-LinuxAPP/Introduction/" target="_blank" rel="noopener noreferrer"><b>韦东山 · 零基础只学 Linux APP</b><span>零基础直接学 Linux 应用开发的入口：先不碰驱动，多做项目，C 基础必看。</span><em>linux.100ask.net/docs/Learn-Linux/ZeroLearning-LinuxAPP/Introduction</em></a>
+            <a class="rm-source" href="https://www.cnblogs.com/ljbguanli/p/19223171" target="_blank" rel="noopener noreferrer"><b>博客园 · 单片机嵌入式学习路线</b><span>C 语言 → 单片机基础 → 51 → STM32 → ESP32 → 综合项目；逐项列出电路基础与调试方法。</span><em>cnblogs.com/ljbguanli/p/19223171</em></a>
+            <a class="rm-source" href="https://eet-china.com/mp/a163439.html" target="_blank" rel="noopener noreferrer"><b>电子工程专辑 · 嵌入式学习路线图</b><span>嵌入式基础 → 51 → STM32 → 小型 RTOS → ARM + Linux 的经典阶段划分（仅参考搜索摘要）。</span><em>eet-china.com/mp/a163439.html</em></a>
+            <a class="rm-source" href="https://m.nowcoder.com/discuss/551326497424871424" target="_blank" rel="noopener noreferrer"><b>牛客 · 嵌入式学习路线讨论</b><span>一线学习者讨论：51 → STM32 是传统路径，也可直接学 STM32；一块板子跟一个体系，没有速成。</span><em>m.nowcoder.com/discuss/551326497424871424</em></a>
+        </div>
+        <p class="rm-disclaimer">外部链接内容与时效性由原站负责，本站仅作学习参考；如遇链接失效，请以标题与出处自行检索。学习路线因人而异，请结合自己的基础、目标岗位与可支配时间调整节奏。</p>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <div class="rm-cta">
+        <h3>下一步：从你的阶段开始</h3>
+        <p>零基础？先去 <a href="hardware-start.html" style="color:#7de6ff;">硬件零基础 3 课</a> 建手感。有基础？直接打开 <a href="tutorial.html" style="color:#7de6ff;">15 天 STM32 教程</a>。想动手？去 <a href="projects.html" style="color:#7de6ff;">项目</a> 挑一个。</p>
+        <div class="rm-cta-actions">
+            <a class="rm-primary" href="tutorial.html">🎯 开始 15 天教程</a>
+            <a class="rm-ghost" href="hardware-start.html">🔌 零基础先建手感</a>
+            <a class="rm-ghost" href="projects.html">🧪 看项目清单</a>
+        </div>
+    </div>
+
+</div>
+</main>
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>
+initLayout();
+
+/* ---------- 学习路线图交互：起点切换 + 出关清单进度（本机 localStorage） ---------- */
+(function () {
+    var STORAGE_KEY = 'emblab_roadmap_checks_v1';
+    var checks = Array.prototype.slice.call(document.querySelectorAll('input[data-rm-check]'));
+    var stages = Array.prototype.slice.call(document.querySelectorAll('.rm-stage[data-stage]'));
+    var ovs = Array.prototype.slice.call(document.querySelectorAll('.rm-ov[data-ov]'));
+    var fill = document.getElementById('rmProgressFill');
+    var num = document.getElementById('rmProgressNum');
+    var track = document.getElementById('rmProgressTrack');
+    var reset = document.getElementById('rmReset');
+
+    function loadState() {
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+    }
+    function saveState(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) { /* 隐私模式等场景忽略 */ }
+    }
+    function applyState(list) {
+        var done = 0;
+        checks.forEach(function (c) { c.checked = list.indexOf(c.getAttribute('data-rm-check')) !== -1; });
+        stages.forEach(function (st) {
+            var own = Array.prototype.slice.call(st.querySelectorAll('input[data-rm-check]'));
+            var ownDone = own.filter(function (c) { return c.checked; }).length;
+            st.classList.toggle('is-done', own.length > 0 && ownDone === own.length);
+        });
+        ovs.forEach(function (ov) {
+            var idx = ov.getAttribute('data-ov');
+            var st = document.querySelector('.rm-stage[data-stage="' + idx + '"]');
+            ov.classList.toggle('is-done', !!st && st.classList.contains('is-done'));
+        });
+        done = checks.filter(function (c) { return c.checked; }).length;
+        var pct = checks.length ? Math.round(done * 100 / checks.length) : 0;
+        if (fill) fill.style.width = pct + '%';
+        if (num) num.textContent = '已完成 ' + done + ' / ' + checks.length + ' 项';
+        if (track) track.setAttribute('aria-valuenow', String(pct));
+    }
+
+    var state = loadState();
+    applyState(state);
+
+    checks.forEach(function (c) {
+        c.addEventListener('change', function () {
+            var list = checks.filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-rm-check'); });
+            state = list;
+            saveState(state);
+            applyState(state);
+        });
+    });
+
+    if (reset) {
+        reset.addEventListener('click', function () {
+            state = [];
+            saveState(state);
+            applyState(state);
+        });
+    }
+
+    /* 起点路线切换 */
+    var routeBtns = Array.prototype.slice.call(document.querySelectorAll('.rm-route-btn[data-route]'));
+    var routePanels = Array.prototype.slice.call(document.querySelectorAll('.rm-route-panel[data-route-panel]'));
+    routeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-route');
+            routeBtns.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+            routePanels.forEach(function (p) { p.hidden = p.getAttribute('data-route-panel') !== key; });
+        });
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式 Linux 学习路线：启动流程、开发板选型、交叉编译、字符设备驱动与设备树、Buildroot 根文件系统及常用排查命令。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="嵌入式 Linux · EmbLab">
+<meta property="og:description" content="嵌入式 Linux 学习路线：启动流程、开发板选型、交叉编译、字符设备驱动与设备树、Buildroot 根文件系统及常用排查命令。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>嵌入式 Linux · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="linux">
+<section id="linux" class="section">
+<div class="container">
+<h1 class="section-title">嵌入式 Linux：从点亮串口到写出第一个驱动</h1>
+<p class="section-subtitle">假设你会 C、玩过 STM32，现在要把 Linux 塞进一块 ARM 板子里</p>
+
+<p>
+这一页不讲操作系统原理，只按"一个单片机工程师第一次碰 Linux 板子"的真实顺序走一遍：
+先判断该不该上 Linux，再看它到底怎么启动，然后选板、搭交叉编译环境、写驱动、改设备树、做根文件系统，最后是板子不听话时怎么查。
+文中命令默认你有三样东西：<strong>一台 Ubuntu 22.04 的 x86 主机</strong>、<strong>一块 ARM 开发板</strong>、<strong>一根 USB 转 TTL 串口线</strong>。
+没有串口，你在这个领域等于闭着眼睛修车。
+</p>
+
+<div class="kn-tip">
+<strong>目录：</strong>
+<a style="color:#00d4ff;text-decoration:none" href="#l1">01 与单片机的区别</a> ·
+<a style="color:#00d4ff;text-decoration:none" href="#l2">02 启动全流程</a> ·
+<a style="color:#00d4ff;text-decoration:none" href="#l3">03 选一块能学的板子</a> ·
+<a style="color:#00d4ff;text-decoration:none" href="#l4">04 交叉编译</a> ·
+<a style="color:#00d4ff;text-decoration:none" href="#l5">05 第一个驱动</a> ·
+<a style="color:#00d4ff;text-decoration:none" href="#l6">06 设备树</a> ·
+<a style="color:#00d4ff;text-decoration:none" href="#l7">07 根文件系统</a> ·
+<a style="color:#00d4ff;text-decoration:none" href="#l8">08 调试与排错</a>
+</div>
+
+<!-- ==================== 01 COMPARE ==================== -->
+<h2 class="section-title" id="l1" style="text-align:left;font-size:26px;margin:64px 0 6px;">01 · 先搞清楚：嵌入式 Linux 和单片机差在哪</h2>
+<p>
+差别不只是"有没有操作系统"，而是<strong>整个开发模型换了一套</strong>。
+单片机你编译出一个 .bin 或 .hex，烧进去就完事；Linux 要分别搞定 bootloader、内核、设备树、根文件系统，
+四样东西版本还得能对上，任何一样错位都可能只给你一行无意义的串口日志。先把下面这张表看明白，能省掉后面很多"我到底在改哪一层"的困惑。
+</p>
+
+<div class="kn-table" style="overflow-x:auto;margin-bottom:14px;">
+<div class="kn-tr header" style="grid-template-columns:128px 1fr 1fr;min-width:780px;">
+<div>维度</div>
+<div>单片机（STM32F407 这类）</div>
+<div>嵌入式 Linux（i.MX6ULL 这类）</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;">
+<div>主频</div>
+<div>168MHz Cortex-M4，几百 MHz 就算高配，指令从 Flash 直接取</div>
+<div>528MHz 到 2GHz 的 Cortex-A7/A53/A72，多核，指令要先搬进 DDR 再执行</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;background:rgba(255,255,255,0.02);">
+<div>内存</div>
+<div>片内 SRAM 192KB，外加几十 KB 的 CCM；堆栈要算着用</div>
+<div>外挂 DDR3/LPDDR4，128MB 起步，常见 512MB–2GB；内存不够是常态</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;">
+<div>MMU</div>
+<div>没有 MMU，最多有 MPU 做区域保护，所有地址都是物理地址</div>
+<div>有 MMU，跑虚拟内存；用户态和内核态隔离，越界访问是段错误而不是死机</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;background:rgba(255,255,255,0.02);">
+<div>启动方式</div>
+<div>上电从 Flash 取中断向量，几毫秒进 main</div>
+<div>BootROM → SPL → U-Boot → 内核 → 根文件系统，2–20 秒才看到 shell</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;">
+<div>开发方式</div>
+<div>Keil/IAR + 下载器，点一下下载就能跑，单工程单二进制</div>
+<div>主机交叉编译 + 设备树 + 根文件系统，四个产物分开部署，通常走网络或 SD 卡</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;background:rgba(255,255,255,0.02);">
+<div>实时性</div>
+<div>中断延迟微秒级且确定，写对中断优先级就基本可控</div>
+<div>普通内核调度抖动几十微秒到毫秒；要硬实时得挂 PREEMPT_RT 或 Xenomai，还要自己调</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;">
+<div>成本</div>
+<div>芯片 10–40 元，BOM 简单，两层板常见</div>
+<div>核心板 100–500 元，还要 DDR、eMMC、PMIC，六层板起步；隐性成本是人和调试时间</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;background:rgba(255,255,255,0.02);">
+<div>典型岗位</div>
+<div>MCU 固件工程师、电控工程师、硬件工程师兼软件</div>
+<div>Linux 驱动工程师、BSP 工程师、系统集成/中间件工程师</div>
+</div>
+</div>
+
+<div class="kn-tip">
+<strong>别被主频骗了：</strong>1.2GHz 的 A7 跑一个纯计算循环，未必比 168MHz 的 M4 快多少（DDR 带宽、缓存未命中、调度开销都在拖后腿）。
+Linux 的价值在于<strong>同时管理一堆复杂资源</strong>——虚拟内存、多进程、文件系统、网络协议栈、USB 设备树，而不是单线程跑分。
+</div>
+
+<div class="driver-dev">
+<h3>什么时候该上 Linux，什么时候 MCU 就够</h3>
+<p>
+按顺序问自己下面五个问题。只要有一条结结实实命中，就别硬扛在 MCU 上；五条全部反过来，也别为了"显得高级"给自己找麻烦。
+</p>
+<ol>
+<li>
+<strong>要屏幕 UI、要联网协议栈、要文件？→ Linux。</strong>
+7 寸 RGB 屏跑 Qt、同时开 WiFi + MQTT + 一个 Web 配置页、日志按天存文件——MCU 不是绝对做不到，但你要自己糊一个 GUI、一个 TCP 栈、一个 FAT 层，写完还得自己维护。
+</li>
+<li>
+<strong>硬实时、微秒级抖动？→ MCU + RTOS。</strong>
+电机 FOC 电流环跑 10–20kHz、数字电源的 PWM 关断、编码器插值，这些场景晚几微秒就是炸管。
+普通 Linux 内核的调度抖动在几十微秒到毫秒级，PREEMPT_RT 也只能压到几十微秒，而且每个版本都要重新验证。
+</li>
+<li>
+<strong>BOM 卡在 50 元以内、电池要撑一年？→ MCU。</strong>
+Linux 方案必须带 DDR、eMMC/NAND、多路电源，整机待机动辄几十到几百 mA，光 PMIC 和 DDR 就吃掉你的成本预算。
+</li>
+<li>
+<strong>算法严重依赖现成生态？→ Linux。</strong>
+OpenCV 的人脸检测、SQLite 存数据、FFmpeg 转码、TensorFlow Lite 推理、Python 脚本给现场工程师改参数——这些在 Linux 上 apt/pip 一条命令，交叉编译到 MCU 是另一个立项。
+</li>
+<li>
+<strong>要求上电 50ms 内出功能？→ MCU。</strong>
+从 Flash 直接执行，没有解压内核、没有枚举总线。Linux 从 BootROM 到应用一般 2–15 秒，想压到 1 秒内要裁内核、关掉 U-Boot 的网络和 USB、并行初始化驱动，投入不小。
+</li>
+</ol>
+<p>
+补充一句：两者不是替代关系。STM32MP1（A7 + M4）、i.MX8（A53 + M4）就是"Linux 管界面和网络、RTOS 管实时"的异构方案，两颗核通过共享内存和 RPMSG 通信。
+真遇到又复杂又实时的需求，先想异构，而不是把 Linux 调成硬实时。
+</p>
+</div>
+
+<!-- ==================== 02 BOOT ==================== -->
+<h2 class="section-title" id="l2" style="text-align:left;font-size:26px;margin:64px 0 6px;">02 · 启动全流程：从通电到 shell</h2>
+<p>
+板子通电到你敲下第一个 <code>ls</code>，
+中间至少有六段代码在接力。每一段都可能让你卡一整天，而现象高度相似——串口没输出。所以先把链条画出来，再逐层拆。
+</p>
+
+<div class="linux-stack">
+<div class="stack-row">
+<div class="stack-box boot">BootROM <span style="font-weight:400;font-size:12px;opacity:.85;">片内固化，改不了</span></div>
+</div>
+<div class="stack-arrow">↓</div>
+<div class="stack-row">
+<div class="stack-box boot">SPL <span style="font-weight:400;font-size:12px;opacity:.85;">初始化 DDR，搬 U-Boot</span></div>
+</div>
+<div class="stack-arrow">↓</div>
+<div class="stack-row">
+<div class="stack-box boot">U-Boot <span style="font-weight:400;font-size:12px;opacity:.85;">加载内核 + 设备树</span></div>
+</div>
+<div class="stack-arrow">↓</div>
+<div class="stack-row">
+<div class="stack-box kernel">Linux Kernel <span style="font-weight:400;font-size:12px;opacity:.85;">初始化硬件、probe 驱动</span></div>
+</div>
+<div class="stack-arrow">↓</div>
+<div class="stack-row">
+<div class="stack-box lib">Rootfs <span style="font-weight:400;font-size:12px;opacity:.85;">/bin /lib /etc，挂载后执行 init</span></div>
+</div>
+<div class="stack-arrow">↓</div>
+<div class="stack-row">
+<div class="stack-box app">应用 / 服务 <span style="font-weight:400;font-size:12px;opacity:.85;">你的程序、SSH、网络</span></div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:8px 0 26px;">
+<div class="kn-card">
+<h3>① BootROM —— 硅片里烧死的第一段</h3>
+<p>
+<strong>做什么：</strong>芯片出厂时固化在硅片里的只读代码，只干最少的事——读 BOOT_MODE 引脚或 eFuse，决定从 SD、eMMC、NAND、SPI Flash、USB 还是 UART 启动，初始化最基础的时钟，把下一段代码读进片内 SRAM。<br>
+<strong>存在哪：</strong>不存在于你的板子上，刷不掉、改不了，也没有源码。<br>
+<strong>谁加载：</strong>上电复位后 CPU 直接从固定地址取指，它是整台机器执行的第一段代码。<br>
+<strong>失败：</strong>串口一个字都没有，板子像块砖。但多数 SoC 会退回 USB/UART 下载模式（NXP 的 Serial Download、全志的 FEL、瑞芯微的 MaskROM），这是救砖的最后一条路。
+</p>
+</div>
+<div class="kn-card">
+<h3>② SPL —— 只为把 DDR 点亮</h3>
+<p>
+<strong>做什么：</strong>Secondary Program Loader，一小段 30–200KB、跑在片内 SRAM 的代码。核心任务就一个：按板子的实际布线初始化 DDR 控制器和时钟，然后把完整的 U-Boot 搬进 DDR。DDR 时序参数因板而异，所以同一颗 SoC 的 bootloader 不能随便跨板复制。<br>
+<strong>存在哪：</strong>SD/eMMC/SPI Flash 的固定偏移（例如 i.MX6ULL 在 SD 卡 1KB 偏移处），或者和 U-Boot 打成一个镜像。<br>
+<strong>谁加载：</strong>BootROM。<br>
+<strong>失败：</strong>DDR 参数不对就反复重启，串口可能只吐一个 SPL 就没了，表现为每隔一两秒重启一次。各家名字不同：NXP 叫 SPL、TI 叫 MLO、全志叫 boot0、瑞芯微叫 miniloader、树莓派是闭源的 bootcode.bin + start.elf。
+</p>
+</div>
+<div class="kn-card">
+<h3>③ U-Boot —— 整条链上最好调试的一层</h3>
+<p>
+<strong>做什么：</strong>真正意义上的 bootloader，几百 KB 到 1MB。提供命令行、环境变量、网络（tftp/nfs）、USB、文件系统读写；负责把内核镜像和设备树从存储或网络加载到 DDR，填好 bootargs，最后跳转执行内核。<br>
+<strong>存在哪：</strong>紧跟 SPL，或单独一个分区；环境变量存在 eMMC 的 env 分区、SPI Flash 或 FAT 分区里的 env 文件。<br>
+<strong>谁加载：</strong>SPL。<br>
+<strong>失败：</strong>卡在 <code>Hit any key to stop autoboot</code> 是没找到可启动镜像；<code>Bad magic number</code> 是镜像格式不对；tftp 卡住是网络没通。好在它有命令行，能 printenv、能手动 boot，比前面两层友好太多。
+</p>
+</div>
+<div class="kn-card">
+<h3>④ Kernel —— 把硬件管起来，但不给你命令</h3>
+<p>
+<strong>做什么：</strong>解压后初始化内存管理、中断控制器、调度器和驱动框架，解析设备树，逐个 probe 设备，最后按 root= 参数挂载根文件系统并执行 /sbin/init。内核只负责"管硬件"，<code>ls</code>、<code>cp</code> 这些命令不归它管。<br>
+<strong>存在哪：</strong>zImage/Image 在 boot 分区（FAT 最常见）或裸分区，几 MB；设备树 .dtb 是单独一个文件。<br>
+<strong>谁加载：</strong>U-Boot 的 bootz / bootm / booti 命令。<br>
+<strong>失败：</strong>最常见 <code>Kernel panic - not syncing: VFS: Unable to mount root fs</code>，说明内核活着但找不到根文件系统；如果 <code>Starting kernel ...</code> 之后彻底安静，通常是 console 参数写错或设备树不匹配——内核其实在跑，只是你看不见。
+</p>
+</div>
+<div class="kn-card">
+<h3>⑤ Rootfs —— 你熟悉的那个 Linux</h3>
+<p>
+<strong>做什么：</strong>一整套目录结构，提供 init、shell、动态库、配置文件和你的应用。内核只认一个 rootfs，/proc、/sys、/tmp 都是它下面的挂载点。<br>
+<strong>存在哪：</strong>SD/eMMC 上的 ext4 分区、NAND 上的 UBIFS，或者只读 squashfs + overlay。<br>
+<strong>谁加载：</strong>内核按 bootargs 里的 <code>root=/dev/mmcblk1p2</code> 挂载，rootfstype 可以显式指定。<br>
+<strong>失败：</strong><code>No filesystem could mount root</code> 是设备名或分区号错；<code>No working init found</code> 是 rootfs 里没有可执行的 /sbin/init，或者 init 是动态链接但 /lib 里的库没带全。
+</p>
+</div>
+<div class="kn-card">
+<h3>⑥ 应用 / 服务 —— 出问题别再折腾 U-Boot</h3>
+<p>
+<strong>做什么：</strong>你的业务程序，以及 init 拉起的网络、SSH、看门狗、日志等服务。<br>
+<strong>存在哪：</strong>rootfs 的 /usr/bin、/opt，或单独的数据分区。<br>
+<strong>谁加载：</strong>PID 1（systemd 或 busybox init），按 unit 文件或 /etc/inittab 启动。<br>
+<strong>失败：</strong>系统能登录但业务没起来。看 <code>systemctl status xxx</code>、<code>journalctl -u xxx</code>、<code>ps</code> 和程序自己的日志。这一层的问题和启动链无关。
+</p>
+</div>
+</div>
+
+<h3 style="color:var(--accent-primary);">常见启动失败：现象 → 停在哪一层 → 先查什么</h3>
+<div class="kn-table" style="overflow-x:auto;margin-bottom:14px;">
+<div class="kn-tr header" style="grid-template-columns:230px 150px 1fr;min-width:860px;">
+<div>串口现象</div>
+<div>大概停在哪</div>
+<div>先查什么</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:230px 150px 1fr;min-width:860px;">
+<div>一个字都没有，灯也不亮</div>
+<div>BootROM 之前</div>
+<div>量 5V/3.3V 和 DDR 供电、看复位引脚、确认启动拨码或 eFuse 选对了介质；换一根确认好的串口线，TX/RX 要交叉、GND 必须共地。</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:230px 150px 1fr;min-width:860px;background:rgba(255,255,255,0.02);">
+<div>只打印一个 SPL 或 DDR 报错，反复重启</div>
+<div>SPL</div>
+<div>DDR 时序/电压不对，或这张卡根本不是给这块板做的。换官方镜像卡验证硬件，再回头改 DDR 参数。</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:230px 150px 1fr;min-width:860px;">
+<div>卡在 <code>Hit any key to stop autoboot</code> 后不动</div>
+<div>U-Boot</div>
+<div>串口敲回车进命令行，<code>printenv</code> 看 bootcmd/bootdelay；手动 <code>fatls mmc 0:1</code> 看镜像在不在。</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:230px 150px 1fr;min-width:860px;background:rgba(255,255,255,0.02);">
+<div><code>Bad Magic Number</code> / <code>Wrong Image Format</code></div>
+<div>U-Boot 加载内核</div>
+<div>镜像类型和命令不匹配：zImage 用 bootz、uImage 用 bootm、arm64 的 Image 用 booti；用 <code>file zImage</code> 确认格式，检查加载地址是否覆盖了 U-Boot 自己。</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:230px 150px 1fr;min-width:860px;">
+<div><code>Starting kernel ...</code> 之后彻底没输出</div>
+<div>内核早期</div>
+<div>bootargs 里 <code>console=</code> 写错（ttymxc0 / ttyS0 / ttyAMA0 各不同）；加 <code>earlycon</code> 看早期日志；确认 dtb 是这块板的。</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:230px 150px 1fr;min-width:860px;background:rgba(255,255,255,0.02);">
+<div><code>Kernel panic: VFS: Unable to mount root fs</code></div>
+<div>内核挂 rootfs</div>
+<div>root= 的设备名/分区号；mmc、nand、ext4 驱动是编进内核还是模块（挂 rootfs 前模块加载不了）；文件系统类型有没有开。</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:230px 150px 1fr;min-width:860px;">
+<div><code>No working init found</code></div>
+<div>rootfs / init</div>
+<div>rootfs 是否完整；/sbin/init 在不在、有没有执行权限；如果是动态链接的 init，用 <code>readelf -l</code> 看解释器路径，确认板子上有对应 ld-linux。</div>
+</div>
+</div>
+
+<div class="kn-tip">
+<strong>调试顺序永远是自下而上：</strong>先保证串口有输出，再保证 U-Boot 能停下来，再保证内核能挂上 rootfs，最后才看应用。
+跨层猜（"是不是我的驱动写错了"）是最浪费时间的，因为很可能内核根本没跑到那里。
+</div>
+
+<!-- ==================== 03 BOARDS ==================== -->
+<h2 class="section-title" id="l3" style="text-align:left;font-size:26px;margin:64px 0 6px;">03 · 选一块能真正学的板子</h2>
+<p>
+"能学"的标准不是性能，而是：<strong>出问题时你能找到答案</strong>。
+一块 8 核 4GB 的板子，如果只有厂商一个几 GB 的 SDK 压缩包、没有原理图、DTS 里全是魔法数字，你连第一行串口日志都解释不了。
+下表的价格是 2026 年国内电商散买参考价，二手和国产兼容板会便宜不少。
+</p>
+
+<div class="kn-table" style="overflow-x:auto;margin-bottom:14px;">
+<div class="kn-tr header" style="grid-template-columns:150px 1fr 120px 1fr 1fr 130px 1fr;min-width:1240px;">
+<div>板子</div>
+<div>SoC</div>
+<div>内存</div>
+<div>主线性内核支持</div>
+<div>资料质量</div>
+<div>参考价</div>
+<div>适合什么</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 120px 1fr 1fr 130px 1fr;min-width:1240px;">
+<div><strong>树莓派 4B / 5</strong></div>
+<div>4B：BCM2711，4×A72@1.5GHz<br>5：BCM2712，4×A76@2.4GHz</div>
+<div>4B：2/4/8GB<br>5：4/8/16GB</div>
+<div>★★★☆☆ 能用主线，但 VideoCore 固件闭源，部分外设仍靠 downstream 补丁；5 代太新，要较新内核</div>
+<div>★★★★★ 英文社区海量、中文书和视频最多，但多是"应用层"，讲启动链的少</div>
+<div>4B 2GB 约 380–480；5 4GB 约 650–800</div>
+<div>快速做原型、教学、媒体中心、Python/OpenCV；不适合学 U-Boot 和设备树</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 120px 1fr 1fr 130px 1fr;min-width:1240px;background:rgba(255,255,255,0.02);">
+<div><strong>BeagleBone Black</strong></div>
+<div>TI AM3358，单核 A8@1GHz + 2×PRU 实时核</div>
+<div>512MB DDR3</div>
+<div>★★★★★ 几乎全部 upstream，DTS 干净，PRU 也有主线支持</div>
+<div>★★★★☆ 官方 SRM 文档详细，Cape 例程多；英文为主，国内资料少一些</div>
+<div>原版 550–750；国产兼容板 300–400</div>
+<div>学设备树、PRU 实时控制、工业总线；英文能读的话是最佳教材</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 120px 1fr 1fr 130px 1fr;min-width:1240px;">
+<div><strong>STM32MP157（DK2 / 国产板）</strong></div>
+<div>2×A7@650/800MHz + 1×M4@209MHz</div>
+<div>512MB DDR3L，4GB eMMC</div>
+<div>★★★★☆ ST 上游积极，基础外设齐全；GPU 和部分模拟外设仍需 downstream</div>
+<div>★★★★★ 中文资料最多：正点原子、野火都有完整视频 + PDF + 例程</div>
+<div>官方 DK2 约 1200–1500；国产核心板+底板 400–900</div>
+<div>跟着中文教程走完整个流程、学 A7+M4 异构、工业 HMI</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 120px 1fr 1fr 130px 1fr;min-width:1240px;background:rgba(255,255,255,0.02);">
+<div><strong>全志 H3 荔枝派</strong></div>
+<div>Allwinner H3，4×A7@1.2GHz</div>
+<div>Nano 32/64MB（板载 DDR）；Zero 512MB</div>
+<div>★★★☆☆ H3 本身主线支持不错，但板级 DTS 少，WiFi 要自己折腾</div>
+<div>★★★☆☆ 中文社区 + 荔枝派文档，更新慢，很多帖子已经过时</div>
+<div>Nano 80–120；Zero 150–250</div>
+<div>极低成本练手、学主线 U-Boot/内核、做小终端；不要指望它稳定</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 120px 1fr 1fr 130px 1fr;min-width:1240px;">
+<div><strong>RK3568 开发板</strong></div>
+<div>Rockchip RK3568，4×A55@2.0GHz + 0.8TOPS NPU</div>
+<div>2/4/8GB LPDDR4</div>
+<div>★★★☆☆ 上游推进很快，但视频编解码、NPU、部分 PHY 依赖闭源 BSP</div>
+<div>★★★★☆ 厂商 SDK 齐全（Buildroot/Debian/Android），文档偏工程化，中文教程多</div>
+<div>核心板 200–400；整套 400–900</div>
+<div>产品预研、多媒体、边缘 AI；不适合作为第一块学习板</div>
+</div>
+</div>
+
+<div class="driver-dev">
+<h3>我的推荐（按学习目标分）</h3>
+<ul>
+<li>
+<strong>想真正搞懂启动链和驱动：BeagleBone Black 或 STM32MP157 国产板。</strong>
+前者主线 DTS 干净、文档严谨，适合"照着芯片手册学"；后者中文教程成体系，适合"照着视频一步步做"。
+这两块的共同点是：串口就是调试口、原理图公开、DTS 里每一行都能对上硬件，出问题能在邮件列表或论坛里搜到原始讨论。
+</li>
+<li>
+<strong>想两周内做出带屏带网的东西：树莓派 4B。</strong>
+这不是学习板，是成品电脑。你学到的是"在 Linux 上写应用"，不是"让 Linux 跑起来"，目标不同就别骗自己。
+</li>
+<li>
+<strong>想省钱练手：荔枝派 Nano。</strong>
+八十块钱，能跑起主线内核，但每一步都会踩坑，适合已经有一定基础、想验证"我是不是真懂了"的人。
+第一次接触 Linux 板子就选它，大概率会在 DDR 初始化那里放弃。
+</li>
+</ul>
+<p>
+买之前确认三件事：<strong>有没有公开原理图（PDF 也行）</strong>、<strong>有没有引出串口排针</strong>、
+<strong>主线内核 arch/arm/boot/dts 里有没有这块板的 .dts</strong>。三样缺一样，学习成本翻倍。
+</p>
+</div>
+
+<!-- ==================== 04 CROSS COMPILE ==================== -->
+<h2 class="section-title" id="l4" style="text-align:left;font-size:26px;margin:64px 0 6px;">04 · 交叉编译是怎么回事</h2>
+<p>
+一句话：<strong>用 x86 电脑的 CPU 和内存，生成 ARM 板子能执行的机器码。</strong>
+为什么不在板子上直接编？因为板子通常是 1GHz 单核、512MB 内存，编一次内核要 40 分钟起步，链接阶段还经常被 OOM killer 杀掉；
+而且厂商给你的 rootfs 里往往连 gcc、make、头文件都没有，想装还得先有网、有包管理器，死循环。
+你的笔记本 16 线程、32GB 内存，同样的活 5 分钟干完，还能同时开串口、看文档。
+</p>
+<p>
+三个词要分清：<strong>host</strong> 是编译发生的机器（你的 x86 Ubuntu）；
+<strong>target</strong> 是程序运行的机器（ARM 板）；
+<strong>toolchain</strong> 是夹在中间的整套工具——gcc 前端、汇编器 as、链接器 ld、C 库（glibc/musl）和头文件。
+工具链名字里的三元组 <code>arm-linux-gnueabihf</code>
+依次表示：架构 arm、操作系统 linux、ABI 是 gnueabihf（硬浮点）。少写一个 hf 就是软浮点，浮点参数传递方式不同，链接会失败或者跑飞。
+</p>
+
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;background:rgba(0,0,0,0.2);border:1px solid var(--border-color);border-radius:8px;padding:18px;margin-bottom:22px;">
+<div style="flex:1;min-width:180px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);border-radius:8px;padding:14px 16px;">
+<strong>Host</strong>
+<div>x86_64 Ubuntu，跑 gcc、make、编辑器，源码在这里</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--accent-primary);font-weight:700;font-size:13px;padding:0 4px;">— toolchain —→</div>
+<div style="flex:1;min-width:180px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);border-radius:8px;padding:14px 16px;">
+<strong>Target</strong>
+<div>ARM 板，只负责运行，不参与编译</div>
+</div>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="lang-tag">BASH</span> 装工具链 + 编译 + 传到板子</div>
+<pre><code><span class="t-comment"># 1. 装交叉编译器（32 位 ARM 用 gnueabihf，64 位用 aarch64）</span>
+sudo apt install gcc-arm-linux-gnueabihf
+arm-linux-gnueabihf-gcc -v          <span class="t-comment"># 输出里有 Target: arm-linux-gnueabihf 就对了</span>
+
+<span class="t-comment"># 2. 写一个最小的 hello.c</span>
+cat &gt; hello.c &lt;&lt;<span class="t-str">'EOF'</span>
+#include &lt;stdio.h&gt;
+int main(void) {
+    printf(<span class="t-str">"hello from arm linux\n"</span>);
+    return <span class="t-num">0</span>;
+}
+EOF
+
+<span class="t-comment"># 3. 交叉编译，然后用 file 确认架构</span>
+arm-linux-gnueabihf-gcc -O2 -Wall -o hello hello.c
+file hello
+<span class="t-comment"># 期望：ELF 32-bit LSB executable, ARM, EABI5 ... dynamically linked</span>
+
+<span class="t-comment"># 4. 传到板子并运行（板子要能 ssh，或者用 scp/nfs）</span>
+scp hello root@192.168.1.50:/root/
+ssh root@192.168.1.50
+chmod +x /root/hello
+/root/hello</code></pre>
+</div>
+
+<p>
+如果板子的 rootfs 里缺库，第一招是静态链接：<code>arm-linux-gnueabihf-gcc -static -o hello hello.c</code>，
+文件会大几 MB，但不依赖板子上的任何 .so。第二招是直接用 Buildroot/Yocto 生成的 SDK：
+<code>source output/host/environment-setup</code>，
+之后直接敲 <code>$CC</code> 就是和 rootfs 完全匹配的工具链，能省掉下面一半的坑。
+</p>
+
+<div class="kn-table" style="overflow-x:auto;margin-bottom:26px;">
+<div class="kn-tr header" style="grid-template-columns:240px 1fr 1fr;min-width:900px;">
+<div>现象</div>
+<div>原因</div>
+<div>解决</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:240px 1fr 1fr;min-width:900px;">
+<div>板上运行报 <code>No such file or directory</code>，但文件明明在</div>
+<div>动态链接器路径不存在（如 /lib/ld-linux-armhf.so.3 缺失），报错说的是"解释器"而不是程序</div>
+<div><code>readelf -l hello | grep interpreter</code> 看路径；改用 -static，或把工具链 sysroot 里的 ld-linux 和 libc 拷到板子对应目录</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:240px 1fr 1fr;min-width:900px;background:rgba(255,255,255,0.02);">
+<div><code>version 'GLIBC_2.34' not found</code></div>
+<div>编译机 glibc 比板子新。Ubuntu 22.04 的 gcc 默认链到 2.35，板子上可能只有 2.31</div>
+<div>换板子配套的 SDK 工具链（最正确）；或静态链接；或在旧发行版的容器/虚拟机里编译</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:240px 1fr 1fr;min-width:900px;">
+<div><code>file hello</code> 显示 x86-64</div>
+<div>用了系统自带的 gcc，命令前缀漏了，或 Makefile 里 CC 没覆盖</div>
+<div>确认敲的是 <code>arm-linux-gnueabihf-gcc</code>；Makefile 里写 <code>CC = arm-linux-gnueabihf-gcc</code>，不要用 <code>?=</code></div>
+</div>
+<div class="kn-tr" style="grid-template-columns:240px 1fr 1fr;min-width:900px;background:rgba(255,255,255,0.02);">
+<div>链接报 <code>cannot find -lxxx</code></div>
+<div>目标 sysroot 里没有这个库，或 -L 路径没给</div>
+<div>先确认板子上有这个 .so；编译时加 <code>--sysroot=/path/to/sysroot -L...</code>，或直接用 SDK 环境</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:240px 1fr 1fr;min-width:900px;">
+<div>板上运行报 <code>Illegal instruction</code></div>
+<div>编译目标 CPU 比板子新（例如按 A53 编，跑在 A7 上），或硬浮点/软浮点混用</div>
+<div>加 <code>-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard</code>，或直接不指定让工具链默认</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:240px 1fr 1fr;min-width:900px;background:rgba(255,255,255,0.02);">
+<div>scp 报 <code>Text file busy</code></div>
+<div>板子上这个程序还在跑，文件被占用</div>
+<div><code>killall hello</code> 后再传，或者先传到 /tmp 再 mv 覆盖</div>
+</div>
+</div>
+
+<!-- ==================== 05 KERNEL MODULE ==================== -->
+<h2 class="section-title" id="l5" style="text-align:left;font-size:26px;margin:64px 0 6px;">05 · 写第一个内核模块（字符设备驱动）</h2>
+<p>
+内核模块就是<strong>一段可以热插拔进内核的代码</strong>：编译出来是一个 .ko 文件，insmod 进去就变成内核的一部分，
+能直接调用内核函数、访问硬件寄存器；rmmod 就撤出来。它跑在内核态，没有内存保护——数组越界不是段错误，是整机 panic，
+所以写驱动的心态要和写应用完全分开：每一个返回值、每一次拷贝都要检查。
+</p>
+<p>
+下面这个字符设备不碰任何硬件，只在内核里开 256 字节缓冲区，让你用 <code>echo</code> 写、<code>cat</code> 读。
+麻雀虽小，open/read/write/release 四个回调、设备号、错误处理和资源回收全都在里面，把这套流程跑通，再换成 I2C/SPI 只是把 copy_from_user 换成寄存器读写。
+</p>
+
+<div class="code-block">
+<div class="code-header"><span class="lang-tag">C</span> embchar.c —— 教学版字符设备（约 60 行）</div>
+<pre><code><span class="t-kw">#include</span> <span class="t-str">&lt;linux/module.h&gt;</span>      <span class="t-comment">/* module_init / module_exit / MODULE_LICENSE */</span>
+<span class="t-kw">#include</span> <span class="t-str">&lt;linux/fs.h&gt;</span>          <span class="t-comment">/* file_operations、register_chrdev */</span>
+<span class="t-kw">#include</span> <span class="t-str">&lt;linux/uaccess.h&gt;</span>     <span class="t-comment">/* copy_to_user / copy_from_user */</span>
+<span class="t-kw">#include</span> <span class="t-str">&lt;linux/slab.h&gt;</span>        <span class="t-comment">/* kzalloc / kfree */</span>
+
+<span class="t-kw">#define</span> DEV_NAME <span class="t-str">"embchar"</span>     <span class="t-comment">/* 出现在 /proc/devices 和 dmesg 里 */</span>
+<span class="t-kw">#define</span> BUF_SIZE <span class="t-num">256</span>           <span class="t-comment">/* 内核缓冲区大小，演示够用 */</span>
+
+<span class="t-kw">static</span> <span class="t-type">int</span> major;               <span class="t-comment">/* 主设备号，注册成功后由内核填 */</span>
+<span class="t-kw">static</span> <span class="t-type">char</span> *kbuf;             <span class="t-comment">/* 数据存在内核空间，不在用户空间 */</span>
+
+<span class="t-kw">static</span> <span class="t-type">int</span> <span class="t-fn">emb_open</span>(<span class="t-type">struct</span> inode *inode, <span class="t-type">struct</span> file *filp)
+{
+    <span class="t-fn">printk</span>(KERN_INFO <span class="t-str">"embchar: open\n"</span>);   <span class="t-comment">/* 用户 open() 时进来 */</span>
+    <span class="t-kw">return</span> <span class="t-num">0</span>;                             <span class="t-comment">/* 0 成功，负数等于 -errno */</span>
+}
+
+<span class="t-kw">static</span> <span class="t-type">int</span> <span class="t-fn">emb_release</span>(<span class="t-type">struct</span> inode *inode, <span class="t-type">struct</span> file *filp)
+{
+    <span class="t-fn">printk</span>(KERN_INFO <span class="t-str">"embchar: release\n"</span>);<span class="t-comment">/* 用户 close() 时进来 */</span>
+    <span class="t-kw">return</span> <span class="t-num">0</span>;
+}
+
+<span class="t-kw">static</span> ssize_t <span class="t-fn">emb_read</span>(<span class="t-type">struct</span> file *filp, <span class="t-type">char</span> __user *ubuf,
+                        size_t count, loff_t *ppos)
+{
+    <span class="t-kw">if</span> (*ppos &gt;= BUF_SIZE) <span class="t-kw">return</span> <span class="t-num">0</span>;              <span class="t-comment">/* 读完返回 0，表示 EOF */</span>
+    <span class="t-kw">if</span> (count &gt; BUF_SIZE - *ppos) count = BUF_SIZE - *ppos;
+    <span class="t-kw">if</span> (<span class="t-fn">copy_to_user</span>(ubuf, kbuf + *ppos, count))  <span class="t-comment">/* 用户指针不能直接解引用 */</span>
+        <span class="t-kw">return</span> -EFAULT;
+    *ppos += count;                                   <span class="t-comment">/* 偏移前移，支持分段读 */</span>
+    <span class="t-kw">return</span> count;
+}
+
+<span class="t-kw">static</span> ssize_t <span class="t-fn">emb_write</span>(<span class="t-type">struct</span> file *filp, <span class="t-kw">const</span> <span class="t-type">char</span> __user *ubuf,
+                         size_t count, loff_t *ppos)
+{
+    <span class="t-kw">if</span> (count &gt; BUF_SIZE) count = BUF_SIZE;           <span class="t-comment">/* 超长截断，别溢出 */</span>
+    <span class="t-kw">if</span> (<span class="t-fn">copy_from_user</span>(kbuf, ubuf, count))
+        <span class="t-kw">return</span> -EFAULT;
+    *ppos = <span class="t-num">0</span>;                                     <span class="t-comment">/* 下次 read 从头开始 */</span>
+    <span class="t-fn">printk</span>(KERN_INFO <span class="t-str">"embchar: got %zu bytes\n"</span>, count);
+    <span class="t-kw">return</span> count;
+}
+
+<span class="t-kw">static</span> <span class="t-kw">const</span> <span class="t-type">struct</span> file_operations emb_fops = { <span class="t-comment">/* 系统调用最终落到这张表 */</span>
+    .owner   = THIS_MODULE,                       <span class="t-comment">/* 防止使用中模块被卸载 */</span>
+    .open    = emb_open,
+    .release = emb_release,
+    .read    = emb_read,
+    .write   = emb_write,
+};
+
+<span class="t-kw">static</span> <span class="t-type">int</span> <span class="t-fn">__init</span> <span class="t-fn">emb_init</span>(<span class="t-type">void</span>)          <span class="t-comment">/* insmod 时执行，__init 段用完可释放 */</span>
+{
+    major = <span class="t-fn">register_chrdev</span>(<span class="t-num">0</span>, DEV_NAME, &amp;emb_fops); <span class="t-comment">/* 0 = 让内核分配 */</span>
+    <span class="t-kw">if</span> (major &lt; <span class="t-num">0</span>) <span class="t-kw">return</span> major;
+    kbuf = <span class="t-fn">kzalloc</span>(BUF_SIZE, GFP_KERNEL);      <span class="t-comment">/* 进程上下文可以睡眠等内存 */</span>
+    <span class="t-kw">if</span> (!kbuf) {
+        <span class="t-fn">unregister_chrdev</span>(major, DEV_NAME);      <span class="t-comment">/* 失败必须回滚已申请资源 */</span>
+        <span class="t-kw">return</span> -ENOMEM;
+    }
+    <span class="t-fn">printk</span>(KERN_INFO <span class="t-str">"embchar: loaded, major=%d\n"</span>, major);
+    <span class="t-kw">return</span> <span class="t-num">0</span>;
+}
+
+<span class="t-kw">static</span> <span class="t-type">void</span> <span class="t-fn">__exit</span> <span class="t-fn">emb_exit</span>(<span class="t-type">void</span>)       <span class="t-comment">/* rmmod 时执行，资源全部归还 */</span>
+{
+    <span class="t-fn">kfree</span>(kbuf);
+    <span class="t-fn">unregister_chrdev</span>(major, DEV_NAME);
+    <span class="t-fn">printk</span>(KERN_INFO <span class="t-str">"embchar: unloaded\n"</span>);
+}
+
+<span class="t-fn">module_init</span>(emb_init);
+<span class="t-fn">module_exit</span>(emb_exit);
+<span class="t-fn">MODULE_LICENSE</span>(<span class="t-str">"GPL"</span>);  <span class="t-comment">/* 不写会 taint 内核，GPL 符号也调不了 */</span>
+<span class="t-fn">MODULE_AUTHOR</span>(<span class="t-str">"you"</span>);</code></pre>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="lang-tag">MAKEFILE</span> 外部模块 Makefile</div>
+<pre><code><span class="t-comment"># KDIR 必须指向"板子上正在运行的那份内核"的源码/构建目录</span>
+KDIR ?= /home/you/linux-5.10
+PWD  := $(<span class="t-fn">shell</span> pwd)
+obj-m := embchar.o
+
+all:
+	$(MAKE) -C $(KDIR) M=$(PWD) modules
+clean:
+	$(MAKE) -C $(KDIR) M=$(PWD) clean</code></pre>
+</div>
+
+<p>
+交叉编译时多两个参数：<code>make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -C $(KDIR) M=$(PWD) modules</code>。
+注意 Makefile 里命令行必须用 <strong>Tab</strong> 缩进，空格会报 "missing separator"，这是新手第一个跟头。
+</p>
+
+<div class="code-block">
+<div class="code-header"><span class="lang-tag">BASH</span> 在板子上加载、验证、卸载</div>
+<pre><code>insmod embchar.ko                      <span class="t-comment"># 加载；失败会打印具体原因</span>
+lsmod | grep embchar                   <span class="t-comment"># 看到一行说明在运行</span>
+dmesg | tail -5                        <span class="t-comment"># 找到 "loaded, major=xxx"</span>
+cat /proc/devices | grep embchar       <span class="t-comment"># 确认主设备号，比如 240</span>
+
+mknod /dev/embchar c 240 0             <span class="t-comment"># c=字符设备，240 换成实际 major</span>
+chmod 666 /dev/embchar
+echo <span class="t-str">"hello kernel"</span> &gt; /dev/embchar      <span class="t-comment"># 走 write 回调</span>
+cat /dev/embchar                       <span class="t-comment"># 走 read 回调，输出 hello kernel</span>
+dmesg | tail -3                        <span class="t-comment"># 应该看到 open / got 12 bytes / release</span>
+
+rmmod embchar                          <span class="t-comment"># 卸载；提示 in use 说明还有人打开着</span></code></pre>
+</div>
+
+<h3 style="color:var(--accent-primary);">五个必踩的坑</h3>
+<div class="kn-table" style="overflow-x:auto;margin-bottom:26px;">
+<div class="kn-tr header" style="grid-template-columns:210px 1fr 1fr;min-width:920px;">
+<div>现象</div>
+<div>原因</div>
+<div>怎么解</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:920px;">
+<div><code>version magic ... should be ...</code></div>
+<div>模块和板子上的内核版本（或配置）不一致，内核拒绝加载</div>
+<div>用板子运行内核对应的源码树和 .config 重编；<code>uname -r</code> 与 <code>modinfo -F vermagic embchar.ko</code> 对一下</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:920px;background:rgba(255,255,255,0.02);">
+<div><code>module verification failed: signature missing</code></div>
+<div>内核开了 CONFIG_MODULE_SIG_FORCE，只加载签过名的模块</div>
+<div>学习阶段在内核配置里关掉强制签名，或用 scripts/sign-file 自己签；产品环境老老实实签</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:920px;">
+<div>mknod 报 Operation not permitted，或打开设备 permission denied</div>
+<div>创建设备节点要 root；普通用户没有 /dev 节点的读写权限</div>
+<div>用 root 执行；或加 udev 规则（<code>/etc/udev/rules.d/99-embchar.rules</code>）自动建节点并设权限</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:920px;background:rgba(255,255,255,0.02);">
+<div>insmod 成功，但 dmesg 里看不到 printk</div>
+<div>console_loglevel 太低，KERN_INFO 被过滤；或看错了缓冲区</div>
+<div><code>echo 8 &gt; /proc/sys/kernel/printk</code>，再 <code>dmesg -w</code> 实时看；printk 里加固定前缀方便 grep</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:920px;">
+<div>make 报 <code>No such file or directory</code> 指向 KDIR</div>
+<div>KDIR 不是"已配置好"的内核树，缺 include/generated、Module.symvers</div>
+<div>先在内核源码里 <code>make defconfig &amp;&amp; make modules_prepare</code>；产品项目直接用 SDK 提供的 kernel headers</div>
+</div>
+</div>
+
+<!-- ==================== 06 DEVICE TREE ==================== -->
+<h2 class="section-title" id="l6" style="text-align:left;font-size:26px;margin:64px 0 6px;">06 · 设备树（Device Tree）入门</h2>
+<p>
+<strong>设备树就是写给内核的硬件说明书。</strong>
+以前 ARM 内核里塞满了 <code>board-xxx.c</code>，同一颗 SoC 换一块板就要改内核源码、重新编译；
+现在硬件描述被抽成独立的 .dts 文本，编译成 .dtb 交给内核解析。<strong>内核只带驱动，板子带说明书</strong>，
+所以一份内核能同时跑很多块板。你改硬件引脚，改 dts；你写驱动，只关心 compatible 字符串。
+</p>
+<p>
+读 dts 只要抓住三件事：<strong>compatible</strong> 决定"谁来管这个设备"，
+<strong>reg</strong> 决定"设备在哪里、占多大"，<strong>status</strong> 决定"这个节点要不要启用"。
+再加上 pinctrl 管引脚复用，80% 的板级适配就这几样。
+</p>
+
+<div class="code-block">
+<div class="code-header"><span class="lang-tag">DTS</span> 一个能看懂的最小设备树片段</div>
+<pre><code>/dts-v1/;
+
+/ {
+    model = <span class="t-str">"My Board"</span>;
+    compatible = <span class="t-str">"vendor,myboard"</span>, <span class="t-str">"fsl,imx6ull"</span>;  <span class="t-comment">/* 板子自己的名字 + SoC 兜底 */</span>
+
+    chosen {
+        <span class="t-comment">/* U-Boot 会把 bootargs 塞进这里，内核启动时读取 */</span>
+        bootargs = <span class="t-str">"console=ttymxc0,115200 root=/dev/mmcblk1p2 rw"</span>;
+    };
+
+    memory@80000000 {
+        device_type = <span class="t-str">"memory"</span>;
+        reg = &lt;<span class="t-num">0x80000000 0x20000000</span>&gt;;            <span class="t-comment">/* 起始 0x80000000，长 512MB */</span>
+    };
+
+    soc {
+        uart1: serial@2020000 {
+            compatible = <span class="t-str">"fsl,imx6ul-uart"</span>, <span class="t-str">"fsl,imx6q-uart"</span>;
+            reg = &lt;<span class="t-num">0x02020000 0x4000</span>&gt;;             <span class="t-comment">/* 寄存器基地址 + 长度 16KB */</span>
+            interrupts = &lt;<span class="t-num">26</span>&gt;;                      <span class="t-comment">/* 中断号，写法随中断控制器而变 */</span>
+            clocks = &lt;&amp;clks <span class="t-num">30</span>&gt;;                    <span class="t-comment">/* 引用时钟控制器节点 */</span>
+            pinctrl-names = <span class="t-str">"default"</span>;
+            pinctrl-0 = &lt;&amp;uart1_pins&gt;;              <span class="t-comment">/* 复用哪组引脚、上下拉怎么设 */</span>
+            status = <span class="t-str">"okay"</span>;                       <span class="t-comment">/* disabled 表示保留但不 probe */</span>
+        };
+    };
+};
+
+<span class="t-comment">/* 用 &amp;标签 覆盖/追加已有节点，板级 dts 最常这么写 */</span>
+&amp;i2c1 {
+    clock-frequency = &lt;<span class="t-num">100000</span>&gt;;
+    status = <span class="t-str">"okay"</span>;
+
+    eeprom@50 {
+        compatible = <span class="t-str">"atmel,24c02"</span>;
+        reg = &lt;<span class="t-num">0x50</span>&gt;;                          <span class="t-comment">/* I2C 设备这里是"从机地址" */</span>
+    };
+};</code></pre>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:18px;">
+<div class="kn-card">
+<h3>compatible 怎么匹配驱动</h3>
+<p>
+驱动里有一张 <code>of_match_table</code>，内核遍历设备树节点，逐项比较 compatible 字符串。
+所以字符串写错一个字母，probe 就永远不会被调用——这是"驱动写完了但 dmesg 一点动静都没有"的头号原因。
+多个字符串时<strong>最具体的放前面</strong>（板级专用），通用的放后面（SoC 兜底）。
+</p>
+</div>
+<div class="kn-card">
+<h3>reg 到底描述什么</h3>
+<p>
+由父节点的总线类型决定：挂在 platform 总线上的设备，reg 是<strong>寄存器基地址 + 长度</strong>；
+挂在 I2C 下是<strong>从机地址</strong>；挂在 SPI 下是<strong>片选号</strong>。
+地址和长度都是 32 位 cell，长度写少了，驱动 request_mem_region 会失败。
+</p>
+</div>
+<div class="kn-card">
+<h3>pinctrl 管什么</h3>
+<p>
+管引脚复用、上下拉、驱动强度、施密特触发。驱动 probe 前后，pinctrl 子系统按 <code>pinctrl-0</code> 把引脚配好，
+你不用在代码里写 IOMUX 寄存器。同一个 UART 换了引脚，只改 dts，驱动一行不动。
+</p>
+</div>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="lang-tag">BASH</span> 编译、反编译、替换与验证</div>
+<pre><code><span class="t-comment"># 单独编一个 dtb（调试时最快）</span>
+dtc -I dts -O dtb -o myboard.dtb myboard.dts
+
+<span class="t-comment"># 反编译厂商的 dtb，学习别人怎么写（非常有用）</span>
+dtc -I dtb -O dts -o dump.dts /boot/myboard.dtb
+
+<span class="t-comment"># 在内核树里编译全部 dtb</span>
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- dtbs
+
+<span class="t-comment"># U-Boot 里手动加载并启动（$fdt_addr_r / $kernel_addr_r 是环境变量）</span>
+fatload mmc <span class="t-num">0</span>:<span class="t-num">1</span> $fdt_addr_r myboard.dtb
+fatload mmc <span class="t-num">0</span>:<span class="t-num">1</span> $kernel_addr_r zImage
+bootz $kernel_addr_r - $fdt_addr_r
+
+<span class="t-comment"># 系统起来后检查内核实际看到的设备树</span>
+ls /proc/device-tree/
+cat /proc/device-tree/model
+cat /sys/firmware/devicetree/base/soc/serial@2020000/status</code></pre>
+</div>
+<p>
+两个常见坑：dtb 必须和内核版本配套，内核升级后 binding 可能变了，旧 dtb 会出现 probe 失败或资源解析错误；
+reg 的地址和长度写错时，驱动通常报 <code>resource size invalid</code> 或直接访问到别人的寄存器，
+现象是"一读就死机"。改完 dts 一定要重启验证，<code>/proc/device-tree</code> 是只读的运行时视图。
+</p>
+
+<!-- ==================== 07 ROOTFS ==================== -->
+<h2 class="section-title" id="l7" style="text-align:left;font-size:26px;margin:64px 0 6px;">07 · 构建根文件系统</h2>
+<p>
+内核只管硬件，<strong>rootfs 才是你能摸到的那部分 Linux</strong>：shell、动态库、/etc 配置、你的程序全在里面。
+三条主流路线，选错了不是多花几天，是后面每次加软件都想重来。
+</p>
+
+<div class="kn-table" style="overflow-x:auto;margin-bottom:16px;">
+<div class="kn-tr header" style="grid-template-columns:170px 1fr 120px 150px 1fr;min-width:980px;">
+<div>路线</div>
+<div>学习曲线 / 主要工作</div>
+<div>典型体积</div>
+<div>首次构建时间</div>
+<div>适合场景与痛点</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:170px 1fr 120px 150px 1fr;min-width:980px;">
+<div><strong>BusyBox 手工构建</strong></div>
+<div>最陡。自己编 BusyBox、拷动态库、写 inittab 和 rcS、建 /dev 节点，每一步都要懂原理</div>
+<div>5–10MB</div>
+<div>半天到一天</div>
+<div>最适合理解 rootfs 到底是什么，面试也能讲清；痛点是缺包、缺库、换块板又得重来一遍</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:170px 1fr 120px 150px 1fr;min-width:980px;background:rgba(255,255,255,0.02);">
+<div><strong>Buildroot</strong></div>
+<div>中等。全是 Kconfig 菜单，选架构、工具链、包，make 一把梭；出问题看 defconfig 和 build 日志</div>
+<div>5–50MB</div>
+<div>20 分钟到 2 小时（首次含工具链）</div>
+<div>产品固件、快速做出可用镜像的首选；痛点是包版本偏旧、增量编译偶尔需要 make clean</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:170px 1fr 120px 150px 1fr;min-width:980px;">
+<div><strong>Yocto</strong></div>
+<div>最陡。要理解 layer、recipe、bbappend、sstate，写 .bb 文件是另一门手艺</div>
+<div>50MB–1GB</div>
+<div>2–8 小时（首次），之后靠缓存</div>
+<div>长期维护、多机型、有 license 合规要求的量产项目；痛点是重、慢、文档散，小团队容易被拖死</div>
+</div>
+</div>
+
+<h3 style="color:var(--accent-primary);">Buildroot 八步：从 clone 到串口登录</h3>
+<div class="driver-dev">
+<ol>
+<li><strong>拿源码，选 LTS 分支：</strong><code>git clone https://git.buildroot.net/buildroot &amp;&amp; cd buildroot &amp;&amp; git checkout 2024.02.x</code>。别用 master，包版本天天变。</li>
+<li><strong>make menuconfig → Target options：</strong>Target Architecture 选 ARM（little endian），Target Architecture Variant 选 cortex-A7 / cortex-A53，ABI 选 EABIhf。选错架构，后面所有包都白编。</li>
+<li><strong>Toolchain：</strong>先用 Buildroot toolchain 自建（C library 选 glibc，要 C++ 就勾 g++）；已有厂商 SDK 就选 External toolchain 并填路径，能省一小时。</li>
+<li><strong>System configuration：</strong>设 hostname、root 密码，/dev management 选 eudev 或 devtmpfs，init 选 BusyBox init（轻）或 systemd（全）。</li>
+<li><strong>Target packages：</strong>Networking → dropbear（SSH）、dhcpcd 或 ifupdown、iw/wpa_supplicant；再勾 htop、nano、strace；System tools → BusyBox 里确认 vi、ifconfig 等常用命令没被裁掉。</li>
+<li><strong>Filesystem images：</strong>勾 ext4（或 squashfs + overlay），按需勾 tar（给 NFS 用）。要在线改文件就选可写 ext4。</li>
+<li><strong>make -j$(nproc)：</strong>首次会先编交叉工具链，一小时很正常；内存小于 8GB 就 <code>-j4</code>，否则链接会 OOM。</li>
+<li><strong>取产物、烧写、登录：</strong>产物在 <code>output/images/</code>（rootfs.ext4、zImage、*.dtb）；用 dd/Etcher 写 SD，或 U-Boot 里 tftp 加载；串口 115200 登录 root，先敲 <code>ip addr</code> 和 <code>ps</code> 确认系统是活的。</li>
+</ol>
+</div>
+
+<p>
+rootfs 里有几个目录<strong>必须有</strong>，缺一个系统就起不来或者用起来处处别扭：
+<strong>/dev</strong>（devtmpfs 挂载点，内核自动建设备节点）、
+<strong>/proc</strong>（进程和内核状态，ps/top 全靠它）、
+<strong>/sys</strong>（驱动和设备模型，GPIO/LED/总线都在这里）、
+<strong>/etc/inittab</strong>（busybox init 靠它决定启动哪些服务）、
+<strong>/etc/init.d/rcS</strong>（启动脚本，挂载文件系统、配网络）、
+<strong>/lib</strong>（动态库和内核模块）、
+<strong>/tmp</strong>（可写临时目录）。
+</p>
+<div class="kn-tip">
+只读 rootfs（squashfs）一定要在 /etc/fstab 里给 /tmp、/var、/run 挂 tmpfs，否则 dropbear 生成 host key、程序写 pid 文件都会失败，
+现象是"能登录但 SSH 起不来""服务刚启动就退出"，很容易误判成驱动问题。
+</div>
+
+<!-- ==================== 08 DEBUG ==================== -->
+<h2 class="section-title" id="l8" style="text-align:left;font-size:26px;margin:64px 0 6px;">08 · 调试与 troubleshooting</h2>
+<p>
+嵌入式 Linux 的调试和 PC 上最大的不同：<strong>你没有显示器、没有 IDE、程序挂了可能连日志都没写下来</strong>。
+所以工具要提前准备好，别等板子黑了才找线。下面这张表按"从最底层到最上层"排，出问题从上往下查。
+</p>
+
+<div class="kn-table" style="overflow-x:auto;margin-bottom:22px;">
+<div class="kn-tr header" style="grid-template-columns:150px 1fr 1fr;min-width:900px;">
+<div>工具</div>
+<div>解决什么问题</div>
+<div>典型用法</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 1fr;min-width:900px;">
+<div><strong>串口 console</strong></div>
+<div>唯一能在系统没起来时看到信息的通道，必须最先打通</div>
+<div><code>picocom -b 115200 /dev/ttyUSB0</code>，或 minicom、screen；8N1、无流控</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 1fr;min-width:900px;background:rgba(255,255,255,0.02);">
+<div><strong>SSH / scp</strong></div>
+<div>系统起来后传文件、跑命令、看日志，比串口快得多</div>
+<div><code>ssh root@192.168.1.50</code>、<code>scp app root@ip:/tmp</code></div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 1fr;min-width:900px;">
+<div><strong>gdbserver</strong></div>
+<div>板上程序崩溃、死锁、要看调用栈，printf 不够用时上</div>
+<div>板上 <code>gdbserver :2345 ./app</code>；主机 gdb 里 <code>target remote 192.168.1.50:2345</code></div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 1fr;min-width:900px;background:rgba(255,255,255,0.02);">
+<div><strong>strace</strong></div>
+<div>程序卡住、打不开文件、权限被拒、系统调用返回什么错</div>
+<div><code>strace -f -o /tmp/st.txt ./app</code>，然后看最后一个失败调用</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 1fr;min-width:900px;">
+<div><strong>dmesg</strong></div>
+<div>驱动 probe、内核 oops、USB/MMC 枚举、OOM，所有内核日志</div>
+<div><code>dmesg -w</code> 实时跟；<code>dmesg | grep -iE 'error|fail|probe'</code></div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 1fr;min-width:900px;background:rgba(255,255,255,0.02);">
+<div><strong>/proc 与 /sys</strong></div>
+<div>运行时状态：中断计数、内存、时钟、GPIO、设备树、总线设备</div>
+<div><code>cat /proc/interrupts</code>、<code>cat /proc/meminfo</code>、<code>ls /sys/class/</code></div>
+</div>
+<div class="kn-tr" style="grid-template-columns:150px 1fr 1fr;min-width:900px;">
+<div><strong>perf</strong></div>
+<div>性能问题：谁在吃 CPU、热点函数在哪、为什么启动慢</div>
+<div><code>perf top</code>、<code>perf record -g ./app</code>、<code>perf report</code></div>
+</div>
+</div>
+
+<h3 style="color:var(--accent-primary);">典型故障 → 排查命令</h3>
+<div class="kn-table" style="overflow-x:auto;margin-bottom:20px;">
+<div class="kn-tr header" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;">
+<div>故障</div>
+<div>先敲什么</div>
+<div>常见原因</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;">
+<div>上电完全没反应，灯不亮</div>
+<div>万用表量 5V/3.3V/DDR 供电；查复位电平</div>
+<div>电源带不动（尤其 RPi 5）、Type-C 线只有充电线芯、启动介质选错</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;background:rgba(255,255,255,0.02);">
+<div>串口一个字都没有</div>
+<div>主机 <code>dmesg | grep ttyUSB</code>；换线、换 USB 口</div>
+<div>TX/RX 没交叉、没共地、串口线是 3.3V 但板子是 1.8V、波特率不对</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;">
+<div>有输出但全是乱码</div>
+<div>依次试 115200 / 1500000 / 921600（RK 常用 1.5M）</div>
+<div>波特率不匹配、板子晶振频率不对、GND 接触不良、电平不匹配</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;background:rgba(255,255,255,0.02);">
+<div>卡在 U-Boot 倒计时</div>
+<div>串口按回车 → <code>printenv</code> → <code>fatls mmc 0:1</code></div>
+<div>bootcmd 指向的文件不存在、分区号错、SD 卡没插好、环境变量被改坏（env default -a 可恢复）</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;">
+<div>报 Bad Magic Number</div>
+<div><code>file zImage</code>；确认用的是 bootz 还是 bootm</div>
+<div>zImage 用了 bootm、uImage 用了 bootz，或镜像被截断（传输时没传完）</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;background:rgba(255,255,255,0.02);">
+<div>停在 Starting kernel ...</div>
+<div>bootargs 里加 <code>earlycon</code>；核对 console= 设备名</div>
+<div>console 写成 ttyS0 但实际是 ttymxc0；dtb 不匹配；内核加载地址踩到 U-Boot</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;">
+<div>Kernel panic: 挂不上 rootfs</div>
+<div>检查 root= 分区；<code>ls mmc 0:2</code>（U-Boot 里）</div>
+<div>分区号错、ext4/mmc 驱动是模块没编进内核、rootfstype 写错、eMMC 没被识别</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;background:rgba(255,255,255,0.02);">
+<div>驱动 probe 失败，/dev 下没节点</div>
+<div><code>dmesg | grep -i probe</code>；<code>ls /sys/bus/i2c/devices/</code></div>
+<div>compatible 拼错、status 是 disabled、reg 地址错、时钟/复位/pinctrl 没配、供电没开</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;">
+<div>网络 ping 不通</div>
+<div><code>ip addr</code> → <code>ip link set eth0 up</code> → <code>udhcpc -i eth0</code></div>
+<div>PHY 没复位、PHY 地址错、MAC 没配、网线/交换机、防火墙、IP 网段不同</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;background:rgba(255,255,255,0.02);">
+<div>程序被莫名杀掉（内存不足）</div>
+<div><code>dmesg | grep -i oom</code>；<code>free -m</code>；<code>ps aux --sort=-rss | head</code></div>
+<div>DDR 小、内存泄漏、页缓存占满、没开 swap/zram；OOM killer 会打印被杀的进程名</div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;">
+<div>文件系统突然只读 / SD 卡分区损坏</div>
+<div><code>dmesg | grep -iE 'ext4|mmc'</code>；<code>mount | grep ' ro'</code></div>
+<div>写入时掉电、SD 卡质量差、供电跌落导致 mmc 复位；卸载后 <code>fsck.ext4 -f /dev/mmcblk1p2</code></div>
+</div>
+<div class="kn-tr" style="grid-template-columns:210px 1fr 1fr;min-width:1000px;background:rgba(255,255,255,0.02);">
+<div>系统时间不对，重启回到 1970</div>
+<div><code>date</code>、<code>hwclock -r</code>；<code>ls -l /etc/localtime</code></div>
+<div>RTC 电池没电/没焊、内核没开 RTC 驱动、没装 NTP（<code>ntpd -q -p pool.ntp.org</code>）、时区没设成 Asia/Shanghai</div>
+</div>
+</div>
+
+<div class="kn-tip">
+<strong>最后一条经验：</strong>每改一个变量只改一处，并且记下改之前的现象。
+嵌入式 Linux 的坑大多不是"难"，而是"同时改了 dtb、内核配置和启动参数，不知道是谁生效了"。
+把 <code>printenv</code>、<code>uname -a</code>、<code>cat /proc/cmdline</code> 三条输出存成文本，能省掉一半返工。
+</div>
+</div>
+</section>
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

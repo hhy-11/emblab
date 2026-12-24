@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="以常见网卡类型为例的入门实战：双口千兆、双口万兆、四口 25G 等产品的规格怎么读，硬件的 8 个关键器件与四周上手路径，驱动的 6 步最小实践（lspci、probe、ioremap、中断、net_device），国产主控生态，12 周学习计划。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="网卡实战：硬件开发与驱动开发入门 · EmbLab">
+<meta property="og:description" content="拿着公司真实的卡学：规格书怎么读、板子上 8 个器件在哪、硬件四周上手路径、驱动六步最小实践、国产主控生态与 12 周计划。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>网卡实战：硬件开发与驱动开发入门 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="nic">
+
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero">
+            <div class="tpl-hero-badge">小白实战 · 硬件 / 驱动两条线</div>
+            <h1 class="tpl-title">有一点电路基础后，再拿网卡练手</h1>
+            <p class="tpl-desc">这一页用<b>公司里常见的网卡类型</b>做例子：怎么读规格书、在板子上找到 8 个关键器件，以及硬件测试和驱动开发分别怎么入门。每步都有产出物，但它不是面向完全零基础的第一课；看不懂时，先回到上面的跟做式入门路线。</p>
+        </div>
+
+        <div class="tpl-success">
+            <b>完全零基础、看不懂原理图？</b>先不要硬啃本页的硬件和驱动内容。从 <a href="hardware-start.html" style="color:var(--accent-primary);font-weight:700;">硬件零基础跟做第一课</a> 开始：先看演示、搭 LED 电路、量电压，再按路线进入单片机与 PCB。
+        </div>
+
+        <div class="tpl-note">
+            <b>再说明一点：</b>本页只按"产品类型"做概括描述，<b>不列具体料号和芯片型号</b>。不同批次的方案可能不同，实际参数以公司资料和手上那张卡的规格书为准。
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 学习顺序</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>学完能做到</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#p1">认识产品：读懂类型和规格书</a></td><td>拿到任意一张卡，能说出它是几口、多快、走什么总线、主要用在哪里</td></tr>
+                    <tr><td>2</td><td><a href="#p2">看板子：8 个关键器件</a></td><td>对着实物指出控制器、PHY、变压器、RJ45、EEPROM、晶振、电源、LED</td></tr>
+                    <tr><td>3</td><td><a href="#p3">硬件开发路线（4 周）</a></td><td>独立完成一次上电调试 + 一份测试报告</td></tr>
+                    <tr><td>4</td><td><a href="#p4">驱动开发路线（6 步）</a></td><td>写出并加载一个最小 PCI 驱动，看懂真实驱动的结构</td></tr>
+                    <tr><td>5</td><td><a href="#p5">国产主控与生态</a></td><td>理解国产主控方案的机会与难点</td></tr>
+                    <tr><td>6</td><td><a href="#p6">12 周计划与转正问题</a></td><td>有一份能交给主管看的学习计划</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="p1" class="section">
+    <div class="container">
+        <h2 class="section-title">认识产品：读懂类型和规格书</h2>
+        <p class="section-subtitle">先能"翻译"一张卡的用途和参数，再谈开发</p>
+
+        <h3 class="tpl-sub">① 先认识几类常见网卡</h3>
+        <table class="tpl-table">
+            <thead><tr><th>产品类型</th><th>端口和速率</th><th>常见总线 / 形态</th><th>主要用途与特点</th></tr></thead>
+            <tbody>
+                <tr><td>双口千兆电口卡</td><td>2 个 RJ45 网口，千兆</td><td>通常是 PCIe x4 一类</td><td>办公、工控和服务器都常见；部分版本支持时间同步、虚拟化等功能</td></tr>
+                <tr><td>双口万兆电口卡</td><td>2 个 RJ45 网口，万兆，常向下兼容</td><td>通常需要更多 PCIe 通道</td><td>适合高速铜缆组网；速率高，散热和网线要求也更高</td></tr>
+                <tr><td>四口 25G 光口卡</td><td>4 个 SFP28 光口，25G</td><td>较高带宽的 PCIe 插槽</td><td>端口密度高，常用于数据中心和高性能服务器</td></tr>
+                <tr><td>四口万兆光口卡</td><td>4 个 SFP+ 光口，万兆</td><td>通常是 PCIe x8 一类</td><td>一台服务器可接多条高速光纤链路</td></tr>
+                <tr><td>四口千兆光口卡</td><td>4 个 SFP 光口，千兆</td><td>通常是 PCIe x4 一类</td><td>适合光纤布线、抗干扰和传输距离要求较高的场景</td></tr>
+                <tr><td>OCP 3.0 双口万兆卡</td><td>常见为 2 个光口，万兆</td><td>OCP 3.0 服务器专用形态</td><td>用于支持 OCP 插槽的服务器，外观和安装位置与普通卡不同</td></tr>
+                <tr><td>八口千兆 PoE 卡</td><td>8 个 RJ45 网口，千兆</td><td>PCIe 插卡</td><td>网口可给相机等设备供电，常见于机器视觉</td></tr>
+                <tr><td>Mini PCIe 双口千兆卡</td><td>2 个 RJ45 网口，千兆</td><td>Mini PCIe 小尺寸插槽</td><td>适合工控机、嵌入式计算盒等内部空间有限的设备</td></tr>
+                <tr><td>单口万兆电口卡</td><td>1 个 RJ45 网口，万兆</td><td>常见为 PCIe 3.0 x4 或更高</td><td>只升级一路高速网络，占用通道较少</td></tr>
+                <tr><td>双口万兆光口卡</td><td>2 个 SFP+ 光口，万兆</td><td>通常是 PCIe x8 一类</td><td>适合光纤连接，抗干扰能力强，也适合较长距离传输</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            这张表只帮你建立<b>产品分类</b>，不是选型清单。端口、速率、总线、功耗和功能会随具体版本变化；写报告、做兼容性测试前，要以公司资料、随货规格书和手上的实卡为准。
+        </div>
+
+        <h3 class="tpl-sub">② 六步读懂一张规格书</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            以一张<b>双口千兆电口卡</b>为例，按这个顺序看，5 分钟就能建立完整印象：
+        </p>
+        <table class="tpl-table">
+            <thead><tr><th>顺序</th><th>看什么</th><th>为什么先看它</th><th>这类卡的常见描述</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>端口数与接口类型</td><td>决定这张卡的用途和面板结构</td><td>2 个 RJ45 电口</td></tr>
+                <tr><td>2</td><td>速率与协议</td><td>决定能接什么线、什么交换机</td><td>千兆，通常向下兼容百兆、十兆</td></tr>
+                <tr><td>3</td><td>总线接口</td><td>决定插哪个槽、够不够带宽</td><td>常见为 PCIe x4，具体代次看规格书</td></tr>
+                <tr><td>4</td><td>主控方案</td><td>决定驱动、系统兼容性和国产化情况</td><td>可能采用国产或其他厂商方案，以实际批次为准</td></tr>
+                <tr><td>5</td><td>功耗与挡板</td><td>决定散热方案和机箱适配</td><td>通常只有几瓦，半高 / 全高挡板看具体版本</td></tr>
+                <tr><td>6</td><td>特色功能</td><td>决定差异化卖点和测试项</td><td>可能提到 PTP、SR-IOV 等，是否支持以规格书为准</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-exercise">
+            <span class="ex-badge">小白任务（今天就做）</span>
+            <ol>
+                <li>打开公司产品资料或官网，挑 <b>3 类常见网卡</b>各看一遍，按上面 6 项填一张表。</li>
+                <li>算一下：一张双口千兆卡的两个网口合计 2 × 125MB/s = 250MB/s；如果走有效带宽约 2GB/s 的 PCIe 2.0 x4，带宽余量大约是多少倍？</li>
+                <li>再看双口万兆卡：两个万兆口需要多大的 PCIe 带宽？为什么这类卡通常不能只按千兆卡的通道数来估算？</li>
+                <li>把"PTP"和"SR-IOV"两个词查明白，用一句话各自解释给别人听。</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section id="p2" class="section">
+    <div class="container">
+        <h2 class="section-title">看板子：8 个关键器件</h2>
+        <p class="section-subtitle">对着实物，一个一个找到它</p>
+
+        <div class="tpl-note">
+            <b>建议用哪张卡练手：</b>先用一张普通的<b>双口千兆电口卡</b>——器件相对少、功耗通常只有几瓦、板子也比较小，最适合第一块对照。别一上来就拆四口 25G 光口卡，电源、散热和高速信号都复杂得多。
+        </div>
+
+        <table class="tpl-table">
+            <thead><tr><th>#</th><th>器件</th><th>长什么样 / 在哪</th><th>怎么确认</th><th>它坏了会怎样</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>金手指（PCIe 接口）</td><td>板子底部一排镀金触点，有长短不一的缺口</td><td>数一下是 x1/x4/x8/x16 的长度</td><td>不识别、只跑 x1</td></tr>
+                <tr><td>2</td><td>主控芯片</td><td>板上最大的一块方形 BGA，通常带散热片</td><td>看位置、大小和丝印，再结合规格书确认</td><td>完全不枚举</td></tr>
+                <tr><td>3</td><td>PHY（电口才有）</td><td>主控与 RJ45 之间的小方块</td><td>数一数，通常每个电口配一颗</td><td>链路不 up、协商不到千兆</td></tr>
+                <tr><td>4</td><td>网络变压器</td><td>RJ45 后面的方形/长条形黑块</td><td>用通断档测两侧线圈是否导通</td><td>能通但易断、抗扰差</td></tr>
+                <tr><td>5</td><td>RJ45 / SFP 笼子</td><td>面板上的金属口</td><td>看弹片是否有形变、引脚有无虚焊</td><td>接触不良、插拔才识别</td></tr>
+                <tr><td>6</td><td>EEPROM / Flash</td><td>主控附近的 8 脚小芯片</td><td>结合丝印和原理图确认，不用背具体型号</td><td>MAC 全 0、地址冲突</td></tr>
+                <tr><td>7</td><td>晶振 / 时钟</td><td>银色金属小方块，常标 25.000</td><td>示波器看有无波形、频率对不对</td><td>不枚举、随机掉链</td></tr>
+                <tr><td>8</td><td>电源芯片与电感</td><td>主控周围的小方块 + 灰色/黑色方形电感</td><td>万用表量各路电压是否达标</td><td>上电不识别、满载掉链</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>安全第一：</b>拆卡、量测前先断电并拔掉 PCIe；不要带电插拔；不要用万用表电流档去量电压；不确定的测试点先用电压档确认。<b>公司设备要按 ESD 规范操作，戴防静电手环。</b>
+        </div>
+
+        <h3 class="tpl-sub">一张卡的"分区地图"</h3>
+        <div class="tpl-code">
+            <pre class="ascii"><code>┌─────────────────────── 面板侧（RJ45 / SFP）───────────────────────┐
+│  变压器区         │  PHY 区        │          主控区              │
+│  共模/端接        │  每口一颗 PHY  │  控制器 · 晶振 · EEPROM      │
+│                   │                │  电源芯片 · 电感 · 散热片    │
+├───────────────────┴────────────────┴──────────────────────────────┤
+│                       金手指（PCIe x4 / x8 / x16）                 │
+└───────────────────────────────────────────────────────────────────┘
+      ↑ 高速模拟             ↑ 混合信号              ↑ 数字 + 电源</code></pre>
+        </div>
+
+        <div class="tpl-note">
+            这块"地图"就是后面看原理图的目录：<b>电源、时钟、PCIe、以太网、指示</b>五个区。新手看原理图容易迷路，就是因为没有先建立这个分区概念。
+        </div>
+    </div>
+</section>
+
+<section id="p3" class="section">
+    <div class="container">
+        <h2 class="section-title">硬件开发路线（4 周上手）</h2>
+        <p class="section-subtitle">每周一个产出物，不追求看完所有资料</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>周</th><th>做什么</th><th>产出物</th><th>验收标准</th></tr></thead>
+            <tbody>
+                <tr><td>第 1 周</td><td>读懂一张卡的原理图分区与关键网络</td><td>手绘分区图 + 标注 5 个关键网络</td><td>能指着图说出每路电源给谁供电</td></tr>
+                <tr><td>第 2 周</td><td>跟着做一次样卡上电调试</td><td>上电检查清单（自己写的）</td><td>能在不插主机的情况下确认各路电压与时序</td></tr>
+                <tr><td>第 3 周</td><td>做一轮功能与性能测试</td><td>测试报告（含数据）</td><td>lspci 识别、双口 link、iPerf 接近线速</td></tr>
+                <tr><td>第 4 周</td><td>做一次问题定位演练</td><td>根因分析 + 改进建议</td><td>能按"物理→枚举→驱动→链路→数据"分层说出排查过程</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">第 2 周：上电检查清单（可直接抄）</h3>
+        <div class="tpl-code">
+            <pre><code><span class="t-comment"># 顺序不能跳：先外部供电，再插主机</span>
+1. 目检：BOM 错料、极性、虚焊、连锡
+2. 量阻抗：12V / 3.3V 对地是否短路（万用表电阻档）
+3. 外部供电上电：逐路量 3.3V / 1.8V / 1.2V / 0.9V
+4. 示波器看多路上电时序：顺序与间隔是否符合手册
+5. 量 100MHz PCIe 参考时钟（需插槽提供时，此步插机后再测）
+6. 确认无异常后插入测试机
+7. lspci 看是否枚举、LnkSta 看宽度与速率
+8. ethtool 看 Link、协商速率、双工
+9. iPerf3 打流 30 分钟，记录温度与错误计数</code></pre>
+        </div>
+
+        <div class="tpl-warn">
+            <b>第 2 步最容易被跳过，也最贵：</b>一旦把短路的板子插进服务器，坏的就是整机。养成"先量阻抗、再上电"的习惯，比任何调试技巧都值钱。
+        </div>
+
+        <h3 class="tpl-sub">用双口万兆电口卡理解"万兆电口为什么难做"</h3>
+        <table class="tpl-table">
+            <thead><tr><th>维度</th><th>千兆电口卡</th><th>万兆电口卡</th></tr></thead>
+            <tbody>
+                <tr><td>每口功耗</td><td>约 1W 量级</td><td>明显更高，整卡需认真算散热</td></tr>
+                <tr><td>信号完整性</td><td>要求一般</td><td>对变压器、走线、端接非常敏感</td></tr>
+                <tr><td>速率自适应</td><td>10/100/1000</td><td>多速率 NBASE-T：2.5G / 5G / 10G</td></tr>
+                <tr><td>线缆要求</td><td>Cat5e 通常够</td><td>10G 需 Cat6a 及以上、距离受限</td></tr>
+                <tr><td>调试难点</td><td>链路起不来居多</td><td>链路能起但高速误码、满载掉链</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-success">
+            四周结束时你不需要"会设计"，但要做到<b>会看、会量、会写报告、会分层定位</b>。这四件事就是初级硬件工程师的全部日常。
+        </div>
+    </div>
+</section>
+
+<section id="p4" class="section">
+    <div class="container">
+        <h2 class="section-title">驱动开发路线（6 步）</h2>
+        <p class="section-subtitle">从"这是什么设备"到"我的驱动能收包"</p>
+
+        <div class="tpl-warn">
+            <b>最重要的前提：不要拿正在用的网口做实验。</b>你自己写驱动去绑公司网卡，会把生产驱动顶掉，机器立刻断网。正确做法：用一台测试机，或在 QEMU 虚拟机里加一张虚拟网卡练习。
+        </div>
+
+        <h3 class="tpl-sub">第 1 步：先认清设备</h3>
+        <div class="tpl-code">
+            <pre><code><span class="t-comment"># 找到网卡，记下厂商 ID 与设备 ID（冒号后两个四位十六进制）</span>
+lspci -nn | grep -i ethernet
+<span class="t-comment"># 例：03:00.0 Ethernet controller ... [1234:5678]</span>
+
+<span class="t-comment"># 看它当前用的驱动与固件</span>
+ethtool -i eth0
+
+<span class="t-comment"># 看 PCIe 链路能力与实际状态</span>
+lspci -vvv -s 03:00.0 | grep -E 'LnkCap|LnkSta'</code></pre>
+        </div>
+
+        <div class="tpl-note">
+            <b>读法：</b><code>[1234:5678]</code> 中，前四位是厂商 ID，后四位是设备 ID。驱动就是靠这两个编号找到对应设备的；不同主控的编号各不相同，以 <code>lspci -nn</code> 的实际输出为准，不用背。
+        </div>
+
+        <h3 class="tpl-sub">第 2 步：写一个最小的 PCI 驱动</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            目标不是"能上网"，而是<b>验证你理解了内核怎么发现设备、怎么回调你的函数</b>。把下面两个文件放在一个空目录里：
+        </p>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment">/* mynic.c —— 最小 PCI 驱动骨架 */</span>
+<span class="t-kw">#include</span> <span class="t-str">&lt;linux/module.h&gt;</span>
+<span class="t-kw">#include</span> <span class="t-str">&lt;linux/pci.h&gt;</span>
+
+<span class="t-comment">/* 换成你 lspci 看到的真实 ID，这里用占位值 */</span>
+<span class="t-kw">#define</span> MY_VENDOR <span class="t-num">0x1234</span>
+<span class="t-kw">#define</span> MY_DEVICE <span class="t-num">0x5678</span>
+
+<span class="t-kw">static int</span> my_probe(<span class="t-kw">struct</span> pci_dev *pdev, <span class="t-kw">const struct</span> pci_device_id *id)
+{
+    <span class="t-kw">int</span> ret;
+
+    ret = pci_enable_device(pdev);      <span class="t-comment">// 打开设备（上电、分配资源）</span>
+    <span class="t-kw">if</span> (ret)
+        <span class="t-kw">return</span> ret;
+
+    pci_set_master(pdev);               <span class="t-comment">// 允许设备发起 DMA</span>
+
+    dev_info(&amp;pdev-&gt;dev, <span class="t-str">"probe: %04x:%04x bar0=%pa\n"</span>,
+             pdev-&gt;vendor, pdev-&gt;device, &amp;pdev-&gt;resource[<span class="t-num">0</span>].start);
+    <span class="t-kw">return</span> <span class="t-num">0</span>;
+}
+
+<span class="t-kw">static void</span> my_remove(<span class="t-kw">struct</span> pci_dev *pdev)
+{
+    pci_disable_device(pdev);
+    dev_info(&amp;pdev-&gt;dev, <span class="t-str">"remove\n"</span>);
+}
+
+<span class="t-kw">static const struct</span> pci_device_id my_ids[] = {
+    { PCI_DEVICE(MY_VENDOR, MY_DEVICE) },
+    { <span class="t-num">0</span>, }
+};
+MODULE_DEVICE_TABLE(pci, my_ids);
+
+<span class="t-kw">static struct</span> pci_driver my_driver = {
+    .name     = <span class="t-str">"mynic"</span>,
+    .id_table = my_ids,
+    .probe    = my_probe,
+    .remove   = my_remove,
+};
+module_pci_driver(my_driver);
+
+MODULE_LICENSE(<span class="t-str">"GPL"</span>);
+MODULE_DESCRIPTION(<span class="t-str">"minimal pci driver demo"</span>);</code></pre>
+        </div>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment"># Makefile</span>
+obj-m += mynic.o
+KDIR := /lib/modules/$(shell uname -r)/build
+
+all:
+	$(MAKE) -C $(KDIR) M=$(PWD) modules
+clean:
+	$(MAKE) -C $(KDIR) M=$(PWD) clean</code></pre>
+        </div>
+
+        <div class="tpl-code">
+            <pre><code>make                 <span class="t-comment"># 编译出 mynic.ko</span>
+sudo insmod mynic.ko
+dmesg | tail -20     <span class="t-comment"># 应能看到 probe 打印</span>
+lsmod | grep mynic
+sudo rmmod mynic</code></pre>
+        </div>
+
+        <div class="tpl-note">
+            <b>看懂了什么：</b>内核枚举到 ID 匹配的设备 → 调用 <code>probe</code>；卸载模块 → 调用 <code>remove</code>。真实驱动（igb / i40e / ice）只是在这个骨架上，往 probe 里加了"申请 BAR、申请中断、注册网卡、初始化队列"。
+        </div>
+
+        <h3 class="tpl-sub">第 3 步：访问寄存器（读 BAR）</h3>
+        <div class="tpl-code">
+            <pre><code><span class="t-comment">/* 在 probe 里加：把 BAR0 映射进内核地址空间再读 */</span>
+<span class="t-kw">void</span> __iomem *bar0;
+
+bar0 = pci_iomap(pdev, <span class="t-num">0</span>, <span class="t-num">0</span>);
+<span class="t-kw">if</span> (!bar0)
+    <span class="t-kw">return</span> -ENOMEM;
+
+dev_info(&amp;pdev-&gt;dev, <span class="t-str">"reg0 = 0x%08x\n"</span>, ioread32(bar0));
+pci_iounmap(pdev, bar0);   <span class="t-comment">// remove 时释放</span></code></pre>
+        </div>
+
+        <div class="tpl-warn">
+            <b>寄存器地址必须查手册，不能猜。</b>随便读一个未定义偏移，轻则读到垃圾值，重则触发异常行为。新手阶段建议只读不写，写寄存器前一定先看参考手册的位定义。
+        </div>
+
+        <h3 class="tpl-sub">第 4 步：申请中断</h3>
+        <div class="tpl-code">
+            <pre><code><span class="t-kw">static</span> irqreturn_t my_isr(<span class="t-kw">int</span> irq, <span class="t-kw">void</span> *data)
+{
+    <span class="t-comment">// 真实驱动在这里读中断状态寄存器、判断是收包还是发包完成</span>
+    <span class="t-kw">return</span> IRQ_HANDLED;
+}
+
+<span class="t-comment">/* probe 中： */</span>
+pci_alloc_irq_vectors(pdev, <span class="t-num">1</span>, <span class="t-num">1</span>, PCI_IRQ_MSIX | PCI_IRQ_MSI | PCI_IRQ_LEGACY);
+request_irq(pci_irq_vector(pdev, <span class="t-num">0</span>), my_isr, <span class="t-num">0</span>, <span class="t-str">"mynic"</span>, pdev);</code></pre>
+        </div>
+
+        <div class="tpl-note">
+            真实网卡基本都用 <b>MSI-X</b>：每个收发队列一个中断向量，所以 8 队列就有 8 个以上向量。这就是为什么多队列能把吞吐拉起来——中断分散到不同 CPU 核。
+        </div>
+
+        <h3 class="tpl-sub">第 5 步：注册网卡（net_device）</h3>
+        <div class="tpl-code">
+            <pre><code><span class="t-comment">/* 骨架：让系统里出现一个网口，能发不能收也算成功 */</span>
+<span class="t-kw">static</span> netdev_tx_t my_xmit(<span class="t-kw">struct</span> sk_buff *skb, <span class="t-kw">struct</span> net_device *dev)
+{
+    dev_kfree_skb(skb);          <span class="t-comment">// 暂时直接丢弃，先跑通流程</span>
+    <span class="t-kw">return</span> NETDEV_TX_OK;
+}
+
+<span class="t-kw">static const struct</span> net_device_ops my_ops = {
+    .ndo_start_xmit = my_xmit,
+};
+
+<span class="t-comment">/* probe 中： */</span>
+ndev = alloc_etherdev(<span class="t-num">0</span>);
+ndev-&gt;netdev_ops = &amp;my_ops;
+SET_NETDEV_DEV(ndev, &amp;pdev-&gt;dev);
+register_netdev(ndev);</code></pre>
+        </div>
+
+        <div class="tpl-code">
+            <pre><code>ip link show            <span class="t-comment"># 应该出现一个新的网口</span>
+sudo ip link set dev ethX up
+<span class="t-comment"># 卸载时记得 unregister_netdev + free_netdev</span></code></pre>
+        </div>
+
+        <h3 class="tpl-sub">第 6 步：回头读真实驱动</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            下表里的 <code>igb</code>、<code>i40e</code>、<code>ice</code> 是 Linux 中的<b>驱动名称</b>，不是让你背的网卡型号。实际驱动以 <code>ethtool -i</code> 的输出为准。
+        </p>
+        <table class="tpl-table">
+            <thead><tr><th>常见方案</th><th>Linux 驱动（举例）</th><th>读什么</th></tr></thead>
+            <tbody>
+                <tr><td>千兆服务器网卡的常见成熟方案</td><td>igb</td><td>probe 里的资源申请顺序、收发队列初始化</td></tr>
+                <tr><td>万兆服务器网卡的常见成熟方案</td><td>i40e 一类</td><td>多队列与中断映射、速率协商的处理</td></tr>
+                <tr><td>更高速率服务器网卡的常见成熟方案</td><td>ice 一类</td><td>更多队列下的资源管理</td></tr>
+                <tr><td>国产主控方案</td><td>通常由厂商提供</td><td>按厂商文档编译安装；重点看它怎么封装收发环</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            驱动主要跟<b>主控方案</b>对应，不是按网卡的产品名称逐个区分。同一类主控往往能用于多种端口形态的卡，所以学驱动要按"方案和驱动"归类，不用背一长串产品料号。
+        </div>
+
+        <div class="tpl-exercise">
+            <span class="ex-badge">六步验收</span>
+            <ol>
+                <li>能不看笔记说出 <code>lspci -nn</code> 输出里哪两个数字是厂商 ID 和设备 ID。</li>
+                <li>最小驱动能编译、加载、卸载，<code>dmesg</code> 能看到 probe 和 remove 两条打印。</li>
+                <li>能解释 <code>pci_enable_device</code> 和 <code>pci_set_master</code> 分别解决了什么问题。</li>
+                <li>能在 <code>/proc/interrupts</code> 里找到自己网卡的中断行，并说明为什么多队列会占多行。</li>
+                <li>打开 igb 或 i40e 的 probe 函数，找出"申请 BAR / 申请中断 / 注册网卡"三处代码。</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section id="p5" class="section">
+    <div class="container">
+        <h2 class="section-title">国产主控与生态</h2>
+        <p class="section-subtitle">为什么"有芯片"不等于"能用"</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            很多国产千兆网卡主控已经能支持双千兆、时间同步和虚拟化等功能，功耗也可以控制在几瓦以内。这类产品的难点往往不只是"硬件能不能做出来"，还包括软件和系统能不能长期稳定配合，也就是通常说的<b>生态</b>：
+        </p>
+
+        <table class="tpl-table">
+            <thead><tr><th>环节</th><th>国外成熟方案</th><th>国产新主控通常要补的课</th></tr></thead>
+            <tbody>
+                <tr><td>驱动</td><td>主干内核自带，发行版开箱即用</td><td>需厂商提供源码或预编译包，跟随内核版本维护</td></tr>
+                <tr><td>操作系统</td><td>Windows / Linux / VMware / 各家国产 OS 全覆盖</td><td>要逐个 OS 版本适配与认证</td></tr>
+                <tr><td>虚拟化</td><td>SR-IOV、DPDK、vhost 生态完善</td><td>需要与云平台、DPDK 上游对齐</td></tr>
+                <tr><td>工具链</td><td>ethtool / 厂商工具齐全</td><td>要补齐诊断、固件升级、日志工具</td></tr>
+                <tr><td>客户信心</td><td>案例多、可参考</td><td>需要大量兼容性矩阵和实测数据背书</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            <b>这就是新人的机会：</b>生态不是靠一个人写出来的，是靠"把每一款 OS、每一块主板、每一种交换机组合都测一遍并留下记录"堆出来的。这类工作入门门槛不高，但极耗耐心，做好了非常值钱。
+        </div>
+
+        <h3 class="tpl-sub">新人能立刻上手的三件事</h3>
+        <table class="tpl-table">
+            <thead><tr><th>任务</th><th>具体做法</th><th>产出</th></tr></thead>
+            <tbody>
+                <tr><td>兼容性矩阵</td><td>把公司主推卡 × 主流 OS 版本做成表格，逐格打勾并记录异常</td><td>一张可交付的矩阵表 + 问题清单</td></tr>
+                <tr><td>一键测试脚本</td><td>用 shell 或 Python 把 lspci/ethtool/iPerf 串起来，自动出报告</td><td>可复用的测试工具</td></tr>
+                <tr><td>故障知识库</td><td>每次客诉解决后，按"现象→原因→验证方法"记一条</td><td>团队共用的排查手册</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="p6" class="section">
+    <div class="container">
+        <h2 class="section-title">12 周计划与转正问题</h2>
+        <p class="section-subtitle">可以直接拿去和主管对齐</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>阶段</th><th>硬件线</th><th>驱动线</th><th>共同产出</th></tr></thead>
+            <tbody>
+                <tr><td>第 1–2 周</td><td>分清产品类型、读规格书、认 8 个器件</td><td>lspci/ethtool 熟练，能读懂设备 ID</td><td>产品参数对照表</td></tr>
+                <tr><td>第 3–4 周</td><td>原理图分区、上电检查清单</td><td>最小 PCI 驱动跑通</td><td>上电检查清单 + 驱动 demo</td></tr>
+                <tr><td>第 5–6 周</td><td>量测：电压、时序、纹波</td><td>读 BAR、申请中断</td><td>一轮量测记录</td></tr>
+                <tr><td>第 7–8 周</td><td>功能与性能测试、写报告</td><td>net_device 骨架、能出网口</td><td>第一份完整测试报告</td></tr>
+                <tr><td>第 9–10 周</td><td>问题定位演练（分层排查）</td><td>读 igb / i40e 的 probe</td><td>3 个真实问题复盘</td></tr>
+                <tr><td>第 11–12 周</td><td>参与一次打样或小批</td><td>整理驱动适配与兼容性矩阵</td><td>转正汇报材料</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">转正/面试常被问的 8 个问题</h3>
+        <table class="tpl-faq">
+            <thead><tr><th>问题</th><th>参考答案要点</th></tr></thead>
+            <tbody>
+                <tr><td>网卡插上不识别，你怎么查？</td><td>分层：先量供电与时钟 → 看金手指/插槽 → lspci 是否枚举 → dmesg 有无报错 → 换槽换机交叉验证</td></tr>
+                <tr><td>为什么 PCIe 差分要做 100Ω 阻抗控制？</td><td>阻抗不匹配会反射、眼图闭合，导致链路训练降速甚至失败</td></tr>
+                <tr><td>为什么网口变压器不能省？</td><td>电气隔离、共模抑制、保护 PHY 与主机，去掉后抗扰和安全性都不达标</td></tr>
+                <tr><td>MAC 地址存在哪？丢了会怎样？</td><td>通常存 EEPROM/Flash 或芯片内部；丢了会全 0 或冲突，导致网络异常</td></tr>
+                <tr><td>多队列为什么能提升吞吐？</td><td>把不同数据流哈希到不同队列，各绑一个 CPU 核，避免单核瓶颈与锁竞争</td></tr>
+                <tr><td>ethtool -S 里你最先看哪几个计数？</td><td>rx_errors、rx_crc_errors、drops、no_buf，区分"链路错"和"处理不过来"</td></tr>
+                <tr><td>驱动 probe 里做了什么？</td><td>使能设备、申请 BAR、申请中断、初始化队列、注册 net_device</td></tr>
+                <tr><td>国产网卡最大的挑战是什么？</td><td>芯片能做，生态难做：驱动维护、OS 适配、虚拟化与工具链、客户信心</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-success">
+            <b>最后一句实话：</b>这个岗位最核心的能力不是"会画图"或"会写驱动"，而是<b>把现象拆成层次、用最少的手段定位到根因</b>。上面所有练习，本质上都在练这一件事。
+        </div>
+    </div>
+</section>
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

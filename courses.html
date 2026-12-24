@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式基础与 MCU 架构：欧姆定律、串并联、上拉下拉、推挽开漏、去耦电容、驱动能力、万用表与面包板；数据手册怎么读、型号解码、绝对最大额定、时序图；Cortex-M 寄存器、时钟树、中断、DMA；C/C++/Python/Rust 与 RTOS 对比。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="编程与架构 · EmbLab">
+<meta property="og:description" content="从电路基础到 MCU 架构：欧姆定律与 LED 限流、上拉下拉电阻、推挽与开漏、去耦电容、三极管驱动；数据手册五张必查表与型号解码；寄存器、时钟树、中断、DMA 与 RTOS 对比。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>编程与架构 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="courses">
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero">
+            <div class="tpl-hero-badge">零基础从这里开始</div>
+            <h1 class="tpl-title">电路 → 芯片 → 代码</h1>
+            <p class="tpl-desc">很多人学嵌入式卡住，不是因为 C 语言不会写，而是不知道<b>为什么按键要接上拉电阻</b>、<b>为什么 I²C 必须开漏</b>、<b>为什么手册上写着 3.6V 我却接了个 5V 传感器</b>。这一页按学习顺序排好了，建议从上往下读，遇到接不上板子时再回来查。</p>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#electronics">电子与电路基础</a></td><td>电压电流电阻、上拉下拉、推挽开漏、去耦、驱动能力、万用表、面包板</td></tr>
+                    <tr><td>2</td><td><a href="#datasheet">怎么读数据手册</a></td><td>型号怎么解码、五张必查表、绝对最大额定、时序图、5V 能不能直连</td></tr>
+                    <tr><td>3</td><td><a href="#architecture">MCU 内部架构</a></td><td>寄存器、时钟树、中断、DMA、内存映射、低功耗</td></tr>
+                    <tr><td>4</td><td><a href="#programming">编程语言与框架</a></td><td>C / C++ / Python / Arduino / Rust / 编译链接流程</td></tr>
+                    <tr><td>5</td><td><a href="#rtos">实时操作系统</a></td><td>FreeRTOS / RT-Thread / Zephyr 对比与核心概念</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="electronics" class="section">
+    <div class="container">
+        <h2 class="section-title">电子与电路基础</h2>
+        <p class="section-subtitle">不用背，接板子接不明白的时候回来查</p>
+
+        <div class="tpl-note">
+            <b>先记住一句话：</b>单片机引脚不是"万能电源"。它能读电平、能给一点点电流（毫安级），但既不能直接驱动电机，也不能承受 5V。下面 8 个小节就是围绕这句话展开的。
+        </div>
+
+        <h3 class="tpl-sub">① 三个基本量：电压、电流、电阻</h3>
+        <table class="tpl-table">
+            <thead><tr><th>量</th><th>符号</th><th>单位</th><th>水管类比</th></tr></thead>
+            <tbody>
+                <tr><td>电压</td><td>U</td><td>伏特 V</td><td>水压 —— 推动水流动的"劲"</td></tr>
+                <tr><td>电流</td><td>I</td><td>安培 A（常用 mA）</td><td>水流 —— 单位时间流过的水量</td></tr>
+                <tr><td>电阻</td><td>R</td><td>欧姆 Ω（常用 kΩ）</td><td>水管粗细/阀门 —— 限制水流</td></tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">三者由欧姆定律连起来，一个公式三个变形，够用一辈子：</p>
+
+        <div class="tpl-code">
+            <pre><code>U = I × R        电压 = 电流 × 电阻
+I = U / R        电流 = 电压 ÷ 电阻
+R = U / I        电阻 = 电压 ÷ 电流</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">算一遍：3.3V 点亮一颗红色 LED，要串多大电阻？</h3>
+        <div class="tpl-code">
+            <pre><code><span class="t-comment">// 已知：电源 3.3V，红色 LED 正向压降 Vf ≈ 1.8V，目标电流 5mA</span>
+<span class="t-comment">// 第一步：电阻要"吃掉"剩下的电压</span>
+U_R = 3.3V − 1.8V = 1.5V
+
+<span class="t-comment">// 第二步：欧姆定律算阻值</span>
+R = U_R / I = 1.5V / 0.005A = <span class="t-num">300Ω</span>
+<span class="t-comment">// 300Ω 不是标准值，就近取 E24 系列的 330Ω</span>
+
+<span class="t-comment">// 第三步：反算实际电流和功耗</span>
+I = 1.5V / 330Ω ≈ <span class="t-num">4.5mA</span>
+P = I² × R = 0.0045² × 330 ≈ <span class="t-num">6.7mW</span>   <span class="t-comment">// 1/4W 电阻绰绰有余</span></code></pre>
+        </div>
+
+        <div class="tpl-warn">
+            <b>不串电阻会怎样：</b>LED 的电流只受芯片内阻限制，瞬间可达几十上百毫安。轻则亮度失控、引脚发烫，重则 LED 烧毁、MCU 引脚损坏。<b>任何 LED 都必须串限流电阻</b>，这是新手第一课。
+        </div>
+
+        <div class="tpl-note">
+            本站 <a href="tools.html" style="color:var(--accent-primary);">🧮 工具箱</a> 里有 LED 限流计算器，输入电压和 Vf 就能直接给出推荐阻值和实际电流，算完可以回来对照这个例子。
+        </div>
+
+        <h3 class="tpl-sub">② 串联与并联</h3>
+        <table class="tpl-table">
+            <thead><tr><th>接法</th><th>电流</th><th>电压</th><th>总阻值</th><th>典型用途</th></tr></thead>
+            <tbody>
+                <tr><td>串联</td><td>处处相同</td><td>分压相加</td><td>R = R1 + R2</td><td>分压采样、多颗 LED 串接</td></tr>
+                <tr><td>并联</td><td>分流相加</td><td>处处相同</td><td>1/R = 1/R1 + 1/R2</td><td>多负载共用一个电源</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment">// 串联：10k + 10k = 20k</span>
+<span class="t-comment">// 并联：10k ∥ 10k = 5k（相同阻值并联减半）</span>
+
+<span class="t-comment">// 分压公式（把 12V 降到 ADC 能测的 3V 以内）</span>
+Vout = Vin × R2 / (R1 + R2)
+Vout = 12V × 3.3k / (10k + 3.3k) ≈ <span class="t-num">2.98V</span>   <span class="t-comment">// 低于 3.3V，安全</span></code></pre>
+        </div>
+
+        <div class="tpl-warn">
+            <b>两个常见错误：</b>① 不同电压的电池并联——高电压那只会给低电压那只"充电"，可能发热甚至漏液；② 多颗 LED 直接并联——Vf 有离散性，压降低的那颗会抢走绝大部分电流，先烧它。
+        </div>
+
+        <h3 class="tpl-sub">③ 上拉电阻与下拉电阻</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            先说<b>为什么需要</b>：CMOS 输入引脚阻抗极高，如果什么都不接（悬空），引脚电压由周围电磁环境决定，可能随机读到 0 或 1。表现出来就是——按键没按却频繁触发、中断乱进、待机功耗莫名其妙偏高。上拉/下拉电阻就是给引脚一个<b>确定的默认电平</b>。
+        </p>
+
+        <table class="tpl-table">
+            <thead><tr><th>配置</th><th>默认电平</th><th>按键按下时</th><th>常见场景</th></tr></thead>
+            <tbody>
+                <tr><td>上拉 10kΩ → 3.3V</td><td>高电平 1</td><td>变低电平 0</td><td>按键接地、开漏总线、I²C</td></tr>
+                <tr><td>下拉 10kΩ → GND</td><td>低电平 0</td><td>变高电平 1</td><td>高电平有效的使能/中断</td></tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;"><b>阻值怎么选：</b></p>
+        <table class="tpl-table">
+            <thead><tr><th>阻值</th><th>按下时耗电（3.3V）</th><th>问题</th></tr></thead>
+            <tbody>
+                <tr><td>100Ω</td><td>33mA</td><td>太费电，电池设备撑不住</td></tr>
+                <tr><td>4.7k ~ 10k</td><td>0.33 ~ 0.7mA</td><td>推荐区间，兼顾省电与抗干扰</td></tr>
+                <tr><td>1MΩ</td><td>3.3µA</td><td>省电但易受干扰，边沿变慢</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-code">
+            <pre><code>GPIO_InitTypeDef gpio = {<span class="t-num">0</span>};
+gpio.Pin  = GPIO_PIN_0;
+gpio.Mode = GPIO_MODE_INPUT;
+gpio.Pull = GPIO_PULLUP;      <span class="t-comment">// 使用芯片内部上拉，默认读到高电平</span>
+HAL_GPIO_Init(GPIOB, &amp;gpio);
+
+<span class="t-comment">// 按下按键（另一端接地）后读到 0</span>
+<span class="t-kw">if</span> (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0) == GPIO_PIN_RESET) {
+    <span class="t-comment">// 按键被按下</span>
+}</code></pre>
+        </div>
+
+        <div class="tpl-note">
+            STM32 内部有约 30–50kΩ 的弱上拉/弱下拉，小板子实验可以不外接电阻。但线缆较长、干扰较强、或需要更快边沿时，建议外接 <b>4.7kΩ</b> 硬上拉。
+        </div>
+
+        <h3 class="tpl-sub">④ 推挽输出 vs 开漏输出</h3>
+        <table class="tpl-table">
+            <thead><tr><th>模式</th><th>输出能力</th><th>高电平从哪来</th><th>能否"线与"</th><th>典型用途</th></tr></thead>
+            <tbody>
+                <tr><td>推挽 Push-Pull</td><td>主动拉高 + 主动拉低</td><td>芯片内部</td><td>否</td><td>LED、普通数字输出、SPI</td></tr>
+                <tr><td>开漏 Open-Drain</td><td>只能拉低</td><td>外部上拉电阻</td><td>是</td><td>I²C、共享中断线、电平转换</td></tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            <b>为什么 I²C 必须用开漏？</b>因为一条总线上挂着多个设备，如果是推挽输出，A 设备输出高（接到 3.3V）、B 设备输出低（接到 GND），那就是电源经两个引脚直接短路，电流很大、烧引脚。开漏只有"拉低"和"放手"两种状态，放手时由上拉电阻把电平拉高——所以任何设备都能安全地拉低总线，这就是 I²C 能多主多从的原因。
+        </p>
+
+        <div class="tpl-code">
+            <pre><code>gpio.Mode = GPIO_MODE_OUTPUT_OD;   <span class="t-comment">// 开漏输出，必须外接上拉电阻</span>
+gpio.Pull = GPIO_NOPULL;
+
+<span class="t-comment">// 推挽输出</span>
+gpio.Mode = GPIO_MODE_OUTPUT_PP;   <span class="t-comment">// 绝大多数普通输出用这个</span></code></pre>
+        </div>
+
+        <div class="tpl-note">
+            开漏输出的"高电平"其实是放手，波形上升沿由上拉电阻和线路电容决定。上拉越大上升越慢，所以 400kHz 的 I²C 通常用 1k–4.7k 而不是 10k。
+        </div>
+
+        <h3 class="tpl-sub">⑤ 去耦电容：为什么每个电源脚旁都要放 0.1µF</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            芯片内部每次电平翻转都要瞬间取电，而电源线本身有电感，来不及供——电压就会瞬间跌落。跌落幅度大了，轻则 ADC 采样乱跳，重则芯片复位、程序跑飞。去耦电容就是放在芯片脚边的"小水塔"：平时蓄电，瞬间放电补上缺口。
+        </p>
+
+        <table class="tpl-table">
+            <thead><tr><th>容值</th><th>作用</th><th>放哪里</th></tr></thead>
+            <tbody>
+                <tr><td>0.1µF（104）</td><td>高频瞬态电流</td><td>每个 VDD 引脚旁，越近越好</td></tr>
+                <tr><td>4.7–10µF</td><td>中低频储能</td><td>电源入口、板级</td></tr>
+                <tr><td>100µF 以上</td><td>上电缓冲、稳压前级</td><td>电源模块附近</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>别用一个 10µF 代替所有 0.1µF。</b>大电容的高频特性差（等效串联电感大），对纳秒级的瞬间电流基本没反应。0.1µF 和 10µF 是配合关系，不是替代关系。
+        </div>
+
+        <h3 class="tpl-sub">⑥ 驱动能力：为什么电机不能直接接引脚</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            STM32 单个 I/O 的绝对最大灌/拉电流是 ±20mA，连续工作建议不超过 8mA，所有 I/O 加起来也有总限额。而电机、继电器动辄几百毫安到几安。
+        </p>
+
+        <table class="tpl-table">
+            <thead><tr><th>负载</th><th>典型电流</th><th>能否直连 MCU</th></tr></thead>
+            <tbody>
+                <tr><td>LED（串限流电阻）</td><td>&lt; 10mA</td><td>可以</td></tr>
+                <tr><td>有源蜂鸣器（小）</td><td>&lt; 20mA</td><td>勉强可以，建议加三极管</td></tr>
+                <tr><td>5V 继电器</td><td>70–100mA</td><td>不行</td></tr>
+                <tr><td>直流电机</td><td>0.2–2A</td><td>不行，需 MOS + 续流二极管</td></tr>
+                <tr><td>舵机</td><td>峰值 0.5–2A</td><td>不行，必须独立供电并与 MCU 共地</td></tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;"><b>NPN 三极管做低边开关</b>（最常用的入门方案）：</p>
+
+        <div class="tpl-wiring">
+            <div class="wr-row"><code>PB5</code><span>→</span><code>1kΩ</code><span>→</span><code>三极管 基极 B</code><em>限流，防止基极电流过大</em></div>
+            <div class="wr-row"><code>三极管 发射极 E</code><span>→</span><code>GND</code><em>共地</em></div>
+            <div class="wr-row"><code>三极管 集电极 C</code><span>→</span><code>负载 −</code><em>负载 + 接 VCC</em></div>
+            <div class="wr-row"><code>负载两端</code><span>↔</span><code>续流二极管</code><em>电机/继电器必加，反向并联</em></div>
+        </div>
+
+        <div class="tpl-code">
+            <pre><code><span class="t-comment">// 估算基极电流（3.3V 输出，Vbe ≈ 0.7V）</span>
+Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
+
+<span class="t-comment">// 三极管 hFE ≈ 100，理论可驱动 260mA</span>
+<span class="t-comment">// 实际留一半余量：安全驱动约 130mA 的负载</span></code></pre>
+        </div>
+
+        <div class="tpl-warn">
+            <b>驱动电机、继电器、电磁阀一定要加续流二极管</b>（1N4148 / 1N4007，反向并在负载两端）。感性负载断电瞬间会产生几十上百伏的反向尖峰，不加二极管，第一个烧的就是三极管。
+        </div>
+
+        <h3 class="tpl-sub">⑦ 万用表四个档位怎么用</h3>
+        <table class="tpl-table">
+            <thead><tr><th>档位</th><th>怎么接</th><th>能测什么</th><th>禁忌</th></tr></thead>
+            <tbody>
+                <tr><td>通断 / 蜂鸣</td><td>并联在两点</td><td>断线、短路、焊点是否虚焊</td><td>必须断电测量</td></tr>
+                <tr><td>直流电压 V⎓</td><td>并联在被测点</td><td>电源电压、引脚电平</td><td>别用电流档去测电压</td></tr>
+                <tr><td>直流电流 A⎓</td><td><b>串联</b>进回路</td><td>整条支路的电流</td><td>并联会短路，烧保险丝</td></tr>
+                <tr><td>二极管档</td><td>红笔接正、黑笔接负</td><td>LED 好坏、极性、导通压降</td><td>必须断电</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>最贵的一课：</b>用电流档去量电源两端电压。电流档内部接近短路，等于把电源直接短接——轻则烧表内保险丝，重则炸表笔。养成习惯：先用最大电压档，确认量程再测。
+        </div>
+
+        <h3 class="tpl-sub">⑧ 面包板内部到底怎么连</h3>
+        <div class="tpl-code">
+            <pre class="ascii"><code>  +  −  −  +          <span class="t-comment">// 两侧电源轨：整条横向连通</span>
+  a  b  c  d  e │ f  g  h  i  j
+1 ●  ●  ●  ●  ● │ ●  ●  ●  ●  ●    <span class="t-comment">// 同一列 a~e 五孔连通</span>
+2 ●  ●  ●  ●  ● │ ●  ●  ●  ●  ●
+3 ●  ●  ●  ●  ● │ ●  ●  ●  ●  ●
+                 ↑
+          <span class="t-comment">中间凹槽：上下两半互不连通</span></code></pre>
+        </div>
+
+        <table class="tpl-table">
+            <thead><tr><th>规则</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>芯片跨凹槽</td><td>DIP 芯片骑在中间凹槽上，左右两排引脚各占一侧，否则左右引脚会被短接</td></tr>
+                <tr><td>电源轨可能断开</td><td>830 孔大板的电源轨常在中间断开，用之前拿通断档量一下</td></tr>
+                <tr><td>两侧都要接线</td><td>上下两条电源轨不连通，要么各接一次，要么用跳线连起来</td></tr>
+                <tr><td>插拔捏塑料头</td><td>拽线容易把线芯拉脱，接触不良很难查</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-exercise">
+            <span class="ex-badge">动手练习</span>
+            <ol>
+                <li><b>验证面包板：</b>用通断档量 a1 与 e1（应通）、a1 与 f1（应不通）、左侧电源轨首尾（看你的板子是否断开）。</li>
+                <li><b>算一个电阻：</b>5V 电源、蓝色 LED（Vf ≈ 3.0V）、目标 10mA，算出应串多大电阻、实际电流是多少、电阻功耗多少。</li>
+                <li><b>交叉验证：</b>打开 <a href="tools.html" style="color:var(--accent-primary);">🧮 工具箱</a> 的 LED 限流计算器，输入同样参数，看结果是否一致。</li>
+                <li><b>判断驱动能力：</b>一个 5V 继电器（线圈 80mA）能不能直接接 PB5？如果不能，画出三极管接法的四根线。</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section id="datasheet" class="section">
+    <div class="container">
+        <h2 class="section-title">怎么读数据手册</h2>
+        <p class="section-subtitle">会查手册，比会背参数重要得多</p>
+
+        <div class="tpl-note">
+            <b>这一节能帮你避免的坑：</b>把 5V 传感器直接接到不耐 5V 的引脚上烧芯片、按"典型值"设计结果批量出问题、调了一整天发现是勘误表里写明的芯片 bug。手册不是拿来通读的，是拿来<b>查</b>的。
+        </div>
+
+        <h3 class="tpl-sub">① 四种文档，别搞混</h3>
+        <table class="tpl-table">
+            <thead><tr><th>文档</th><th>英文 / 编号</th><th>回答什么问题</th><th>什么时候查</th></tr></thead>
+            <tbody>
+                <tr><td>数据手册</td><td>Datasheet（DS5319）</td><td>电气参数、引脚定义、封装、极限值</td><td>接线前、选型时</td></tr>
+                <tr><td>参考手册</td><td>Reference Manual（RM0008）</td><td>寄存器、外设工作原理、位定义</td><td>写驱动代码时</td></tr>
+                <tr><td>应用笔记</td><td>Application Note（ANxxxx）</td><td>某个具体场景的标准做法</td><td>做 USB / 低功耗 / EMC 时</td></tr>
+                <tr><td>勘误表</td><td>Errata Sheet（ESxxxx）</td><td>已知的硅片缺陷与规避办法</td><td>遇到"按理说没错却不工作"时</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            新手最常犯的两个错：<b>只查参考手册不查数据手册</b>（结果不知道引脚耐压，烧了芯片）；<b>不看勘误表</b>（结果花一整天怀疑自己的代码，其实是芯片已知缺陷）。
+        </div>
+
+        <h3 class="tpl-sub">② 型号怎么解码：STM32F103C8T6</h3>
+        <div class="tpl-decode">
+            <div class="tpl-decode-head">逐段拆解</div>
+            <table>
+                <thead><tr><th>字段</th><th>含义</th><th>本例</th></tr></thead>
+                <tbody>
+                    <tr><td>STM32</td><td>32 位 MCU 家族</td><td>—</td></tr>
+                    <tr><td>F</td><td>产品类型：F 通用 / L 低功耗 / H 高性能 / G 主流 / W 无线</td><td>通用型</td></tr>
+                    <tr><td>103</td><td>子系列</td><td>103</td></tr>
+                    <tr><td>C</td><td>引脚数</td><td>48 脚</td></tr>
+                    <tr><td>8</td><td>Flash 容量</td><td>64KB</td></tr>
+                    <tr><td>T</td><td>封装类型</td><td>LQFP</td></tr>
+                    <tr><td>6</td><td>工作温度范围</td><td>−40 ~ 85°C</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <table class="tpl-table">
+            <thead><tr><th>引脚代码</th><th>T</th><th>C</th><th>R</th><th>V</th><th>Z</th><th>I</th><th>B</th></tr></thead>
+            <tbody>
+                <tr><td>引脚数</td><td>36</td><td>48</td><td>64</td><td>100</td><td>144</td><td>176</td><td>208</td></tr>
+            </tbody>
+        </table>
+
+        <table class="tpl-table">
+            <thead><tr><th>Flash 代码</th><th>4</th><th>6</th><th>8</th><th>B</th><th>C</th><th>D</th><th>E</th><th>G</th></tr></thead>
+            <tbody>
+                <tr><td>容量</td><td>16K</td><td>32K</td><td>64K</td><td>128K</td><td>256K</td><td>384K</td><td>512K</td><td>1024K</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            所以 <b>STM32F103C8T6 = 48 脚 / 64KB Flash / 20KB RAM / LQFP48 / 工业级温度</b>。买板子前先把型号翻译一遍：<code>C8T6</code> 和 <code>C6T6</code> 就差一个字符，Flash 直接少一半（64K → 32K），很多库和例程会因此编译不通过。
+        </div>
+
+        <h3 class="tpl-sub">③ 必查的五张表</h3>
+        <table class="tpl-table">
+            <thead><tr><th>表名</th><th>英文</th><th>用来回答</th></tr></thead>
+            <tbody>
+                <tr><td>引脚定义表</td><td>Pinouts and pin description</td><td>这个脚能干什么？是否 5V 容忍？复位后默认什么功能？</td></tr>
+                <tr><td>极限参数表</td><td>Absolute maximum ratings</td><td>超过就会永久损坏的红线在哪</td></tr>
+                <tr><td>电气特性表</td><td>Electrical characteristics</td><td>VIH/VIL 是多少、能拉多大电流、上拉阻值范围</td></tr>
+                <tr><td>时序特性表</td><td>I/O / 通信时序</td><td>最高频率多少、建立保持时间够不够</td></tr>
+                <tr><td>封装尺寸图</td><td>Package mechanical</td><td>画 PCB 时焊盘和间距怎么定</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">④ "绝对最大额定"不是"正常工作范围"</h3>
+        <table class="tpl-table">
+            <thead><tr><th>参数</th><th>绝对最大</th><th>正常工作</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>VDD</td><td>4.0V</td><td>2.0 – 3.6V</td><td>4.0V 是"再高就坏"，不是"能用到 4.0V"</td></tr>
+                <tr><td>I/O 输入（TTa 脚）</td><td>VDD + 0.3V</td><td>0 – 3.3V</td><td>非 5V 容忍脚接 5V 会灌电流</td></tr>
+                <tr><td>I/O 输入（FT 脚）</td><td>5.5V</td><td>0 – 5V</td><td>只有标 FT 的脚才 5V 容忍</td></tr>
+                <tr><td>单脚注入电流</td><td>±20mA</td><td>建议 ≤ 8mA</td><td>超限可能触发闩锁效应</td></tr>
+                <tr><td>所有 I/O 总电流</td><td>150mA</td><td>留足余量</td><td>不是每个脚都能同时跑满 20mA</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            "绝对最大额定值"是<b>破坏性测试的边界</b>，不是设计余量。正确做法：按 3.3V 设计，任何瞬态都不要超过 3.6V；跨越电压域时用分压、电平转换或开漏 + 上拉。
+        </div>
+
+        <h3 class="tpl-sub">⑤ 时序图怎么看</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;">
+            时序图回答的是"我这样操作，芯片来不来得及反应"。以 I²C 400kHz（快速模式）为例，必须同时满足：
+        </p>
+        <table class="tpl-table">
+            <thead><tr><th>参数</th><th>要求</th><th>不满足会怎样</th></tr></thead>
+            <tbody>
+                <tr><td>SCL 频率</td><td>≤ 400kHz</td><td>从机来不及响应，读回 0xFF 或无应答</td></tr>
+                <tr><td>数据建立时间 tSU;DAT</td><td>≥ 100ns</td><td>数据未被正确采样</td></tr>
+                <tr><td>上升时间 tr</td><td>≤ 300ns</td><td>边沿太缓，被误判为中间电平</td></tr>
+                <tr><td>总线电容</td><td>≤ 400pF</td><td>线太长或挂太多设备，波形塌陷</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            SPI 则要看 <b>CPOL / CPHA</b> 四种模式的组合：主机必须在从机数据稳定的窗口内采样。所谓"能通但高速不稳"，90% 是上升沿太慢或走线太长、电容太大。稳妥做法：先用 100kHz 跑通，再逐级提频。
+        </div>
+
+        <h3 class="tpl-sub">⑥ 实战：5V 传感器能不能直接接 PB0？</h3>
+        <div class="tpl-code">
+            <pre><code><span class="t-comment">// 步骤 1：在数据手册的引脚定义表里找 PB0 那一行</span>
+PB0  →  复用功能: ADC12_IN8 / TIM3_CH3
+       I/O level 列: <span class="t-num">TTa</span>      <span class="t-comment">// 只到 VDD，不是 FT</span>
+
+<span class="t-comment">// 步骤 2：结论</span>
+<span class="t-comment">// TTa 脚输入上限 = VDD + 0.3V ≈ 3.6V</span>
+<span class="t-comment">// 5V 传感器输出会持续灌入电流 → 不可直连</span>
+
+<span class="t-comment">// 步骤 3：两个可行方案</span>
+<span class="t-comment">// 方案 A：电阻分压，把 5V 降到 3.0V 以内</span>
+Vout = 5V × 15k / (10k + 15k) = <span class="t-num">3.0V</span>   <span class="t-comment">// 安全</span>
+
+<span class="t-comment">// 方案 B：换到 FT 脚（如 PA8–PA15），但仍建议串 100Ω 限流</span></code></pre>
+        </div>
+
+        <div class="tpl-success">
+            这套"查引脚表 → 看 I/O level → 判断是否超额定 → 选分压或换脚"的流程，适用于所有芯片，不只是 STM32。养成习惯后，接线前多花 30 秒查表，能省掉很多返工。
+        </div>
+
+        <h3 class="tpl-sub">⑦ 手册高频英文术语对照</h3>
+        <div class="tpl-decode">
+            <div class="tpl-decode-head">看手册时最常撞见的词</div>
+            <table>
+                <thead><tr><th>英文</th><th>中文</th><th>注意点</th></tr></thead>
+                <tbody>
+                    <tr><td>Typical (typ.)</td><td>典型值</td><td>25°C 的常见值，不能当保证值用</td></tr>
+                    <tr><td>Min / Max</td><td>最小 / 最大保证值</td><td>设计要按最坏情况留余量</td></tr>
+                    <tr><td>TA / TJ</td><td>环境温度 / 结温</td><td>结温通常上限 125°C，是真正的限制</td></tr>
+                    <tr><td>VIL / VIH</td><td>输入低电平上限 / 高电平下限</td><td>低于 VIL 判为 0，高于 VIH 判为 1</td></tr>
+                    <tr><td>VOL / VOH</td><td>输出低 / 高电平</td><td>与灌电流、拉电流大小有关</td></tr>
+                    <tr><td>FT</td><td>5V 容忍引脚</td><td>Five-volt tolerant，只有标了才耐 5V</td></tr>
+                    <tr><td>TTa</td><td>模拟 / 3.3V 引脚</td><td>上限只到 VDD，不能接 5V</td></tr>
+                    <tr><td>tr / tf</td><td>上升时间 / 下降时间</td><td>决定高速总线能不能跑起来</td></tr>
+                    <tr><td>tsu / th</td><td>建立时间 / 保持时间</td><td>时序图里最常见的两个时间参数</td></tr>
+                    <tr><td>Schmitt trigger</td><td>施密特触发器</td><td>带滞回，天然抗抖动，按键常用</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-exercise">
+            <span class="ex-badge">动手练习</span>
+            <ol>
+                <li><b>解码型号：</b>写出 <code>STM32F407VGT6</code> 的引脚数、Flash 容量、封装、温度范围。</li>
+                <li><b>查一次引脚表：</b>下载你手上芯片的数据手册，找出 PA9 和 PB0 的 I/O level，判断哪个能接 5V。</li>
+                <li><b>算一次分压：</b>把 12V 电池电压降到 3.0V 以内给 ADC 测，给出两组可用电阻值，并核算总功耗。</li>
+                <li><b>找一个时序参数：</b>在你用的传感器手册里找到 I²C 或 SPI 的最高频率，和你当前代码的配置对比。</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section id="architecture" class="section">
+    <div class="container">
+        <h2 class="section-title">MCU 内部架构</h2>
+        <p class="section-subtitle">理解芯片是怎样工作的</p>
+
+        <div class="arch-diagram">
+            <div class="arch-box cpu">
+                <div class="arch-label">ARM Cortex-M<br><small>(M3/M4/M7)</small></div>
+            </div>
+            <div class="arch-bus">AHB / APB 总线矩阵</div>
+            <div class="arch-row">
+                <div class="arch-box mem">Flash / SRAM</div>
+                <div class="arch-box gpio">GPIO</div>
+                <div class="arch-box timer">Timer<br>PWM</div>
+                <div class="arch-box comm">USART/SPI/I²C/CAN</div>
+                <div class="arch-box analog">ADC/DAC</div>
+            </div>
+        </div>
+
+        <div class="knowledge-grid">
+            <div class="kn-card">
+                <div class="kn-icon">🧠</div>
+                <h3>Cortex-M 核心寄存器</h3>
+                <div class="kn-table">
+                    <div class="kn-tr header"><div>寄存器</div><div>作用</div></div>
+                    <div class="kn-tr"><div>R0 ~ R12</div><div>通用寄存器</div></div>
+                    <div class="kn-tr"><div>SP / R13</div><div>栈指针</div></div>
+                    <div class="kn-tr"><div>LR / R14</div><div>链接寄存器 (返回地址)</div></div>
+                    <div class="kn-tr"><div>PC / R15</div><div>程序计数器</div></div>
+                    <div class="kn-tr"><div>xPSR</div><div>状态寄存器 (标志位)</div></div>
+                    <div class="kn-tr"><div>CONTROL</div><div>权限配置</div></div>
+                </div>
+            </div>
+
+            <div class="kn-card">
+                <div class="kn-icon">⏱️</div>
+                <h3>时钟系统</h3>
+                <div class="clock-flow">
+                    <div class="clk-src">HSI 8MHz<br><small>(内部RC)</small></div>
+                    <div class="clk-arrow">→</div>
+                    <div class="clk-src">HSE 8-32MHz<br><small>(外部晶振)</small></div>
+                    <div class="clk-arrow">→</div>
+                    <div class="clk-src">PLL ×倍频<br><small>(锁相环)</small></div>
+                    <div class="clk-arrow">→</div>
+                    <div class="clk-src">SYSCLK<br><small>(168MHz)</small></div>
+                    <div class="clk-arrow">→</div>
+                    <div class="clk-src">AHB<br>Prescaler</div>
+                    <div class="clk-arrow">→</div>
+                    <div class="clk-src">APB1/APB2<br>(外设时钟)</div>
+                </div>
+            </div>
+
+            <div class="kn-card">
+                <div class="kn-icon">⚡</div>
+                <h3>中断 (NVIC)</h3>
+                <p class="kn-desc">嵌套向量中断控制器，共支持 <strong>1-240</strong> 个中断源，每个都有独立优先级 (4位 = 16级)。</p>
+                <div class="kn-list">
+                    <div class="kn-item">① 每个中断源有自己的 <strong>ISR</strong> 入口地址</div>
+                    <div class="kn-item">② 中断向量表位于 Flash <strong>0x08000000</strong></div>
+                    <div class="kn-item">③ 抢占优先级 > 子优先级 (数值越小优先级越高)</div>
+                    <div class="kn-item">④ 使用 <strong>volatile</strong> 修饰中断共享变量</div>
+                    <div class="kn-item">⑤ 不要在 ISR 中调用 HAL_Delay() — 使用 SysTick</div>
+                </div>
+            </div>
+
+            <div class="kn-card">
+                <div class="kn-icon">🔄</div>
+                <h3>DMA 控制器</h3>
+                <p class="kn-desc">直接内存访问，绕过 CPU 实现高速数据搬运 (外设 ⇄ 内存)。</p>
+                <div class="dma-flow">
+                    <div class="dma-src">ADC</div>
+                    <div class="dma-arrow">⇒</div>
+                    <div class="dma-core">DMA Stream</div>
+                    <div class="dma-arrow">⇒</div>
+                    <div class="dma-dst">SRAM 缓冲区</div>
+                </div>
+                <div class="kn-tip">💡 ADC + DMA 可以连续采集 1000 个样本不丢数据，CPU 零开销</div>
+            </div>
+
+            <div class="kn-card">
+                <div class="kn-icon">🔋</div>
+                <h3>低功耗模式</h3>
+                <div class="lp-table">
+                    <div class="lp-row"><div>模式</div><div>唤醒方式</div><div>功耗</div></div>
+                    <div class="lp-row"><div>Run</div><div>—</div><div>~mA</div></div>
+                    <div class="lp-row"><div>Sleep</div><div>任意中断</div><div>~mA</div></div>
+                    <div class="lp-row"><div>Stop</div><div>EXTI / RTC</div><div>~μA</div></div>
+                    <div class="lp-row"><div>Standby</div><div>RTC / WKUP</div><div>~nA</div></div>
+                </div>
+            </div>
+
+            <div class="kn-card">
+                <div class="kn-icon">📐</div>
+                <h3>内存映射</h3>
+                <div class="mem-map">
+                    <div class="mem-row"><div class="mem-addr">0x08000000</div><div>Flash</div><div>程序代码 / 向量表</div></div>
+                    <div class="mem-row"><div class="mem-addr">0x20000000</div><div>SRAM</div><div>全局变量 / 栈 / 堆</div></div>
+                    <div class="mem-row"><div class="mem-addr">0x40000000</div><div>APB1</div><div>TIM2-7, USART2-5, I²C, CAN</div></div>
+                    <div class="mem-row"><div class="mem-addr">0x40010000</div><div>APB2</div><div>GPIOA-G, USART1, ADC1-3</div></div>
+                    <div class="mem-row"><div class="mem-addr">0x40020000</div><div>AHB1</div><div>USB_OTG, DMA, CRC</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PROGRAMMING ==================== -->
+
+
+<section id="programming" class="section section-alt">
+    <div class="container">
+        <h2 class="section-title">编程语言与框架</h2>
+        <p class="section-subtitle">嵌入式开发常用的编程工具链</p>
+
+        <div class="tab-nav" id="progTabs">
+            <button class="tab-btn active" data-tab="c">C 语言</button>
+            <button class="tab-btn" data-tab="cpp">C++</button>
+            <button class="tab-btn" data-tab="python">Python</button>
+            <button class="tab-btn" data-tab="rust">Rust</button>
+            <button class="tab-btn" data-tab="build">编译 / 链接</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- C -->
+            <div class="tab-pane active" id="tab-c">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>核心关键点</h3>
+                        <ul>
+                            <li><strong>volatile</strong> — 告诉编译器不要优化，每次必须真正读/写内存。用于中断共享变量、硬件寄存器。</li>
+                            <li><strong>指针运算</strong> — 指针 + N 实际偏移 N × sizeof(类型) 字节。</li>
+                            <li><strong>结构体对齐</strong> — 使用 <code>__attribute__((packed))</code> 避免填充，通信协议常用。</li>
+                            <li><strong>static</strong> 关键字 — 在函数内让变量只初始化一次；在文件内限制作用域。</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>必须避免</h3>
+                        <ul>
+                            <li>❌ 在中断中使用 <strong>printf()</strong> — 太慢会死锁</li>
+                            <li>❌ <strong>while(1);</strong> 死循环不喂狗 — 看门狗复位</li>
+                            <li>❌ 数组越界 — 直接改写相邻内存导致 HardFault</li>
+                            <li>❌ 忘记配置 GPIO 时钟 — 操作寄存器无效</li>
+                            <li>❌ 浮点数运算 — Cortex-M3 没有 FPU，用定点数或 M4F</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <div class="code-header"><span class="lang-tag">C</span> 环形缓冲区 (生产者-消费者模式)</div>
+<pre><code><span class="t-kw">#include</span> <span class="t-str">"FreeRTOS.h"</span>
+<span class="t-kw">#include</span> <span class="t-str">"semphr.h"</span>
+
+<span class="t-kw">#define</span> BUF_SIZE <span class="t-num">256</span>
+
+<span class="t-kw">typedef struct</span> {
+    uint8_t data[BUF_SIZE];
+    <span class="t-type">volatile</span> uint16_t head;  <span class="t-comment">// 仅在生产者任务写</span>
+    <span class="t-type">volatile</span> uint16_t tail;  <span class="t-comment">// 仅在消费者任务写</span>
+} RingBuf_t;
+
+<span class="t-type">uint16_t</span> <span class="t-fn">ring_len</span>(RingBuf_t *b) {
+    <span class="t-kw">return</span> (b->head - b->tail + BUF_SIZE) % BUF_SIZE;
+}
+
+<span class="t-type">void</span> <span class="t-fn">ring_push</span>(RingBuf_t *b, uint8_t v) {
+    <span class="t-kw">if</span> (<span class="t-fn">ring_len</span>(b) == BUF_SIZE - <span class="t-num">1</span>) <span class="t-kw">return</span>; <span class="t-comment">// 满</span>
+    b->data[b->head] = v;
+    b->head = (b->head + <span class="t-num">1</span>) % BUF_SIZE;
+}
+
+<span class="t-type">uint8_t</span> <span class="t-fn">ring_pop</span>(RingBuf_t *b) {
+    uint8_t v = b->data[b->tail];
+    b->tail = (b->tail + <span class="t-num">1</span>) % BUF_SIZE;
+    <span class="t-kw">return</span> v;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- C++ -->
+            <div class="tab-pane" id="tab-cpp">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>适合嵌入式的特性</h3>
+                        <ul>
+                            <li><strong>constexpr / consteval</strong> — 编译期计算，零运行时开销</li>
+                            <li><strong>模板</strong> — 编译期多态，避免虚函数开销</li>
+                            <li><strong>RAII</strong> — 自动管理 GPIO / 缓冲区等资源</li>
+                            <li><strong>placement new</strong> — 在固定地址构造对象</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>嵌入式 C++ 规则</h3>
+                        <ul>
+                            <li>禁用 RTTI (<code>-fno-rtti</code>)</li>
+                            <li>禁用异常 (<code>-fno-exceptions</code>)</li>
+                            <li>禁用动态内存 (<code>-nostdlib</code>)</li>
+                            <li>避免 <code>virtual</code> 虚函数表开销</li>
+                            <li>用 <code>std::array</code> 代替 <code>std::vector</code></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <div class="code-header"><span class="lang-tag">C++</span> 编译期计算 CRC 查表</div>
+<pre><code><span class="t-kw">constexpr</span> uint8_t <span class="t-fn">crc8</span>(uint8_t data) {
+    uint8_t crc = data;
+    <span class="t-kw">for</span> (<span class="t-type">int</span> i = <span class="t-num">0</span>; i < <span class="t-num">8</span>; i++) {
+        crc = (crc << <span class="t-num">1</span>) ^ ((crc & <span class="t-num">0x80</span>) ? <span class="t-num">0x07</span> : <span class="t-num">0x00</span>);
+    }
+    <span class="t-kw">return</span> crc;
+}
+
+<span class="t-kw">template</span> <span class="t-kw">auto</span> <span class="t-fn">make_crc_table</span>() {
+    <span class="t-kw">struct</span> { uint8_t t[<span class="t-num">256</span>]; } r = {};
+    <span class="t-kw">for</span> (<span class="t-type">int</span> i = <span class="t-num">0</span>; i < <span class="t-num">256</span>; i++)
+        r.t[i] = <span class="t-fn">crc8</span>(i);
+    <span class="t-kw">return</span> r;
+}
+
+<span class="t-type">constexpr</span> <span class="t-kw">auto</span> CRC_TABLE = <span class="t-fn">make_crc_table</span>();
+
+<span class="t-comment">// 使用: CRC_TABLE.t[byte] — 查表式 CRC</span></code></pre>
+                </div>
+            </div>
+
+            <!-- Python -->
+            <div class="tab-pane" id="tab-python">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Python + 嵌入式</h3>
+                        <ul>
+                            <li><strong>MicroPython</strong> — ESP8266/ESP32/Pyboard 上跑 Python</li>
+                            <li><strong>上位机通信</strong> — pyserial 解析串口数据</li>
+                            <li><strong>自动化测试</strong> — pytest + 硬件接口自动验证</li>
+                            <li><strong>数据处理</strong> — numpy/matplotlib 处理传感器数据</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>常用库速查</h3>
+                        <ul>
+                            <li><strong>machine</strong> — MicroPython 硬件 API</li>
+                            <li><strong>pyserial</strong> — 跨平台串口库</li>
+                            <li><strong>RPi.GPIO</strong> — 树莓派 GPIO</li>
+                            <li><strong>smbus2</strong> — I²C 通信</li>
+                            <li><strong>Adafruit_Blinka</strong> — 统一 GPIO 抽象</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <div class="code-header"><span class="lang-tag">Python</span> 上位机实时绘制串口数据</div>
+<pre><code><span class="t-kw">import</span> serial
+<span class="t-kw">import</span> matplotlib.pyplot <span class="t-kw">as</span> plt
+<span class="t-kw">from</span> matplotlib.animation <span class="t-kw">import</span> FuncAnimation
+
+ser = serial.Serial(<span class="t-str">'COM3'</span>, <span class="t-num">115200</span>, timeout=<span class="t-num">0.1</span>)
+<span class="t-type">data</span> = []
+
+fig, ax = plt.subplots()
+line, = ax.plot([])
+ax.set_ylim(<span class="t-num">0</span>, <span class="t-num">4095</span>)
+
+<span class="t-kw">def</span> <span class="t-fn">update</span>(frame):
+    <span class="t-kw">while</span> ser.in_waiting:
+        v = ser.readline().decode().strip()
+        <span class="t-kw">try</span>: <span class="t-type">data</span>.append(<span class="t-fn">int</span>(v))
+        <span class="t-kw">except</span>: <span class="t-kw">pass</span>
+    <span class="t-type">data</span> = <span class="t-type">data</span>[-<span class="t-num">200</span>:]  <span class="t-comment"># 滑动窗口</span>
+    line.set_ydata(<span class="t-type">data</span>)
+    line.set_xdata(<span class="t-fn">range</span>(<span class="t-fn">len</span>(<span class="t-type">data</span>)))
+    <span class="t-kw">return</span> line,
+
+FuncAnimation(fig, update, interval=<span class="t-num">50</span>)
+plt.<span class="t-fn">show</span>()</code></pre>
+                </div>
+            </div>
+
+            <!-- Rust -->
+            <div class="tab-pane" id="tab-rust">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Rust 在嵌入式</h3>
+                        <ul>
+                            <li>编译期内存安全 — 无 panic 的保证</li>
+                            <li><strong>no_std</strong> — 不依赖标准库</li>
+                            <li>Cargo 管理依赖比 Makefile 友好</li>
+                            <li>嵌入式 HAL 生态 (stm32-rs, nrf-rs)</li>
+                            <li>正在快速取代 C/C++ 在新项目中的地位</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>常用项目</h3>
+                        <ul>
+                            <li><strong>embedded-hal</strong> — 统一硬件抽象层 API</li>
+                            <li><strong>probe-rs</strong> — 开源调试器 (替代 OpenOCD)</li>
+                            <li><strong>cargo-embed</strong> — 烧录工具</li>
+                            <li><strong>defmt</strong> — 零开销日志</li>
+                            <li><strong>rtt-target</strong> — SWD 实时传输</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <div class="code-header"><span class="lang-tag">Rust</span> STM32 HAL LED 闪烁</div>
+<pre><code><span class="t-kw">#![no_std]</span>
+<span class="t-kw">#![no_main]</span>
+
+<span class="t-kw">use</span> stm32f4xx_hal <span class="t-kw">as</span> hal;
+<span class="t-kw">use</span> hal::pac;
+
+<span class="t-fn">#[panic_handler]</span>
+<span class="t-kw">fn</span> <span class="t-fn">panic</span>(_: &amp;core::panic::PanicInfo) -> ! {
+    loop {}
+}
+
+<span class="t-fn">#[entry]</span>
+<span class="t-kw">fn</span> <span class="t-fn">main</span>() -> ! {
+    <span class="t-kw">let</span> dp = pac::Peripherals::take().unwrap();
+    <span class="t-kw">let</span> gpio_led = dp.GPIOA.split();
+    <span class="t-kw">let</span> <span class="t-kw">mut</span> led = gpio_led.pa5.into_push_pull_output();
+
+    <span class="t-kw">loop</span> {
+        led.toggle();
+        hal::delay::Delay::new(dp.SYST, ...).delay_ms(<span class="t-num">500</span>);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Build -->
+            <div class="tab-pane" id="tab-build">
+                <div class="build-flow">
+                    <div class="build-stage">① <strong>预处理</strong><div><code>-E</code> 展开宏 #include</div></div>
+                    <div class="build-arrow">→</div>
+                    <div class="build-stage">② <strong>编译</strong><div><code>-c -S</code> C → 汇编</div></div>
+                    <div class="build-arrow">→</div>
+                    <div class="build-stage">③ <strong>汇编</strong><div><code>-c</code> 汇编 → .o</div></div>
+                    <div class="build-arrow">→</div>
+                    <div class="build-stage">④ <strong>链接</strong><div><code>ld</code> .o → .elf</div></div>
+                    <div class="build-arrow">→</div>
+                    <div class="build-stage">⑤ <strong>烧录</strong><div><code>openocd</code> .elf → Flash</div></div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>常用工具链</h3>
+                        <ul>
+                            <li><strong>arm-none-eabi-gcc</strong> — ARM Cortex-M 交叉编译</li>
+                            <li><strong>arm-none-eabi-objdump</strong> — 反汇编 .elf</li>
+                            <li><strong>arm-none-eabi-readelf</strong> — 查看段大小</li>
+                            <li><strong>arm-none-eabi-size</strong> — text/data/bss 统计</li>
+                            <li><strong>arm-none-eabi-objcopy -O binary</strong> — 转 .bin</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>链接脚本关键点</h3>
+                        <div class="memory-regions">
+                            <div><code>FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 64K</code></div>
+                            <div><code>RAM (rwx)   : ORIGIN = 0x20000000, LENGTH = 20K</code></div>
+                        </div>
+                        <p class="kn-tip" style="margin-top:12px">
+                            💡 <strong>text</strong> → Flash，<strong>data</strong> → Flash + 拷贝到 RAM，<strong>bss</strong> → RAM 初始化为0
+                        </p>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <div class="code-header"><span class="lang-tag">Bash</span> 手动编译 STM32 固件</div>
+<pre><code><span class="t-kw">arm-none-eabi-gcc</span> -mcpu=cortex-m3 -mthumb \
+    -Wall -ffunction-sections -fdata-sections \
+    -T stm32f103.ld \
+    -o firmware.elf main.c system_stm32f1xx.c
+
+<span class="t-kw">arm-none-eabi-size</span> firmware.elf
+<span class="t-comment"># text=12K data=2K bss=3K  (合计 Flash 14K / RAM 5K)</span>
+
+<span class="t-kw">openocd</span> -f interface/stlink.cfg -f target/stm32f1x.cfg \
+    -c <span class="t-str">"program firmware.elf verify reset exit"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== RTOS ==================== -->
+
+
+<section id="rtos" class="section">
+    <div class="container">
+        <h2 class="section-title">实时操作系统 (RTOS)</h2>
+        <p class="section-subtitle">让单片机像"多核心"一样同时做多件事</p>
+
+        <div class="rtos-compare">
+            <h3>主流 RTOS 横向对比</h3>
+            <div class="rtos-table">
+                <div class="rtos-row header">
+                    <div>特性</div><div>FreeRTOS</div><div>RT-Thread</div>
+                    <div>Zephyr</div><div>TencentOS</div><div>Azure RTOS</div>
+                </div>
+                <div class="rtos-row"><div>开源协议</div><div>MIT</div><div>Apache 2.0</div><div>Apache 2.0</div><div>Apache 2.0</div><div>商业免费</div></div>
+                <div class="rtos-row"><div>核心体积</div><div>~6K</div><div>~10K</div><div>~20K+</div><div>~4K</div><div>~6K</div></div>
+                <div class="rtos-row"><div>动态调度</div><div>✓</div><div>✓</div><div>✓</div><div>✓</div><div>✓</div></div>
+                <div class="rtos-row"><div>网络栈</div><div>+lwIP</div><div>内置</div><div>内置</div><div>内置</div><div>NetX</div></div>
+                <div class="rtos-row"><div>GUI</div><div>无</div><div>Persimmon</div><div>LittlevGL</div><div>无</div><div>GUIX</div></div>
+                <div class="rtos-row"><div>文件系统</div><div>+FatFs</div><div>内置</div><div>内置</div><div>内置</div><div>FileX</div></div>
+                <div class="rtos-row"><div>国内社区</div><div>⭐⭐⭐⭐⭐</div><div>⭐⭐⭐⭐⭐</div><div>⭐⭐⭐</div><div>⭐⭐⭐⭐</div><div>⭐⭐</div></div>
+                <div class="rtos-row"><div>推荐场景</div><div>通用入门</div><div>IoT/国产</div><div>BLE/无线</div><div>极简IoT</div><div>商业产品</div></div>
+            </div>
+        </div>
+
+        <div class="rtos-concepts">
+            <div class="concept-card">
+                <h3>🔑 核心概念</h3>
+                <div class="concept-grid">
+                    <div class="concept-item">
+                        <div class="concept-name">任务 (Task)</div>
+                        <div class="concept-desc">轻量级线程，每个有独立栈、优先级。最低优先级 IDLE 任务不能删除。</div>
+                    </div>
+                    <div class="concept-item">
+                        <div class="concept-name">信号量 (Semaphore)</div>
+                        <div class="concept-desc">计数型资源管理。二值信号量常用于 ISR 唤醒任务。</div>
+                    </div>
+                    <div class="concept-item">
+                        <div class="concept-name">互斥锁 (Mutex)</div>
+                        <div class="concept-desc">防止多任务同时访问共享资源。带优先级继承防止优先级反转。</div>
+                    </div>
+                    <div class="concept-item">
+                        <div class="concept-name">消息队列 (Queue)</div>
+                        <div class="concept-desc">任务间传递数据的 FIFO，支持 SendToBack/SendToFront/Overwrite。</div>
+                    </div>
+                    <div class="concept-item">
+                        <div class="concept-name">事件组 (Event Group)</div>
+                        <div class="concept-desc">32 位事件标志位，一任务可同时等待多个事件。</div>
+                    </div>
+                    <div class="concept-item">
+                        <div class="concept-name">软件定时器 (Timer)</div>
+                        <div class="concept-desc">回调型定时器，在定时器服务任务中执行。分一次性/周期性。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <div class="code-header"><span class="lang-tag">C</span> FreeRTOS 完整示例 (生产者-消费者)</div>
+<pre><code><span class="t-kw">#include</span> <span class="t-str">"FreeRTOS.h"</span>
+<span class="t-kw">#include</span> <span class="t-str">"task.h"</span>
+<span class="t-kw">#include</span> <span class="t-str">"queue.h"</span>
+<span class="t-kw">#include</span> <span class="t-str">"semphr.h"</span>
+
+<span class="t-kw">#define</span> QUEUE_LEN  <span class="t-num">10</span>
+<span class="t-kw">#define</span> TASK_STACK <span class="t-num">256</span>
+
+<span class="t-kw">static</span> QueueHandle_t xQueue;
+<span class="t-kw">static</span> SemaphoreHandle_t xMutex;
+
+<span class="t-type">void</span> <span class="t-fn">Task_Sensor</span>(<span class="t-type">void</span> *pv) {
+    <span class="t-type">uint16_t</span> value;
+    <span class="t-kw">while</span>(<span class="t-num">1</span>) {
+        value = <span class="t-fn">read_adc</span>();               <span class="t-comment">// 采集传感器</span>
+        <span class="t-fn">xQueueSend</span>(xQueue, &amp;value, <span class="t-num">0</span>);   <span class="t-comment">// 非阻塞入队</span>
+        <span class="t-fn">vTaskDelay</span>(<span class="t-fn">pdMS_TO_TICKS</span>(<span class="t-num">100</span>));
+    }
+}
+
+<span class="t-type">void</span> <span class="t-fn">Task_Display</span>(<span class="t-type">void</span> *pv) {
+    <span class="t-type">uint16_t</span> value;
+    <span class="t-kw">while</span>(<span class="t-num">1</span>) {
+        <span class="t-kw">if</span> (<span class="t-fn">xQueueReceive</span>(xQueue, &amp;value,
+                <span class="t-fn">pdMS_TO_TICKS</span>(<span class="t-num">500</span>))) {
+            <span class="t-fn">xSemaphoreTake</span>(xMutex, portMAX_DELAY); <span class="t-comment">// 互斥保护</span>
+            <span class="t-fn">oled_print</span>(<span class="t-str">"ADC: %d"</span>, value);
+            <span class="t-fn">xSemaphoreGive</span>(xMutex);
+        }
+    }
+}
+
+<span class="t-type">void</span> <span class="t-fn">main</span>(<span class="t-type">void</span>) {
+    <span class="t-fn">HAL_Init</span>(); <span class="t-fn">SystemClock_Config</span>();
+
+    xQueue  = <span class="t-fn">xQueueCreate</span>(QUEUE_LEN, <span class="t-kw">sizeof</span>(<span class="t-type">uint16_t</span>));
+    xMutex  = <span class="t-fn">xSemaphoreCreateMutex</span>();
+
+    <span class="t-fn">xTaskCreate</span>(Task_Sensor, <span class="t-str">"Sensor"</span>, TASK_STACK, <span class="t-num">NULL</span>, <span class="t-num">2</span>, <span class="t-num">NULL</span>);
+    <span class="t-fn">xTaskCreate</span>(Task_Display, <span class="t-str">"Display"</span>, TASK_STACK, <span class="t-num">NULL</span>, <span class="t-num">1</span>, <span class="t-num">NULL</span>);
+
+    <span class="t-fn">vTaskStartScheduler</span>();
+    <span class="t-kw">for</span>(;;);  <span class="t-comment">// 永远不会执行到这里</span>
+}</code></pre>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== HARDWARE ==================== -->
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

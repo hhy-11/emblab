@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="STM32 常用外设驱动教程：ADC、DAC、PWM、EXTI、Flash、编码器、看门狗、RTC，含 CubeMX 配置、HAL 代码与踩坑清单。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="外设驱动开发 · EmbLab">
+<meta property="og:description" content="STM32 常用外设驱动教程：ADC、DAC、PWM、EXTI、Flash、编码器、看门狗、RTC，含 CubeMX 配置、HAL 代码与踩坑清单。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>外设驱动开发 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="drivers">
+<section id="drivers" class="section section-alt">
+    <div class="container">
+        <h1 class="section-title">外设驱动开发</h1>
+        <p class="section-subtitle">从"能点亮"到"能量准"——八个外设，逐行讲透</p>
+
+        <!-- ==================== 速查表 ==================== -->
+        <h3 class="tpl-sub">◎ 开工前：八个外设速查</h3>
+        <div class="kn-table">
+            <div class="kn-tr header" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div>外设</div><div>一句话作用</div><div>核心寄存器/参数</div><div>最容易踩的坑</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div><strong>ADC</strong></div><div>电压 → 数字</div><div>12 位、采样时间、VDDA 基准</div><div>不校准、采样时间太短</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div><strong>DAC</strong></div><div>数字 → 电压</div><div>12 位、输出缓冲、参考电压</div><div>C8T6 根本没有 DAC</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div><strong>PWM</strong></div><div>占空比 → 平均电压</div><div>PSC / ARR / CCR</div><div>频率与分辨率互相制约</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div><strong>EXTI</strong></div><div>边沿触发中断</div><div>触发边沿、NVIC 优先级</div><div>中断里延时导致卡死</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div><strong>Flash</strong></div><div>掉电保存数据</div><div>页大小 1KB、半字编程</div><div>写前没解锁 / 没擦除</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div><strong>编码器</strong></div><div>旋钮转角 → 计数</div><div>TIM Encoder、4 倍频</div><div>溢出没处理、方向反</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div><strong>IWDG</strong></div><div>死机自动复位</div><div>LSI 40kHz、预分频、重装值</div><div>喂狗位置不对</div>
+            </div>
+            <div class="kn-tr" style="grid-template-columns:110px 1.1fr 1.35fr 1.5fr">
+                <div><strong>RTC</strong></div><div>掉电走时</div><div>LSE 32.768kHz、VBAT</div><div>没接电池 / 每次复位重设</div>
+            </div>
+        </div>
+        <div class="kn-tip" style="margin-bottom:32px">
+            下面每个外设都按同样的六段讲：<strong>白话原理 → 关键参数 → CubeMX 配置 → 完整代码 → 实测现象 → 5 条踩坑</strong>。
+            建议边看边在 CubeMX 里点一遍，代码直接粘进 <code>main.c</code> 的用户代码区就能编译。
+        </div>
+
+        <!-- ==================== ADC ==================== -->
+        <div class="driver-card" id="adc" style="margin-bottom:28px">
+            <h3>📥 ADC —— 把电压"量"成数字</h3>
+            <div class="proto-spec">
+                <span>12 位分辨率</span><span>0~3.3V → 0~4095</span><span>逐次逼近型</span><span>单次 / 连续 / 扫描</span>
+            </div>
+
+            <h4 class="tpl-sub">① 白话原理：单片机不懂"电压"</h4>
+            <p class="proto-desc">
+                单片机的世界只有 0 和 1，可传感器输出的是连续变化的电压（比如热敏电阻分压）。ADC 的工作就是拿一把"电子尺子"去量这个电压，
+                把 0~3.3V 切成 4096 份，量到第几份就输出几。所以 <strong>ADC 值本质是"比例"，不是"电压"</strong>，必须乘上参考电压换算。
+            </p>
+            <div class="tpl-blurbox">
+                <span class="bl-badge">类比</span>
+                <p>像用带刻度的杯子量水：杯子有 4096 条刻度线（12 位），水面到第几条线，就读第几格。
+                杯子本身准不准（参考电压稳不稳）、你等水面平静了没有（采样时间够不够），直接决定读数准不准。</p>
+            </div>
+
+            <h4 class="tpl-sub">② 关键概念与参数</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:140px 1fr 1.2fr"><div>概念</div><div>含义</div><div>F103C8T6 取值</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>分辨率</div><div>能区分的最小电压变化</div><div>12 位 = 4096 级，1 LSB ≈ 3.3V/4096 ≈ <strong>0.806mV</strong></div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>参考电压</div><div>量程上限，决定刻度总长</div><div>VDDA = 3.3V（F103 没有独立 VREF 引脚）</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>采样时间</div><div>采样电容充电的时间，越长越准</div><div>1.5 / 7.5 / 13.5 / 28.5 / 41.5 / 55.5 / 71.5 / 239.5 个 ADC 周期</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>ADC 时钟</div><div>转换速度的基准，不能超 14MHz</div><div>PCLK2/6 = 72/6 = <strong>12MHz</strong></div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>对齐方式</div><div>12 位结果放在 16 位寄存器的哪边</div><div>右对齐（默认），左对齐用于 8 位快速取值</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>转换模式</div><div>单次 / 连续 / 扫描 / 间断</div><div>单次最常用；多通道+DMA 用扫描</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>输入阻抗</div><div>信号源内阻，影响采样精度</div><div>建议信号源 &lt;10kΩ，否则加运放跟随</div></div>
+            </div>
+
+            <h4 class="tpl-sub">③ CubeMX 配置步骤</h4>
+            <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p><code>Analog → ADC1</code>，勾选 <strong>IN0</strong>（对应 PA0）。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>Parameter Settings：Resolution <code>12 Bits</code>，Scan Conversion <code>Disabled</code>，Continuous Conversion <code>Disabled</code>，External Trigger <code>Software Start</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>Rank 里 Sampling Time 选 <code>55.5 Cycles</code>（高阻信号源选 239.5），Data Alignment <code>Right</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><p>生成代码后，上电先调用一次 <code>HAL_ADCEx_Calibration_Start()</code> 做校准，再开始采样。</p></div></div>
+
+            <h4 class="tpl-sub">④ 完整 HAL 代码</h4>
+            <div class="code-block">
+                <div class="code-header"><span class="lang-tag">C</span>adc_app.c · 单通道采样 + 平均值</div>
+<pre><code><span class="t-comment">/* CubeMX：ADC1_IN0(PA0)，12 位，单次转换，软件触发
+   采样时间 55.5 cycles，右对齐                       */</span>
+
+<span class="t-comment">// 上电只调一次，能明显改善零点误差</span>
+<span class="t-kw">void</span> <span class="t-fn">adc_calibrate</span>(<span class="t-kw">void</span>) {
+    HAL_ADCEx_Calibration_Start(&amp;hadc1);
+}
+
+<span class="t-comment">// 读一次原始值（0~4095）</span>
+<span class="t-type">uint16_t</span> <span class="t-fn">adc_read</span>(<span class="t-type">uint32_t</span> ch) {
+    ADC_ChannelConfTypeDef s = {<span class="t-num">0</span>};
+    s.Channel      = ch;                       <span class="t-comment">// ADC_CHANNEL_0</span>
+    s.Rank         = ADC_REGULAR_RANK_1;       <span class="t-comment">// 规则组第 1 个</span>
+    s.SamplingTime = ADC_SAMPLETIME_55CYCLES_5; <span class="t-comment">// 给足充电时间</span>
+    HAL_ADC_ConfigChannel(&amp;hadc1, &amp;s);
+
+    HAL_ADC_Start(&amp;hadc1);                     <span class="t-comment">// 软件启动转换</span>
+    HAL_ADC_PollForConversion(&amp;hadc1, <span class="t-num">10</span>);    <span class="t-comment">// 等完成，10ms 超时</span>
+    <span class="t-type">uint16_t</span> raw = HAL_ADC_GetValue(&amp;hadc1);   <span class="t-comment">// 取结果</span>
+    HAL_ADC_Stop(&amp;hadc1);                      <span class="t-comment">// 关闭，省电</span>
+    <span class="t-kw">return</span> raw;
+}
+
+<span class="t-comment">// 读 16 次取平均，再按 VDDA=3.3V 换算成电压</span>
+<span class="t-type">float</span> <span class="t-fn">adc_read_voltage</span>(<span class="t-kw">void</span>) {
+    <span class="t-type">uint32_t</span> sum = <span class="t-num">0</span>;
+    <span class="t-kw">for</span> (<span class="t-type">int</span> i = <span class="t-num">0</span>; i &lt; <span class="t-num">16</span>; i++) {
+        sum += <span class="t-fn">adc_read</span>(ADC_CHANNEL_0);        <span class="t-comment">// 累加 16 次</span>
+    }
+    <span class="t-kw">return</span> (sum / <span class="t-num">16.0f</span>) * <span class="t-num">3.3f</span> / <span class="t-num">4096.0f</span>;  <span class="t-comment">// 比例换算</span>
+}</code></pre>
+            </div>
+
+            <h4 class="tpl-sub">⑤ 实测现象（应该看到什么）</h4>
+            <div class="kn-table">
+                <div class="kn-tr" style="grid-template-columns:1fr 1.2fr 1.2fr"><div>输入</div><div>理想 ADC 值</div><div>OLED/串口显示</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.2fr 1.2fr"><div>PA0 接 3.3V</div><div>约 4095</div><div>3.30V 左右</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.2fr 1.2fr"><div>PA0 接 GND</div><div>0~3（有噪声）</div><div>0.00V 左右</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.2fr 1.2fr"><div>两个 10k 分压 3.3V</div><div>约 2048</div><div>1.65V 左右</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.2fr 1.2fr"><div>PA0 悬空</div><div>乱跳</div><div>数值大幅漂移（正常，别慌）</div></div>
+            </div>
+            <div class="tpl-success">实测技巧：把 3.3V 和 GND 分别接到 PA0，看是否接近 4095 和 0。若 3.3V 只读到 3900 多，先怀疑参考电压被拉低或没校准。</div>
+
+            <h4 class="tpl-sub">⑥ 5 条踩坑记录（现象 → 原因 → 解决）</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>现象</div><div>原因</div><div>解决</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>读数总差几十个 LSB，精度差</div><div>上电没做 ADC 校准</div><div>初始化后调用一次 <code>HAL_ADCEx_Calibration_Start()</code></div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>读数明显偏低</div><div>采样时间太短，采样电容没充满（高阻源尤其明显）</div><div>把 Sampling Time 从 1.5 改到 55.5 或 239.5 cycles</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>接高阻信号源时读数偏小</div><div>信号源内阻 &gt;10kΩ，和采样电容形成分压</div><div>加运放电压跟随器，或降低信号源阻抗</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>数值噪声大、跳动 20+</div><div>VDDA 不稳、数字电路干扰、地线不干净</div><div>VDDA 加 100nF+10µF 滤波，模拟地单点接地</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>读出来永远是 0 或 4095</div><div>引脚没配成模拟输入，被配成了输出/上拉</div><div>CubeMX 里确认该引脚是 <code>ADCx_INx</code>，不是 GPIO</div></div>
+            </div>
+        </div>
+
+        <!-- ==================== DAC ==================== -->
+        <div class="driver-card" id="dac" style="margin-bottom:28px">
+            <h3>📤 DAC —— 把数字"还原"成电压</h3>
+            <div class="proto-spec">
+                <span>12 位</span><span>数字 → 模拟</span><span>输出缓冲</span><span>波形发生</span>
+            </div>
+
+            <h4 class="tpl-sub">① 白话原理：ADC 的反向操作</h4>
+            <p class="proto-desc">
+                ADC 是"量电压"，DAC 是"造电压"：给它一个数字，它就在引脚上输出对应的模拟电压。常用来做可调基准、音频输出、波形发生器。
+                但这里有个必须先说的真相——<strong>STM32F103C8T6 没有片上 DAC</strong>，DAC 只存在于 F103RC/VC 等大容量型号以及 F4 系列。
+                在 C8T6 上要做 DAC，只有两条路：PWM + RC 滤波，或者外接 I²C DAC 芯片（如 MCP4725）。
+            </p>
+            <div class="tpl-blurbox">
+                <span class="bl-badge">类比</span>
+                <p>像调音台的推子：推子位置是数字，输出的声音大小是模拟量。推子一格一格地动（12 位 = 4096 格），
+                但人耳听到的是连续的声音——只要格子够细，就感觉不出台阶。</p>
+            </div>
+
+            <h4 class="tpl-sub">② 关键概念与参数</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:140px 1fr 1.25fr"><div>概念</div><div>含义</div><div>C8T6 现实情况</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.25fr"><div>分辨率</div><div>输出电压的最小台阶</div><div>12 位理论 0.806mV/格（C8T6 需外接方案实现）</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.25fr"><div>参考电压</div><div>输出量程上限</div><div>片内 DAC 用 VREF+；C8T6 用 PWM 时量程=VCC</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.25fr"><div>输出缓冲</div><div>内部运放，增强带负载能力</div><div>片内 DAC 必须使能，否则带负载电压跌落</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.25fr"><div>对齐方式</div><div>12 位数据放寄存器高低位</div><div>12 位右对齐（12B_R）最常用</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.25fr"><div>触发源</div><div>软件 / 定时器 / DMA</div><div>做波形用 TIM 触发 + DMA 搬运</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.25fr"><div>建立时间</div><div>输出稳定所需时间</div><div>片内约几 µs；PWM+RC 取决于 RC 时间常数</div></div>
+            </div>
+
+            <h4 class="tpl-sub">③ CubeMX 配置步骤（C8T6 的 PWM-DAC 方案）</h4>
+            <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>选 <code>Timers → TIM3</code>，Channel1 设为 <strong>PWM Generation CH1</strong>，引脚 PA6。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>Prescaler <code>0</code>，Counter Period (ARR) <code>255</code> → PWM 频率 = 72MHz/256 ≈ 281kHz，8 位分辨率。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>硬件上加 RC 低通：PA6 → 1kΩ → 输出节点 → 100nF → GND，截止频率约 1.6kHz。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><p>若要更高精度，改用 MCP4725：I²C1（PB6/PB7），7 位地址 0x60，12 位输出。</p></div></div>
+
+            <h4 class="tpl-sub">④ 完整 HAL 代码</h4>
+            <div class="code-block">
+                <div class="code-header"><span class="lang-tag">C</span>dac_app.c · PWM + RC 模拟 DAC</div>
+<pre><code><span class="t-comment">/* STM32F103C8T6 没有片上 DAC，这里用 PWM + RC 滤波实现
+   CubeMX：TIM3_CH1 PWM，PSC=0，ARR=255 → 281kHz
+   硬件：PA6 → 1kΩ → 输出 → 100nF → GND（截止≈1.6kHz） */</span>
+
+<span class="t-comment">// 12 位输入（0~4095）映射成 8 位占空比（0~255）</span>
+<span class="t-kw">void</span> <span class="t-fn">dac_set</span>(<span class="t-type">uint16_t</span> v12) {
+    <span class="t-type">uint32_t</span> ccr = (<span class="t-type">uint32_t</span>)v12 * <span class="t-num">256</span> / <span class="t-num">4096</span>;
+    __HAL_TIM_SET_COMPARE(&amp;htim3, TIM_CHANNEL_1, ccr);
+}
+
+<span class="t-kw">void</span> <span class="t-fn">pwm_dac_init</span>(<span class="t-kw">void</span>) {
+    HAL_TIM_PWM_Start(&amp;htim3, TIM_CHANNEL_1);  <span class="t-comment">// 启动 PWM 输出</span>
+    <span class="t-fn">dac_set</span>(<span class="t-num">2048</span>);                           <span class="t-comment">// 中点 ≈1.65V</span>
+}
+
+<span class="t-comment">/* 若要输出正弦波：定时器 20kHz 触发，每次更新一个查表值
+   for (i = 0; i &lt; 64; i++)
+       dac_set(sin_table[i]);              */</span>
+
+<span class="t-comment">/* —— 若换用 F103RC / F407 的片上 DAC，代码是这样 ——
+   HAL_DAC_Start(&amp;hdac, DAC_CHANNEL_1);
+   HAL_DAC_SetValue(&amp;hdac, DAC_CHANNEL_1,
+                    DAC_ALIGN_12B_R, 2048);
+   注意：CubeMX 里要勾选 Output Buffer，否则带负载会跌
+*/</span></code></pre>
+            </div>
+            <div class="tpl-warn">PWM-DAC 的输出阻抗很高（来自 RC 节点），<strong>只能接高阻负载</strong>（如运放输入、ADC 输入）。直接驱动 LED 或喇叭，电压立刻塌掉，必须加运放跟随。</div>
+
+            <h4 class="tpl-sub">⑤ 实测现象（应该看到什么）</h4>
+            <div class="kn-table">
+                <div class="kn-tr" style="grid-template-columns:1fr 1.1fr 1.3fr"><div>操作</div><div>万用表/示波器</div><div>说明</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.1fr 1.3fr"><div><code>dac_set(0)</code></div><div>约 0V</div><div>占空比 0</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.1fr 1.3fr"><div><code>dac_set(2048)</code></div><div>约 1.65V</div><div>占空比 50%</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.1fr 1.3fr"><div><code>dac_set(4095)</code></div><div>约 3.29V</div><div>接近 VCC，差一点属正常</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.1fr 1.3fr"><div>示波器看 RC 前</div><div>281kHz 方波</div><div>占空比随设定变化</div></div>
+                <div class="kn-tr" style="grid-template-columns:1fr 1.1fr 1.3fr"><div>示波器看 RC 后</div><div>平稳直流，纹波 &lt;10mV</div><div>纹波大说明 RC 截止太高</div></div>
+            </div>
+            <div class="tpl-success">用万用表量 RC 后的节点，转动 <code>dac_set</code> 的值，电压应平滑跟着变。若纹波很大，把电容从 100nF 加到 1µF，代价是响应变慢。</div>
+
+            <h4 class="tpl-sub">⑥ 5 条踩坑记录（现象 → 原因 → 解决）</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>现象</div><div>原因</div><div>解决</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>CubeMX 里找不到 DAC</div><div>C8T6 属于中容量型号，<strong>物理上没有 DAC</strong></div><div>用 PWM+RC，或外接 MCP4725，或换 F103RC/F407</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>一接负载电压就跌</div><div>DAC 输出阻抗高，带不动负载</div><div>使能输出缓冲，或加运放电压跟随器</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>输出总比设定低一截</div><div>没使能 Output Buffer（片内 DAC）</div><div>CubeMX DAC 配置里勾选 Output Buffer</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>输出纹波很大</div><div>PWM 频率不够高，或 RC 截止频率太高</div><div>提高 PWM 频率，增大 R 或 C，把截止压到 1kHz 以下</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>输出到不了 3.3V</div><div>PWM 高电平受 VCC 和驱动能力限制</div><div>属正常压降；需要满量程就换真 DAC + 基准源</div></div>
+            </div>
+        </div>
+
+        <!-- ==================== PWM ==================== -->
+        <div class="driver-card" id="pwm" style="margin-bottom:28px">
+            <h3>🎛️ PWM —— 用开关"骗"出任意电压</h3>
+            <div class="proto-spec">
+                <span>频率 = 72M/((PSC+1)(ARR+1))</span><span>占空比 = CCR/(ARR+1)</span>
+                <span>LED / 舵机 / 电机</span><span>互补 + 死区</span>
+            </div>
+
+            <h4 class="tpl-sub">① 白话原理：开关开得够快，眼睛就看不见</h4>
+            <p class="proto-desc">
+                PWM 就是让引脚以很高的频率在高低电平之间切换，通过改变"高电平占的比例"（占空比）来等效出不同的平均电压。
+                频率够高时，LED 看起来是稳定亮度而不是闪烁，电机感受到的是平滑的力矩。
+                <strong>占空比 50% 就等效一半电压，占空比 100% 就是满电压。</strong>
+            </p>
+            <div class="tpl-blurbox">
+                <span class="bl-badge">类比</span>
+                <p>像用极快的速度开关水龙头：开 1 秒关 1 秒，一小时下来接到的水就是"半开"的量。
+                开关快到看不出水流断断续续，你就以为水一直是一半大小。</p>
+            </div>
+
+            <h4 class="tpl-sub">② 关键概念与参数</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:140px 1fr 1.2fr"><div>概念</div><div>公式 / 含义</div><div>说明</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>PWM 频率</div><div><code>72MHz / (PSC+1) / (ARR+1)</code></div><div>TIM2/3/4 挂在 APB1，但计数时钟是 72MHz</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>占空比</div><div><code>CCR / (ARR+1) × 100%</code></div><div>CCR 超过 ARR 时输出恒高</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>分辨率</div><div><code>log2(ARR+1)</code> 位</div><div>ARR=999 → 约 10 位；ARR=3599 → 约 12 位</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>频率与分辨率</div><div>两者由同一个 ARR 决定，<strong>此消彼长</strong></div><div>要高频就牺牲分辨率，反之亦然</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>极性</div><div>高电平有效 / 低电平有效</div><div>驱动共阳 LED 时要选 Low</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>互补输出</div><div>CHx 与 CHxN 一对反相</div><div>驱动 H 桥必须设死区，防上下管直通</div></div>
+            </div>
+
+            <h4 class="tpl-sub">③ CubeMX 配置步骤</h4>
+            <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p><code>Timers → TIM3</code>，Clock Source 选 <strong>Internal Clock</strong>，Channel1 选 <strong>PWM Generation CH1</strong>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>Prescaler 与 Counter Period 按场景填（见下表），Counter Mode <code>Up</code>，auto-reload preload <code>Enable</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>PWM Generation 里 Pulse（初始 CCR）填 0，Output Compare Mode 选 <code>PWM mode 1</code>，极性 <code>High</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><p>生成代码后必须调用 <code>HAL_TIM_PWM_Start()</code>，只配置不启动是没有波形的。</p></div></div>
+
+            <div class="kn-table" style="margin:14px 0">
+                <div class="kn-tr header" style="grid-template-columns:120px 110px 110px 1.3fr"><div>场景</div><div>PSC</div><div>ARR</div><div>结果与理由</div></div>
+                <div class="kn-tr" style="grid-template-columns:120px 110px 110px 1.3fr"><div>LED 调光</div><div>71</div><div>999</div><div>1kHz，1000 级分辨率，肉眼无频闪</div></div>
+                <div class="kn-tr" style="grid-template-columns:120px 110px 110px 1.3fr"><div>舵机</div><div>71</div><div>19999</div><div>50Hz（20ms 周期），1µs 分辨率，CCR 500~2500</div></div>
+                <div class="kn-tr" style="grid-template-columns:120px 110px 110px 1.3fr"><div>直流电机</div><div>0</div><div>3599</div><div>20kHz，超出人耳听觉，减少啸叫和抖动</div></div>
+            </div>
+
+            <h4 class="tpl-sub">④ 完整 HAL 代码</h4>
+            <div class="code-block">
+                <div class="code-header"><span class="lang-tag">C</span>pwm_app.c · 三种典型场景</div>
+<pre><code><span class="t-comment">/* 场景 1：LED 调光 1kHz（TIM3_CH1，PSC=71，ARR=999）
+   72MHz / 72 / 1000 = 1kHz，分辨率 1000 级          */</span>
+<span class="t-kw">void</span> <span class="t-fn">led_pwm_init</span>(<span class="t-kw">void</span>) {
+    HAL_TIM_PWM_Start(&amp;htim3, TIM_CHANNEL_1);   <span class="t-comment">// 必须启动</span>
+    __HAL_TIM_SET_COMPARE(&amp;htim3, TIM_CHANNEL_1, <span class="t-num">0</span>);
+}
+
+<span class="t-kw">void</span> <span class="t-fn">led_set</span>(<span class="t-type">uint8_t</span> percent) {              <span class="t-comment">// 0~100</span>
+    <span class="t-type">uint32_t</span> ccr = (<span class="t-type">uint32_t</span>)percent * <span class="t-num">1000</span> / <span class="t-num">100</span>;
+    __HAL_TIM_SET_COMPARE(&amp;htim3, TIM_CHANNEL_1, ccr);
+}
+
+<span class="t-comment">/* 场景 2：舵机 50Hz（TIM2_CH1，PSC=71 → 1MHz，ARR=19999）
+   0.5ms~2.5ms 对应 0~180 度                          */</span>
+<span class="t-kw">void</span> <span class="t-fn">servo_set_angle</span>(<span class="t-type">uint8_t</span> deg) {
+    <span class="t-type">uint32_t</span> ccr = <span class="t-num">500</span> + (<span class="t-type">uint32_t</span>)deg * <span class="t-num">2000</span> / <span class="t-num">180</span>;
+    __HAL_TIM_SET_COMPARE(&amp;htim2, TIM_CHANNEL_1, ccr);
+}
+
+<span class="t-comment">/* 场景 3：直流电机 20kHz（TIM4_CH1，PSC=0，ARR=3599）
+   72MHz / 1 / 3600 = 20kHz，避开人耳可听范围        */</span>
+<span class="t-kw">void</span> <span class="t-fn">motor_set</span>(<span class="t-type">int16_t</span> speed) {             <span class="t-comment">// -1000~1000</span>
+    <span class="t-kw">if</span> (speed &gt;= <span class="t-num">0</span>) {
+        __HAL_TIM_SET_COMPARE(&amp;htim4, TIM_CHANNEL_1, speed * <span class="t-num">36</span> / <span class="t-num">10</span>);
+        __HAL_TIM_SET_COMPARE(&amp;htim4, TIM_CHANNEL_2, <span class="t-num">0</span>);
+    } <span class="t-kw">else</span> {
+        __HAL_TIM_SET_COMPARE(&amp;htim4, TIM_CHANNEL_1, <span class="t-num">0</span>);
+        __HAL_TIM_SET_COMPARE(&amp;htim4, TIM_CHANNEL_2, -speed * <span class="t-num">36</span> / <span class="t-num">10</span>);
+    }
+}</code></pre>
+            </div>
+
+            <h4 class="tpl-sub">⑤ 实测现象（应该看到什么）</h4>
+            <div class="kn-table">
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>设置</div><div>示波器读数</div><div>现象</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>LED 50%</div><div>1kHz，占空比 50%</div><div>LED 半亮，无可见闪烁</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>舵机 90°</div><div>50Hz，高电平 1.5ms</div><div>舵机转到中位</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>电机 50%</div><div>20kHz，占空比 50%</div><div>转速约为满速一半，无啸叫</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>CCR = 0</div><div>一条直线低电平</div><div>完全不输出</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>CCR &gt; ARR</div><div>一条直线高电平</div><div>恒输出满电压</div></div>
+            </div>
+            <div class="tpl-success">舵机抖动、嗡嗡响，先量周期是不是 20ms。很多"舵机不听话"其实是 PWM 频率配成了 1kHz，舵机根本跟不上。</div>
+
+            <h4 class="tpl-sub">⑥ 5 条踩坑记录（现象 → 原因 → 解决）</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>现象</div><div>原因</div><div>解决</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>想要高频又要高分辨率，做不到</div><div>频率和分辨率共用 ARR，互相制约</div><div>降 PSC 提高计数频率，或换 16 位高级定时器；先保证关键指标</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>舵机乱转 / 不动</div><div>PWM 频率不是 50Hz，或脉宽不在 0.5~2.5ms</div><div>PSC=71、ARR=19999，CCR 限制在 500~2500</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>电机有刺耳啸叫</div><div>PWM 频率落在人耳范围（1~15kHz）</div><div>提到 20kHz 以上，牺牲一点分辨率</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>配好了但没有波形</div><div>忘了 <code>HAL_TIM_PWM_Start()</code>，或通道没使能</div><div>启动 PWM，并确认 <code>CCER</code> 对应通道已打开</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>调占空比没反应</div><div>改的是 CCR 但 ARR 设成了 0，或 auto-reload 没生效</div><div>确认 ARR ≥ 100，开 auto-reload preload</div></div>
+            </div>
+        </div>
+
+        <!-- ==================== EXTI ==================== -->
+        <div class="driver-card" id="exti" style="margin-bottom:28px">
+            <h3>⚡ 外部中断 EXTI —— 有事才敲门</h3>
+            <div class="proto-spec">
+                <span>边沿 / 电平触发</span><span>EXTI0~15</span><span>NVIC 优先级</span><span>按键 / 霍尔 / 编码器</span>
+            </div>
+
+            <h4 class="tpl-sub">① 白话原理：别一直盯着门</h4>
+            <p class="proto-desc">
+                轮询就像每隔一会儿去门口看一眼有没有人；中断则是装个门铃，平时 CPU 安心干自己的事，有人按铃才被打断。
+                EXTI 把某个引脚的电平变化（上升沿/下降沿）变成一个中断请求，CPU 保存现场、跳进中断函数处理，处理完再回来。
+                <strong>它的价值是"实时"和"省 CPU"，代价是中断函数必须极短。</strong>
+            </p>
+            <div class="tpl-blurbox">
+                <span class="bl-badge">类比</span>
+                <p>像快递员按门铃：你不用每隔五分钟去门口张望（轮询），门铃一响再去开门（中断）。
+                但开门这个动作要快——如果每次开门都要寒暄半小时（中断里延时），家里其他事就全耽误了。</p>
+            </div>
+
+            <h4 class="tpl-sub">② 关键概念与参数</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:140px 1fr 1.2fr"><div>概念</div><div>含义</div><div>配置要点</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>触发边沿</div><div>上升沿 / 下降沿 / 双边沿</div><div>按键按下一般用下降沿（上拉时）</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>EXTI 线</div><div>EXTI0~15 共 16 条，每条对应同编号引脚</div><div>PA0/PB0/PC0 共用 EXTI0，<strong>不能同时用</strong></div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>NVIC 优先级</div><div>抢占优先级 + 子优先级</div><div>数值越小优先级越高</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>消抖</div><div>机械按键抖动 5~20ms</div><div>软件用时间戳，硬件并 100nF 电容</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>中断函数</div><div><code>HAL_GPIO_EXTI_Callback()</code></div><div>只置标志，业务放主循环</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>执行时间</div><div>越短越好，建议 &lt;10µs</div><div>禁止 <code>HAL_Delay</code>、禁止 <code>printf</code></div></div>
+            </div>
+
+            <h4 class="tpl-sub">③ CubeMX 配置步骤</h4>
+            <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>把按键引脚（如 <code>PA0</code>）设为 <strong>GPIO_EXTI0</strong>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>GPIO 配置：Pull-up/Pull-down 选 <code>Pull-up</code>（按键接地），触发方式选 <code>Falling Edge</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>NVIC 页签勾选 <strong>EXTI line0 interrupt</strong>，抢占优先级按需设置（一般 1~2）。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><p>生成代码后重写 <code>HAL_GPIO_EXTI_Callback()</code>，只做消抖和置标志。</p></div></div>
+
+            <h4 class="tpl-sub">④ 完整 HAL 代码</h4>
+            <div class="code-block">
+                <div class="code-header"><span class="lang-tag">C</span>exti_key.c · 按键中断 + 软件消抖</div>
+<pre><code><span class="t-comment">/* CubeMX：PA0 → GPIO_EXTI0，下降沿触发，上拉
+   NVIC 使能 EXTI line0 interrupt                  */</span>
+<span class="t-kw">volatile</span> <span class="t-type">uint8_t</span>  key_flag = <span class="t-num">0</span>;   <span class="t-comment">// 给主循环的信号</span>
+<span class="t-kw">static</span>   <span class="t-type">uint32_t</span> last_tick = <span class="t-num">0</span>;  <span class="t-comment">// 上次触发时间</span>
+
+<span class="t-comment">// 中断回调：只做最短的事，绝不延时、不打印</span>
+<span class="t-kw">void</span> <span class="t-fn">HAL_GPIO_EXTI_Callback</span>(<span class="t-type">uint16_t</span> pin) {
+    <span class="t-kw">if</span> (pin == GPIO_PIN_0) {
+        <span class="t-type">uint32_t</span> now = HAL_GetTick();
+        <span class="t-kw">if</span> (now - last_tick &gt; <span class="t-num">20</span>) {    <span class="t-comment">// 20ms 软件消抖</span>
+            last_tick = now;
+            key_flag  = <span class="t-num">1</span>;             <span class="t-comment">// 交给主循环处理</span>
+        }
+    }
+}
+
+<span class="t-comment">// 主循环：真正的业务放这里，慢一点也没关系</span>
+<span class="t-kw">void</span> <span class="t-fn">key_task</span>(<span class="t-kw">void</span>) {
+    <span class="t-kw">if</span> (key_flag) {
+        key_flag = <span class="t-num">0</span>;               <span class="t-comment">// 先清标志</span>
+        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13); <span class="t-comment">// 翻转 LED</span>
+    }
+}</code></pre>
+            </div>
+            <div class="tpl-warn"><strong>为什么不能在中断里 <code>HAL_Delay</code>：</strong>如果 EXTI 的优先级高于 SysTick，中断期间 <code>uwTick</code> 不再增加，<code>HAL_Delay</code> 会永远等不到时间到，直接卡死在中断里，看门狗随后把你复位。</div>
+
+            <h4 class="tpl-sub">⑤ 实测现象（应该看到什么）</h4>
+            <div class="kn-table">
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>操作</div><div>现象</div><div>说明</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>按一次键</div><div>LED 翻转一次，计数 +1</div><div>消抖生效</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>长按</div><div>只触发一次</div><div>下降沿只在按下瞬间出现</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>示波器看按键</div><div>按下瞬间有 5~20ms 抖动</div><div>这就是要消抖的原因</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.1fr 1.2fr 1.3fr"><div>快速连按</div><div>每次都能响应</div><div>20ms 窗口内不会重复计数</div></div>
+            </div>
+            <div class="tpl-success">如果按一次跳好几个数，说明消抖没生效或抖动特别严重；先并 100nF 电容到地，再加大软件消抖窗口。</div>
+
+            <h4 class="tpl-sub">⑥ 5 条踩坑记录（现象 → 原因 → 解决）</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>现象</div><div>原因</div><div>解决</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>一按键就死机</div><div>中断里调了 <code>HAL_Delay</code> 或 <code>printf</code>，阻塞且优先级冲突</div><div>中断只置标志，业务搬到主循环</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>按一次跳好多次</div><div>机械抖动被当成多次边沿</div><div>软件 20ms 时间窗消抖，硬件并 100nF</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>中断根本不进</div><div>NVIC 没使能，或引脚没配成 EXTI 模式</div><div>检查 CubeMX NVIC 勾选与引脚模式</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>两个按键互相干扰</div><div>PA0 和 PB0 都用了 EXTI0，硬件上只能二选一</div><div>换到不同编号的引脚，如 PA0 + PB1</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>偶尔漏按</div><div>中断里处理太久，或主循环清标志太慢</div><div>缩短 ISR，标志用 <code>volatile</code>，主循环尽快消费</div></div>
+            </div>
+        </div>
+
+        <!-- ==================== FLASH ==================== -->
+        <div class="driver-card" id="flash" style="margin-bottom:28px">
+            <h3>🔑 Flash 读写 —— 掉电不丢的"记事本"</h3>
+            <div class="proto-spec">
+                <span>64KB / 页 1KB</span><span>半字编程</span><span>擦除 20~40ms</span><span>寿命 1 万次</span>
+            </div>
+
+            <h4 class="tpl-sub">① 白话原理：一块只能"擦整页"的白板</h4>
+            <p class="proto-desc">
+                Flash 用来保存掉电不能丢的数据：校准值、用户设置、运行时长。它的脾气很怪：
+                <strong>写之前必须先擦除，而擦除的最小单位是"页"（F103C8 是 1KB）</strong>，不能只擦一个字节；
+                写入只能把 1 变成 0，所以没擦干净就写，结果一定不对。读取则和普通内存一样简单。
+            </p>
+            <div class="tpl-blurbox">
+                <span class="bl-badge">类比</span>
+                <p>像一块用记号笔写的白板：要改一个字，只能把整块板擦掉重写（页擦除）；而且笔只能越写越黑，
+                不能在原来的字上"减淡"（只能 1→0）。所以正确姿势是：整页擦干净 → 把新内容一次性写上去。</p>
+            </div>
+
+            <h4 class="tpl-sub">② 关键概念与参数</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:150px 1fr 1.2fr"><div>概念</div><div>含义</div><div>F103C8T6 取值</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>容量</div><div>程序 + 数据总空间</div><div>64KB，地址 0x08000000 ~ 0x0800FFFF</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>页大小</div><div>擦除的最小单位</div><div><strong>1KB</strong>，共 64 页</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>编程单位</div><div>一次能写多少位</div><div><strong>半字 16 位</strong>，32 位要拆两次写</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>擦除时间</div><div>擦一页的耗时</div><div>约 20~40ms，期间 CPU 取指会停</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>写入寿命</div><div>每页可擦写次数</div><div>约 <strong>1 万次</strong>，频繁写要做磨损均衡</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>同 bank 限制</div><div>擦写时不能从同一 bank 取指</div><div>F103 只有单 bank，擦写期间程序暂停</div></div>
+            </div>
+
+            <h4 class="tpl-sub">③ CubeMX 配置步骤</h4>
+            <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>Flash 不需要在 CubeMX 里配置，直接用 HAL 库函数即可。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>规划地址：程序区从 0x08000000 开始，把<strong>最后一页 0x0800FC00</strong> 留给参数（确认程序不会超过 63KB）。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>若用链接脚本控制，可在 Keil 的 IROM 里把大小改成 0xFC00，彻底避免程序占用参数页。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><p>写之前 <code>HAL_FLASH_Unlock()</code>，写完立刻 <code>HAL_FLASH_Lock()</code>；中间不要做耗时操作。</p></div></div>
+
+            <h4 class="tpl-sub">④ 完整 HAL 代码</h4>
+            <div class="code-block">
+                <div class="code-header"><span class="lang-tag">C</span>flash_param.c · 保存 4 个 32 位参数</div>
+<pre><code><span class="t-comment">/* F103C8：64KB Flash，页大小 1KB
+   用最后一页 0x0800FC00 存参数（程序别超过 63KB）  */</span>
+<span class="t-kw">#define</span> PARAM_ADDR   <span class="t-num">0x0800FC00UL</span>
+
+<span class="t-type">uint32_t</span> param_buf[<span class="t-num">4</span>];   <span class="t-comment">// 要保存的 4 个参数</span>
+
+<span class="t-kw">void</span> <span class="t-fn">flash_save</span>(<span class="t-kw">void</span>) {
+    FLASH_EraseInitTypeDef e = {<span class="t-num">0</span>};
+    <span class="t-type">uint32_t</span> page_err = <span class="t-num">0</span>;
+
+    HAL_FLASH_Unlock();                       <span class="t-comment">// 1. 解锁</span>
+
+    e.TypeErase   = FLASH_TYPEERASE_PAGES;    <span class="t-comment">// 按页擦除</span>
+    e.PageAddress = PARAM_ADDR;               <span class="t-comment">// 目标页起始地址</span>
+    e.NbPages     = <span class="t-num">1</span>;                        <span class="t-comment">// 只擦 1 页</span>
+    HAL_FLASHEx_Erase(&amp;e, &amp;page_err);         <span class="t-comment">// 2. 擦除（约 20~40ms）</span>
+
+    <span class="t-kw">for</span> (<span class="t-type">int</span> i = <span class="t-num">0</span>; i &lt; <span class="t-num">4</span>; i++) {
+        <span class="t-comment">// 3. F103 只支持半字(16bit)编程，32 位拆成两次写</span>
+        HAL_FLASH_Program(FLASH_TYPEPROGRAM_HALFWORD,
+                          PARAM_ADDR + i * <span class="t-num">4</span>,
+                          param_buf[i] &amp; <span class="t-num">0xFFFF</span>);
+        HAL_FLASH_Program(FLASH_TYPEPROGRAM_HALFWORD,
+                          PARAM_ADDR + i * <span class="t-num">4</span> + <span class="t-num">2</span>,
+                          (param_buf[i] &gt;&gt; <span class="t-num">16</span>) &amp; <span class="t-num">0xFFFF</span>);
+    }
+
+    HAL_FLASH_Lock();                         <span class="t-comment">// 4. 上锁，防误写</span>
+}</code></pre>
+            </div>
+
+            <h4 class="tpl-sub">⑤ 实测现象（应该看到什么）</h4>
+            <div class="kn-table">
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>操作</div><div>现象</div><div>说明</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>保存后断电再上电</div><div>参数仍在</div><div>Flash 掉电不丢</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>连续写两次</div><div>第二次数据错乱</div><div>没擦就写 → 只能 1→0，必须重擦</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>擦除瞬间看 LED</div><div>闪烁/程序短暂停顿</div><div>单 bank 擦除时 CPU 停等</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>把数据写到 0x0800F000</div><div>程序跑飞</div><div>覆盖了代码区，页号算错了</div></div>
+            </div>
+            <div class="tpl-success">验证方法：保存一个计数变量，复位后读出来 +1，反复几次都正常，说明地址和擦写流程没问题。</div>
+
+            <h4 class="tpl-sub">⑥ 5 条踩坑记录（现象 → 原因 → 解决）</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>现象</div><div>原因</div><div>解决</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>写入全部返回错误</div><div>忘了 <code>HAL_FLASH_Unlock()</code></div><div>写前解锁，写完立刻上锁</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>写进去的数据不对</div><div>写前没擦除，旧数据只能 1→0</div><div>先按页擦除，再编程</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>用 WORD 编程失败</div><div>F103 只支持<strong>半字</strong>编程，没有 32 位编程</div><div>改用 <code>FLASH_TYPEPROGRAM_HALFWORD</code>，32 位写两次</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>擦写时程序卡住或 HardFault</div><div>单 bank 边执行边擦写同一 bank</div><div>把擦写函数放 RAM 执行，或接受短暂停等；关键中断先关</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>用一段时间后写不进去</div><div>超过 1 万次擦写寿命，该页已损坏</div><div>做磨损均衡（轮换页写），或换外部 EEPROM/Flash</div></div>
+            </div>
+        </div>
+
+        <!-- ==================== 编码器 ==================== -->
+        <div class="driver-card" id="encoder" style="margin-bottom:28px">
+            <h3>🎚️ 正交编码器 —— 读出"转了多少、往哪转"</h3>
+            <div class="proto-spec">
+                <span>A/B 两相相差 90°</span><span>4 倍频计数</span><span>TIM Encoder 模式</span><span>16 位计数器</span>
+            </div>
+
+            <h4 class="tpl-sub">① 白话原理：两路方波谁先到</h4>
+            <p class="proto-desc">
+                旋转编码器内部有两个开关（A 相、B 相），转动时输出两路方波，相位差 90°。
+                正转时 A 比 B 早半步，反转时 B 比 A 早半步——<strong>看谁先出现边沿，就知道转向</strong>；
+                数边沿的个数，就知道转了多少。STM32 的定时器有专门的 Encoder 模式，硬件自动完成这套判断，CPU 只管读计数。
+            </p>
+            <div class="tpl-blurbox">
+                <span class="bl-badge">类比</span>
+                <p>像两个人并排走路，左脚右脚永远差半步。你只听脚步声：先听到 A 再听到 B，就是在往前走；
+                先听到 B 再听到 A，就是在倒退。走了多少步，数一数就知道了。</p>
+            </div>
+
+            <h4 class="tpl-sub">② 关键概念与参数</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:150px 1fr 1.2fr"><div>概念</div><div>含义</div><div>说明</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>正交信号</div><div>A/B 两相相位差 90°</div><div>既能计数又能判方向</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>倍频</div><div>TI1 单相=1 倍，TI1+TI2 双边沿=4 倍</div><div>4 倍频 = 每个周期数 4 个边沿，精度最高</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>计数范围</div><div>16 位 0~65535，可向上/向下</div><div>溢出要自己扩展成 32 位</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>方向判断</div><div>硬件看 A/B 先后，更新 DIR 位</div><div>也可用计数差值正负判断</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>机械抖动</div><div>廉价编码器每格会抖</div><div>硬件 RC 滤波 + 软件取整</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>上拉</div><div>A/B 开集输出需上拉</div><div>用 GPIO 内部上拉或外部 10k</div></div>
+            </div>
+
+            <h4 class="tpl-sub">③ CubeMX 配置步骤</h4>
+            <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p><code>Timers → TIM2</code>，Combined Channels 选 <strong>Encoder Mode</strong>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>Encoder Mode 选 <code>Encoder Mode TI1 and TI2</code>（4 倍频）；PSC = <code>0</code>，ARR = <code>65535</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>引脚 <code>PA0 = TIM2_CH1</code>、<code>PA1 = TIM2_CH2</code>，GPIO 设为 <code>Input Pull-up</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><p>生成代码后调用 <code>HAL_TIM_Encoder_Start(&amp;htim2, TIM_CHANNEL_ALL)</code> 启动。</p></div></div>
+
+            <h4 class="tpl-sub">④ 完整 HAL 代码</h4>
+            <div class="code-block">
+                <div class="code-header"><span class="lang-tag">C</span>encoder_app.c · 4 倍频 + 溢出处理</div>
+<pre><code><span class="t-comment">/* CubeMX：TIM2 Encoder Mode = TI1 and TI2（4 倍频）
+   PSC=0，ARR=65535，PA0=CH1，PA1=CH2，输入上拉      */</span>
+<span class="t-type">int32_t</span>  enc_total = <span class="t-num">0</span>;      <span class="t-comment">// 32 位累计总计数</span>
+<span class="t-type">uint16_t</span> enc_last  = <span class="t-num">0</span>;      <span class="t-comment">// 上次的 16 位计数值</span>
+
+<span class="t-kw">void</span> <span class="t-fn">encoder_init</span>(<span class="t-kw">void</span>) {
+    HAL_TIM_Encoder_Start(&amp;htim2, TIM_CHANNEL_ALL);
+    __HAL_TIM_SET_COUNTER(&amp;htim2, <span class="t-num">0</span>);   <span class="t-comment">// 清零</span>
+    enc_last  = <span class="t-num">0</span>;
+    enc_total = <span class="t-num">0</span>;
+}
+
+<span class="t-comment">// 每 10ms 调一次，返回这段时间的增量</span>
+<span class="t-type">int16_t</span> <span class="t-fn">encoder_update</span>(<span class="t-kw">void</span>) {
+    <span class="t-type">uint16_t</span> now   = __HAL_TIM_GET_COUNTER(&amp;htim2);
+    <span class="t-comment">// 无符号相减再转 int16，自动正确处理 0/65535 回绕</span>
+    <span class="t-type">int16_t</span>  delta = (<span class="t-type">int16_t</span>)(now - enc_last);
+    enc_last = now;
+    enc_total += delta;              <span class="t-comment">// 累加，得到 32 位总角度</span>
+    <span class="t-kw">return</span> delta;                   <span class="t-comment">// &gt;0 正转，&lt;0 反转</span>
+}
+
+<span class="t-comment">// 同一时刻看方向位也可以（1 = 向下/反转）</span>
+<span class="t-type">uint8_t</span> <span class="t-fn">encoder_dir</span>(<span class="t-kw">void</span>) {
+    <span class="t-kw">return</span> (__HAL_TIM_IS_TIM_COUNTING_DOWN(&amp;htim2)) ? <span class="t-num">1</span> : <span class="t-num">0</span>;
+}</code></pre>
+            </div>
+            <div class="tpl-warn">方向反了不用改代码，把 A、B 两相的接线对调即可；如果只觉得"转一格跳好几下"，那是机械抖动，加 100nF 电容到地或在软件里做除法取整。</div>
+
+            <h4 class="tpl-sub">⑤ 实测现象（应该看到什么）</h4>
+            <div class="kn-table">
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.1fr 1.2fr"><div>操作</div><div>计数变化</div><div>说明</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.1fr 1.2fr"><div>顺时针转一格</div><div>+4</div><div>4 倍频，一格 4 个边沿</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.1fr 1.2fr"><div>逆时针转一格</div><div>-4</div><div>方向正确</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.1fr 1.2fr"><div>转满一圈（20 格）</div><div>±80</div><div>格数 × 4</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.1fr 1.2fr"><div>快速来回转</div><div>总计数能回到原点</div><div>正负抵消，说明没丢步</div></div>
+            </div>
+            <div class="tpl-success">判断有没有丢步：从 0 开始往右转 10 格再往左转 10 格，总计数应回到 0。回不到说明有抖动或多计。</div>
+
+            <h4 class="tpl-sub">⑥ 5 条踩坑记录（现象 → 原因 → 解决）</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>现象</div><div>原因</div><div>解决</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>转一格只加 1</div><div>只用了单相（TI1），没开 4 倍频</div><div>Encoder Mode 选 TI1 and TI2</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>转过头计数突然变负</div><div>16 位计数器溢出，没扩展到 32 位</div><div>用 <code>int16_t delta</code> 做差再累加</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>方向相反</div><div>A/B 接反，或计数模式设置相反</div><div>对调 A/B 接线，最快</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>转一格跳 2~3</div><div>机械触点抖动，或没上拉导致误触发</div><div>并 100nF 电容，开内部上拉</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>计数完全不动</div><div>没调用 <code>HAL_TIM_Encoder_Start</code>，或引脚没配成复用</div><div>启动编码器，检查 GPIO 是否为 TIM2_CHx</div></div>
+            </div>
+        </div>
+
+        <!-- ==================== IWDG ==================== -->
+        <div class="driver-card" id="iwdg" style="margin-bottom:28px">
+            <h3>🐕 独立看门狗 IWDG —— 死机自动"重启"</h3>
+            <div class="proto-spec">
+                <span>LSI 40kHz</span><span>12 位重装值</span><span>独立于主时钟</span><span>启动后不可关闭</span>
+            </div>
+
+            <h4 class="tpl-sub">① 白话原理：不喂就咬人</h4>
+            <p class="proto-desc">
+                IWDG 是一个独立运行的倒计时器，用内部的低速时钟 LSI（约 40kHz）驱动，不依赖主时钟。
+                程序正常运行时必须定期"喂狗"（重装计数值）；一旦程序跑飞、死循环、卡在某个 while 里忘了喂，
+                计数器归零就会触发<strong>芯片复位</strong>，让系统重新活过来。
+            </p>
+            <div class="tpl-blurbox">
+                <span class="bl-badge">类比</span>
+                <p>像养了一只必须定时喂的狗：你每隔 1 秒喂一次，它就安安静静；你要是忙着别的事忘了喂，1 秒后它就咬你一口（复位）。
+                关键不是"喂了没有"，而是"<strong>该喂的时候有没有能力喂</strong>"——所以喂狗的位置特别讲究。</p>
+            </div>
+
+            <h4 class="tpl-sub">② 关键概念与参数</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:140px 1fr 1.2fr"><div>概念</div><div>含义</div><div>F103C8T6 取值</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>时钟源</div><div>内部低速 RC，独立于系统时钟</div><div>LSI ≈ 40kHz（30~60kHz 波动）</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>预分频</div><div>把 LSI 分频后计数</div><div>4 / 8 / 16 / 32 / 64 / 128 / 256</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>重装值</div><div>12 位，最大 4095</div><div>决定超时时间</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>超时公式</div><div><code>(4 × 2^PR × (RL+1)) / 40000</code> 秒</div><div>PR 是预分频档位 0~6</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>启动特性</div><div>一旦启动无法软件关闭</div><div>调试时会被反复复位，需特殊处理</div></div>
+                <div class="kn-tr" style="grid-template-columns:140px 1fr 1.2fr"><div>喂狗位置</div><div>必须在"所有任务都正常跑完"的位置</div><div>主循环末尾，不能放定时器中断</div></div>
+            </div>
+
+            <h4 class="tpl-sub">③ CubeMX 配置步骤</h4>
+            <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p><code>System Core → IWDG</code>，勾选 <strong>Activated</strong>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>IWDG Prescaler 选 <code>64</code>，Down Counter <code>625</code> → 40k/64/625 = <strong>1 秒</strong>超时。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>生成代码后在 <code>main()</code> 里调用 <code>MX_IWDG_Init()</code>，位置放在耗时的初始化<strong>之后</strong>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><p>主循环末尾调用 <code>HAL_IWDG_Refresh(&amp;hiwdg)</code>；调试时在 <code>DBGMCU</code> 里冻结 IWDG。</p></div></div>
+
+            <h4 class="tpl-sub">④ 完整 HAL 代码</h4>
+            <div class="code-block">
+                <div class="code-header"><span class="lang-tag">C</span>iwdg_app.c · 1 秒超时</div>
+<pre><code><span class="t-comment">/* CubeMX：IWDG prescaler=64，reload=625
+   LSI≈40kHz → 40k / 64 / 625 ≈ 1 秒超时            */</span>
+IWDG_HandleTypeDef hiwdg;
+
+<span class="t-kw">void</span> <span class="t-fn">iwdg_init</span>(<span class="t-kw">void</span>) {
+    hiwdg.Instance       = IWDG;
+    hiwdg.Init.Prescaler = IWDG_PRESCALER_64;  <span class="t-comment">// 分频 64</span>
+    hiwdg.Init.Reload    = <span class="t-num">625</span>;               <span class="t-comment">// 重装值</span>
+    HAL_IWDG_Init(&amp;hiwdg);                     <span class="t-comment">// 启动后不能关闭</span>
+}
+
+<span class="t-kw">int</span> <span class="t-fn">main</span>(<span class="t-kw">void</span>) {
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    <span class="t-comment">// ... 其他耗时初始化都放前面 ...</span>
+    <span class="t-fn">iwdg_init</span>();                              <span class="t-comment">// 最后再开狗</span>
+
+    <span class="t-kw">while</span> (<span class="t-num">1</span>) {
+        <span class="t-fn">key_task</span>();
+        <span class="t-fn">sensor_task</span>();
+        <span class="t-fn">display_task</span>();
+        <span class="t-comment">// 喂狗放在所有任务之后：
+        // 只要有任何一个任务卡死，就走不到这里</span>
+        HAL_IWDG_Refresh(&amp;hiwdg);
+    }
+}</code></pre>
+            </div>
+            <div class="tpl-warn"><strong>最常见的错误</strong>是把喂狗放进定时器中断或 SysTick：主循环已经死了，中断还在按时喂狗，看门狗形同虚设，板子就一直卡着不复位。<strong>喂狗的位置 = 你希望程序"活着"的证明点。</strong></div>
+
+            <h4 class="tpl-sub">⑤ 实测现象（应该看到什么）</h4>
+            <div class="kn-table">
+                <div class="kn-tr" style="grid-template-columns:1.4fr 1.1fr 1.3fr"><div>操作</div><div>现象</div><div>说明</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.4fr 1.1fr 1.3fr"><div>正常循环喂狗</div><div>程序一直运行</div><div>约 1 秒内喂一次</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.4fr 1.1fr 1.3fr"><div>注释掉喂狗</div><div>约 1 秒后自动复位</div><div>串口会重新打印启动信息</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.4fr 1.1fr 1.3fr"><div>在 while 里加长延时</div><div>反复复位</div><div>单次循环超过超时时间</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.4fr 1.1fr 1.3fr"><div>调试器单步</div><div>频繁复位，断点进不去</div><div>需在 DBGMCU 冻结 IWDG</div></div>
+            </div>
+            <div class="tpl-success">验证是否真的生效：在喂狗那行前加 <code>while(1);</code>，如果板子约 1 秒后重启（LED 重新闪、串口重打印），说明看门狗工作正常。</div>
+
+            <h4 class="tpl-sub">⑥ 5 条踩坑记录（现象 → 原因 → 解决）</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>现象</div><div>原因</div><div>解决</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>板子无限复位循环</div><div>初始化耗时超过超时时间，狗在初始化阶段就咬了</div><div>把 <code>iwdg_init()</code> 放到初始化末尾，或先喂一次再长初始化</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>主循环死了却不复位</div><div>喂狗放在定时器中断/SysTick 里，中断还活着</div><div>喂狗只放主循环末尾，任何中断都不许喂</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>超时时间不准</div><div>LSI 是内部 RC，实际 30~60kHz 波动</div><div>按最坏情况留余量，别卡着临界值设计</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>调试时不停复位</div><div>断点暂停时 IWDG 仍在计数</div><div>在 DBGMCU_CR 里设置 IWDG 调试冻结</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>启动后无法关闭看门狗</div><div>IWDG 设计上就是"一旦启动不可关闭"</div><div>调试阶段先别初始化；量产再打开</div></div>
+            </div>
+        </div>
+
+        <!-- ==================== RTC ==================== -->
+        <div class="driver-card" id="rtc" style="margin-bottom:28px">
+            <h3>⏰ RTC 实时时钟 —— 掉电也要走时</h3>
+            <div class="proto-spec">
+                <span>LSE 32.768kHz</span><span>VBAT 备份供电</span><span>32 位计数器</span><span>掉电不丢时间</span>
+            </div>
+
+            <h4 class="tpl-sub">① 白话原理：一块永远在走的手表</h4>
+            <p class="proto-desc">
+                RTC 是一个独立的 32 位计数器，靠外部 32.768kHz 晶振（LSE）驱动，32768 次计数正好 1 秒。
+                它挂在<strong>备份域</strong>上，只要 VBAT 引脚接着纽扣电池，就算主电源断了、系统复位了，时间也继续走。
+                所以 RTC 的核心不是"计时"，而是"<strong>掉电不丢</strong>"。
+            </p>
+            <div class="tpl-blurbox">
+                <span class="bl-badge">类比</span>
+                <p>像墙上的石英钟：主电源是家里的电，电池是它的备用电池。停电了钟照样走，来电后不用重新对时——
+                这就是 RTC + VBAT 的意义。</p>
+            </div>
+
+            <h4 class="tpl-sub">② 关键概念与参数</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:150px 1fr 1.2fr"><div>概念</div><div>含义</div><div>F103C8T6 取值</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>时钟源</div><div>RTC 的"心跳"</div><div>LSE 32.768kHz（外部晶振），也可用 LSI</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>预分频</div><div>32768 分频得到 1Hz</div><div>AsynchPrediv = 32767</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>备份域</div><div>VBAT 供电的独立区域</div><div>含 RTC、BKP 寄存器、LSE</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>VBAT</div><div>备用电池输入</div><div>接 3V 纽扣电池，掉电走时</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>BKP 寄存器</div><div>备份域里的少量 RAM</div><div>用来存"是否已初始化"的标志</div></div>
+                <div class="kn-tr" style="grid-template-columns:150px 1fr 1.2fr"><div>读写顺序</div><div>先读时间再读日期</div><div>读日期会解锁影子寄存器</div></div>
+            </div>
+
+            <h4 class="tpl-sub">③ CubeMX 配置步骤</h4>
+            <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p><code>System Core → RCC</code>，Low Speed Clock (LSE) 选 <code>Crystal/Ceramic Resonator</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p><code>Timers → RTC</code>，勾选 <strong>Activate Clock Source</strong>，时钟源选 <code>LSE</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>Asynchronous Prescaler 填 <code>32767</code>，Output 选 <code>No Output</code>。</p></div></div>
+            <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><p>硬件：32.768kHz 晶振接 OSC32_IN/OUT，配 6pF 负载电容；VBAT 接纽扣电池正极，负极接地。</p></div></div>
+
+            <h4 class="tpl-sub">④ 完整 HAL 代码</h4>
+            <div class="code-block">
+                <div class="code-header"><span class="lang-tag">C</span>rtc_app.c · 设置与读取时间</div>
+<pre><code><span class="t-comment">/* CubeMX：RCC 开 LSE；RTC 时钟源 LSE，
+   异步预分频 32767 → 1Hz；VBAT 接纽扣电池        */</span>
+RTC_TimeTypeDef sTime = {<span class="t-num">0</span>};
+RTC_DateTypeDef sDate = {<span class="t-num">0</span>};
+
+<span class="t-kw">void</span> <span class="t-fn">rtc_set</span>(<span class="t-type">uint8_t</span> h, <span class="t-type">uint8_t</span> m, <span class="t-type">uint8_t</span> s) {
+    sTime.Hours   = h;
+    sTime.Minutes = m;
+    sTime.Seconds = s;
+    HAL_RTC_SetTime(&amp;hrtc, &amp;sTime, RTC_FORMAT_BIN); <span class="t-comment">// 二进制格式</span>
+}
+
+<span class="t-kw">void</span> <span class="t-fn">rtc_print</span>(<span class="t-kw">void</span>) {
+    HAL_RTC_GetTime(&amp;hrtc, &amp;sTime, RTC_FORMAT_BIN);  <span class="t-comment">// 先读时间</span>
+    HAL_RTC_GetDate(&amp;hrtc, &amp;sDate, RTC_FORMAT_BIN);  <span class="t-comment">// 再读日期（解锁影子寄存器）</span>
+    <span class="t-fn">printf</span>(<span class="t-str">"20%02d-%02d-%02d %02d:%02d:%02d\r\n"</span>,
+           sDate.Year, sDate.Month, sDate.Date,
+           sTime.Hours, sTime.Minutes, sTime.Seconds);
+}
+
+<span class="t-comment">// 只在第一次上电时设时间，之后靠 VBAT 保命</span>
+<span class="t-kw">void</span> <span class="t-fn">rtc_check_init</span>(<span class="t-kw">void</span>) {
+    <span class="t-kw">if</span> (HAL_RTCEx_BKUPRead(&amp;hrtc, RTC_BKP_DR1) != <span class="t-num">0xA5A5</span>) {
+        <span class="t-fn">rtc_set</span>(<span class="t-num">12</span>, <span class="t-num">0</span>, <span class="t-num">0</span>);                    <span class="t-comment">// 首次：设为 12:00:00</span>
+        HAL_RTCEx_BKUPWrite(&amp;hrtc, RTC_BKP_DR1, <span class="t-num">0xA5A5</span>); <span class="t-comment">// 打标记</span>
+    }
+}</code></pre>
+            </div>
+            <div class="tpl-warn">F103 的 RTC 是 32 位计数器，没有硬件日历，年月日要靠软件换算；HAL 帮你封装了一层，但<strong>每次读取必须先 <code>GetTime</code> 再 <code>GetDate</code></strong>，顺序反了日期会不更新。</div>
+
+            <h4 class="tpl-sub">⑤ 实测现象（应该看到什么）</h4>
+            <div class="kn-table">
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>操作</div><div>现象</div><div>说明</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>上电运行</div><div>串口每秒时间 +1</div><div>RTC 正常走时</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>按复位键</div><div>时间继续，不回到 12:00</div><div>BKP 标志生效</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>拔掉主电源（接电池）</div><div>几分钟后上电，时间仍准</div><div>VBAT 供电成功</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.3fr 1.1fr 1.3fr"><div>拔掉电池再断电</div><div>时间回到 12:00</div><div>备份域掉电，属正常</div></div>
+            </div>
+            <div class="tpl-success">对比实验：接电池断电 10 分钟再上电，时间应该正好走了 10 分钟。若每次都归零，先量 VBAT 电压，再查晶振是否起振。</div>
+
+            <h4 class="tpl-sub">⑥ 5 条踩坑记录（现象 → 原因 → 解决）</h4>
+            <div class="kn-table">
+                <div class="kn-tr header" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>现象</div><div>原因</div><div>解决</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>时间完全不走</div><div>LSE 没起振，或 RTC 时钟源没选 LSE</div><div>换 6pF 负载电容，CubeMX 确认 RTC 时钟源</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>每次复位都回到 12:00</div><div>没有 BKP 标志，每次都重新设置时间</div><div>用 <code>RTC_BKP_DR1</code> 打标记，只在首次设置</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>断电后时间归零</div><div>VBAT 没接电池，或电池没电</div><div>接 3V 纽扣电池，量 VBAT 电压应 ≥2.5V</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>日期不更新 / 时间跳变</div><div>读取顺序错了，或没使能 PWR/BKP 时钟</div><div>先 GetTime 再 GetDate；开 <code>__HAL_RCC_PWR_CLK_ENABLE()</code> 和 BKP 时钟</div></div>
+                <div class="kn-tr" style="grid-template-columns:1.2fr 1.3fr 1.5fr"><div>走时每天慢几十秒</div><div>用了内部 LSI 而不是外部 LSE 晶振</div><div>必须用 32.768kHz 晶振；LSI 精度只有 ±5% 左右</div></div>
+            </div>
+        </div>
+
+        <div class="kn-tip" style="margin-top:8px">
+            <strong>学习建议：</strong>八个外设别一次全上。先 ADC + PWM（能读能控），再 EXTI + 编码器（能交互），然后 Flash + RTC（能存能记），
+            最后 IWDG 收尾（能自愈）。每写完一个就用示波器/串口验证一次，比读十遍文档都管用。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== EMBEDDED LINUX ==================== -->
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

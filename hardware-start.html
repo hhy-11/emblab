@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="跟做式硬件入门第一课：先看中文实操视频，再用面包板点亮 LED、认识电源和 GND、换电阻观察亮度、用万用表测电压。提供接线表、现象预测、故障排查、验收清单和后续课程，不需要先学编程或模电理论。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="硬件入门第一课：跟着视频点亮 LED · EmbLab">
+<meta property="og:description" content="不讲大段理论，先看演示、照接线表搭建、观察现象，再理解电压、电阻和 GND。附免费仿真、万用表实操和 8 周后续路线。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>硬件入门第一课：跟着视频点亮 LED · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/roadmap.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="hardware" data-progress-key="emblab_hardware_start_checks_v2">
+
+<section class="tutorial-page">
+<div class="container">
+
+    <div class="tpl-hero">
+        <div class="tpl-hero-badge">第一次碰电路 · 跟视频做 · 不用先学编程</div>
+        <h1 class="tpl-title">先别学模电，<br><span class="highlight">跟着点亮第一颗 LED</span></h1>
+        <p class="tpl-desc">这不是一份“硬件工程师知识大全”。你只需要准备面包板、LED、电阻和低压电源，<br><b>看一段演示 → 照接线表插线 → 观察亮不亮 → 用万用表验证</b>。不懂的名词先照着做，课后再解释。</p>
+        <div class="tpl-stats">
+            <div class="ts-item"><strong>3</strong><span>节跟做课</span></div>
+            <div class="ts-item"><strong>60–90</strong><span>分钟完成第一轮</span></div>
+            <div class="ts-item"><strong>0</strong><span>编程 / 高数要求</span></div>
+        </div>
+        <div class="hs-hero-actions">
+            <a class="hs-primary" href="#lesson1">从第 1 课开始 ↓</a>
+            <a class="hs-secondary" href="#simulate">没有器材，先用电脑仿真</a>
+        </div>
+    </div>
+
+    <div class="tpl-warn">
+        <b>只做低压实验：</b>用 3–5V 电池盒或开发板的电源 / GND，<b>不要接插座和市电</b>。LED 必须串联电阻；通电前检查电源正负极有没有被导线直接连通。发热、异味、冒烟时立即断电。
+    </div>
+
+    <div class="tpl-progress">
+        <div class="tpl-progress-fill" id="tplProgressFill"></div>
+        <span>我的跟做进度：完成 <b id="tplDone">0</b> / <span id="tplTotal">3</span> 课</span>
+    </div>
+
+    <div class="hs-guide">
+        <div class="hs-guide-title">这页应该怎么用？</div>
+        <div class="hs-guide-grid">
+            <div><b>① 先看</b><span>每课视频只看指定片段，不要一开始刷完整套长课。</span></div>
+            <div><b>② 再做</b><span>对照接线表插线；每一步都先断电，检查后再通电。</span></div>
+            <div><b>③ 观察</b><span>把“预测 / 实际看到什么”写下来，这比背定义更重要。</span></div>
+            <div><b>④ 打勾</b><span>完成本课末尾的验证项，再进入下一课；进度保存在本机。</span></div>
+        </div>
+    </div>
+
+    <div class="hs-kit" id="kit">
+        <h2>准备这些就够了</h2>
+        <div class="hs-kit-grid">
+            <div><b>必备器材</b><p>面包板、红/绿 LED 各一颗、220Ω 与 1kΩ 电阻、公对公杜邦线、3V 电池盒（两节 5 号）或 USB 供电的单片机开发板。</p></div>
+            <div><b>第 3 课再加</b><p>数字万用表。暂时没有，可以先完成第 1、2 课和仿真，不必等全部买齐。</p></div>
+            <div><b>先不用买</b><p>示波器、电烙铁、昂贵主板、高速网卡。现在买了也用不上。</p></div>
+        </div>
+        <p class="hs-small">用开发板供电时，只使用它支持的 <code>3V3</code> 或 <code>5V</code> 与 <code>GND</code>，不要把信号线接到其他引脚；不同板子以自己的丝印和原理图为准。下文统一以 <b>3V 电池盒</b>为例。</p>
+    </div>
+
+    <div class="tpl-timeline" id="tplTimeline"></div>
+
+    <!-- Lesson 1 -->
+    <article class="tpl-lesson" data-lesson="1" id="lesson1">
+        <div class="tpl-ln">01</div>
+        <div class="tpl-lbody">
+            <header class="tpl-lhead">
+                <div class="tpl-lhead-badge green">先看懂孔，再接第一根线</div>
+                <h2>面包板：哪些孔在内部是连通的？</h2>
+                <p class="tpl-lhead-sub">目标不是背下所有区域，而是知道“为什么换一个孔，电路就断了”。</p>
+            </header>
+
+            <div class="hs-video">
+                <div class="hs-video-head"><b>先看这段 5 分钟实操</b><span>重点看 01:36–03:54</span></div>
+                <a class="hs-video-link" href="https://www.bilibili.com/video/BV1kxsH6wEUe/" data-bvid="BV1kxsH6wEUe" data-page="1" data-title="面包板使用教程：内部连接与第一个 LED" target="_blank" rel="noopener">弹窗播放：面包板使用教程（B站）</a>
+                <p>看完能回答三个问题：同一列的 5 个孔是不是相通？中间凹槽两侧呢？边缘 red / blue 电源轨做什么？</p>
+            </div>
+
+            <h3 class="tpl-sub">用一张“内部连接图”理解</h3>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">先看下面这张白色面包板的俯视图：<b>同一列的 5 个孔在内部是连通的</b>，中间凹槽把上下两半隔开，绿色标出的第 14 列就是一会儿要用表笔测试的位置。</p>
+            <figure class="hs-wiring-figure hs-bb-figure">
+                <div class="hs-diagram-scroll">
+                    <svg viewBox="0 0 920 380" role="img" aria-labelledby="hsBbTitle hsBbDesc" xmlns="http://www.w3.org/2000/svg">
+                        <title id="hsBbTitle">白色面包板孔位内部连接俯视示意图</title>
+                        <desc id="hsBbDesc">白色面包板共 15 列。每一列上半部 a 到 e 的 5 个孔内部相通，下半部 f 到 j 的 5 个孔内部相通，中间凹槽把上下两半隔开。第 14 列用绿色标出，14a 到 14e 相通，14a 与 14f 不通。上下边缘是红色正极和蓝色负极电源轨，通常整条相通。</desc>
+                        <defs>
+                            <g id="hsBbCol">
+                                <circle cy="128" r="4.4"/><circle cy="146" r="4.4"/><circle cy="164" r="4.4"/><circle cy="182" r="4.4"/><circle cy="200" r="4.4"/>
+                                <circle cy="238" r="4.4"/><circle cy="256" r="4.4"/><circle cy="274" r="4.4"/><circle cy="292" r="4.4"/><circle cy="310" r="4.4"/>
+                            </g>
+                            <circle id="hsBbRailDot" r="3.2"/>
+                        </defs>
+
+                        <rect x="6" y="6" width="908" height="368" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <text x="26" y="32" fill="#334155" font-size="14" font-weight="700" font-family="system-ui, 'Microsoft YaHei', sans-serif">白色面包板 · 孔位内部连接（俯视图）</text>
+
+                        <!-- 顶部电源轨 -->
+                        <rect x="66" y="50" width="776" height="16" rx="8" fill="#fee2e2"/>
+                        <rect x="66" y="74" width="776" height="16" rx="8" fill="#dbeafe"/>
+                        <text x="40" y="64" fill="#dc2626" font-size="17" font-weight="700" font-family="system-ui, sans-serif">+</text>
+                        <text x="40" y="88" fill="#2563eb" font-size="17" font-weight="700" font-family="system-ui, sans-serif">−</text>
+                        <text x="848" y="63" fill="#b91c1c" font-size="11" font-family="system-ui, 'Microsoft YaHei', sans-serif">＋轨</text>
+                        <text x="848" y="87" fill="#1d4ed8" font-size="11" font-family="system-ui, 'Microsoft YaHei', sans-serif">−轨</text>
+                        <g fill="#ffffff" stroke="#ef4444" stroke-width="1.4">
+                            <use href="#hsBbRailDot" x="110" y="58"/><use href="#hsBbRailDot" x="162" y="58"/><use href="#hsBbRailDot" x="214" y="58"/><use href="#hsBbRailDot" x="266" y="58"/><use href="#hsBbRailDot" x="318" y="58"/>
+                            <use href="#hsBbRailDot" x="370" y="58"/><use href="#hsBbRailDot" x="422" y="58"/><use href="#hsBbRailDot" x="474" y="58"/><use href="#hsBbRailDot" x="526" y="58"/><use href="#hsBbRailDot" x="578" y="58"/>
+                            <use href="#hsBbRailDot" x="630" y="58"/><use href="#hsBbRailDot" x="682" y="58"/><use href="#hsBbRailDot" x="734" y="58"/><use href="#hsBbRailDot" x="786" y="58"/><use href="#hsBbRailDot" x="838" y="58"/>
+                        </g>
+                        <g fill="#ffffff" stroke="#3b82f6" stroke-width="1.4">
+                            <use href="#hsBbRailDot" x="110" y="82"/><use href="#hsBbRailDot" x="162" y="82"/><use href="#hsBbRailDot" x="214" y="82"/><use href="#hsBbRailDot" x="266" y="82"/><use href="#hsBbRailDot" x="318" y="82"/>
+                            <use href="#hsBbRailDot" x="370" y="82"/><use href="#hsBbRailDot" x="422" y="82"/><use href="#hsBbRailDot" x="474" y="82"/><use href="#hsBbRailDot" x="526" y="82"/><use href="#hsBbRailDot" x="578" y="82"/>
+                            <use href="#hsBbRailDot" x="630" y="82"/><use href="#hsBbRailDot" x="682" y="82"/><use href="#hsBbRailDot" x="734" y="82"/><use href="#hsBbRailDot" x="786" y="82"/><use href="#hsBbRailDot" x="838" y="82"/>
+                        </g>
+
+                        <!-- 高亮第 14 列：同一组 5 孔相通 -->
+                        <text x="786" y="110" text-anchor="middle" fill="#15803d" font-size="12" font-weight="700" font-family="system-ui, 'Microsoft YaHei', sans-serif">同一组 5 孔相通（14a–14e）</text>
+                        <rect x="768" y="118" width="36" height="92" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+                        <rect x="768" y="228" width="36" height="92" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+
+                        <!-- 中间凹槽 -->
+                        <rect x="60" y="209" width="812" height="20" rx="4" fill="#e2e8f0"/>
+                        <text x="70" y="223" fill="#64748b" font-size="11" font-family="system-ui, 'Microsoft YaHei', sans-serif">中间凹槽：上半区（a–e）与下半区（f–j）互不相通</text>
+
+                        <!-- 全部孔位 -->
+                        <g fill="#64748b">
+                            <use href="#hsBbCol" x="110"/><use href="#hsBbCol" x="162"/><use href="#hsBbCol" x="214"/><use href="#hsBbCol" x="266"/><use href="#hsBbCol" x="318"/>
+                            <use href="#hsBbCol" x="370"/><use href="#hsBbCol" x="422"/><use href="#hsBbCol" x="474"/><use href="#hsBbCol" x="526"/><use href="#hsBbCol" x="578"/>
+                            <use href="#hsBbCol" x="630"/><use href="#hsBbCol" x="682"/><use href="#hsBbCol" x="734"/><use href="#hsBbCol" x="838"/>
+                        </g>
+                        <use href="#hsBbCol" x="786" fill="#166534"/>
+
+                        <!-- 行号 -->
+                        <g fill="#475569" font-size="11" text-anchor="end" font-family="monospace">
+                            <text x="90" y="132">a</text><text x="90" y="150">b</text><text x="90" y="168">c</text><text x="90" y="186">d</text><text x="90" y="204">e</text>
+                            <text x="90" y="242">f</text><text x="90" y="260">g</text><text x="90" y="278">h</text><text x="90" y="296">i</text><text x="90" y="314">j</text>
+                        </g>
+                        <!-- 列号 -->
+                        <g fill="#475569" font-size="11" text-anchor="middle" font-family="monospace">
+                            <text x="110" y="338">1</text><text x="162" y="338">2</text><text x="214" y="338">3</text><text x="266" y="338">4</text><text x="318" y="338">5</text>
+                            <text x="370" y="338">6</text><text x="422" y="338">7</text><text x="474" y="338">8</text><text x="526" y="338">9</text><text x="578" y="338">10</text>
+                            <text x="630" y="338">11</text><text x="682" y="338">12</text><text x="734" y="338">13</text><text x="838" y="338">15</text>
+                        </g>
+                        <text x="786" y="338" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700" font-family="monospace">14</text>
+
+                        <text x="26" y="362" fill="#475569" font-size="11.5" font-family="system-ui, 'Microsoft YaHei', sans-serif">规律：同一列的 5 个孔内部相通，不同列不相通。试 14a 与 14e：应响；试 14a 与 14f：跨过凹槽，通常不响。</text>
+                    </svg>
+                </div>
+                <figcaption>白色面包板俯视示意：绿色一列就是“同一组 5 个孔”。你的面包板列号可能不同，认准“同一列 5 孔 + 中间凹槽”的关系即可。手机上可左右滑动查看（绿色第 14 列在右侧）。</figcaption>
+            </figure>
+            <div class="tpl-code">
+                <pre class="ascii"><code>        边缘电源轨：通常整条相连（部分板子中间有断点）
+   +  ───────────────────────────────────────────────
+   −  ───────────────────────────────────────────────
+
+        a b c d e   │   f g h i j
+   14   ● ● ● ● ●   │   ● ● ● ● ●
+   15   ● ● ● ● ●   │   ● ● ● ● ●
+        └──同一组──┘     └──同一组──┘
+              中间凹槽：左右两组不相通
+
+   常见规律：每一列的 5 个孔相通；不同列不相通。
+   注意：你的面包板可能不同，以实物和万用表通断档为准。</code></pre>
+            </div>
+
+            <div class="hs-do">
+                <h3>跟做：先验证“哪些孔相通”</h3>
+                <ol class="hs-steps">
+                    <li><b>断电。</b>先不要接电池，把万用表调到通断档（通常像一个 Wi-Fi 或喇叭符号）。</li>
+                    <li>两支表笔碰在一起，确认万用表会响或显示接近 0Ω。</li>
+                    <li>两支表笔分别插入同一组 5 孔中的两个孔，例如 <code>14a</code> 和 <code>14e</code>；如果响，说明它们相通。</li>
+                    <li>再分别插入 <code>14a</code> 和 <code>14f</code>，跨过中间凹槽；通常不响。</li>
+                    <li>检查边缘电源轨：同一段的两个 + 孔通常相通；如果中间有断点，需要用导线把两段连起来。</li>
+                </ol>
+                <p class="hs-small">没有万用表也可以先看视频里的演示，第 3 课再亲自测。不要用通断档去测带电电路。</p>
+            </div>
+
+            <table class="tpl-table">
+                <thead><tr><th>你看到的现象</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>同一列两个孔响</td><td>内部金属弹片把这 5 个孔连在一起，插在这里的元件相当于接在同一个节点上</td></tr>
+                    <tr><td>跨过凹槽不响</td><td>左右两半被隔开，需要用导线或元件跨接</td></tr>
+                    <tr><td>电源轨中段以后不响</td><td>电源轨可能在中间断开，补一根跨接线即可</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tpl-checklist">
+                <div class="tc-badge">✅ 第 1 课完成标准</div>
+                <label><input type="checkbox" class="tc-check"> 我能指出同一组 5 个孔、中间凹槽和边缘电源轨</label>
+                <label><input type="checkbox" class="tc-check"> 我知道插在同一组孔里的两个元件脚会连在一起</label>
+                <label><input type="checkbox" class="tc-check"> 我检查了自己的面包板电源轨是否在中间断开</label>
+            </div>
+        </div>
+    </article>
+
+    <!-- Lesson 2 -->
+    <article class="tpl-lesson" data-lesson="2" id="lesson2">
+        <div class="tpl-ln">02</div>
+        <div class="tpl-lbody">
+            <header class="tpl-lhead">
+                <div class="tpl-lhead-badge purple">现在才点亮 LED</div>
+                <h2>接一个最小回路：先预测，再通电</h2>
+                <p class="tpl-lhead-sub">只需要一颗 LED、一颗 220Ω 电阻、几根线和 3V 电源。</p>
+            </header>
+
+            <div class="hs-video">
+                <div class="hs-video-head"><b>先看别人怎么接</b><span>Adafruit 经典 LED 课 · 英文图文</span></div>
+                <a class="hs-video-link" href="https://learn.adafruit.com/adafruit-arduino-lesson-2-leds/breadboard-layout" target="_blank" rel="noopener">打开实物接线图：LED + 270Ω 电阻 →</a>
+                <p>它用开发板的 5V 供电，所以电阻是 270Ω；我们下面用 3V 电池盒和 220Ω，<b>不要把两份接线图的电压混在一起</b>。重点看“电阻与 LED 串联、LED 另一端回到 GND”。</p>
+            </div>
+
+            <h3 class="tpl-sub">先认识三个零件</h3>
+            <div class="hs-cards3">
+                <div><b>LED</b><p>只允许电流朝一个方向通过。长脚通常是阳极（+），短脚是阴极（−）；灯壳有平边的一侧通常也是阴极。</p></div>
+                <div><b>电阻</b><p>限制电流。电阻越大，回路电流越小，LED 通常越暗。它没有正负极，两个方向都能接。</p></div>
+                <div><b>GND</b><p>这里指电池负极，也是这个电路的公共参考点。电流从正极出发，经过电阻、LED，再回到负极。</p></div>
+            </div>
+
+            <h3 class="tpl-sub">先看整张接线图</h3>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">彩色线表示外接导线；浅绿色竖条表示同一组 5 个孔在内部相通。电阻接在第 5、10 列之间，LED 跨在第 10、15 列之间。</p>
+            <figure class="hs-wiring-figure">
+                <div class="hs-diagram-scroll">
+                    <svg viewBox="0 0 920 420" role="img" aria-labelledby="hsWiringTitle hsWiringDesc" xmlns="http://www.w3.org/2000/svg">
+                        <title id="hsWiringTitle">面包板点亮 LED 的接线示意图</title>
+                        <desc id="hsWiringDesc">两节 5 号电池的正极接红色电源轨，经导线到第 5 列，通过 220 欧姆电阻到第 10 列，再经 LED 到第 15 列，由导线回到蓝色负极电源轨。LED 长脚在第 10 列，短脚在第 15 列。</desc>
+                        <rect x="0" y="0" width="920" height="420" rx="14" fill="#0b1220"/>
+                        <text x="28" y="30" fill="#dbeafe" font-size="16" font-family="sans-serif">两节 5 号电池（约 3V）→ 220Ω → LED → GND</text>
+
+                        <text x="28" y="68" fill="#fca5a5" font-size="14" font-family="sans-serif">+</text>
+                        <path d="M55 62 H875" stroke="#ef4444" stroke-width="3"/>
+                        <text x="28" y="105" fill="#93c5fd" font-size="14" font-family="sans-serif">−</text>
+                        <path d="M55 99 H875" stroke="#3b82f6" stroke-width="3"/>
+                        <text x="760" y="52" fill="#94a3b8" font-size="12" font-family="sans-serif">红色 + 电源轨</text>
+                        <text x="760" y="122" fill="#94a3b8" font-size="12" font-family="sans-serif">蓝色 − / GND</text>
+
+                        <rect x="38" y="160" width="92" height="104" rx="10" fill="#111c2e" stroke="#475569"/>
+                        <text x="55" y="188" fill="#e2e8f0" font-size="13" font-family="sans-serif">电池盒</text>
+                        <text x="58" y="214" fill="#fca5a5" font-size="18" font-family="sans-serif">+</text>
+                        <text x="58" y="246" fill="#93c5fd" font-size="18" font-family="sans-serif">−</text>
+                        <path d="M88 208 V62 H55" fill="none" stroke="#ef4444" stroke-width="3"/>
+                        <path d="M88 240 V99 H55" fill="none" stroke="#3b82f6" stroke-width="3"/>
+
+                        <rect x="165" y="145" width="715" height="235" rx="12" fill="#111827" stroke="#475569"/>
+                        <text x="185" y="170" fill="#94a3b8" font-size="12" font-family="sans-serif">面包板主体（只画出本课用到的 3 列）</text>
+
+                        <rect x="270" y="184" width="60" height="146" rx="10" fill="#22c55e" opacity="0.10"/>
+                        <rect x="450" y="184" width="60" height="146" rx="10" fill="#22c55e" opacity="0.10"/>
+                        <rect x="630" y="184" width="60" height="146" rx="10" fill="#22c55e" opacity="0.10"/>
+                        <text x="291" y="354" fill="#86efac" font-size="13" font-family="monospace">5</text>
+                        <text x="471" y="354" fill="#86efac" font-size="13" font-family="monospace">10</text>
+                        <text x="651" y="354" fill="#86efac" font-size="13" font-family="monospace">15</text>
+                        <text x="211" y="202" fill="#64748b" font-size="12" font-family="monospace">a</text>
+                        <text x="211" y="232" fill="#64748b" font-size="12" font-family="monospace">b</text>
+                        <text x="211" y="322" fill="#64748b" font-size="12" font-family="monospace">e</text>
+
+                        <g fill="#cbd5e1">
+                            <circle cx="300" cy="197" r="5"/><circle cx="300" cy="227" r="5"/><circle cx="300" cy="257" r="5"/><circle cx="300" cy="287" r="5"/><circle cx="300" cy="317" r="5"/>
+                            <circle cx="480" cy="197" r="5"/><circle cx="480" cy="227" r="5"/><circle cx="480" cy="257" r="5"/><circle cx="480" cy="287" r="5"/><circle cx="480" cy="317" r="5"/>
+                            <circle cx="660" cy="197" r="5"/><circle cx="660" cy="227" r="5"/><circle cx="660" cy="257" r="5"/><circle cx="660" cy="287" r="5"/><circle cx="660" cy="317" r="5"/>
+                        </g>
+
+                        <path d="M300 197 V62" fill="none" stroke="#ef4444" stroke-width="3"/>
+                        <circle cx="300" cy="197" r="8" fill="none" stroke="#fca5a5" stroke-width="2"/>
+                        <text x="314" y="188" fill="#fca5a5" font-size="12" font-family="sans-serif">a5</text>
+
+                        <path d="M300 227 H350 L360 215 L374 239 L388 215 L402 239 L416 215 L430 239 L440 227 H480" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+                        <text x="362" y="202" fill="#fcd34d" font-size="14" font-family="sans-serif">220Ω 电阻</text>
+                        <circle cx="300" cy="227" r="8" fill="none" stroke="#fca5a5" stroke-width="2"/>
+                        <circle cx="480" cy="227" r="8" fill="none" stroke="#fca5a5" stroke-width="2"/>
+
+                        <path d="M480 317 H535" stroke="#e2e8f0" stroke-width="3"/>
+                        <path d="M605 317 H660" stroke="#e2e8f0" stroke-width="3"/>
+                        <path d="M535 297 V337 L575 317 Z" fill="#f87171" opacity="0.85"/>
+                        <path d="M583 297 V337" stroke="#fca5a5" stroke-width="4"/>
+                        <text x="532" y="374" fill="#fca5a5" font-size="13" font-family="sans-serif">LED：长脚 + 在左，短脚 − 在右</text>
+                        <circle cx="480" cy="317" r="8" fill="none" stroke="#fca5a5" stroke-width="2"/>
+                        <circle cx="660" cy="317" r="8" fill="none" stroke="#93c5fd" stroke-width="2"/>
+
+                        <path d="M660 197 V99" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                        <circle cx="660" cy="197" r="8" fill="none" stroke="#93c5fd" stroke-width="2"/>
+                        <text x="674" y="188" fill="#93c5fd" font-size="12" font-family="sans-serif">a15</text>
+
+                        <text x="185" y="402" fill="#86efac" font-size="12" font-family="sans-serif">绿色区域：同一组 5 孔内部相通，不需要再画一根线连接 a5 和 e5。</text>
+                    </svg>
+                </div>
+                <figcaption>示意图只表达连接关系，不要求孔位编号完全相同。手机上可左右滑动放大查看。</figcaption>
+            </figure>
+
+            <h3 class="tpl-sub">接线表：一行一行接，不要凭感觉</h3>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">下面用“列 + 行”表示孔位，例如 <code>e5</code> 是第 5 列的 e 行。你的面包板编号不同没关系，<b>只要保证“同一组孔”的关系一致</b>。</p>
+            <table class="tpl-table">
+                <thead><tr><th>从哪里</th><th>到哪里</th><th>目的</th></tr></thead>
+                <tbody>
+                    <tr><td>电池盒正极（红）</td><td>+ 电源轨</td><td>提供 3V 电源</td></tr>
+                    <tr><td>电池盒负极（黑）</td><td>− 电源轨 / GND</td><td>形成回到电池负极的通路</td></tr>
+                    <tr><td>+ 电源轨</td><td><code>a5</code>，用一根导线</td><td>把电源送到电阻一端</td></tr>
+                    <tr><td>220Ω 电阻</td><td><code>b5</code> 与 <code>b10</code></td><td>跨在第 5 列和第 10 列之间，串联限流</td></tr>
+                    <tr><td>LED 长脚（+）</td><td><code>e10</code></td><td>接电阻送来的正电</td></tr>
+                    <tr><td>LED 短脚（−）</td><td><code>e15</code></td><td>与长脚分开，不能插同一组 5 孔</td></tr>
+                    <tr><td><code>a15</code></td><td>− 电源轨，用一根导线</td><td>让 LED 电流回到 GND</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tpl-code">
+                <pre class="ascii"><code>电池 + → + 轨 → 导线到第5列 → [220Ω] → 第10列
+                                           │
+                                        LED 长脚
+                                        LED 短脚
+                                           │
+电池 − ← − 轨 ← 导线到第15列 ←─────────────┘
+
+关键：LED 两脚必须在不同列；电阻不能省；正负极别直接相碰。</code></pre>
+            </div>
+
+            <div class="hs-predict">
+                <h3>通电前先预测</h3>
+                <p>如果 LED 长脚接电阻、短脚接 GND，闭合开关后会看到什么？<br>如果把 LED 反过来，又会怎样？先把你的猜测写下来：</p>
+                <div class="hs-write">我的预测：正接时 ________；反接时 ________。</div>
+            </div>
+
+            <ol class="hs-steps">
+                <li><b>先断电检查：</b>沿着“+ → 电阻 → LED 长脚 → LED 短脚 → −”走一遍，确认没有导线把 + 和 − 直接连起来。</li>
+                <li><b>通电观察：</b>正常情况下 LED 会亮。记录亮度、颜色和有没有闪烁。</li>
+                <li><b>断电后反接 LED：</b>把两脚方向交换，再通电。低压下反接通常只是不亮，不要在通电时拔元件。</li>
+                <li><b>再断电恢复：</b>让长脚朝向电阻一侧。确认“反接不亮、正接亮”后再继续。</li>
+            </ol>
+
+            <div class="tpl-warn">
+                <b>不要为了试验而省略电阻。</b>LED 不像小灯泡，不能简单认为“接 3V 就一定没事”。不同颜色和批次的导通电压不同，直接接电源可能产生过大电流。我们这里始终串联 220Ω 或更大的电阻。
+            </div>
+
+            <h3 class="tpl-sub">不亮？按这个顺序查，不要乱换线</h3>
+            <table class="tpl-table">
+                <thead><tr><th>顺序</th><th>检查什么</th><th>具体动作</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>电源有没有到面包板</td><td>第 3 课用直流电压档量 + / − 轨；现在可先换一对确认有电的电池</td></tr>
+                    <tr><td>2</td><td>LED 方向</td><td>断电，把 LED 反过来试一次；长脚应朝向电阻和正极一侧</td></tr>
+                    <tr><td>3</td><td>两脚是否被短接</td><td>LED 长、短脚不能在同一组 5 孔，否则电流可能绕过 LED</td></tr>
+                    <tr><td>4</td><td>电阻是否真的串联</td><td>电阻两端应分别在第 5、10 列，而不是两端插同一组孔</td></tr>
+                    <tr><td>5</td><td>接触是否可靠</td><td>断电后把元件脚插到底，逐根轻按杜邦线；一次只改动一个位置</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tpl-checklist">
+                <div class="tc-badge">✅ 第 2 课完成标准</div>
+                <label><input type="checkbox" class="tc-check"> 我的 LED 正接时亮、反接时不亮（或能解释实际差异）</label>
+                <label><input type="checkbox" class="tc-check"> 我能沿着线路指出电流从 + 经过哪些元件回到 −</label>
+                <label><input type="checkbox" class="tc-check"> 我知道 LED 两脚不能插同一组孔，且必须串联电阻</label>
+                <label><input type="checkbox" class="tc-check"> 我记录了“预测 / 实际现象 / 排查过程”中的至少一项</label>
+            </div>
+        </div>
+    </article>
+
+    <!-- Lesson 3 -->
+    <article class="tpl-lesson" data-lesson="3" id="lesson3">
+        <div class="tpl-ln">03</div>
+        <div class="tpl-lbody">
+            <header class="tpl-lhead">
+                <div class="tpl-lhead-badge blue">用数据验证，而不是靠猜</div>
+                <h2>换电阻、量电压：看见电流被限制</h2>
+                <p class="tpl-lhead-sub">把 220Ω 换成 1kΩ，比较亮度；再用万用表量电池、LED 和电阻两端电压。</p>
+            </header>
+
+            <div class="hs-video">
+                <div class="hs-video-head"><b>先看万用表实操</b><span>只看电压、电阻、通断和电流注意事项</span></div>
+                <a class="hs-video-link" href="https://www.bilibili.com/video/BV1EexT6WEfg/" data-bvid="BV1EexT6WEfg" data-page="1" data-title="万用表使用指南：电压、电阻、通断与电流档" target="_blank" rel="noopener">弹窗播放：万用表怎么用（B站）</a>
+                <p>重点看 <b>00:12–01:06</b> 的直流电压、<b>01:51–02:42</b> 的电阻 / 通断，以及 <b>06:29 以后</b>为什么电流档不能乱接。视频含市电演示，<b>插座部分只看不要模仿</b>。</p>
+            </div>
+
+            <h3 class="tpl-sub">A. 先换电阻，观察亮度</h3>
+            <ol class="hs-steps">
+                <li><b>断电</b>，把 220Ω 换成 1kΩ。</li>
+                <li>通电，和刚才的亮度比较。通常会明显变暗；环境太亮时，可以用手遮住周围光线。</li>
+                <li>记录：220Ω 时 ________；1kΩ 时 ________。</li>
+                <li>断电恢复 220Ω。不要频繁带电拔插电阻或 LED。</li>
+            </ol>
+            <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;">这就是“电阻限流”的直观现象。先有印象，再看公式：<code>I = U ÷ R</code>。这里的 <b>U 是电阻两端的电压</b>，不能简单把电池电压和电阻阻值直接代入后当成 LED 的精确电流，因为 LED 本身也会分掉一部分电压。</p>
+
+            <h3 class="tpl-sub">B. 量电压：万用表与被测部分“并联”</h3>
+            <div class="hs-meter">
+                <div><b>表笔插孔</b><p>黑笔接 <code>COM</code>；红笔接 <code>V/Ω</code> 孔。<b>不要插电流孔。</b></p></div>
+                <div><b>档位</b><p>选直流电压 <code>V⎓</code>；手动量程先选 20V。不要转到交流 <code>V～</code>。</p></div>
+                <div><b>接法</b><p>黑笔接 GND / 电池负极，红笔接被测点。表笔并在电路两端，不需要断开回路。</p></div>
+            </div>
+
+            <table class="tpl-table">
+                <thead><tr><th>测量</th><th>黑表笔</th><th>红表笔</th><th>你会看到什么</th></tr></thead>
+                <tbody>
+                    <tr><td>电池 / 电源电压</td><td>− 电源轨</td><td>+ 电源轨</td><td>接近电池盒的实际电压；两节新电池可能高于 3.0V</td></tr>
+                    <tr><td>LED 两端电压</td><td>LED 短脚所在组</td><td>LED 长脚所在组</td><td>常见红 LED 约 1.8–2.2V，颜色和电流不同会变化</td></tr>
+                    <tr><td>电阻两端电压</td><td>靠 GND 的电阻一端</td><td>靠电源正极的一端</td><td>电源电压减去 LED 压降后的剩余部分</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tpl-code">
+                <pre><code>电源电压：______ V
+LED 两端电压：______ V
+220Ω 电阻两端电压：______ V
+用电阻估算电流：I = U电阻 ÷ R = ______ A ≈ ______ mA
+
+检查：电源电压是否大致等于“LED 电压 + 电阻电压”？
+（测量误差和电池状态会让读数略有差别。）</code></pre>
+            </div>
+
+            <div class="tpl-note">
+                <b>如果读数是负数：</b>通常只是红黑表笔接反了，交换即可。<b>如果读数为 0：</b>先检查档位、表笔插孔和两个测点是否真的接到了电源 / GND，不要马上断定元件坏了。
+            </div>
+
+            <div class="tpl-warn">
+                <b>测电流与测电压不同：</b>电流档必须把万用表“串进”断开的回路，还要换到对应电流插孔。新手现阶段先不测电流，更不要用电流档直接接电池两端；今天用“电阻电压 ÷ 电阻值”估算就够了。
+            </div>
+
+            <div class="tpl-checklist">
+                <div class="tc-badge">✅ 第 3 课完成标准</div>
+                <label><input type="checkbox" class="tc-check"> 我观察到电阻变大后 LED 通常变暗，并记录了差异</label>
+                <label><input type="checkbox" class="tc-check"> 我会选择直流电压档，并把红黑表笔插到正确的孔</label>
+                <label><input type="checkbox" class="tc-check"> 我测出了电源、LED 或电阻中至少两个电压并记录</label>
+                <label><input type="checkbox" class="tc-check"> 我知道不能用电流档或电阻档随便直接量带电电源</label>
+            </div>
+        </div>
+    </article>
+
+    <!-- Simulator + courses -->
+    <section id="simulate" class="hs-section">
+        <h2>没有器材？先在免费仿真里接一次</h2>
+        <div class="hs-sim-grid">
+            <div class="hs-resource">
+                <b>推荐：EEMENTOR 第 3、5、13 课</b>
+                <p>每课都有零件清单、图示接线表、在线实验和“故意接错会怎样”。先做第 3 课面包板，再做第 5 课 LED，最后做第 13 课万用表。页面为英文，可用浏览器翻译。</p>
+                <a href="https://stem.eementor.co/pages/learning-paths/electronics-basics" target="_blank" rel="noopener">打开 14 节免费电子基础课 →</a>
+            </div>
+            <div class="hs-resource">
+                <b>备选：SparkFun 面包板教程</b>
+                <p>看内部连接、电源轨和第一个按键 LED 电路。它是英文图文，但图片很直观，适合对照自己的面包板。</p>
+                <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/all" target="_blank" rel="noopener">打开 SparkFun 面包板教程 →</a>
+            </div>
+        </div>
+        <p class="hs-small">仿真是帮你理解连接关系，不能替代真实器材的接触不良、电池电压变化和故障排查。无需在本站内嵌第三方模拟器，也不用注册或购买对应套件。</p>
+    </section>
+
+    <section class="hs-section">
+        <h2>之后按什么顺序学？别再自己乱找课</h2>
+        <p class="hs-small">下面是 8 周硬件主线；完整的 7 阶段嵌入式路线（含 C 语言、外设、协议调试、RTOS 与方向分流）见 <a href="roadmap.html" style="color:#7de6ff;">学习路线图</a>。</p>
+        <div class="tpl-roadmap">
+            <table>
+                <thead><tr><th>阶段</th><th>看什么 / 做什么</th><th>完成标准</th></tr></thead>
+                <tbody>
+                    <tr><td>第 1 周<br>电子手感</td><td>完成上面 3 课；再用 <a href="https://stem.eementor.co/blogs/learn/switch-a-light-with-a-push-button" target="_blank" rel="noopener">按键控制 LED</a> 和 <a href="https://stem.eementor.co/blogs/learn/read-a-circuit-diagram" target="_blank" rel="noopener">看原理图接线</a> 练两次</td><td>不照抄全部步骤，也能独立完成“电源—电阻—LED—GND”，并会量电压</td></tr>
+                    <tr><td>第 2–3 周<br>单片机</td><td>C 语言与硬件并行：每天 1 小时补 <a href="roadmap.html#stage-1">嵌入式 C</a>（指针 / 位运算 / <code>volatile</code>），同时走本站 <a href="tutorial.html#lesson-day0">Day 0–1</a>，让板载 LED 闪烁；再学 <a href="tutorial.html#lesson-day3">按键</a> 和 <a href="tutorial.html#lesson-day5">串口</a>。不要只抄例程</td><td>能烧录程序，用按键控制灯，并让串口打印一行数据；能说清每一行配置在做什么</td></tr>
+                    <tr><td>第 4–6 周<br>看懂 / 画出小电路</td><td>结合 <a href="hardware.html#p2">最小系统</a> 看自己开发板的电源、复位、时钟和下载口；再学立创 EDA 或 KiCad，画 LED + 按键 + 排针的简单板</td><td>能解释每个接口的作用；原理图和 PCB 经有经验的人检查后再打样</td></tr>
+                    <tr><td>第 7–8 周<br>上电测试</td><td>先断电测短路，再上电测各路电压、复位、下载和串口；记录现象、数据、原因和复测结果</td><td>交出一份带测量数据的测试报告，而不是只写“已测试、正常”</td></tr>
+                    <tr><td>之后<br>网卡方向</td><td>回到 <a href="nic-dev.html#p2">网卡的 8 个关键器件</a>，先看电源、时钟、接口和测试计数；PCIe、阻抗和高速信号单独补</td><td>能把一块网卡分成供电、时钟、主控、接口和存储几个区域，并完成基础识别</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="hs-section">
+        <h2>系统课什么时候看？</h2>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;">如果第一周跟做顺利，想补更系统的电路理论，再从下面这套中文课的 <b>安全、欧姆定律、电阻限流、分压、二极管、三极管开关</b> 开始。不要从第 1 集一路刷到第 123 集，也不要在还没搭过电路时先啃运放、滤波和射频。</p>
+        <div class="hs-resource">
+            <b>凡亿硬件：零基础电路设计入门（123 集，可按标题选看）</b>
+            <p>前几集依次是安全要点、欧姆定律、电阻识别、功率、限流、分流、分压，后面再到电容、电感、二极管和 MOS 管。把它当“字典”：做完 LED 课后看欧姆定律和限流，做按键电路时看三极管 / 上拉相关内容。</p>
+            <a href="https://www.bilibili.com/video/BV1TPqgYrEXK/" data-bvid="BV1TPqgYrEXK" data-page="1" data-title="硬件工程师零基础电路设计入门（选看）" target="_blank" rel="noopener">▶ 打开系统课（B站，从第 1–5 集选看）</a>
+        </div>
+        <p class="hs-small">外部课程仅作为学习资源，不属于本站内容，也不代表需要购买其配套套件或培训。若视频无法内嵌播放，请选择“在 B 站打开”。</p>
+    </section>
+
+    <div class="tpl-success">
+        <b>今天的最低目标：</b>看完第 1 课的 5 分钟面包板视频，并在实物上找出同一组 5 个孔。若器材齐全，再点亮 LED。不要给自己安排“今天学完模电”这种无法完成的任务。
+    </div>
+
+</div>
+</section>
+
+<script src="js/player.js?v=14.5"></script>
+<script src="js/common.js?v=14.5"></script>
+<script src="js/tutorial-init.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="免费嵌入式在线计算工具：STM32 定时器/PWM 的 PSC、ARR、CCR 与误差，串口波特率 BRR，ADC 电压，LED 限流电阻，分压，I²C 上拉和进制换算。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="嵌入式计算工具箱 · 定时器/波特率/ADC/电阻 · EmbLab">
+<meta property="og:description" content="免费嵌入式在线计算工具：STM32 定时器/PWM 的 PSC、ARR、CCR 与误差，串口波特率 BRR，ADC 电压，LED 限流电阻，分压，I²C 上拉和进制换算。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>嵌入式计算工具箱 · 定时器/波特率/ADC/电阻 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+.tool-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px 24px;margin-bottom:20px;}
+.tool-card:hover{border-color:rgba(0,212,255,.25);}
+.tool-card h3{font-size:17px;margin:0 0 6px;color:var(--text-primary);}
+.tool-card .tool-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin:0 0 16px;}
+.tool-card .tool-desc code{background:rgba(124,58,237,.18);color:#d2a8ff;padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;}
+.tool-grid label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-secondary);}
+.tool-grid input{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);color:var(--text-primary);font-size:14px;font-family:'JetBrains Mono',monospace;outline:none;}
+.tool-grid input:focus{border-color:rgba(0,212,255,.5);}
+.tool-out{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.18);border-radius:10px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.9;color:var(--text-secondary);white-space:pre-wrap;word-break:break-word;}
+.tool-out b{color:#7fe7ff;font-weight:600;}
+.tool-out .warn{color:#fca5a5;}
+.tool-out .ok{color:#86efac;}
+.tool-note{font-size:12px;color:var(--text-muted);margin-top:10px;line-height:1.6;}
+.tool-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tool-index a{font-size:12.5px;padding:6px 13px;border-radius:20px;border:1px solid rgba(255,255,255,.1);color:var(--text-secondary);text-decoration:none;}
+.tool-index a:hover{border-color:rgba(0,212,255,.4);color:var(--accent-primary);}
+</style>
+</head>
+<body data-page="tools">
+<section id="tools" class="section">
+  <div class="container">
+
+    <h1 class="section-title">🧮 嵌入式计算工具箱</h1>
+    <p class="section-subtitle">这些数每次做项目都要手算一遍，算错就是"定时器不准、串口乱码、LED 烧掉"。<br>
+    输入参数即时出结果，附公式与误差提示，可以边看教程边用。</p>
+
+    <div class="tool-index">
+      <a href="#t-timer">定时器 / PWM</a>
+      <a href="#t-baud">串口波特率</a>
+      <a href="#t-adc">ADC 电压</a>
+      <a href="#t-led">LED 限流电阻</a>
+      <a href="#t-div">电阻分压</a>
+      <a href="#t-i2c">I²C 上拉电阻</a>
+      <a href="#t-base">进制换算</a>
+    </div>
+
+    <div class="kn-tip" style="margin-bottom:24px;">
+      <strong>使用提示：</strong>所有计算在本地浏览器完成，不会上传。默认值按 STM32F103C8T6（72MHz）设置。算出来的 <strong>PSC / ARR / CCR</strong> 可以直接填进 CubeMX 或 <code style="background:rgba(124,58,237,.18);color:#d2a8ff;padding:1px 6px;border-radius:4px;">__HAL_TIM_SET_AUTORELOAD()</code>。
+    </div>
+
+    <!-- 1. 定时器 / PWM -->
+    <div class="tool-card" id="t-timer">
+      <h3>⏱ 定时器 / PWM 参数计算</h3>
+      <p class="tool-desc">
+        频率公式：<code>f = f_clk / ((PSC+1) × (ARR+1))</code>，占空比：<code>Duty = CCR / (ARR+1)</code>。<br>
+        输入目标频率和想要的 PWM 分辨率，自动给出最接近的 PSC、ARR 和实际误差。
+      </p>
+      <div class="tool-grid">
+        <label>定时器时钟 f_clk (MHz)<input id="tmClk" type="number" value="72" min="1" step="1"></label>
+        <label>目标频率 (Hz)<input id="tmFreq" type="number" value="1000" min="0.01" step="any"></label>
+        <label>PWM 分辨率 (bit)<input id="tmBits" type="number" value="10" min="1" max="16" step="1"></label>
+        <label>目标占空比 (%)<input id="tmDuty" type="number" value="50" min="0" max="100" step="0.1"></label>
+      </div>
+      <div class="tool-out" id="tmOut">—</div>
+      <div class="tool-note">常用参考：舵机 50Hz、LED 调光 1kHz、直流电机 20kHz（避开人耳）、蜂鸣器 2–4kHz。</div>
+    </div>
+
+    <!-- 2. 波特率 -->
+    <div class="tool-card" id="t-baud">
+      <h3>📡 串口波特率误差计算</h3>
+      <p class="tool-desc">
+        STM32 的 USART 用 16 倍过采样：<code>USARTDIV = PCLK / (16 × Baud)</code>，BRR 的整数部分进高 12 位、小数部分 ×16 进低 4 位。
+        误差超过 <strong>2%~3%</strong> 就很容易乱码。
+      </p>
+      <div class="tool-grid">
+        <label>USART 时钟 PCLK (MHz)<input id="bdClk" type="number" value="72" min="1" step="any"></label>
+        <label>目标波特率<input id="bdBaud" type="number" value="115200" min="300" step="1"></label>
+      </div>
+      <div class="tool-out" id="bdOut">—</div>
+      <div class="tool-note">如果误差偏大，先检查 APB1/APB2 分频（CubeMX 里 Clock Configuration 那页），别急着改代码。</div>
+    </div>
+
+    <!-- 3. ADC -->
+    <div class="tool-card" id="t-adc">
+      <h3>⚡ ADC 原始值 ↔ 电压换算</h3>
+      <p class="tool-desc">公式：<code>V = raw × Vref / 2^bits</code>。同时给出"每 1 LSB 对应多少 mV"，方便判断跳动是否正常。</p>
+      <div class="tool-grid">
+        <label>参考电压 Vref (V)<input id="adcRef" type="number" value="3.3" min="0.1" step="0.01"></label>
+        <label>ADC 位数<input id="adcBits" type="number" value="12" min="8" max="24" step="1"></label>
+        <label>原始读数 raw<input id="adcRaw" type="number" value="2048" min="0" step="1"></label>
+      </div>
+      <div class="tool-out" id="adcOut">—</div>
+      <div class="tool-note">12 位 ADC 在 3.3V 下，1 LSB ≈ 0.806mV。读数末位跳 2~3 个属于正常噪声，跳几十个就要查接地和采样时间。</div>
+    </div>
+
+    <!-- 4. LED 限流电阻 -->
+    <div class="tool-card" id="t-led">
+      <h3>💡 LED 限流电阻计算</h3>
+      <p class="tool-desc">公式：<code>R = (Vs − Vf) / I</code>，电阻功耗 <code>P = (Vs − Vf)² / R</code>。给出标准 E24 系列中最接近且偏安全的一档。</p>
+      <div class="tool-grid">
+        <label>电源电压 Vs (V)<input id="ledVs" type="number" value="3.3" min="0.1" step="0.1"></label>
+        <label>LED 正向压降 Vf (V)<input id="ledVf" type="number" value="2.0" min="0.1" step="0.1"></label>
+        <label>期望电流 I (mA)<input id="ledI" type="number" value="10" min="0.1" step="0.1"></label>
+      </div>
+      <div class="tool-out" id="ledOut">—</div>
+      <div class="tool-note">红色 LED Vf≈1.8–2.2V，绿色/蓝色/白色 Vf≈2.8–3.4V。MCU 单个 IO 一般不超过 20mA，总电流不超过 100mA。</div>
+    </div>
+
+    <!-- 5. 分压 -->
+    <div class="tool-card" id="t-div">
+      <h3>📐 电阻分压计算</h3>
+      <p class="tool-desc">公式：<code>Vout = Vin × R2 / (R1 + R2)</code>。常用于把 12V/5V 降到 ADC 能测的 0–3.3V。</p>
+      <div class="tool-grid">
+        <label>输入电压 Vin (V)<input id="dvVin" type="number" value="12" min="0" step="0.1"></label>
+        <label>R1 (kΩ)<input id="dvR1" type="number" value="10" min="0.001" step="any"></label>
+        <label>R2 (kΩ)<input id="dvR2" type="number" value="3.3" min="0.001" step="any"></label>
+      </div>
+      <div class="tool-out" id="dvOut">—</div>
+      <div class="tool-note">分压后建议加一个 0.1µF 电容到地做滤波；总阻值太大（>100kΩ）会让 ADC 采样不稳。</div>
+    </div>
+
+    <!-- 6. I2C 上拉 -->
+    <div class="tool-card" id="t-i2c">
+      <h3>🔗 I²C 上拉电阻估算</h3>
+      <p class="tool-desc">
+        上限由上升时间决定：<code>Rp(max) ≈ tr / (0.8473 × Cbus)</code>；下限由灌电流决定：<code>Rp(min) ≈ (Vcc − 0.4) / 3mA</code>。
+      </p>
+      <div class="tool-grid">
+        <label>总线电压 Vcc (V)<input id="i2cVcc" type="number" value="3.3" min="1" step="0.1"></label>
+        <label>总线电容 Cbus (pF)<input id="i2cC" type="number" value="100" min="1" step="1"></label>
+        <label>目标上升时间 tr (ns)<input id="i2cTr" type="number" value="300" min="10" step="10"></label>
+      </div>
+      <div class="tool-out" id="i2cOut">—</div>
+      <div class="tool-note">标准模式 100kHz 的 tr 上限是 1000ns，快速模式 400kHz 是 300ns。模块自带上拉时不要重复并太多，否则总线拉不下来。</div>
+    </div>
+
+    <!-- 7. 进制换算 -->
+    <div class="tool-card" id="t-base">
+      <h3>🔢 进制 / 位 / 字节换算</h3>
+      <p class="tool-desc">调试寄存器时最常用：输入一个值，同时看到十进制、十六进制、二进制和按位编号。</p>
+      <div class="tool-grid">
+        <label>输入数值<input id="bsVal" type="text" value="0x40010800" placeholder="如 0x40010800 / 1073741824 / 0b1010"></label>
+        <label>位宽 (bit)<input id="bsBits" type="number" value="32" min="8" max="64" step="8"></label>
+      </div>
+      <div class="tool-out" id="bsOut">—</div>
+      <div class="tool-note">支持 0x 十六进制、0b 二进制、纯十进制。</div>
+    </div>
+
+    <div class="kn-tip" style="margin-top:26px;">
+      <strong>还没算到的：</strong>CRC 参数、CAN 位定时（SJW/BS1/BS2）、SPI 时序（CPOL/CPHA 组合）、RTC 预分频。需要的话告诉我，继续加。
+    </div>
+
+  </div>
+</section>
+
+<script src="js/common.js?v=14.5"></script>
+<script src="js/tools.js?v=14.5"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>
