@@ -11,20 +11,24 @@
 <meta property="og:description" content="UART、SPI、I²C、CAN、MQTT、1-Wire 通信协议详解：时序波形、参数表、HAL 示例代码、示波器抓波形方法与常见错误排查。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>通信协议详解 · EmbLab</title>
-<link rel="stylesheet" href="css/style.css?v=14.7">
+<link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
+    <link rel="stylesheet" href="css/polish.css?v=1.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
 <body data-page="protocols">
 <section id="protocols" class="section">
     <div class="container">
-        <h1 class="section-title">通信协议详解</h1>
-        <p class="section-subtitle">从"看得懂波形"到"写得出驱动"——六大协议一次讲透</p>
+        <div class="page-hero">
+<span class="page-eyebrow">UART · I²C · SPI · CAN 等常用总线</span>
+<h1 class="page-title">通信协议详解</h1>
+<p class="page-lead">从"看得懂波形"到"写得出驱动"——六大协议一次讲透</p>
+</div>
 
         <!-- ==================== 协议选型决策表 ==================== -->
-        <h3 class="tpl-sub" id="select">① 30 秒选型：先别急着写代码</h3>
+        <h2 class="chapter-h2" id="select">① 30 秒选型：先别急着写代码</h2>
         <div class="kn-tip" style="margin-bottom:16px">
             选协议只看四件事：<strong>距离、速率、线数、抗干扰</strong>。把需求往里一套，答案基本就出来了。
             记不住也没关系，下面这张表就是"抄作业"用的。
@@ -71,13 +75,13 @@
 
         <!-- ==================== UART ==================== -->
         <div class="proto-card uart" id="uart" style="margin-bottom:32px;transform:none">
-            <h3>UART / 串口 —— 嵌入式世界的"普通话"</h3>
+            <h2 class="card-h2">UART / 串口 —— 嵌入式世界的"普通话"</h2>
             <div class="proto-spec">
                 <span>TX → RX 交叉连接</span><span>异步、无时钟线</span><span>波特率 9600–921600</span>
                 <span>1 起始位 + 8 数据位 + 1 停止位</span><span>点对点</span>
             </div>
 
-            <h4 class="tpl-sub">① 一句话是什么 + 生活类比</h4>
+            <h3 class="tpl-sub">① 一句话是什么 + 生活类比</h3>
             <p class="proto-desc">
                 UART 就是两根线（TX 发、RX 收）按事先约好的速度，一拍一拍地把每一位电平送出去。
                 没有时钟线，双方只能靠"约定的语速"（波特率）对齐，所以<strong>两边波特率必须完全一致</strong>。
@@ -88,7 +92,7 @@
                 串口也是这个道理——<strong>波特率对齐 = 语速对齐</strong>。</p>
             </div>
 
-            <h4 class="tpl-sub">② 物理层：几根线、什么电平、怎么连</h4>
+            <h3 class="tpl-sub">② 物理层：几根线、什么电平、怎么连</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>信号线</div><div>TX（发）、RX（收）两根，<strong>再加一根 GND</strong>。A 的 TX 接 B 的 RX，A 的 RX 接 B 的 TX，交叉连接。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>电平标准</div><div>单片机侧是 TTL 3.3V：空闲为<strong>高电平</strong>，逻辑 0 为 0V。电脑串口是 RS-232（±12V），中间要加 MAX3232 转换。</div></div>
@@ -97,20 +101,11 @@
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>必备条件</div><div><strong>必须共地！</strong>只接 TX/RX 不接 GND，最常见的就是"能收到但全是乱码"。</div></div>
             </div>
 
-            <h4 class="tpl-sub">③ 时序图：谁在什么时候拉低</h4>
-            <div class="proto-wave"><pre>         起始   D0    D1    D2    D3    D4    D5    D6    D7   停止   下一帧
- 电平      0     1     0     1     1     0     0     1     0     1
-        ┌────┐    ┌────┐    ┌────┐          ┌────┐    ┌────────
- ───────┘    └────┘    └────┘    └──────────┘    └────┘
-        ↑ 空闲是高电平，第一个下降沿就是起始位
-
-  · 每位宽度 = 1 / 波特率，115200bps 时 ≈ 8.68µs，9600bps 时 ≈ 104µs
-  · 数据位 LSB（最低位）先发，D0 在最左边
-  · 停止位是"拉高"，让总线回到空闲，也为下一帧留出间隔
-  · 收发双方各自用自己的时钟采样，累计误差超过半个位宽就错位 → 乱码</pre></div>
+            <h3 class="tpl-sub">③ 时序图：谁在什么时候拉低</h3>
+            <div class="proto-wave proto-wave-svg"><div class="wave-title">UART 帧时序（空闲为高电平，起始位拉低，8 个数据位低位 D0 先发，停止位拉高）</div><svg viewBox="0 0 920 162" role="img" aria-label="UART 帧时序（空闲为高电平，起始位拉低，8 个数据位低位 D0 先发，停止位拉高）" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><rect x="136" y="18" width="68" height="76" fill="rgba(245,158,11,0.09)" rx="4"/><line x1="68" y1="16" x2="68" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="136" y1="16" x2="136" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="204" y1="16" x2="204" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="272" y1="16" x2="272" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="340" y1="16" x2="340" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="408" y1="16" x2="408" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="476" y1="16" x2="476" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="544" y1="16" x2="544" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="612" y1="16" x2="612" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="680" y1="16" x2="680" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="748" y1="16" x2="748" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="816" y1="16" x2="816" y2="98" stroke="#263349" stroke-dasharray="3 3"/><line x1="884" y1="16" x2="884" y2="98" stroke="#263349" stroke-dasharray="3 3"/><path d="M 30 36 L 68 36 L 68 36 L 136 36 L 136 78 L 204 78 L 204 36 L 272 36 L 272 78 L 340 78 L 340 36 L 408 36 L 408 36 L 476 36 L 476 78 L 544 78 L 544 78 L 612 78 L 612 36 L 680 36 L 680 78 L 748 78 L 748 36 L 816 36 L 816 36 L 884 36 L 892 36" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linejoin="round"/><circle cx="136" cy="36" r="3.5" fill="#f59e0b"/><text x="10" y="61" fill="#94a3b8" font-size="13" font-family="monospace">电平</text><text x="102" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">空闲</text><text x="102" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">1</text><text x="170" y="115" fill="#fbbf24" font-size="12" text-anchor="middle">起始</text><text x="170" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">0</text><text x="238" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">D0</text><text x="238" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">1</text><text x="306" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">D1</text><text x="306" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">0</text><text x="374" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">D2</text><text x="374" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">1</text><text x="442" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">D3</text><text x="442" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">1</text><text x="510" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">D4</text><text x="510" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">0</text><text x="578" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">D5</text><text x="578" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">0</text><text x="646" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">D6</text><text x="646" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">1</text><text x="714" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">D7</text><text x="714" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">0</text><text x="782" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">停止</text><text x="782" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">1</text><text x="850" y="115" fill="#cbd5e1" font-size="12" text-anchor="middle">空闲</text><text x="850" y="133" fill="#67e8f9" font-size="12" font-family="monospace" text-anchor="middle">1</text><text x="884" y="154" fill="#94a3b8" font-size="11" text-anchor="end">蓝字 = 该位电平</text></svg></div><ul class="wave-notes"><li>每位宽度 = 1 / 波特率，115200bps 时 ≈ 8.68µs，9600bps 时 ≈ 104µs</li><li>数据位 LSB（最低位）先发，D0 在最左边</li><li>停止位是"拉高"，让总线回到空闲，也为下一帧留出间隔</li><li>收发双方各自用自己的时钟采样，累计误差超过半个位宽就错位 → 乱码</li></ul>
             <div class="tpl-note">看波形时先量"一个位的宽度"：如果实测位宽和理论值对不上，先怀疑波特率配错（比如 115200 配成了 9600，宽了 12 倍）。</div>
 
-            <h4 class="tpl-sub">④ 关键参数表</h4>
+            <h3 class="tpl-sub">④ 关键参数表</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:130px 1fr 1.1fr"><div>参数</div><div>取值 / 说明</div><div>工程建议</div></div>
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.1fr"><div>波特率</div><div>1200 ~ 921600 bps</div><div>调试固定 <strong>115200</strong>；长线降速到 9600</div></div>
@@ -121,7 +116,7 @@
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.1fr"><div>最大误差</div><div>收发双方累计 &lt; 2%~3%</div><div>用内部 RC 时钟时尤其要核对</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 收发代码</h4>
+            <h3 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 收发代码</h3>
             <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>CubeMX 里 <code>Connectivity → USART1</code>，Mode 选 <strong>Asynchronous</strong>（异步）。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>Parameter Settings：Baud Rate <code>115200</code>，Word Length <code>8 Bits</code>，Parity <code>None</code>，Stop Bits <code>1</code>，无硬件流控。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>NVIC Settings 勾选 <strong>USART1 global interrupt</strong>（要中断接收就必须开）。</p></div></div>
@@ -162,7 +157,7 @@
             </div>
             <div class="tpl-warn">发送用阻塞 <code>HAL_UART_Transmit</code> 会一直等到发完；大数据量或高实时性需求，改用 <code>HAL_UART_Transmit_DMA</code>。另外重定向 <code>printf</code> 需要在 <code>fputc</code> 里调用串口发送，别忘了开 <strong>Use MicroLIB</strong>。</div>
 
-            <h4 class="tpl-sub">⑥ 调试方法与工具</h4>
+            <h3 class="tpl-sub">⑥ 调试方法与工具</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>用什么抓</div><div>逻辑分析仪最好用（8 通道够用），探头接 <strong>TX、GND</strong>；有串口解码功能就直接出字节。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>抓什么</div><div>先看空闲电平是否为高；再看起始位是否是一个位宽的低；最后核对总位数（1+8+1=10 位）。</div></div>
@@ -170,7 +165,7 @@
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>快速自测</div><div>短接 TX 和 RX 做"回环测试"，发什么收什么，能立刻判断是 MCU 侧还是外部模块的问题。</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h4>
+            <h3 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>现象</div><div>原因</div><div>解决</div></div>
                 <div class="kn-tr" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>全是乱码或问号</div><div>波特率不一致（最常见），或时钟源 HSE 没起振导致实际波特率跑偏</div><div>两边统一 115200；用示波器量位宽反推实际波特率，检查 HSE/HSI 配置</div></div>
@@ -185,13 +180,13 @@
 
         <!-- ==================== SPI ==================== -->
         <div class="proto-card spi" id="spi" style="margin-bottom:32px;transform:none">
-            <h3>SPI —— 板内最快的"四线高速路"</h3>
+            <h2 class="card-h2">SPI —— 板内最快的"四线高速路"</h2>
             <div class="proto-spec">
                 <span>SCK 时钟</span><span>MOSI 主出从入</span><span>MISO 主入从出</span><span>CS 片选</span>
                 <span>全双工</span><span>F103 最高 18MHz</span>
             </div>
 
-            <h4 class="tpl-sub">① 一句话是什么 + 生活类比</h4>
+            <h3 class="tpl-sub">① 一句话是什么 + 生活类比</h3>
             <p class="proto-desc">
                 SPI 是<strong>同步、全双工、一主多从</strong>的总线：主机打时钟（SCK），数据在 MOSI/MISO 两根线上同时双向流动，
                 靠 CS 片选决定"现在跟谁说话"。没有地址，也没有应答，速度全靠时钟频率堆出来。
@@ -202,7 +197,7 @@
                 同一拍里两边同时在说。点到谁的名字（CS 拉低），谁才开口，其他人装哑巴。</p>
             </div>
 
-            <h4 class="tpl-sub">② 物理层：几根线、什么电平、怎么连</h4>
+            <h3 class="tpl-sub">② 物理层：几根线、什么电平、怎么连</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>信号线</div><div>SCK（时钟）、MOSI（主→从）、MISO（从→主）、CS（片选，低有效），共 4 根 + GND。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>电平</div><div>3.3V 推挽输出，<strong>不需要上拉电阻</strong>。多从机时 MISO 要能"放手"，从机不选中时 MISO 应为高阻。</div></div>
@@ -211,22 +206,11 @@
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>独有特点</div><div>没有 ACK、没有地址、没有重传。可靠性靠 PCB 设计和软件校验（读 ID、CRC）兜底。</div></div>
             </div>
 
-            <h4 class="tpl-sub">③ 时序图：4 种模式先认准 Mode 0</h4>
-            <div class="proto-wave"><pre>CS   ──────┐                                              ┌──────
-           └──────────────────────────────────────────────┘
-SCK  ────────┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──
-             └─┘  └─┘  └─┘  └─┘  └─┘  └─┘  └─┘  └─┘  └─┘
-MOSI ───── D7 ── D6 ── D5 ── D4 ── D3 ── D2 ── D1 ── D0 ────
-MISO ───── x7 ── x6 ── x5 ── x4 ── x3 ── x2 ── x1 ── x0 ────
-           ↑ 上升沿采样（CPOL=0，CPHA=0 → Mode 0）
-
-  CPOL 决定空闲时钟是高还是低：CPOL=0 空闲低，CPOL=1 空闲高
-  CPHA 决定第几个边沿采样：CPHA=0 第一个边沿采，CPHA=1 第二个边沿采
-  Mode 0 = CPOL0/CPHA0（最常用）  Mode 3 = CPOL1/CPHA1（次常用）
-  MSB 先发：D7 在最前面</pre></div>
+            <h3 class="tpl-sub">③ 时序图：4 种模式先认准 Mode 0</h3>
+            <div class="proto-wave proto-wave-svg"><div class="wave-title">SPI 模式 0 时序：CS 片选、SCK 时钟、MOSI 数据（D7 高位先发）</div><svg viewBox="0 0 920 214" role="img" aria-label="SPI 模式 0 时序：CS 片选、SCK 时钟、MOSI 数据（D7 高位先发）" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><line x1="152" y1="16" x2="152" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="240" y1="16" x2="240" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="328" y1="16" x2="328" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="416" y1="16" x2="416" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="504" y1="16" x2="504" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="592" y1="16" x2="592" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="680" y1="16" x2="680" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="768" y1="16" x2="768" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="856" y1="16" x2="856" y2="176" stroke="#1e293b" stroke-dasharray="3 3"/><line x1="196" y1="74" x2="196" y2="176" stroke="rgba(0,212,255,0.32)" stroke-dasharray="3 3"/><line x1="284" y1="74" x2="284" y2="176" stroke="rgba(0,212,255,0.32)" stroke-dasharray="3 3"/><line x1="372" y1="74" x2="372" y2="176" stroke="rgba(0,212,255,0.32)" stroke-dasharray="3 3"/><line x1="460" y1="74" x2="460" y2="176" stroke="rgba(0,212,255,0.32)" stroke-dasharray="3 3"/><line x1="548" y1="74" x2="548" y2="176" stroke="rgba(0,212,255,0.32)" stroke-dasharray="3 3"/><line x1="636" y1="74" x2="636" y2="176" stroke="rgba(0,212,255,0.32)" stroke-dasharray="3 3"/><line x1="724" y1="74" x2="724" y2="176" stroke="rgba(0,212,255,0.32)" stroke-dasharray="3 3"/><line x1="812" y1="74" x2="812" y2="176" stroke="rgba(0,212,255,0.32)" stroke-dasharray="3 3"/><path d="M 32 32 L 152 32 L 152 54 L 856 54 L 856 32 L 892 32" fill="none" stroke="#f59e0b" stroke-width="2.2"/><path d="M 32 106 L 152 106 L 152 106 L 152 84 L 196 84 L 196 106 L 240 106 L 240 106 L 240 84 L 284 84 L 284 106 L 328 106 L 328 106 L 328 84 L 372 84 L 372 106 L 416 106 L 416 106 L 416 84 L 460 84 L 460 106 L 504 106 L 504 106 L 504 84 L 548 84 L 548 106 L 592 106 L 592 106 L 592 84 L 636 84 L 636 106 L 680 106 L 680 106 L 680 84 L 724 84 L 724 106 L 768 106 L 768 106 L 768 84 L 812 84 L 812 106 L 856 106 L 892 106" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linejoin="round"/><line x1="32" y1="154" x2="156" y2="154" stroke="#67e8f9" stroke-width="2"/><rect x="156" y="140" width="80" height="28" rx="4" fill="#11202b" stroke="rgba(0,212,255,0.38)"/><text x="196" y="159" fill="#7de6ff" font-size="13" font-family="monospace" text-anchor="middle">D7</text><rect x="244" y="140" width="80" height="28" rx="4" fill="#11202b" stroke="rgba(0,212,255,0.38)"/><text x="284" y="159" fill="#7de6ff" font-size="13" font-family="monospace" text-anchor="middle">D6</text><rect x="332" y="140" width="80" height="28" rx="4" fill="#11202b" stroke="rgba(0,212,255,0.38)"/><text x="372" y="159" fill="#7de6ff" font-size="13" font-family="monospace" text-anchor="middle">D5</text><rect x="420" y="140" width="80" height="28" rx="4" fill="#11202b" stroke="rgba(0,212,255,0.38)"/><text x="460" y="159" fill="#7de6ff" font-size="13" font-family="monospace" text-anchor="middle">D4</text><rect x="508" y="140" width="80" height="28" rx="4" fill="#11202b" stroke="rgba(0,212,255,0.38)"/><text x="548" y="159" fill="#7de6ff" font-size="13" font-family="monospace" text-anchor="middle">D3</text><rect x="596" y="140" width="80" height="28" rx="4" fill="#11202b" stroke="rgba(0,212,255,0.38)"/><text x="636" y="159" fill="#7de6ff" font-size="13" font-family="monospace" text-anchor="middle">D2</text><rect x="684" y="140" width="80" height="28" rx="4" fill="#11202b" stroke="rgba(0,212,255,0.38)"/><text x="724" y="159" fill="#7de6ff" font-size="13" font-family="monospace" text-anchor="middle">D1</text><rect x="772" y="140" width="80" height="28" rx="4" fill="#11202b" stroke="rgba(0,212,255,0.38)"/><text x="812" y="159" fill="#7de6ff" font-size="13" font-family="monospace" text-anchor="middle">D0</text><line x1="856" y1="154" x2="892" y2="154" stroke="#67e8f9" stroke-width="2"/><text x="10" y="47" fill="#fbbf24" font-size="13" font-family="monospace">CS</text><text x="10" y="100" fill="#94a3b8" font-size="13" font-family="monospace">SCK</text><text x="10" y="159" fill="#94a3b8" font-size="13" font-family="monospace">MOSI</text><text x="64" y="196" fill="#8fa3bd" font-size="12">CS 拉低选中从机；虚线处为 SCK 上升沿采样点，正好落在每个数据位正中间（CPOL=0，CPHA=0）</text></svg></div><p class="wave-caption">其余要点：主设备产生 SCK；模式由 CPOL / CPHA 决定，通信前主从必须设成同一模式。</p>
             <div class="tpl-note">接一个不认识的 SPI 器件，第一件事是翻手册确认它要 Mode 0 还是 Mode 3。模式配错，读出来全是 0x00 或 0xFF。</div>
 
-            <h4 class="tpl-sub">④ 关键参数表</h4>
+            <h3 class="tpl-sub">④ 关键参数表</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:130px 1fr 1.15fr"><div>参数</div><div>取值 / 说明</div><div>工程建议</div></div>
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>时钟速率</div><div>F103 SPI1 挂在 APB2=72MHz，最高 72/2=36MHz 理论、实际常用 ≤18MHz；SPI2 在 APB1 最高 9MHz</div><div>先低速调试，跑通再提速</div></div>
@@ -237,7 +221,7 @@ MISO ───── x7 ── x6 ── x5 ── x4 ── x3 ── x2 ──
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>终端/上拉</div><div>均不需要</div><div>高速时可在 SCK 串 22~33Ω 阻尼电阻</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 收发代码</h4>
+            <h3 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 收发代码</h3>
             <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>CubeMX <code>Connectivity → SPI1</code>，Mode 选 <strong>Full-Duplex Master</strong>（全双工主机）。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>Clock Parameters：Prescaler = <code>8</code>（72/8 = 9MHz），CPOL = <code>Low</code>，CPHA = <code>1 Edge</code> → Mode 0。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>Data Size <code>8 Bits</code>，First Bit <code>MSB First</code>，NSS <code>Software</code>；另外把 CS 引脚配成 GPIO 推挽输出、默认高电平。</p></div></div>
@@ -270,7 +254,7 @@ MISO ───── x7 ── x6 ── x5 ── x4 ── x3 ── x2 ──
             </div>
             <div class="tpl-warn">不要用 <code>HAL_SPI_Transmit</code> 去"读"数据——那只发不收。Received 数据必须用 <code>HAL_SPI_Receive</code> 或 <code>HAL_SPI_TransmitReceive</code>，而且每读一字节都要靠主机发哑字节提供时钟。</div>
 
-            <h4 class="tpl-sub">⑥ 调试方法与工具</h4>
+            <h3 class="tpl-sub">⑥ 调试方法与工具</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>用什么抓</div><div>4 通道逻辑分析仪接 <strong>CS、SCK、MOSI、MISO</strong>，软件里选 SPI 解码，设置 CPOL/CPHA 与代码一致。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>抓什么</div><div>CS 是否只在一次事务里拉低；SCK 个数是否等于 8×字节数；MISO 是否真的被从机驱动。</div></div>
@@ -278,7 +262,7 @@ MISO ───── x7 ── x6 ── x5 ── x4 ── x3 ── x2 ──
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>快速判断</div><div>MISO 一直高 = 从机没响应（没供电/CS 没选中/模式错）；一直低 = 可能短路或被别的从机占线。</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h4>
+            <h3 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>现象</div><div>原因</div><div>解决</div></div>
                 <div class="kn-tr" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>读回全是 <code>0xFF</code></div><div>MISO 没接、从机没供电、CS 没拉低，或 CPOL/CPHA 模式不匹配</div><div>先量 MISO 有没有波形；核对器件手册的模式；确认 CS 真下拉</div></div>
@@ -293,13 +277,13 @@ MISO ───── x7 ── x6 ── x5 ── x4 ── x3 ── x2 ──
 
         <!-- ==================== I2C ==================== -->
         <div class="proto-card i2c" id="i2c" style="margin-bottom:32px;transform:none">
-            <h3>I²C —— 两根线挂一串设备的"公交车"</h3>
+            <h2 class="card-h2">I²C —— 两根线挂一串设备的"公交车"</h2>
             <div class="proto-spec">
                 <span>SCL + SDA</span><span>开漏 + 上拉电阻</span><span>100k / 400k / 1M</span>
                 <span>7 位地址</span><span>一主多从 / 多主</span>
             </div>
 
-            <h4 class="tpl-sub">① 一句话是什么 + 生活类比</h4>
+            <h3 class="tpl-sub">① 一句话是什么 + 生活类比</h3>
             <p class="proto-desc">
                 I²C 只用两根线：SCL 时钟、SDA 数据，所有设备并联在同一条总线上，靠<strong>7 位地址</strong>点名。
                 两根线都是开漏结构，必须外接上拉电阻才能把电平拉高，也正因为开漏，多个设备可以安全地"线与"在一起。
@@ -310,7 +294,7 @@ MISO ───── x7 ── x6 ── x5 ── x4 ── x3 ── x2 ──
                 没人应，就说明这个房间没人（器件没接/地址错）。</p>
             </div>
 
-            <h4 class="tpl-sub">② 物理层：几根线、什么电平、怎么连</h4>
+            <h3 class="tpl-sub">② 物理层：几根线、什么电平、怎么连</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>信号线</div><div>SCL（时钟）、SDA（数据），再加 GND。两根都是<strong>开漏</strong>，只能主动拉低，拉高靠上拉电阻。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>上拉电阻</div><div>100kHz 用 <strong>4.7kΩ</strong>，400kHz 用 <strong>2.2kΩ</strong>，1MHz 用 1kΩ 左右。太小费电、太大上升沿变缓。</div></div>
@@ -319,21 +303,11 @@ MISO ───── x7 ── x6 ── x5 ── x4 ── x3 ── x2 ──
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>注意</div><div>很多模块板载了 4.7k 上拉，多块并在一起会变成 1~2k，一般还能用；并太多就要拆掉部分上拉，否则灌电流超标。</div></div>
             </div>
 
-            <h4 class="tpl-sub">③ 时序图：START / 地址 / ACK / STOP</h4>
-            <div class="proto-wave"><pre>        START        地址 7 位 + R/W        ACK      数据 8 位        ACK   STOP
-SCL  ────┐   ┌─┐ ┌─┐ ┌─┐      ┌─┐          ┌─┐  ┌─┐ ┌─┐      ┌─┐       ┌─┐  ┌───
-         └───┘ └─┘ └─┘        └─┘          └─┘  └─┘ └─┘      └─┘       └─┘
-SDA  ──────╲___╱ A6 A5 ... A0 R/W ╲___╱ D7 D6 ... D0 ╲___╱ ╲___╱
-            ↑                                                     ↑
-        SCL 高时 SDA 下降 = START                          SCL 高时 SDA 上升 = STOP
-
-  · SDA 只能在 SCL 为低时改变，SCL 为高时采样 → 这就是 I²C 的核心规则
-  · 第 9 个时钟是 ACK：从机把 SDA 拉低表示"收到"，主机读回高 = NACK
-  · 7 位地址 + R/W 位 = 8 位；HAL 库要的是"左移 1 位后的 8 位地址"
-  · 重复起始（Sr）：不发 STOP 直接再发 START，用于"先写地址再读数据"</pre></div>
+            <h3 class="tpl-sub">③ 时序图：START / 地址 / ACK / STOP</h3>
+            <div class="proto-wave proto-wave-svg"><div class="wave-title">I²C 一帧时序：START、7 位地址 + R/W、ACK、8 位数据、ACK、STOP</div><svg viewBox="0 0 920 178" role="img" aria-label="I²C 一帧时序：START、7 位地址 + R/W、ACK、8 位数据、ACK、STOP" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><path d="M 24 34 L 84 34 L 84 56 L 100 56 L 121 56 L 121 34 L 142 34 L 142 56 L 163 56 L 163 34 L 184 34 L 184 56 L 205 56 L 205 34 L 226 34 L 226 56 L 247 56 L 247 34 L 268 34 L 268 56 L 289 56 L 289 34 L 310 34 L 310 56 L 331 56 L 331 34 L 352 34 L 352 56 L 373 56 L 373 34 L 394 34 L 394 56 L 415 56 L 415 34 L 436 34 L 436 56 L 457 56 L 457 34 L 478 34 L 478 56 L 499 56 L 499 34 L 520 34 L 520 56 L 541 56 L 541 34 L 562 34 L 562 56 L 583 56 L 583 34 L 604 34 L 604 56 L 625 56 L 625 34 L 646 34 L 646 56 L 667 56 L 667 34 L 688 34 L 688 56 L 709 56 L 709 34 L 730 34 L 730 56 L 751 56 L 751 34 L 772 34 L 772 56 L 793 56 L 793 34 L 814 34 L 814 56 L 835 56 L 835 34 L 856 34 L 856 56 L 864 56 L 864 34 L 892 34" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/><path d="M 24 74 L 64 74 L 64 100 L 84 100" fill="none" stroke="#f59e0b" stroke-width="2.2"/><line x1="864" y1="100" x2="884" y2="100" stroke="#f59e0b" stroke-width="2.2"/><path d="M 884 100 L 884 74 L 892 74" fill="none" stroke="#f59e0b" stroke-width="2.2"/><rect x="127" y="82" width="224" height="32" rx="4" fill="#11202b" stroke="rgba(245,158,11,0.4)"/><text x="239" y="103" fill="#fde68a" font-size="13" text-anchor="middle">地址 7 位（A6–A0）</text><rect x="357" y="82" width="74" height="32" rx="4" fill="#11202b" stroke="rgba(245,158,11,0.4)"/><text x="394" y="103" fill="#fde68a" font-size="13" text-anchor="middle">R/W</text><rect x="437" y="82" width="74" height="32" rx="4" fill="#11202b" stroke="rgba(245,158,11,0.4)"/><text x="474" y="103" fill="#7de6ff" font-size="13" text-anchor="middle">ACK</text><rect x="517" y="82" width="224" height="32" rx="4" fill="#11202b" stroke="rgba(245,158,11,0.4)"/><text x="629" y="103" fill="#fde68a" font-size="13" text-anchor="middle">数据 8 位（D7–D0）</text><rect x="747" y="82" width="74" height="32" rx="4" fill="#11202b" stroke="rgba(245,158,11,0.4)"/><text x="784" y="103" fill="#7de6ff" font-size="13" text-anchor="middle">ACK</text><line x1="84" y1="100" x2="127" y2="100" stroke="#f59e0b" stroke-width="2"/><line x1="901" y1="100" x2="884" y2="100" stroke="#f59e0b" stroke-width="2"/><text x="58" y="24" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">S</text><text x="884" y="24" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">P</text><text x="84" y="134" fill="#cbd5e1" font-size="12" text-anchor="middle">起始条件</text><text x="239" y="134" fill="#cbd5e1" font-size="12" text-anchor="middle"></text><text x="394" y="134" fill="#cbd5e1" font-size="12" text-anchor="middle"></text><text x="474" y="134" fill="#cbd5e1" font-size="12" text-anchor="middle"></text><text x="629" y="134" fill="#cbd5e1" font-size="12" text-anchor="middle"></text><text x="784" y="134" fill="#cbd5e1" font-size="12" text-anchor="middle"></text><text x="864" y="134" fill="#cbd5e1" font-size="12" text-anchor="middle">停止条件</text><text x="4" y="50" fill="#94a3b8" font-size="12" font-family="monospace">SCL</text><text x="4" y="93" fill="#94a3b8" font-size="12" font-family="monospace">SDA</text><text x="44" y="160" fill="#8fa3bd" font-size="12">S（START）= SCL 高时 SDA 由高变低；P（STOP）= SCL 高时 SDA 由低变高；每 8 位后跟 1 位应答 ACK</text></svg></div><p class="wave-caption">记住：ACK 是从机在第 9 个时钟把 SDA 拉低；如果第 9 位 SDA 仍是高（NACK），多半是地址写错或从机没上电/没上拉。</p>
             <div class="tpl-note">判断有没有通信上，最直接的办法：用逻辑分析仪看第 9 个时钟后 SDA 有没有被拉低。没拉低 = 从机没应答 = 地址/接线/供电三者之一有问题。</div>
 
-            <h4 class="tpl-sub">④ 关键参数表</h4>
+            <h3 class="tpl-sub">④ 关键参数表</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:130px 1fr 1.15fr"><div>参数</div><div>取值 / 说明</div><div>工程建议</div></div>
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>速率</div><div>标准 100k、快速 400k、快速+ 1M、高速 3.4M</div><div>STM32F103 常用 100k/400k</div></div>
@@ -344,7 +318,7 @@ SDA  ──────╲___╱ A6 A5 ... A0 R/W ╲___╱ D7 D6 ... D0 ╲___�
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>超时</div><div>HAL 默认可能无限等</div><div>永远传具体 timeout，别用 HAL_MAX_DELAY</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 收发代码</h4>
+            <h3 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 收发代码</h3>
             <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>CubeMX <code>Connectivity → I2C1</code>，I2C 选 <strong>I2C</strong>，Speed Mode 选 <code>Standard</code> 或 <code>Fast</code>。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>Clock Speed 填 <code>100000</code>（或 400000），其余默认；地址模式 7-bit。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>引脚：<code>PB6=SCL</code>、<code>PB7=SDA</code>，外部接 4.7k 上拉到 3.3V。</p></div></div>
@@ -380,7 +354,7 @@ SDA  ──────╲___╱ A6 A5 ... A0 R/W ╲___╱ D7 D6 ... D0 ╲___�
             </div>
             <div class="tpl-warn">I²C 最常见的事故是"总线卡死"：主机复位时从机正拉着 SDA，之后所有传输都返回 HAL_BUSY。别急着换芯片，先跑一遍 <code>i2c_bus_recover()</code>。</div>
 
-            <h4 class="tpl-sub">⑥ 调试方法与工具</h4>
+            <h3 class="tpl-sub">⑥ 调试方法与工具</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>用什么抓</div><div>逻辑分析仪 2 通道接 SCL、SDA，选 I²C 解码，软件会自动标出地址、R/W、ACK。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>抓什么</div><div>START 条件是否出现、地址是否与手册一致、每个字节后的第 9 位是不是低（ACK）。</div></div>
@@ -388,7 +362,7 @@ SDA  ──────╲___╱ A6 A5 ... A0 R/W ╲___╱ D7 D6 ... D0 ╲___�
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>硬件排查</div><div>万用表量 SCL/SDA 对 3.3V 的电阻应为 4.7k 左右；量空闲电平应接近 3.3V。</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h4>
+            <h3 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>现象</div><div>原因</div><div>解决</div></div>
                 <div class="kn-tr" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>一直卡在 BUSY</div><div>从机把 SDA 拉死，或没上拉/上拉失效，总线无法释放</div><div>先查上拉；再 <code>DeInit</code> 后手动打 9 个时钟恢复总线</div></div>
@@ -403,13 +377,13 @@ SDA  ──────╲___╱ A6 A5 ... A0 R/W ╲___╱ D7 D6 ... D0 ╲___�
 
         <!-- ==================== CAN ==================== -->
         <div class="proto-card can" id="can" style="margin-bottom:32px;transform:none">
-            <h3>CAN —— 差分总线里的"钢铁直男"</h3>
+            <h2 class="card-h2">CAN —— 差分总线里的"钢铁直男"</h2>
             <div class="proto-spec">
                 <span>CAN_H / CAN_L 差分</span><span>多主仲裁</span><span>125k / 250k / 500k / 1M</span>
                 <span>两端 120Ω 终端</span><span>硬件 CRC + 自动重传</span>
             </div>
 
-            <h4 class="tpl-sub">① 一句话是什么 + 生活类比</h4>
+            <h3 class="tpl-sub">① 一句话是什么 + 生活类比</h3>
             <p class="proto-desc">
                 CAN 用两根差分线（CAN_H、CAN_L）传数据，逻辑靠"两线电压差"表示，共模干扰会被差分抵消，所以抗干扰极强。
                 它是<strong>多主总线</strong>：谁想发就发，撞车了由硬件按 ID 优先级自动仲裁，输了的下次再发，数据不会丢。
@@ -420,7 +394,7 @@ SDA  ──────╲___╱ A6 A5 ... A0 R/W ╲___╱ D7 D6 ... D0 ╲___�
                 说错了（CRC 错）全场一起喊"重说"，发言者自动重来。没人抢到话筒也不会乱套。</p>
             </div>
 
-            <h4 class="tpl-sub">② 物理层：几根线、什么电平、怎么连</h4>
+            <h3 class="tpl-sub">② 物理层：几根线、什么电平、怎么连</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>信号线</div><div>CAN_H、CAN_L 一对双绞线；收发器还需 5V 供电和 GND（共地能提高稳定性）。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>电平</div><div>差分：显性位（逻辑 0）时 CAN_H≈3.5V、CAN_L≈1.5V，压差约 2V；隐性位（逻辑 1）两线都≈2.5V，压差≈0V。</div></div>
@@ -429,7 +403,7 @@ SDA  ──────╲___╱ A6 A5 ... A0 R/W ╲___╱ D7 D6 ... D0 ╲___�
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>最远距离</div><div>1Mbps → 约 40m；500kbps → 约 100m；125kbps → 约 500m。速率越低跑得越远。</div></div>
             </div>
 
-            <h4 class="tpl-sub">③ 时序图：帧结构与仲裁</h4>
+            <h3 class="tpl-sub">③ 时序图：帧结构与仲裁</h3>
             <div class="proto-wave"><pre>差分电平：显性 = 0（CAN_H 高 / CAN_L 低，压差 2V）
           隐性 = 1（两线同为 2.5V，压差 0V）
 
@@ -450,7 +424,7 @@ SOF   仲裁场（11 位 ID）                控制场            数据场
   · ACK 槽：所有收到正确帧的节点都会把它拉成显性，发送方据此确认"有人听到"</pre></div>
             <div class="tpl-note">CAN 没有"地址"，只有"报文 ID"。ID 既当身份也当优先级：ID 越小优先级越高。设计时把紧急报文（急停）分配小 ID。</div>
 
-            <h4 class="tpl-sub">④ 关键参数表</h4>
+            <h3 class="tpl-sub">④ 关键参数表</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:130px 1fr 1.15fr"><div>参数</div><div>取值 / 说明</div><div>工程建议</div></div>
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>速率</div><div>125k / 250k / 500k / 1M bps</div><div>汽车常用 500k，工业 250k</div></div>
@@ -461,7 +435,7 @@ SOF   仲裁场（11 位 ID）                控制场            数据场
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>过滤器</div><div>14 组（F103），可掩码/列表模式</div><div>不配过滤器 = 一帧都收不到</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 收发代码</h4>
+            <h3 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 收发代码</h3>
             <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>CubeMX <code>Connectivity → CAN</code>，勾选 <strong>Master</strong>，Parameter Settings 里设 Prescaler / Time Seg1 / Time Seg2 / SJW。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>CAN 挂在 APB1=36MHz，要 500k：Prescaler=<code>4</code>、BS1=<code>14TQ</code>、BS2=<code>3TQ</code>、SJW=<code>1TQ</code>，则 36M/4/(1+14+3)=500k。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>Operating Mode 选 <code>Normal</code>（调试可用 Loopback 自测），引脚 <code>PB8=RX</code>、<code>PB9=TX</code>（需重映射）或 PA11/PA12。</p></div></div>
@@ -507,7 +481,7 @@ CAN_TxHeaderTypeDef tx;
             </div>
             <div class="tpl-warn">CAN 引脚在 F103 上默认是 PA11/PA12，用 PB8/PB9 需要在 CubeMX 里做 <strong>Remap</strong>；别忘了外接收发器（TJA1050/SN65HVD230），F103 引脚本身出不了差分电平。</div>
 
-            <h4 class="tpl-sub">⑥ 调试方法与工具</h4>
+            <h3 class="tpl-sub">⑥ 调试方法与工具</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>用什么抓</div><div>USB-CAN 分析仪（几十块）最省事，能直接看 ID、数据、错误帧；示波器差分探头量 CAN_H/CAN_L。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>抓什么</div><div>发送后 ACK 槽是否被拉成显性；总线错误计数器是否飙升；是位错误、格式错误还是 ACK 错误。</div></div>
@@ -515,7 +489,7 @@ CAN_TxHeaderTypeDef tx;
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>硬件自检</div><div>断电量 CAN_H 与 CAN_L 之间电阻，应≈60Ω；若 120Ω 说明只装了一端，若 40Ω 说明装了三端。</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h4>
+            <h3 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>现象</div><div>原因</div><div>解决</div></div>
                 <div class="kn-tr" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>一直报 ACK 错误，发不出去</div><div>总线上只有自己一个节点，没人回应 ACK</div><div>至少接第二个节点；单机调试用 Loopback 模式</div></div>
@@ -530,13 +504,13 @@ CAN_TxHeaderTypeDef tx;
 
         <!-- ==================== MQTT ==================== -->
         <div class="proto-card mqtt" id="mqtt" style="margin-bottom:32px;transform:none">
-            <h3>MQTT —— 让单片机"上云"的发布订阅协议</h3>
+            <h2 class="card-h2">MQTT —— 让单片机"上云"的发布订阅协议</h2>
             <div class="proto-spec">
                 <span>发布 / 订阅</span><span>Broker 中转</span><span>报文头最小 2 字节</span>
                 <span>QoS 0/1/2</span><span>Keep-Alive 心跳</span>
             </div>
 
-            <h4 class="tpl-sub">① 一句话是什么 + 生活类比</h4>
+            <h3 class="tpl-sub">① 一句话是什么 + 生活类比</h3>
             <p class="proto-desc">
                 MQTT 不是"线"上的协议，而是跑在 TCP/IP 之上的应用层协议。设备不直接互发消息，而是把消息<strong>发布（Publish）</strong>到
                 Broker 上的某个 <strong>Topic（主题）</strong>，谁<strong>订阅（Subscribe）</strong>了这个 Topic，谁就收到。收发双方完全解耦。
@@ -547,7 +521,7 @@ CAN_TxHeaderTypeDef tx;
                 作者换人、读者增减，彼此都不受影响——这就是"发布订阅"比"点对点"更适合 IoT 的原因。</p>
             </div>
 
-            <h4 class="tpl-sub">② "物理层"：它到底跑在哪</h4>
+            <h3 class="tpl-sub">② "物理层"：它到底跑在哪</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>底层承载</div><div>TCP/IP：WiFi（ESP8266/ESP32）、以太网（W5500/LAN8720）、4G Cat.1、NB-IoT 都可以。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>端口</div><div>明文 <strong>1883</strong>，TLS 加密 <strong>8883</strong>，WebSocket 8083/8084。云平台常要求 8883。</div></div>
@@ -556,7 +530,7 @@ CAN_TxHeaderTypeDef tx;
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>寻址</div><div>靠 Topic 而不是 IP：如 <code>home/living/temp</code>，用 <code>/</code> 分层，支持 <code>+</code> 单层、<code>#</code> 多层通配。</div></div>
             </div>
 
-            <h4 class="tpl-sub">③ 时序图：一次完整的连接与收发</h4>
+            <h3 class="tpl-sub">③ 时序图：一次完整的连接与收发</h3>
             <div class="proto-wave"><pre> 设备(Client)            Broker                订阅者(Client)
      │                      │                        │
      │── CONNECT (0x10) ───>│                        │
@@ -575,7 +549,7 @@ CAN_TxHeaderTypeDef tx;
   最小报文（如 PINGREQ）只有 2 字节：0xC0 0x00</pre></div>
             <div class="tpl-note">CONNACK 的返回码是关键：0 成功，4 用户名密码错，5 未授权。连不上先看返回码，比盲猜快十倍。</div>
 
-            <h4 class="tpl-sub">④ 关键参数表</h4>
+            <h3 class="tpl-sub">④ 关键参数表</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:130px 1fr 1.15fr"><div>参数</div><div>取值 / 说明</div><div>工程建议</div></div>
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>端口</div><div>1883 明文 / 8883 TLS</div><div>公网务必用 TLS</div></div>
@@ -586,7 +560,7 @@ CAN_TxHeaderTypeDef tx;
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>遗嘱消息</div><div>Will：异常掉线时由 Broker 代发</div><div>用于"设备离线"告警</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑤ STM32 怎么接：ESP-AT + HAL 配置步骤</h4>
+            <h3 class="tpl-sub">⑤ STM32 怎么接：ESP-AT + HAL 配置步骤</h3>
             <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>硬件：STM32 的 <code>USART2</code>（PA2/PA3）接 ESP-01S 的 TX/RX，波特率 <code>115200</code>，共地、3.3V 供电要够（ESP 峰值电流 300mA）。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>确认 ESP-AT 固件版本 ≥ 1.2，支持 <code>AT+MQTTxxx</code> 系列命令；先 <code>AT</code> 测通，返回 OK 再往下。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>串口用 DMA + 空闲中断接收，避免 AT 回显把主循环卡住；命令之间留 500ms 等待。</p></div></div>
@@ -630,7 +604,7 @@ CAN_TxHeaderTypeDef tx;
             </div>
             <div class="tpl-warn">用 AT 指令做 MQTT 只能满足原型验证；量产建议用 ESP32 + esp-mqtt，或在 STM32 上跑 LwIP + MQTT 客户端库。注意 ClientID 重复会导致两台设备互相顶下线。</div>
 
-            <h4 class="tpl-sub">⑥ 调试方法与工具</h4>
+            <h3 class="tpl-sub">⑥ 调试方法与工具</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>用什么抓</div><div>电脑端 <strong>MQTTX / MQTT.fx</strong> 订阅同一 Topic 看是否收到；命令行 <code>mosquitto_sub -h broker.emqx.io -t '#' -v</code> 看全部报文。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>抓什么</div><div>CONNACK 返回码、SUBACK 的 QoS、PUBLISH 的 Topic 拼写、心跳是否按时发出。</div></div>
@@ -638,7 +612,7 @@ CAN_TxHeaderTypeDef tx;
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>抓包</div><div>同一 WiFi 下用 Wireshark 过滤 <code>tcp.port==1883</code>，能看清 CONNECT/CONNACK 原始字节。</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h4>
+            <h3 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>现象</div><div>原因</div><div>解决</div></div>
                 <div class="kn-tr" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>CONNECT 后立刻断开</div><div>ClientID 冲突、用户名密码错，或用了 8883 却没开 TLS</div><div>看 CONNACK 返回码；换唯一 ClientID；确认端口与加密方式匹配</div></div>
@@ -653,13 +627,13 @@ CAN_TxHeaderTypeDef tx;
 
         <!-- ==================== 1-Wire ==================== -->
         <div class="proto-card onewire" id="onewire" style="margin-bottom:32px;transform:none">
-            <h3>1-Wire —— 一根线搞定测温</h3>
+            <h2 class="card-h2">1-Wire —— 一根线搞定测温</h2>
             <div class="proto-spec">
                 <span>DQ 单根数据线</span><span>可寄生供电</span><span>64 位唯一 ROM 地址</span>
                 <span>15.4kbps</span><span>µs 级严格时序</span>
             </div>
 
-            <h4 class="tpl-sub">① 一句话是什么 + 生活类比</h4>
+            <h3 class="tpl-sub">① 一句话是什么 + 生活类比</h3>
             <p class="proto-desc">
                 1-Wire 只用<strong>一根数据线（DQ）+ GND</strong>，靠"拉低多久"来区分 0 和 1，甚至能通过这根线给器件寄生供电。
                 每个器件出厂带一个 <strong>64 位 ROM 地址</strong>，所以一条线上可以挂很多个 DS18B20，靠地址点名。
@@ -670,7 +644,7 @@ CAN_TxHeaderTypeDef tx;
                 所以它对时序极其敏感——差几十微秒，对方就听不懂了。</p>
             </div>
 
-            <h4 class="tpl-sub">② 物理层：一根线怎么通信</h4>
+            <h3 class="tpl-sub">② 物理层：一根线怎么通信</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>信号线</div><div>DQ 一根 + GND。DQ 是<strong>开漏</strong>结构，必须外接 <strong>4.7kΩ 上拉</strong>到 3.3V。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>供电方式</div><div>① 三线制：VDD 单独供电；② <strong>寄生供电</strong>：VDD 接 GND，靠 DQ 上的上拉电阻和总线高电平"偷电"，省一根线。</div></div>
@@ -679,7 +653,7 @@ CAN_TxHeaderTypeDef tx;
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>关键前提</div><div>时序靠 µs 级延时，<strong>通信期间不能被中断打断</strong>，否则整个时隙错乱。</div></div>
             </div>
 
-            <h4 class="tpl-sub">③ 时序图：复位、写 1、写 0、读</h4>
+            <h3 class="tpl-sub">③ 时序图：复位、写 1、写 0、读</h3>
             <div class="proto-wave"><pre>复位脉冲 + 存在脉冲：
 主机 DQ  ──┐                          ┌────────────────────
            └──────────────────────────┘
@@ -705,7 +679,7 @@ DQ   ──┐ ┌────────────────────�
     → 复位 → 跳过 ROM → 读暂存器(0xBE) → 读 9 字节</pre></div>
             <div class="tpl-note">DS18B20 的完整流程是"两次复位"：第一次命令它测温，等 750ms 转换；第二次复位后读结果。少了第二次复位，读到的永远是上一次或 85℃。</div>
 
-            <h4 class="tpl-sub">④ 关键参数表</h4>
+            <h3 class="tpl-sub">④ 关键参数表</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:130px 1fr 1.15fr"><div>参数</div><div>取值 / 说明</div><div>工程建议</div></div>
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>速率</div><div>标准 15.4kbps；超速模式 125kbps</div><div>DS18B20 一般用标准模式</div></div>
@@ -716,7 +690,7 @@ DQ   ──┐ ┌────────────────────�
                 <div class="kn-tr" style="grid-template-columns:130px 1fr 1.15fr"><div>精度</div><div>±0.5℃（-10~+85℃）</div><div>做校准可到 ±0.1℃</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 驱动代码</h4>
+            <h3 class="tpl-sub">⑤ STM32 HAL 配置步骤 + 驱动代码</h3>
             <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><p>CubeMX 把 DQ 引脚（如 <code>PA0</code>）配成 <strong>GPIO_Output 开漏</strong>，外部 4.7k 上拉到 3.3V。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><p>实现微秒延时：用 DWT 计数器或一个 1MHz 的 TIM，<strong>不能用 HAL_Delay（毫秒级）</strong>。</p></div></div>
             <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><p>通信期间关中断（<code>__disable_irq()</code>），否则一个 SysTick 就把时隙打乱。</p></div></div>
@@ -761,7 +735,7 @@ DQ   ──┐ ┌────────────────────�
             </div>
             <div class="tpl-warn">如果一定要在 RTOS 里用 1-Wire，务必在读写期间挂起调度器或关中断。FreeRTOS 的 tick 中断会毫不留情地把 60µs 时隙拉长成几百微秒。</div>
 
-            <h4 class="tpl-sub">⑥ 调试方法与工具</h4>
+            <h3 class="tpl-sub">⑥ 调试方法与工具</h3>
             <div class="kn-table">
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>用什么抓</div><div>逻辑分析仪单通道接 DQ；有 1-Wire 解码就直接看 ROM 命令和温度字节。</div></div>
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>抓什么</div><div>复位脉冲宽度是否 ≥480µs、存在脉冲是否在 60~240µs 内出现、写 1/写 0 的宽度是否区分开。</div></div>
@@ -769,7 +743,7 @@ DQ   ──┐ ┌────────────────────�
                 <div class="kn-tr" style="grid-template-columns:150px 1fr"><div>硬件排查</div><div>量 DQ 对 3.3V 应是 4.7k；量空闲电压应≈3.3V；寄生供电时量 VDD 引脚应为 0V。</div></div>
             </div>
 
-            <h4 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h4>
+            <h3 class="tpl-sub">⑦ 5 条常见错误（现象 → 原因 → 解决）</h3>
             <div class="kn-table">
                 <div class="kn-tr header" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>现象</div><div>原因</div><div>解决</div></div>
                 <div class="kn-tr" style="grid-template-columns:1.1fr 1.3fr 1.6fr"><div>复位后没有存在脉冲</div><div>没上拉、没开漏、引脚接错，或器件没供电</div><div>加 4.7k 上拉，引脚改开漏，量 VDD</div></div>
@@ -789,7 +763,7 @@ DQ   ──┐ ┌────────────────────�
         </p>
 
         <div class="proto-card i2c" style="margin-bottom:28px;transform:none">
-            <h3>实例 A：I²C 一条总线挂 OLED + BMP280 + AT24C02</h3>
+            <h3 class="inst-h3">实例 A：I²C 一条总线挂 OLED + BMP280 + AT24C02</h3>
             <div class="proto-wave"><pre>                3.3V
                  │
         ┌────────┴────────┐
@@ -820,7 +794,7 @@ DQ   ──┐ ┌────────────────────�
         </div>
 
         <div class="proto-card spi" style="margin-bottom:28px;transform:none">
-            <h3>实例 B：SPI 一条总线挂 W25Q64 Flash + ILI9341 屏幕</h3>
+            <h3 class="inst-h3">实例 B：SPI 一条总线挂 W25Q64 Flash + ILI9341 屏幕</h3>
             <div class="proto-wave"><pre>                     STM32F103C8T6 (SPI1)
         ┌───────────────────────────────────────────────┐
         │  PA5 SCK ──┬───────────────┬───────────────┐  │
@@ -849,7 +823,7 @@ DQ   ──┐ ┌────────────────────�
         </div>
 
         <div class="proto-card can" style="margin-bottom:28px;transform:none">
-            <h3>实例 C：CAN 总线挂 3 个节点</h3>
+            <h3 class="inst-h3">实例 C：CAN 总线挂 3 个节点</h3>
             <div class="proto-wave"><pre>  节点1(主控)          节点2(电机)          节点3(传感器)
   ┌──────────┐        ┌──────────┐        ┌──────────┐
   │ 120Ω     │        │          │        │     120Ω │   ← 只有两端有电阻
@@ -886,8 +860,8 @@ DQ   ──┐ ┌────────────────────�
 
 <!-- ==================== DRIVERS ==================== -->
 
-<script src="js/common.js?v=14.8"></script>
-<script src="js/main.js?v=14.5"></script>
+<script src="js/common.js?v=14.14"></script>
+<script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>
 </html>

@@ -11,11 +11,12 @@
 <meta property="og:description" content="先选终点，再倒推路线：4 条嵌入式方向路线的岗位真相、核心技能、站内学习顺序、作品集与常见误区。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>方向路线图 · 学完能做什么 · EmbLab</title>
-<link rel="stylesheet" href="css/style.css?v=14.7">
+<link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
 <link rel="stylesheet" href="css/roadmap.css?v=1.0">
 <link rel="stylesheet" href="css/tracks.css?v=1.2">
+    <link rel="stylesheet" href="css/polish.css?v=1.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
@@ -24,24 +25,17 @@
 <div class="rm-container">
 
     <!-- ==================== HERO ==================== -->
-    <header class="rm-hero">
+    <header class="rm-hero page-hero">
         <div class="rm-hero-badge">🧭 方向路线图 · 2026 版 · 先选终点，再倒推路线</div>
         <h1>学完能做什么？<br><span class="rm-grad">4 条终点路线</span>一次看清</h1>
         <p>嵌入式不是一条路。本站版块多，是因为不同终点需要的课不一样。这一页先回答三个问题：<strong>最后去什么岗位、每天在做什么、要按什么顺序学</strong>；选定一条之后，再回 <a href="roadmap.html">7 阶段路线图</a> 用出关清单一步步推进。</p>
         <div class="tr-hero-actions">
-            <a class="tr-primary" href="#choose">🤔 30 秒选方向</a>
-            <a class="tr-ghost" href="#compare">📊 直接看 4 条路线对比</a>
-            <a class="tr-ghost" href="roadmap.html">🗺️ 7 阶段路线图</a>
-            <a class="tr-ghost" href="#refs">🏛️ 看公认路线依据</a>
+            <a href="#choose" class="tr-primary">30 秒选方向</a>
+            <a href="#compare" class="tr-ghost">4 条路线对比</a>
+            <a href="roadmap.html" class="tr-plain">7 阶段路线图</a>
+            <a href="#refs" class="tr-plain">看公认路线依据</a>
         </div>
-        <div class="rm-meta">
-            <span>🧭 4 条终点路线</span>
-            <span>🧱 阶段 0–4 是公共主干</span>
-            <span>⏱️ 每条路线都标了零基础周期</span>
-            <span>📅 逐周计划（24–32 周）+ 每周动手产出</span>
-            <span>🏛️ 参照大众公认路线改写</span>
-            <span>🇨🇳 站内入口与中文资料优先</span>
-        </div>
+        <div class="rm-meta"><span>4 条终点路线</span><span>阶段 0–4 公共主干</span><span>标注零基础周期</span><span>24–32 周逐周计划</span><span>公认路线改写</span><span>中文资料优先</span></div>
     </header>
 
     <div class="rm-position">
@@ -50,7 +44,7 @@
 
     <!-- ==================== 本页目录 ==================== -->
     <nav class="tr-toc" aria-label="本页目录">
-        <span class="tr-toc-label">📑 本页目录</span>
+        <span class="tr-toc-label">本页目录</span>
         <a href="#choose">30 秒选方向</a>
         <a href="#compare">4 条路线对比</a>
         <a href="#refs">公认路线依据</a>
@@ -61,12 +55,12 @@
 
     <!-- ==================== CHOOSE ==================== -->
     <section class="rm-block" id="choose">
-        <h2 class="rm-h2">🤔 30 秒选方向 <span class="rm-h2-sub">回答三个问题，先找到你的候选路线</span></h2>
+        <h2 class="rm-h2">30 秒选方向 <span class="rm-h2-sub">回答三个问题，先找到你的候选路线</span></h2>
         <p class="rm-lead">不用现在就做决定。先凭直觉回答下面三题，记下你选到的字母，再到对比表里核对。</p>
         <div class="tr-pick">
             <div class="tr-q">
                 <span class="tr-qn">Q1</span>
-                <h4>你更想和什么打交道？</h4>
+                <h3>你更想和什么打交道？</h3>
                 <ul>
                     <li><b>芯片、外设、电路板</b><br><span>→ 看 A（单片机/固件）或 D（硬件）</span></li>
                     <li><b>Linux 系统、驱动、网络协议栈</b><br><span>→ 看 B（嵌入式 Linux）</span></li>
@@ -75,7 +69,7 @@
             </div>
             <div class="tr-q">
                 <span class="tr-qn">Q2</span>
-                <h4>你希望多快看到第一个能演示的成果？</h4>
+                <h3>你希望多快看到第一个能演示的成果？</h3>
                 <ul>
                     <li><b>1–2 个月内</b>：灯亮、电机转、数据上屏<br><span>→ A（单片机）或 C（物联网）</span></li>
                     <li><b>3–4 个月</b>：做出第一块能用的电路板<br><span>→ D（硬件）</span></li>
@@ -84,7 +78,7 @@
             </div>
             <div class="tr-q">
                 <span class="tr-qn">Q3</span>
-                <h4>你现在的底子是哪一种？</h4>
+                <h3>你现在的底子是哪一种？</h3>
                 <ul>
                     <li><b>完全零基础</b>：先按 A 的公共阶段 0–1 走 4–5 周<br><span>之后再决定 A / B / C，不浪费</span></li>
                     <li><b>学过 C 语言</b>：从阶段 1 查漏，可直接走 A 或 B<br><span>硬件与调试不能跳</span></li>
@@ -99,7 +93,7 @@
 
     <!-- ==================== COMPARE ==================== -->
     <section class="rm-block" id="compare">
-        <h2 class="rm-h2">📊 4 条终点路线对比 <span class="rm-h2-sub">岗位、内容、周期、适合谁</span></h2>
+        <h2 class="rm-h2">4 条终点路线对比 <span class="rm-h2-sub">岗位、内容、周期、适合谁</span></h2>
         <p class="rm-lead">周期均为“零基础、每周 10–15 小时”的参考值；有 C 基础或玩过单片机会更快。点路线名跳到详细计划。</p>
         <div class="rm-table-wrap">
             <table class="rm-table">
@@ -111,7 +105,7 @@
                         <td class="tr-rowhead"><span class="tr-dot a"></span><a href="#track-mcu">A · 单片机 / 固件</a></td>
                         <td>嵌入式软件工程师、单片机工程师、固件工程师</td>
                         <td>C 语言 → STM32 外设 → 协议与调试 → FreeRTOS → Bootloader / 低功耗</td>
-                        <td>约 5–8 个月</td>
+                        <td style="white-space:nowrap">约 5–8 个月</td>
                         <td>外设与寄存器细节多；调试靠仪器；要能读数据手册</td>
                         <td>想最快看到“代码控制硬件”的正反馈；目标智能硬件、家电、电机、工业控制</td>
                     </tr>
@@ -127,7 +121,7 @@
                         <td class="tr-rowhead"><span class="tr-dot c"></span><a href="#track-iot">C · 物联网 / ESP32</a></td>
                         <td>物联网工程师、IoT 开发工程师、嵌入式联网设备开发</td>
                         <td>C/C++ → 外设 → Wi-Fi / BLE → MQTT / HTTP → ESP-IDF + FreeRTOS → OTA / 低功耗</td>
-                        <td>约 5–8 个月</td>
+                        <td style="white-space:nowrap">约 5–8 个月</td>
                         <td>联网稳定性、配网体验、内存与功耗；云平台更新快</td>
                         <td>想做出“手机能看、能远程控制”的完整作品；毕设、副业、智能家居产品方向</td>
                     </tr>
@@ -135,7 +129,7 @@
                         <td class="tr-rowhead"><span class="tr-dot d"></span><a href="#track-hw">D · 硬件 / 板级</a></td>
                         <td>硬件工程师、PCB 设计工程师、单板测试工程师</td>
                         <td>电路基础 → 元器件与测量 → 选型 → 原理图 → PCB 布局布线 → 打样、焊接、上电测试</td>
-                        <td>约 6–9 个月</td>
+                        <td style="white-space:nowrap">约 6–9 个月</td>
                         <td>要动手、要买板子和仪器；细节决定成败（封装、电源、地）</td>
                         <td>喜欢拆东西、动手接线、和仪器打交道；想做软硬兼修的“全栈硬件”</td>
                     </tr>
@@ -152,7 +146,7 @@
     <!-- ==================== TRACK A ==================== -->
     <!-- ==================== REFS ==================== -->
     <section class="rm-block" id="refs">
-        <h2 class="rm-h2">🏛️ 路线依据：参考了哪些公认路线 <span class="rm-h2-sub">不是拍脑袋排的，先看大众验证过的体系</span></h2>
+        <h2 class="rm-h2">路线依据：参考了哪些公认路线 <span class="rm-h2-sub">不是拍脑袋排的，先看大众验证过的体系</span></h2>
         <p class="rm-lead">下面这些是嵌入式圈里流传最广、更新最勤的路线与教程体系。本站没有照搬任何一家，而是把它们的<b>共同主干</b>抽出来，再落到中文资料和能验收的动手产出上；带 <span class="tr-en">英文站</span> 标记的原站只用来对照结构，正文学习都走中文资源。</p>
         <div class="tr-refs">
             <div class="tr-ref">
@@ -205,7 +199,7 @@
     </section>
 
     <section class="rm-block" id="tracks">
-        <h2 class="rm-h2">🧭 四条路线详解 <span class="rm-h2-sub">每条都按“终点 → 学什么 → 怎么学 → 每周做什么 → 做出什么”展开</span></h2>
+        <h2 class="rm-h2">四条路线详解 <span class="rm-h2-sub">每条都按“终点 → 学什么 → 怎么学 → 每周做什么 → 做出什么”展开</span></h2>
         <p class="rm-lead">下面每条路线都对应一种岗位。建议只精读你选中的那一条，其他路线扫一眼即可——不要四条一起学。</p>
 
         <article class="rm-stage tr-track" id="track-mcu">
@@ -596,7 +590,7 @@
 
     <!-- ==================== FAQ ==================== -->
 <section class="rm-block" id="faq">
-<h2 class="rm-h2">❓ 常见问题 <span class="rm-h2-sub">零基础、时间、英语、买板子、找工作——先把这些想清楚</span></h2>
+<h2 class="rm-h2">常见问题 <span class="rm-h2-sub">零基础、时间、英语、买板子、找工作——先把这些想清楚</span></h2>
 <p class="rm-lead">下面这些问题几乎每个刚入门的人都会问。答案尽量说实话，不画饼。</p>
 <div class="tr-faq">
 <details class="tr-faq-item" open>
@@ -641,7 +635,7 @@
 
 <!-- ==================== SITEMAP ==================== -->
     <section class="rm-block" id="sitemap">
-        <h2 class="rm-h2">🗂️ 全站页面地图 <span class="rm-h2-sub">每个版块到底归哪条路线、什么时候看</span></h2>
+        <h2 class="rm-h2">全站页面地图 <span class="rm-h2-sub">每个版块到底归哪条路线、什么时候看</span></h2>
         <p class="rm-lead">本站版块多，但不需要全看。按你选定的路线，只读“主线”那几页；其余页面学到哪查到哪。</p>
         <div class="rm-table-wrap">
             <table class="rm-table">
@@ -683,8 +677,8 @@
 </div>
 </main>
 
-<script src="js/common.js?v=14.8"></script>
-<script src="js/main.js?v=14.5"></script>
+<script src="js/common.js?v=14.14"></script>
+<script src="js/main.js?v=14.12"></script>
 <script src="js/tracks.js?v=1.0"></script>
 <script>initLayout();</script>
 </body>

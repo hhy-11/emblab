@@ -11,17 +11,21 @@
 <meta property="og:description" content="8 个嵌入式实战项目：智能小夜灯、环境监测站、智能小车、数字示波器等，含 BOM 清单、接线、软件架构、核心代码与扩展方向。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>实战项目精选 · EmbLab</title>
-<link rel="stylesheet" href="css/style.css?v=14.7">
+<link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
+    <link rel="stylesheet" href="css/polish.css?v=1.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
 <body data-page="projects">
 <section id="projects" class="section section-alt">
   <div class="container">
-    <h1 class="section-title">实战项目精选</h1>
-    <p class="section-subtitle">8 个能照着做的项目 · 每个都写清最小可用版与进阶版的差别 · 价格为 2026 年散件参考价</p>
+    <div class="page-hero">
+<span class="page-eyebrow">8 个循序渐进的实战项目</span>
+<h1 class="page-title">实战项目精选</h1>
+<p class="page-lead">8 个能照着做的项目 · 每个都写清最小可用版与进阶版的差别 · 价格为 2026 年散件参考价</p>
+</div>
 
     <div class="projects-grid">
 
@@ -32,18 +36,18 @@
           <span class="badge-hr">2–3 天</span>
           <span class="badge-hr">33 元 / 70 元</span>
         </div>
-        <h3>💡 智能小夜灯</h3>
+        <h2 class="card-h2">💡 智能小夜灯</h2>
         <p>人体红外 + 光照传感器 + WS2812 灯环：天黑且有人时渐亮，人走后延时渐灭。麻雀虽小，却把 GPIO、I²C、PWM+DMA、状态机、低功耗待机五个基础考点全串了一遍。</p>
         <div class="tech-stack">
           <span>STM32F103C8T6</span><span>AM312</span><span>BH1750</span><span>WS2812B</span><span>状态机</span>
         </div>
 
-        <h4 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h4>
+        <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>照度 &lt; 30 lx 且检测到人 → 800 ms 渐亮到 40%；无人 30 s → 3 s 渐灭；待机 &lt; 1 mA。<br>
         <strong>最小可用（33 元）：</strong>蓝板 + AM312 + BH1750 + 8 灯环，充电宝 5 V 供电，能亮就算成功。<br>
         <strong>进阶（70 元）：</strong>加 TP4056 + 18650、ME6211 稳压、3D 打印外壳，锂电池可用一周。</div>
 
-        <h4 class="tpl-sub">② 系统框图</h4>
+        <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
    +-----------+  PA1    +------------------+  TIM3_CH2   +-----------+
    | AM312 PIR | ------> |  STM32F103C8T6   | ----------> | WS2812B   |
@@ -61,7 +65,7 @@
                          +-----------------+    +---------+
                 </pre></div>
 
-        <h4 class="tpl-sub">③ BOM 清单</h4>
+        <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
           <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
           <tbody>
@@ -75,7 +79,7 @@
           </tbody>
         </table>
 
-        <h4 class="tpl-sub">④ 硬件接线（逐引脚）</h4>
+        <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
           <thead><tr><th>STM32 引脚</th><th>外设引脚</th><th>说明</th></tr></thead>
           <tbody>
@@ -91,7 +95,7 @@
         </table>
         <div class="tpl-warn">⚠️ WS2812 数据高电平要求 ≥0.7×VDD。5 V 灯环用 3.3 V 的 PA7 直驱，8 灯以内多半能跑但不保证；稳妥做法是数据线串 330 Ω 或加 74HCT245。</div>
 
-        <h4 class="tpl-sub">⑤ 软件架构</h4>
+        <h3 class="tpl-sub">⑤ 软件架构</h3>
         <div class="proj-features">
           <strong>main.c</strong> — 72 MHz 时钟、外设初始化、1 ms SysTick；主循环 10 ms 调一次 <code>nightlight_task()</code>。<br>
           <strong>bh1750.c / bsp_i2c.c</strong> — 上电 <code>0x01</code>、连续高分辨率 <code>0x10</code>，500 ms 读一次做 4 点平均。<br>
@@ -100,7 +104,7 @@
           <strong>fsm.c</strong> — IDLE / RISE / HOLD / FADE 四状态，全部用 tick 差值计时。
         </div>
 
-        <h4 class="tpl-sub">⑥ 核心代码：非阻塞状态机</h4>
+        <h3 class="tpl-sub">⑥ 核心代码：非阻塞状态机</h3>
         <div class="code-block">
           <div class="code-header"><span class="lang-tag">C</span><span>nightlight.c</span></div>
 <pre><code>typedef enum { S_IDLE, S_RISE, S_HOLD, S_FADE } light_state_t;
@@ -137,15 +141,15 @@ void nightlight_task(void)
 }</code></pre>
         </div>
 
-        <h4 class="tpl-sub">⑦ 分步实现</h4>
-        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h3>点亮第一颗灯</h3><p>TIM3_CH2 出 800 kHz PWM，按 GRB 24 bit 编码。成果：第 1 颗灯变纯红。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h3>读通 BH1750</h3><p>写 <code>0x01</code> 再写 <code>0x10</code>，读 2 字节除以 1.2。成果：串口打印照度，遮住传感器数值骤降。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h3>验证 PIR</h3><p>AM312 需预热 30–60 s。成果：人走过打印 <code>PIR=1</code>，静止 2 s 回 0。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h3>接入状态机</h3><p>以"有人 + 暗"为进入条件。成果：开灯照射不亮，关灯挥手渐亮。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h3>非阻塞渐变</h3><p>800 ms 内插值 30 帧，不用 <code>HAL_Delay</code>。成果：调光时 PIR 响应不卡。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">6</div><div class="tpl-stepbody"><h3>低功耗收尾</h3><p>空闲进 STOP，PIR 上升沿 EXTI 唤醒。成果：待机 &lt; 1 mA，电池用 5–7 天。</p></div></div>
+        <h3 class="tpl-sub">⑦ 分步实现</h3>
+        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h4>点亮第一颗灯</h4><p>TIM3_CH2 出 800 kHz PWM，按 GRB 24 bit 编码。成果：第 1 颗灯变纯红。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h4>读通 BH1750</h4><p>写 <code>0x01</code> 再写 <code>0x10</code>，读 2 字节除以 1.2。成果：串口打印照度，遮住传感器数值骤降。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h4>验证 PIR</h4><p>AM312 需预热 30–60 s。成果：人走过打印 <code>PIR=1</code>，静止 2 s 回 0。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h4>接入状态机</h4><p>以"有人 + 暗"为进入条件。成果：开灯照射不亮，关灯挥手渐亮。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h4>非阻塞渐变</h4><p>800 ms 内插值 30 帧，不用 <code>HAL_Delay</code>。成果：调光时 PIR 响应不卡。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">6</div><div class="tpl-stepbody"><h4>低功耗收尾</h4><p>空闲进 STOP，PIR 上升沿 EXTI 唤醒。成果：待机 &lt; 1 mA，电池用 5–7 天。</p></div></div>
 
-        <h4 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h4>
+        <h3 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h3>
         <div class="debug-grid" style="grid-template-columns:1fr">
           <div class="debug-item"><strong>① PIR 误触发：</strong>对电源纹波敏感。3.3 V 单独走线并 10 µF + 0.1 µF，预热 60 s 内不判有效。</div>
           <div class="debug-item"><strong>② 灯环只亮第一颗：</strong>DMA 未启动或 ARR 算错。800 kHz 时 ARR = 90−1，0 码 0.35 µs、1 码 0.7 µs。</div>
@@ -161,18 +165,18 @@ void nightlight_task(void)
           <span class="badge-hr">5–7 天</span>
           <span class="badge-hr">85 元 / 150 元</span>
         </div>
-        <h3>🤖 蓝牙遥控小车</h3>
+        <h2 class="card-h2">🤖 蓝牙遥控小车</h2>
         <p>STM32 + L298N + HC-05，手机发指令控制四向运动与云台。价值不在"能跑"，而在第一次处理电机干扰、串口协议、电源分配——90% 的新手小车都死在"一开电机蓝牙就断"。</p>
         <div class="tech-stack">
           <span>STM32F103</span><span>L298N</span><span>HC-05</span><span>SG90</span><span>UART 协议</span><span>PWM</span>
         </div>
 
-        <h4 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h4>
+        <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>蓝牙遥控四向运动，0–100% 调速；800 ms 收不到合法帧自动停车；低电限速。<br>
         <strong>最小可用（85 元）：</strong>两轮底盘 + L298N + HC-05 + 2S 电池，串口助手发单字符就能动。<br>
         <strong>进阶（150 元）：</strong>加 SG90 云台、HC-SR04 避障、二进制帧 + CRC8、OLED 显示电压与速度。</div>
 
-        <h4 class="tpl-sub">② 系统框图</h4>
+        <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
      手机 App (SPP)
            |
@@ -191,7 +195,7 @@ void nightlight_task(void)
      2S 18650 7.4V --> L298N VIN --> LM2596 5V --> 逻辑
                 </pre></div>
 
-        <h4 class="tpl-sub">③ BOM 清单</h4>
+        <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
           <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
           <tbody>
@@ -205,7 +209,7 @@ void nightlight_task(void)
           </tbody>
         </table>
 
-        <h4 class="tpl-sub">④ 硬件接线（逐引脚）</h4>
+        <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
           <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
           <tbody>
@@ -221,7 +225,7 @@ void nightlight_task(void)
         </table>
         <div class="tpl-warn">⚠️ 三条铁律：① STM32、L298N、电池负极必须共地；② 电机电与逻辑电分开走，VIN 并 1000 µF + 0.1 µF；③ HC-05 的 VCC 是 5 V，RXD 却是 3.3 V 逻辑。</div>
 
-        <h4 class="tpl-sub">⑤ 软件架构</h4>
+        <h3 class="tpl-sub">⑤ 软件架构</h3>
         <div class="proj-features">
           <strong>proto.c</strong> — 帧格式 <code>0xAA | CMD | LEN | DATA[5] | CRC8 | 0x55</code>，串口中断逐字节找帧头，校验失败丢帧。<br>
           <strong>cmd.c</strong> — CMD 映射运动向量（vx, wz）：前进/后退/转向/停止/调速。<br>
@@ -230,7 +234,7 @@ void nightlight_task(void)
           <strong>调度</strong> — 1 ms 控制、10 ms 解析、20 ms 测距、200 ms 显示，可平移为 4 个 FreeRTOS 任务。
         </div>
 
-        <h4 class="tpl-sub">⑥ 核心代码：带 CRC 的协议解析</h4>
+        <h3 class="tpl-sub">⑥ 核心代码：带 CRC 的协议解析</h3>
         <div class="code-block">
           <div class="code-header"><span class="lang-tag">C</span><span>proto.c</span></div>
 <pre><code>static uint8_t buf[9], idx = 0;
@@ -265,15 +269,15 @@ void proto_feed(uint8_t b)
 }</code></pre>
         </div>
 
-        <h4 class="tpl-sub">⑦ 分步实现</h4>
-        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h3>单轮转起来</h3><p>50% 占空比正转 2 s、停、反转。成果：手捏轮子有明确力矩。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h3>直线与转向</h3><p>加差速混控，走 3 m 校准左右占空比。成果：不画龙。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h3>打通蓝牙</h3><p>AT 模式设 9600、名称 Car、配对码 1234。成果：手机收到 "READY"。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h3>协议 + 超时</h3><p>改二进制帧，加 CRC 与 800 ms 超时。成果：拔掉蓝牙，小车 0.8 s 内自动停。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h3>云台与避障</h3><p>距离 &lt; 20 cm 禁止前进并蜂鸣。成果：手挡车头，车停并后退。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">6</div><div class="tpl-stepbody"><h3>抗干扰加固</h3><p>电机端并 0.1 µF，电源并 1000 µF。成果：全速急转不掉线、不复位。</p></div></div>
+        <h3 class="tpl-sub">⑦ 分步实现</h3>
+        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h4>单轮转起来</h4><p>50% 占空比正转 2 s、停、反转。成果：手捏轮子有明确力矩。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h4>直线与转向</h4><p>加差速混控，走 3 m 校准左右占空比。成果：不画龙。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h4>打通蓝牙</h4><p>AT 模式设 9600、名称 Car、配对码 1234。成果：手机收到 "READY"。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h4>协议 + 超时</h4><p>改二进制帧，加 CRC 与 800 ms 超时。成果：拔掉蓝牙，小车 0.8 s 内自动停。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h4>云台与避障</h4><p>距离 &lt; 20 cm 禁止前进并蜂鸣。成果：手挡车头，车停并后退。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">6</div><div class="tpl-stepbody"><h4>抗干扰加固</h4><p>电机端并 0.1 µF，电源并 1000 µF。成果：全速急转不掉线、不复位。</p></div></div>
 
-        <h4 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h4>
+        <h3 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h3>
         <div class="debug-grid" style="grid-template-columns:1fr">
           <div class="debug-item"><strong>① 开电机蓝牙就断：</strong>反电动势把 5 V 拉到 3 V。分开供电、单点共地、VIN 并 1000 µF、电机并 0.1 µF。</div>
           <div class="debug-item"><strong>② 没劲、续航短：</strong>L298N 压降 1.5–2 V。换 TB6612（压降 0.3 V，约 3 元）。</div>
@@ -289,18 +293,18 @@ void proto_feed(uint8_t b)
           <span class="badge-hr">2–3 周</span>
           <span class="badge-hr">150 元 / 260 元</span>
         </div>
-        <h3>🛰️ LoRa GPS 追踪器</h3>
+        <h2 class="card-h2">🛰️ LoRa GPS 追踪器</h2>
         <p>GPS 定位 + LoRa 远距离回传，待机按周算。难点不在写代码，而在低功耗预算与射频常识：GPS 冷启动一次 30 s、LoRa 发射峰值 120 mA，电池容量必须倒推。</p>
         <div class="tech-stack">
           <span>STM32L431</span><span>ATGM336H</span><span>SX1278</span><span>RTC 唤醒</span><span>STOP 模式</span><span>CRC</span>
         </div>
 
-        <h4 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h4>
+        <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>每 5 分钟上报一次经纬度，单次发射 &lt; 100 ms；STOP 模式 2 µA，3000 mAh 电池可用 7 天以上。<br>
         <strong>最小可用（150 元）：</strong>一个节点 + 一个 USB 接收端，串口能打印 "lat,lon,rssi" 即成功。<br>
         <strong>进阶（260 元）：</strong>加 6V/1W 太阳能、防水盒、GPS 热启动保电，接收端用 ESP32 + OLED 显示坐标。</div>
 
-        <h4 class="tpl-sub">② 系统框图</h4>
+        <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
   +-------------+ UART2 9600 +------------------+  SPI1 8MHz  +-------------+
   | ATGM336H-5N | ---------> |  STM32L431CCT6   | ---------> | SX1278      |
@@ -316,7 +320,7 @@ void proto_feed(uint8_t b)
    太阳能 6V/1W -> TP4056 IN
                 </pre></div>
 
-        <h4 class="tpl-sub">③ BOM 清单</h4>
+        <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
           <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
           <tbody>
@@ -330,7 +334,7 @@ void proto_feed(uint8_t b)
           </tbody>
         </table>
 
-        <h4 class="tpl-sub">④ 硬件接线（逐引脚）</h4>
+        <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
           <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
           <tbody>
@@ -345,7 +349,7 @@ void proto_feed(uint8_t b)
         </table>
         <div class="tpl-warn">⚠️ SX1278 是 3.3 V 器件，峰值 120 mA，不能靠 ST-Link 的 3.3 V 供电；天线未接时发射会烧功放，务必先接天线再上电。</div>
 
-        <h4 class="tpl-sub">⑤ 软件架构</h4>
+        <h3 class="tpl-sub">⑤ 软件架构</h3>
         <div class="proj-features">
           <strong>power.c</strong> — 未用 GPIO 全置模拟输入，关外设时钟，进 STOP2；RTC 闹钟或 EXTI 唤醒后重配 80 MHz。<br>
           <strong>gps.c</strong> — 环形缓冲收 NMEA，只解析 <code>$GNGGA</code>/<code>$GNRMC</code>；ddmm.mmmm 转十进制并校验异或和。<br>
@@ -354,7 +358,7 @@ void proto_feed(uint8_t b)
           <strong>main.c</strong> — SLEEP → WAKE → GPS_FIX（最长 90 s）→ TX → SLEEP。
         </div>
 
-        <h4 class="tpl-sub">⑥ 核心代码：RTC 唤醒的采集-发射循环</h4>
+        <h3 class="tpl-sub">⑥ 核心代码：RTC 唤醒的采集-发射循环</h3>
         <div class="code-block">
           <div class="code-header"><span class="lang-tag">C</span><span>main.c</span></div>
 <pre><code>int main(void)
@@ -390,14 +394,14 @@ void proto_feed(uint8_t b)
 }</code></pre>
         </div>
 
-        <h4 class="tpl-sub">⑦ 分步实现</h4>
-        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h3>GPS 出数据</h3><p>USB-TTL 直连 GPS，9600 看 NMEA。成果：室外 1 分钟内出现 <code>$GNGGA</code>，定位字段非 0。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h3>解析经纬度</h3><p>ddmm.mmmm 转十进制，打印 6 位小数。成果：地图落点误差 &lt; 10 m。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h3>LoRa 点对点</h3><p>发端定时发 "HELLO"，收端打印 RSSI。成果：室内隔两堵墙 30 m 稳定收包。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h3>定长帧 + CRC</h3><p>收端校验 magic 与 CRC。成果：改错 1 字节即丢包，错误计数 +1。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h3>功耗表与拉距</h3><p>µA 档测 STOP/GPS/TX 三个状态，野外记录 RSSI。成果：算出 8 天续航，开阔地 3 km 有包。</p></div></div>
+        <h3 class="tpl-sub">⑦ 分步实现</h3>
+        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h4>GPS 出数据</h4><p>USB-TTL 直连 GPS，9600 看 NMEA。成果：室外 1 分钟内出现 <code>$GNGGA</code>，定位字段非 0。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h4>解析经纬度</h4><p>ddmm.mmmm 转十进制，打印 6 位小数。成果：地图落点误差 &lt; 10 m。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h4>LoRa 点对点</h4><p>发端定时发 "HELLO"，收端打印 RSSI。成果：室内隔两堵墙 30 m 稳定收包。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h4>定长帧 + CRC</h4><p>收端校验 magic 与 CRC。成果：改错 1 字节即丢包，错误计数 +1。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h4>功耗表与拉距</h4><p>µA 档测 STOP/GPS/TX 三个状态，野外记录 RSSI。成果：算出 8 天续航，开阔地 3 km 有包。</p></div></div>
 
-        <h4 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h4>
+        <h3 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h3>
         <div class="debug-grid" style="grid-template-columns:1fr">
           <div class="debug-item"><strong>① 进 STOP 醒不来：</strong>唤醒后没重配时钟，或把 SWD 脚也设成模拟输入。保留 PA13/PA14，调试期先别进低功耗。</div>
           <div class="debug-item"><strong>② GPS 定不了位：</strong>天线朝下/室内/只等 10 s。冷启动要 30–45 s 且见天空，热启动（RTC 保电）才 1–2 s。</div>
@@ -413,18 +417,18 @@ void proto_feed(uint8_t b)
           <span class="badge-hr">2–3 周</span>
           <span class="badge-hr">120 元 / 220 元</span>
         </div>
-        <h3>🎛️ 简易数字示波器</h3>
+        <h2 class="card-h2">🎛️ 简易数字示波器</h2>
         <p>STM32F407 的 12 位 ADC + DMA 做 1 MSa/s 采样，TFT 实时画波形，支持边沿触发与 V/div、T/div 调节。这个项目会逼你真正理解采样定理、触发与双缓冲。</p>
         <div class="tech-stack">
           <span>STM32F407</span><span>ADC+DMA</span><span>双缓冲</span><span>ILI9341</span><span>边沿触发</span><span>FreeRTOS</span>
         </div>
 
-        <h4 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h4>
+        <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>1 MSa/s、0–3.3 V 输入，5 档 V/div（0.1–5 V）、6 档时基（100 µs–50 ms），上升/下降沿触发。<br>
         <strong>最小可用（120 元）：</strong>F407 核心板 + 2.8" 屏 + 分压偏置前端，能稳定显示 1 kHz 方波。<br>
         <strong>进阶（220 元）：</strong>OPA354 缓冲、±10 V 量程、编码器调档、锂电升压、3D 打印面板。</div>
 
-        <h4 class="tpl-sub">② 系统框图</h4>
+        <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
   被测信号(≤±10V)   +------------------+  0–3.3V   +---------------------+
   --------------> | 前端: 分压+1.65V | ---------> | ADC1_IN0 (PA0)      |
@@ -445,7 +449,7 @@ void proto_feed(uint8_t b)
    编码器 PB6/PB7 --> 调 V/div、T/div、触发沿
                 </pre></div>
 
-        <h4 class="tpl-sub">③ BOM 清单</h4>
+        <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
           <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
           <tbody>
@@ -459,7 +463,7 @@ void proto_feed(uint8_t b)
           </tbody>
         </table>
 
-        <h4 class="tpl-sub">④ 硬件接线（逐引脚）</h4>
+        <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
           <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
           <tbody>
@@ -474,7 +478,7 @@ void proto_feed(uint8_t b)
         </table>
         <div class="tpl-warn">⚠️ ADC 绝对最大 3.6 V，负压会直接烧 IO。前端顺序：10:1 分压 → 1.65 V 偏置 → 1k 限流 → BAT54S 钳位到 0/3.3 V；超过 ±15 V 先串 100k。</div>
 
-        <h4 class="tpl-sub">⑤ 软件架构</h4>
+        <h3 class="tpl-sub">⑤ 软件架构</h3>
         <div class="proj-features">
           <strong>adc_dma.c</strong> — TIM2 TRGO 触发 ADC，DMA 循环搬 2×1024；半满/全满中断各处理一半，天然双缓冲。<br>
           <strong>trigger.c</strong> — 找阈值跨越点作起点，50% 迟滞防抖；找不到就自由运行。<br>
@@ -483,7 +487,7 @@ void proto_feed(uint8_t b)
           <strong>调度</strong> — 采样在中断，渲染用低优先级任务等信号量，UI 在中优先级。
         </div>
 
-        <h4 class="tpl-sub">⑥ 核心代码：双缓冲 + 边沿触发</h4>
+        <h3 class="tpl-sub">⑥ 核心代码：双缓冲 + 边沿触发</h3>
         <div class="code-block">
           <div class="code-header"><span class="lang-tag">C</span><span>trigger.c</span></div>
 <pre><code>#define N 1024
@@ -521,14 +525,14 @@ void scope_task(void *arg)
 }</code></pre>
         </div>
 
-        <h4 class="tpl-sub">⑦ 分步实现</h4>
-        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h3>点亮 TFT</h3><p>读 ID = 0x9341，填屏并画一条水平线。成果：显示彩条与白线。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h3>ADC 单次采样</h3><p>轮询读 PA0。成果：接 3.3 V 读约 4095，接 GND 约 0，误差 &lt; 5 LSB。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h3>ADC + DMA 连续采样</h3><p>TIM2 以 1 MHz 触发。成果：1 kHz 方波每周期约 1000 点。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h3>画波形 + 触发</h3><p>1024 点映射 300 列，加阈值触发。成果：1 kHz 与 10 kHz 波形都能定住。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h3>调档与前端</h3><p>编码器切 V/div、T/div，加钳位前端。成果：幅度误差 &lt; 5%，可安全测 5 V 纹波。</p></div></div>
+        <h3 class="tpl-sub">⑦ 分步实现</h3>
+        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h4>点亮 TFT</h4><p>读 ID = 0x9341，填屏并画一条水平线。成果：显示彩条与白线。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h4>ADC 单次采样</h4><p>轮询读 PA0。成果：接 3.3 V 读约 4095，接 GND 约 0，误差 &lt; 5 LSB。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h4>ADC + DMA 连续采样</h4><p>TIM2 以 1 MHz 触发。成果：1 kHz 方波每周期约 1000 点。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h4>画波形 + 触发</h4><p>1024 点映射 300 列，加阈值触发。成果：1 kHz 与 10 kHz 波形都能定住。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h4>调档与前端</h4><p>编码器切 V/div、T/div，加钳位前端。成果：幅度误差 &lt; 5%，可安全测 5 V 纹波。</p></div></div>
 
-        <h4 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h4>
+        <h3 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h3>
         <div class="debug-grid" style="grid-template-columns:1fr">
           <div class="debug-item"><strong>① 波形一直滚：</strong>没触发或阈值在信号之外。先自由运行，阈值取缓冲的 (max+min)/2。</div>
           <div class="debug-item"><strong>② 刷新只有 3 fps：</strong>全屏 150 KB，42 MHz 也要 30 ms。只刷波形区、不清屏，可到 20 fps。</div>
@@ -544,18 +548,18 @@ void scope_task(void *arg)
           <span class="badge-hr">3–5 天</span>
           <span class="badge-hr">80 元 / 130 元</span>
         </div>
-        <h3>🌤️ 桌面天气预报站</h3>
+        <h2 class="card-h2">🌤️ 桌面天气预报站</h2>
         <p>ESP32 联网拉取天气 API，1.3" 彩屏显示温度、湿度、天气图标与未来 3 天预报，同时用 BMP280 测室内气压。这是"第一个联网项目"的标准答案，也是练 JSON 解析与配网的最佳场景。</p>
         <div class="tech-stack">
           <span>ESP32-WROOM</span><span>ST7789</span><span>BMP280</span><span>HTTP</span><span>cJSON</span><span>NTP</span>
         </div>
 
-        <h4 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h4>
+        <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>上电 10 s 内连 WiFi、NTP 对时，每 10 分钟拉一次天气；屏幕显示室内温湿度气压 + 室外天气与 3 天预报。<br>
         <strong>最小可用（80 元）：</strong>ESP32 + 1.3" 屏 + BMP280，串口打印 JSON，屏幕只显示室内数据。<br>
         <strong>进阶（130 元）：</strong>加 3D 打印外壳、光敏自动亮度、按键切页、断网缓存上次数据。</div>
 
-        <h4 class="tpl-sub">② 系统框图</h4>
+        <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
    [BMP280] --I2C--> +------------------+ --SPI--> [ST7789 240x240]
    [光敏]   --ADC--> |   ESP32-WROOM    | --PWM--> [背光]
@@ -572,7 +576,7 @@ void scope_task(void *arg)
    断网时: 显示 RTC/NTP 缓存 + "离线" 角标
                 </pre></div>
 
-        <h4 class="tpl-sub">③ BOM 清单</h4>
+        <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
           <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
           <tbody>
@@ -585,7 +589,7 @@ void scope_task(void *arg)
           </tbody>
         </table>
 
-        <h4 class="tpl-sub">④ 硬件接线（逐引脚）</h4>
+        <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
           <thead><tr><th>ESP32 引脚</th><th>接到</th><th>说明</th></tr></thead>
           <tbody>
@@ -599,7 +603,7 @@ void scope_task(void *arg)
         </table>
         <div class="tpl-warn">⚠️ GPIO34–39 只能输入、没有内部上拉；GPIO0/2/12/15 是启动配置脚，上电瞬间别被外设拉低，否则进不了正常启动。</div>
 
-        <h4 class="tpl-sub">⑤ 软件架构</h4>
+        <h3 class="tpl-sub">⑤ 软件架构</h3>
         <div class="proj-features">
           <strong>wifi_mgr.c</strong> — 首次上电开 AP 门户配网，凭据存 NVS；断线指数退避重连（1/2/4/8 s）。<br>
           <strong>weather.c</strong> — HTTP GET 天气接口，读响应到 4 KB 缓冲，cJSON 逐字段取值；失败保留上次数据。<br>
@@ -608,7 +612,7 @@ void scope_task(void *arg)
           <strong>sched.c</strong> — 任务：10 min 拉天气、30 s 读传感器、1 s 刷时间。
         </div>
 
-        <h4 class="tpl-sub">⑥ 核心代码：HTTP 拉取 + JSON 解析</h4>
+        <h3 class="tpl-sub">⑥ 核心代码：HTTP 拉取 + JSON 解析</h3>
         <div class="code-block">
           <div class="code-header"><span class="lang-tag">C</span><span>weather.c</span></div>
 <pre><code>static char resp[4096];
@@ -647,14 +651,14 @@ fail:
 }</code></pre>
         </div>
 
-        <h4 class="tpl-sub">⑦ 分步实现</h4>
-        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h3>屏幕出图</h3><p>SPI 初始化 ST7789，填色块与中文字库。成果：显示"26.5°C"不花屏。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h3>读 BMP280</h3><p>读 ID = 0x58，取校准系数算温度气压。成果：与手机气压计相差 &lt; 1 hPa。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h3>连 WiFi + NTP</h3><p>硬编码 SSID 先跑通，再改 AP 配网。成果：串口打印正确北京时间。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h3>拉天气并解析</h3><p>用 <code>esp_http_client</code> 拉 JSON，cJSON 取字段。成果：串口打印室外温度与天气码。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h3>UI 与容错</h3><p>只重绘变化区域；断网显示缓存 + 离线角标。成果：拔掉路由器，屏幕数据不变并提示离线。</p></div></div>
+        <h3 class="tpl-sub">⑦ 分步实现</h3>
+        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h4>屏幕出图</h4><p>SPI 初始化 ST7789，填色块与中文字库。成果：显示"26.5°C"不花屏。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h4>读 BMP280</h4><p>读 ID = 0x58，取校准系数算温度气压。成果：与手机气压计相差 &lt; 1 hPa。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h4>连 WiFi + NTP</h4><p>硬编码 SSID 先跑通，再改 AP 配网。成果：串口打印正确北京时间。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h4>拉天气并解析</h4><p>用 <code>esp_http_client</code> 拉 JSON，cJSON 取字段。成果：串口打印室外温度与天气码。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h4>UI 与容错</h4><p>只重绘变化区域；断网显示缓存 + 离线角标。成果：拔掉路由器，屏幕数据不变并提示离线。</p></div></div>
 
-        <h4 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h4>
+        <h3 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h3>
         <div class="debug-grid" style="grid-template-columns:1fr">
           <div class="debug-item"><strong>① HTTPS 拉不到数据：</strong>证书校验失败或内存不足。先用 HTTP 调通，再换 HTTPS 并设根证书；缓冲别放栈上。</div>
           <div class="debug-item"><strong>② JSON 解析崩溃：</strong>响应被截断或字段缺失。检查返回长度、补 <code>'\0'</code>，取字段前判空。</div>
@@ -670,18 +674,18 @@ fail:
           <span class="badge-hr">3–4 天</span>
           <span class="badge-hr">60 元 / 110 元</span>
         </div>
-        <h3>🌱 智能花盆（自动浇水）</h3>
+        <h2 class="card-h2">🌱 智能花盆（自动浇水）</h2>
         <p>电容式土壤湿度传感器判断干湿，水泵自动补水，OLED 显示湿度与状态。它是最容易"做成产品"的项目，但也是继电器、水泵与模拟采样问题最集中的地方——能稳定跑一个月不出错，才叫真的做完。</p>
         <div class="tech-stack">
           <span>STM32F103</span><span>电容式土壤湿度</span><span>继电器</span><span>微型水泵</span><span>OLED</span><span>ADC</span>
         </div>
 
-        <h4 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h4>
+        <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>湿度低于 30% 浇水，高于 55% 停；单次最长 10 s、每天最多 3 次；OLED 实时显示湿度与累计浇水次数。<br>
         <strong>最小可用（60 元）：</strong>STM32 + 土壤传感器 + 继电器 + 水泵，5 V 电源供电，能按阈值浇水。<br>
         <strong>进阶（110 元）：</strong>加 OLED、18650 电池、ESP8266 上报云端、缺水报警。</div>
 
-        <h4 class="tpl-sub">② 系统框图</h4>
+        <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
    [电容式土壤湿度] --AO--> +------------------+ --GPIO--> [继电器] --> [5V 水泵]
                            |  STM32F103C8T6   |
@@ -695,7 +699,7 @@ fail:
    安全: 继电器续流二极管 + 水泵独立供电 + 共地
                 </pre></div>
 
-        <h4 class="tpl-sub">③ BOM 清单</h4>
+        <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
           <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
           <tbody>
@@ -709,7 +713,7 @@ fail:
           </tbody>
         </table>
 
-        <h4 class="tpl-sub">④ 硬件接线（逐引脚）</h4>
+        <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
           <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
           <tbody>
@@ -723,7 +727,7 @@ fail:
         </table>
         <div class="tpl-warn">⚠️ 水泵是感性负载，启动瞬间 500 mA 以上，必须与 MCU 分开取电并共地；继电器线圈两端并 1N4148 续流二极管（多数模块已自带），否则吸合瞬间容易把 MCU 打复位。</div>
 
-        <h4 class="tpl-sub">⑤ 软件架构</h4>
+        <h3 class="tpl-sub">⑤ 软件架构</h3>
         <div class="proj-features">
           <strong>soil.c</strong> — 每 2 s 采 16 次 ADC 取中位数，再映射为 0–100% 湿度（干 2800、湿 1200 需现场标定）。<br>
           <strong>pump.c</strong> — 状态机 IDLE/WATERING/COOLDOWN；单次浇水最长 10 s，两次间隔 ≥10 min。<br>
@@ -732,7 +736,7 @@ fail:
           <strong>main.c</strong> — 2 s 采样 → 判阈值 → 决策 → 1 s 刷屏。
         </div>
 
-        <h4 class="tpl-sub">⑥ 核心代码：带滞回与超时的浇水控制</h4>
+        <h3 class="tpl-sub">⑥ 核心代码：带滞回与超时的浇水控制</h3>
         <div class="code-block">
           <div class="code-header"><span class="lang-tag">C</span><span>pump.c</span></div>
 <pre><code>#define DRY_PCT     30      // 低于 30% 开始浇
@@ -769,14 +773,14 @@ void pump_task(uint8_t soil_pct, uint32_t now)
 }</code></pre>
         </div>
 
-        <h4 class="tpl-sub">⑦ 分步实现</h4>
-        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h3>标定土壤传感器</h3><p>分别插入干土与水中，记下 ADC 值。成果：串口算出 0%/100% 两个端点。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h3>点动水泵</h3><p>按键触发继电器吸合 2 s。成果：水泵出水，OLED 显示 "WATER"。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h3>接入滞回控制</h3><p>30% 开、55% 停，避免在阈值附近反复启停。成果：浇水后湿度上升不振荡。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h3>加超时与冷却</h3><p>10 s 强制停、10 min 冷却。成果：拔掉传感器模拟无水，10 s 后自动停泵。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h3>连续运行一周</h3><p>记录每天浇水次数与湿度曲线。成果：植物不蔫、不烂根，系统无复位。</p></div></div>
+        <h3 class="tpl-sub">⑦ 分步实现</h3>
+        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h4>标定土壤传感器</h4><p>分别插入干土与水中，记下 ADC 值。成果：串口算出 0%/100% 两个端点。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h4>点动水泵</h4><p>按键触发继电器吸合 2 s。成果：水泵出水，OLED 显示 "WATER"。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h4>接入滞回控制</h4><p>30% 开、55% 停，避免在阈值附近反复启停。成果：浇水后湿度上升不振荡。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h4>加超时与冷却</h4><p>10 s 强制停、10 min 冷却。成果：拔掉传感器模拟无水，10 s 后自动停泵。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h4>连续运行一周</h4><p>记录每天浇水次数与湿度曲线。成果：植物不蔫、不烂根，系统无复位。</p></div></div>
 
-        <h4 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h4>
+        <h3 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h3>
         <div class="debug-grid" style="grid-template-columns:1fr">
           <div class="debug-item"><strong>① 传感器越用越不准：</strong>电阻式通电会电解腐蚀。必须用电容式，且只在采样时供电（MOS 管控制 VCC）。</div>
           <div class="debug-item"><strong>② 一浇水就重启：</strong>水泵启动拉垮电源。水泵独立供电、加大电容、继电器加续流二极管。</div>
@@ -792,18 +796,18 @@ void pump_task(uint8_t soil_pct, uint32_t now)
           <span class="badge-hr">4–6 天</span>
           <span class="badge-hr">40 元 / 80 元</span>
         </div>
-        <h3>⌨️ USB HID 键盘宏</h3>
+        <h2 class="card-h2">⌨️ USB HID 键盘宏</h2>
         <p>用 STM32 自带的 USB 外设枚举成一个标准键盘，按一个键就自动输出一串组合键（如一键输入邮箱、一键保存并编译）。它能让你彻底搞懂 USB 描述符、HID 报告与 48 MHz 时钟这三件事。</p>
         <div class="tech-stack">
           <span>STM32F103</span><span>USB FS</span><span>HID 描述符</span><span>按键扫描</span><span>宏状态机</span>
         </div>
 
-        <h4 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h4>
+        <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>插上电脑识别为标准键盘，无需驱动；6 个按键分别触发 6 条宏，支持延时与组合键。<br>
         <strong>最小可用（40 元）：</strong>蓝板 + 6 个轴体插在洞洞板上，能打出 "hello" 即成功。<br>
         <strong>进阶（80 元）：</strong>画一块 2×3 小 PCB，加键帽、外壳、RGB 底灯与旋钮。</div>
 
-        <h4 class="tpl-sub">② 系统框图</h4>
+        <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
   [6 个机械轴] --GPIO(上拉)--> +------------------+  USB D+/D-  +-----------+
   [1N4148 防鬼键]              |  STM32F103C8T6   | ----------> | 电脑      |
@@ -813,7 +817,7 @@ void pump_task(uint8_t soil_pct, uint32_t now)
    宏数据存在 Flash 末页，按键触发后按 8 字节 HID 报告逐条发送
                 </pre></div>
 
-        <h4 class="tpl-sub">③ BOM 清单</h4>
+        <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
           <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
           <tbody>
@@ -826,7 +830,7 @@ void pump_task(uint8_t soil_pct, uint32_t now)
           </tbody>
         </table>
 
-        <h4 class="tpl-sub">④ 硬件接线（逐引脚）</h4>
+        <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
           <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
           <tbody>
@@ -838,7 +842,7 @@ void pump_task(uint8_t soil_pct, uint32_t now)
         </table>
         <div class="tpl-warn">⚠️ USB 必须用 48 MHz 时钟：8 MHz 晶振 ×6，或内部 HSI48 校准。时钟偏一点就会枚举失败或随机掉线；D+ 需 1.5 kΩ 上拉（F103 可内部配置）。</div>
 
-        <h4 class="tpl-sub">⑤ 软件架构</h4>
+        <h3 class="tpl-sub">⑤ 软件架构</h3>
         <div class="proj-features">
           <strong>usb_hid.c</strong> — 描述符：设备 18 B、配置 34 B、HID 报告 8 B（修饰键 + 保留 + 6 键 + 保留）。<br>
           <strong>key.c</strong> — 10 ms 扫描，20 ms 消抖，记录按下/释放边沿。<br>
@@ -846,7 +850,7 @@ void pump_task(uint8_t soil_pct, uint32_t now)
           <strong>main.c</strong> — 扫描 → 匹配宏 → 播放 → 空闲。
         </div>
 
-        <h4 class="tpl-sub">⑥ 核心代码：HID 报告与宏播放</h4>
+        <h3 class="tpl-sub">⑥ 核心代码：HID 报告与宏播放</h3>
         <div class="code-block">
           <div class="code-header"><span class="lang-tag">C</span><span>macro.c</span></div>
 <pre><code>typedef struct { uint8_t mod, key; uint16_t delay_ms; } step_t;
@@ -880,14 +884,14 @@ static const step_t M_MAIL[] = {
 </code></pre>
         </div>
 
-        <h4 class="tpl-sub">⑦ 分步实现</h4>
-        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h3>先枚举成设备</h3><p>用 CubeMX 生成 USB HID，直接烧进去。成果：设备管理器出现"HID 键盘"，PA8 常亮。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h3>发一个 'A'</h3><p>手动填报告 <code>00 00 04 00…</code>。成果：电脑记事本打出一个 'a'。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h3>接按键扫描</h3><p>PA0–PA5 上拉输入，20 ms 消抖。成果：按哪个键串口打印对应编号。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h3>宏表 + 播放器</h3><p>把按键映射到 step 数组，发送后补发 0 报告。成果：一键输出一句完整邮箱。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h3>外壳与稳定性</h3><p>换 USB 线、加 22 Ω、装壳。成果：连续插拔 50 次都能识别，长按不丢键。</p></div></div>
+        <h3 class="tpl-sub">⑦ 分步实现</h3>
+        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h4>先枚举成设备</h4><p>用 CubeMX 生成 USB HID，直接烧进去。成果：设备管理器出现"HID 键盘"，PA8 常亮。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h4>发一个 'A'</h4><p>手动填报告 <code>00 00 04 00…</code>。成果：电脑记事本打出一个 'a'。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h4>接按键扫描</h4><p>PA0–PA5 上拉输入，20 ms 消抖。成果：按哪个键串口打印对应编号。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h4>宏表 + 播放器</h4><p>把按键映射到 step 数组，发送后补发 0 报告。成果：一键输出一句完整邮箱。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h4>外壳与稳定性</h4><p>换 USB 线、加 22 Ω、装壳。成果：连续插拔 50 次都能识别，长按不丢键。</p></div></div>
 
-        <h4 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h4>
+        <h3 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h3>
         <div class="debug-grid" style="grid-template-columns:1fr">
           <div class="debug-item"><strong>① 电脑提示"无法识别的 USB 设备"：</strong>时钟不是 48 MHz 或描述符长度写错。核对 HSE 8M×6、PLL 配置与报告描述符字节数。</div>
           <div class="debug-item"><strong>② 按键输出重复字符：</strong>发送后没补发全 0 报告。HID 是状态型报告，不释放就等于一直按住。</div>
@@ -903,18 +907,18 @@ static const step_t M_MAIL[] = {
           <span class="badge-hr">4–6 周</span>
           <span class="badge-hr">450 元 / 800 元</span>
         </div>
-        <h3>🚁 四轴无人机飞控入门</h3>
+        <h2 class="card-h2">🚁 四轴无人机飞控入门</h2>
         <p>STM32F405 + MPU6000 + 4 合 1 电调，自己写姿态解算与串级 PID，让一架 5 寸四轴稳定悬停。这是嵌入式里最"硬"的项目：1 kHz 控制环、传感器融合、混控与安全逻辑，任何一处错都直接表现为炸机。</p>
         <div class="tech-stack">
           <span>STM32F405</span><span>MPU6000</span><span>Mahony AHRS</span><span>串级 PID</span><span>DShot/PWM</span><span>SBUS</span>
         </div>
 
-        <h4 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h4>
+        <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>1 kHz 姿态环稳定悬停，横滚/俯仰角误差 &lt; 3°；失控保护、低电报警、上锁/解锁逻辑齐全。<br>
         <strong>最小可用（450 元）：</strong>5 寸机架 + 2205 电机 + 20 A 4in1 电调 + 自写飞控，先在模拟器/系绳台架上验证。<br>
         <strong>进阶（800 元）：</strong>加 GPS、气压计定高、OSD 图传与黑匣子日志，能定点悬停与自动返航。</div>
 
-        <h4 class="tpl-sub">② 系统框图</h4>
+        <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
    [MPU6000 陀螺+加计] --SPI1--> +------------------+ --TIM1 CH1..4--> [4in1 电调]
    [BMP280 气压] --------I2C---> |  STM32F405RGT6   |                  -> 4 个 2205 电机
@@ -926,7 +930,7 @@ static const step_t M_MAIL[] = {
    上锁流程: 油门最低 + 摇杆内八 -> 解锁 -> 怠速 -> 起飞
                 </pre></div>
 
-        <h4 class="tpl-sub">③ BOM 清单</h4>
+        <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
           <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
           <tbody>
@@ -940,7 +944,7 @@ static const step_t M_MAIL[] = {
           </tbody>
         </table>
 
-        <h4 class="tpl-sub">④ 硬件接线（逐引脚）</h4>
+        <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
           <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
           <tbody>
@@ -954,7 +958,7 @@ static const step_t M_MAIL[] = {
         </table>
         <div class="tpl-warn">⚠️ 首次试飞必须拆桨或系绳！电机转向与桨的正反装错会直接翻车；电调信号线绝不能接 5 V；电池必须带 XT60 与保险。</div>
 
-        <h4 class="tpl-sub">⑤ 软件架构</h4>
+        <h3 class="tpl-sub">⑤ 软件架构</h3>
         <div class="proj-features">
           <strong>imu.c</strong> — SPI 读 MPU6000，8 kHz 采样，陀螺零偏开机校准 2 s。<br>
           <strong>ahrs.c</strong> — Mahony 互补滤波，1 kHz 更新四元数，输出横滚/俯仰/偏航。<br>
@@ -963,7 +967,7 @@ static const step_t M_MAIL[] = {
           <strong>safety.c</strong> — 上锁/解锁、失控保护、低电降落、看门狗。
         </div>
 
-        <h4 class="tpl-sub">⑥ 核心代码：姿态更新 + 串级 PID</h4>
+        <h3 class="tpl-sub">⑥ 核心代码：姿态更新 + 串级 PID</h3>
         <div class="code-block">
           <div class="code-header"><span class="lang-tag">C</span><span>ahrs.c / pid.c</span></div>
 <pre><code>// Mahony 互补滤波：陀螺积分 + 加速度计修正
@@ -994,14 +998,14 @@ void control_loop(float dt)
 }</code></pre>
         </div>
 
-        <h4 class="tpl-sub">⑦ 分步实现</h4>
-        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h3>读通 IMU</h3><p>SPI 读 WHO_AM_I = 0x68，静止时三轴角速度 &lt; 2°/s。成果：串口波形平稳。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h3>姿态解算</h3><p>Mahony 输出欧拉角，晃动板子角度跟随。成果：倾斜 30° 显示误差 &lt; 2°。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h3>电调校准与转向</h3><p>拆桨，逐个校准行程，确认 1/3 顺时针、2/4 逆时针。成果：推油门四电机同步起转。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h3>台架验证 PID</h3><p>系绳固定，给阶跃指令看响应。成果：无高频抖振，超调 &lt; 10%。</p></div></div>
-        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h3>低空悬停</h3><p>草地上 0.5 m 试飞，先调 P 再调 D。成果：能稳定悬停 30 s 不漂走。</p></div></div>
+        <h3 class="tpl-sub">⑦ 分步实现</h3>
+        <div class="tpl-step"><div class="tpl-stepnum">1</div><div class="tpl-stepbody"><h4>读通 IMU</h4><p>SPI 读 WHO_AM_I = 0x68，静止时三轴角速度 &lt; 2°/s。成果：串口波形平稳。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">2</div><div class="tpl-stepbody"><h4>姿态解算</h4><p>Mahony 输出欧拉角，晃动板子角度跟随。成果：倾斜 30° 显示误差 &lt; 2°。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">3</div><div class="tpl-stepbody"><h4>电调校准与转向</h4><p>拆桨，逐个校准行程，确认 1/3 顺时针、2/4 逆时针。成果：推油门四电机同步起转。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">4</div><div class="tpl-stepbody"><h4>台架验证 PID</h4><p>系绳固定，给阶跃指令看响应。成果：无高频抖振，超调 &lt; 10%。</p></div></div>
+        <div class="tpl-step"><div class="tpl-stepnum">5</div><div class="tpl-stepbody"><h4>低空悬停</h4><p>草地上 0.5 m 试飞，先调 P 再调 D。成果：能稳定悬停 30 s 不漂走。</p></div></div>
 
-        <h4 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h4>
+        <h3 class="tpl-sub">⑧ 难点与踩坑 / 可扩展方向</h3>
         <div class="debug-grid" style="grid-template-columns:1fr">
           <div class="debug-item"><strong>① 一起飞就翻：</strong>电机转向或桨正反装错，或 IMU 安装方向与混控不匹配。先拆桨验证转向，再核对 <code>board_orientation</code>。</div>
           <div class="debug-item"><strong>② 高频抖振：</strong>D 项放大陀螺噪声。D 项加 20–50 Hz 低通，桨做动平衡，机架螺丝拧紧。</div>
@@ -1016,8 +1020,8 @@ void control_loop(float dt)
 
 <!-- ==================== DEBUG & INTERVIEW ==================== -->
 
-<script src="js/common.js?v=14.8"></script>
-<script src="js/main.js?v=14.5"></script>
+<script src="js/common.js?v=14.14"></script>
+<script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>
 </html>

@@ -32,7 +32,7 @@
 ```
 .
 ├── *.html            # 各页面（纯静态）
-├── css/              # style.css / content.css / tutorial.css / roadmap.css / tracks.css
+├── css/              # style.css / content.css / tutorial.css / roadmap.css / tracks.css / polish.css（统一覆盖层，最后加载）
 ├── js/               # common.js（导航与页脚）、main.js、player.js、tools.js、tutorial-init.js、tracks.js（逐周进度）
 ├── favicon.svg
 ├── 404.html / sitemap.xml / robots.txt   # 404 页、站点地图、爬虫规则
@@ -59,7 +59,8 @@ python -m http.server 8765
 - **按阶段学**：`roadmap.html` 的 7 个阶段、28 条可勾选出关标准；阶段 0–4 是公共主干，阶段 5 按方向分流。
 - **打卡进度**：`tracks.html` 每条路线的逐周计划可逐行勾选「已完成」，每条路线有进度条，顶部有四条路线总进度；进度存在浏览器 `localStorage`（键 `emblab_tracks_progress_v1`），不上传服务器，可随时「重置本路线进度」。
 - **做作品**：`projects.html` 的 8 个实战项目 + 各路线作品集的验收标准。
-- 首页按「三步走 → 4 条终点路线 → 学习主线 → 专题手册 → 实战与工具」分组，不再把 14 张卡片平铺在一起；导航把「方向 / 路线 / 跟我学」放在最前。
+- 首页按「三步走 → 4 条终点路线 → 学习主线 → 专题手册 → 实战与工具」分组，不再把 14 张卡片平铺在一起。
+- 顶部导航按使用意图收拢为 4 组下拉：「怎么学」（方向 / 路线 / 15 天教程 / 零基础第一课）、「学什么」（硬件 / 协议 / 驱动 / Linux / 课程等主题）、「手册」（网卡 / 项目 / 工具箱等速查）、「资料」（视频课 / 资源），外加直达「首页」。当前页所属分组高亮（`aria-current` 标在具体链接上），桌面端支持悬停、点击、方向键与 Esc，移动端为手风琴菜单；下拉分组样式与全站间距规范集中在 `css/polish.css`。
 
 ## 常见问题
 

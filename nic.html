@@ -11,9 +11,10 @@
 <meta property="og:description" content="从一颗控制芯片到一根网线：网卡结构、PCIe 带宽计算、光模块选型、主流芯片方案对照、DMA 与多队列、硬件设计要点、开发流程与调试手册。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>网卡与网络硬件 · EmbLab</title>
-<link rel="stylesheet" href="css/style.css?v=14.7">
+<link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
+    <link rel="stylesheet" href="css/polish.css?v=1.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
@@ -21,7 +22,7 @@
 
 <section class="section">
     <div class="container">
-        <div class="tpl-hero">
+        <div class="tpl-hero page-hero">
             <div class="tpl-hero-badge">硬件开发 · 网卡方向</div>
             <h1 class="tpl-title">网卡：从一颗芯片到一根网线</h1>
             <p class="tpl-desc">网卡（NIC，Network Interface Card）是服务器、工控机、防火墙里最常见的一块扩展卡。<b>它看起来只是一块 PCB，实际上把 PCIe、以太网、电源、信号完整性、驱动软件全串在了一起。</b>这一页按"结构 → 接口 → 芯片 → 数据通路 → 硬件设计 → 开发流程 → 调试验证"的顺序讲，最后给出这个行业里常见岗位的能力地图。</p>
@@ -550,8 +551,8 @@ iperf3 -c 192.168.1.100 -t 30 -P 4</code></pre>
     </div>
 </section>
 
-<script src="js/common.js?v=14.8"></script>
-<script src="js/main.js?v=14.5"></script>
+<script src="js/common.js?v=14.14"></script>
+<script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>
 </html>

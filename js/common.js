@@ -4,9 +4,64 @@
    ============================================ */
 
 function initLayout() {
-    const navActive = document.body.dataset.page || '';
+    var curFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (!curFile || curFile.slice(-5) !== '.html') curFile = 'index.html';
+    var activeFile = (curFile === 'nic-dev.html') ? 'nic.html' : curFile;
+    var homeActive = (activeFile === 'index.html');
+
+    function subLink(href, title, desc) {
+        var isCur = (href === activeFile);
+        return '<a href="' + href + '" class="nav-sub-link' + (isCur ? ' active' : '') + '"' + (isCur ? ' aria-current="page"' : '') + '>' +
+            '<span class="nav-sub-title">' + title + '</span>' +
+            '<span class="nav-sub-desc">' + desc + '</span></a>';
+    }
+
+    var groupsDef = [
+        {
+            key: 'learn',
+            label: '学习路线',
+            html:
+                subLink('tracks.html', '选方向 · 4 条终点路线', '不知道学哪条路？先 30 秒对号入座') +
+                subLink('roadmap.html', '7 阶段学习路线图', '从电子与 C 基础到独立做项目的阶段清单') +
+                subLink('tutorial.html', '15 天跟我学（STM32）', '每天一个实验，跟着敲就能跑起来') +
+                subLink('hardware-start.html', '硬件零基础第一课', '不学模电公式，先点亮第一颗 LED')
+        },
+        {
+            key: 'manual',
+            label: '知识手册',
+            twoCol: true,
+            html:
+                '<div class="nav-drop-col"><div class="nav-sub-label">硬件与基础</div>' +
+                subLink('hardware.html', '硬件选型与速查', '主控、传感器、电源与最小系统') +
+                subLink('courses.html', '编程与电路基础', '电路 → 数据手册 → MCU 架构 → RTOS') +
+                subLink('nic.html', '网卡原理与设计', '网卡组成、方案选型与硬件实战') + '</div>' +
+                '<div class="nav-drop-col"><div class="nav-sub-label">协议与系统</div>' +
+                subLink('protocols.html', '通信协议详解', 'UART / SPI / I²C / CAN / MQTT') +
+                subLink('drivers.html', '外设驱动开发', 'GPIO、中断、定时器、ADC、DMA') +
+                subLink('linux.html', '嵌入式 Linux', '交叉编译、设备树到第一个驱动') + '</div>'
+        },
+        {
+            key: 'practice',
+            label: '实战与资源',
+            html:
+                subLink('projects.html', '实战项目精选', '完整项目拆解，含电路、代码与原理') +
+                subLink('videos.html', '视频课程精选', '怎么挑 B 站课、怎么配合本站学') +
+                subLink('tools.html', '计算工具箱', '定时器、波特率、分压电阻等速算') +
+                subLink('resources.html', '调试与面试手册', 'Bug 速查、面试题与开源资源')
+        }
+    ];
+
+    var groupsHTML = groupsDef.map(function (g) {
+        var isGroupActive = g.html.indexOf('href="' + activeFile + '"') !== -1;
+        return '<div class="nav-group' + (isGroupActive ? ' is-active' : '') + '" data-nav-group="' + g.key + '">' +
+            '<button type="button" class="nav-group-btn' + (isGroupActive ? ' active' : '') + '" aria-expanded="false" aria-controls="navMenu-' + g.key + '" aria-haspopup="true">' +
+            '<span>' + g.label + '</span><span class="nav-caret" aria-hidden="true"></span></button>' +
+            '<div class="nav-dropdown' + (g.twoCol ? ' nav-drop-2col' : '') + '" id="navMenu-' + g.key + '">' + g.html + '</div>' +
+            '</div>';
+    }).join('');
+
     const navHTML = `
-<nav class="navbar">
+<nav class="navbar" aria-label="主导航">
   <div class="nav-inner">
     <div class="nav-brand">
         <a href="index.html" style="text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center;">
@@ -15,22 +70,10 @@ function initLayout() {
         </a>
     </div>
     <div class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link ${navActive==='home'?'active':''}">首页</a>
-        <a href="tracks.html" class="nav-link ${navActive==='tracks'?'active':''}">🧭 方向</a>
-        <a href="roadmap.html" class="nav-link ${navActive==='roadmap'?'active':''}">🗺️ 路线</a>
-        <a href="tutorial.html" class="nav-link ${navActive==='tutorial'?'active':''}">🎯 跟我学</a>
-        <a href="hardware.html" class="nav-link ${navActive==='hardware'?'active':''}">硬件</a>
-        <a href="protocols.html" class="nav-link ${navActive==='protocols'?'active':''}">协议</a>
-        <a href="drivers.html" class="nav-link ${navActive==='drivers'?'active':''}">驱动</a>
-        <a href="linux.html" class="nav-link ${navActive==='linux'?'active':''}">嵌入式Linux</a>
-        <a href="courses.html" class="nav-link ${navActive==='courses'?'active':''}">编程与架构</a>
-        <a href="nic.html" class="nav-link ${navActive==='nic'?'active':''}">网卡</a>
-        <a href="videos.html" class="nav-link ${navActive==='videos'?'active':''}">📺 视频课</a>
-        <a href="projects.html" class="nav-link ${navActive==='projects'?'active':''}">项目</a>
-        <a href="tools.html" class="nav-link ${navActive==='tools'?'active':''}">🧮 工具箱</a>
-        <a href="resources.html" class="nav-link ${navActive==='resources'?'active':''}">资源</a>
+        <a href="index.html" class="nav-link nav-home${homeActive ? ' active' : ''}"${homeActive ? ' aria-current="page"' : ''}>首页</a>
+        ${groupsHTML}
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div>
 </nav>`;
 
@@ -44,7 +87,7 @@ function initLayout() {
                 <p>让每个人都能系统地学习嵌入式开发</p>
             </div>
             <div class="footer-col">
-                <h4>核心知识</h4>
+                <div class="footer-title">核心知识</div>
                 <a href="tracks.html">方向路线图（4 条终点）</a>
                 <a href="roadmap.html">7 阶段学习路线</a>
                 <a href="courses.html">编程与架构</a>
@@ -54,7 +97,7 @@ function initLayout() {
                 <a href="protocols.html">通信协议</a>
             </div>
             <div class="footer-col">
-                <h4>进阶</h4>
+                <div class="footer-title">进阶</div>
                 <a href="drivers.html">外设驱动</a>
                 <a href="linux.html">嵌入式Linux</a>
                 <a href="videos.html">视频课程</a>
@@ -63,7 +106,7 @@ function initLayout() {
                 <a href="tutorial.html">跟我学教程</a>
             </div>
             <div class="footer-col">
-                <h4>实战</h4>
+                <div class="footer-title">实战</div>
                 <a href="projects.html">项目</a>
                 <a href="resources.html">资源工具</a>
             </div>
@@ -77,11 +120,8 @@ function initLayout() {
     // Inject
     document.body.insertAdjacentHTML('afterbegin', navHTML);
     document.body.insertAdjacentHTML('beforeend', footerHTML);
-    var currentNav = document.querySelector('.nav-link.active');
-    if (currentNav) currentNav.setAttribute('aria-current', 'page');
 
-    // 移动端菜单的交互统一由 main.js 的 initNavigation() 绑定，
-    // 这里不要再次 toggle，否则两次取反会互相抵消。
+    // 移动端菜单与下拉交互统一由 main.js 的 initNavigation() 绑定。
 
     // 返回顶部按钮（全站）：滚动超过一屏后出现
     if (!document.querySelector('.to-top')) {
@@ -99,5 +139,176 @@ function initLayout() {
         toTop.addEventListener('click', function () {
             try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
         });
+    }
+
+    initSitePolish();
+    initNavExtras();
+}
+
+/* Nav dropdown / table scroll-hint / anchor-bar / nav-height helpers */
+function initNavExtras() {
+    if (window.__navExtrasDone) return;
+    window.__navExtrasDone = true;
+
+    // Wrap loose separator text nodes inside .anchor-bar so flex never orphans them
+    document.querySelectorAll('.anchor-bar').forEach(function (bar) {
+        Array.prototype.slice.call(bar.childNodes).forEach(function (n) {
+            if (n.nodeType !== 3) return;
+            var t = n.textContent.replace(/\s+/g, ' ').trim();
+            if (!t) { bar.removeChild(n); return; }
+            if (/^[·|、,，\/]$/.test(t)) {
+                var sep = document.createElement('span');
+                sep.className = 'ab-sep';
+                sep.setAttribute('aria-hidden', 'true');
+                sep.textContent = '·';
+                bar.replaceChild(sep, n);
+            }
+        });
+        bar.style.flexWrap = '';
+    });
+
+    // Live --nav-h from actual navbar height
+    var navEl = document.querySelector('.navbar');
+    function syncNavH() {
+        if (!navEl) return;
+        var h = Math.round(navEl.getBoundingClientRect().height);
+        if (h > 30 && h < 200) document.documentElement.style.setProperty('--nav-h', h + 'px');
+    }
+    syncNavH();
+    window.addEventListener('resize', syncNavH, { passive: true });
+    window.addEventListener('load', syncNavH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncNavH);
+    setTimeout(syncNavH, 300);
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('#navToggle, .nav-group-btn')) setTimeout(syncNavH, 50);
+    });
+
+    // Scroll hints for wide tables / div-grids / timing SVGs
+    var hintTargets = Array.prototype.slice.call(document.querySelectorAll('.tbl-wrap, .kn-table, .proto-wave-svg'));
+    var pairs = [];
+    hintTargets.forEach(function (el) {
+        if (el.closest('.nav-dropdown')) return;
+        var prev = el.previousElementSibling;
+        var hint;
+        if (prev && prev.classList.contains('scroll-hint') && prev.getAttribute('data-for') === (el.id || '')) {
+            hint = prev;
+        } else {
+            hint = document.createElement('div');
+            hint.className = 'scroll-hint';
+            hint.setAttribute('aria-hidden', 'true');
+            hint.innerHTML = '<span class="sh-arrows" aria-hidden="true">←</span><span>左右滑动查看完整内容</span><span class="sh-arrows" aria-hidden="true">→</span>';
+            el.parentNode.insertBefore(hint, el);
+        }
+        pairs.push([hint, el]);
+    });
+    function syncHints() {
+        pairs.forEach(function (p) {
+            var hint = p[0], el = p[1];
+            var needs = el.offsetWidth > 0 && el.scrollWidth > el.clientWidth + 8;
+            hint.style.display = needs ? '' : 'none';
+        });
+    }
+    syncHints();
+    window.addEventListener('resize', syncHints, { passive: true });
+    setTimeout(syncHints, 300);
+    setTimeout(syncHints, 1200);
+}
+
+/* ============================================
+   Site-wide layout & accessibility helpers
+   ============================================ */
+function initSitePolish() {
+    if (window.__sitePolishDone) return;
+    window.__sitePolishDone = true;
+
+    if (document.querySelector('.tpl-progress')) document.body.classList.add('has-progress-bar');
+    if (document.querySelector('.tr-toc')) document.body.classList.add('has-toc-bar');
+
+    // Skip link -> main landmark
+    var mainTarget = document.querySelector('main') || document.querySelector('.tutorial-page') || document.querySelector('section.section');
+    if (mainTarget) {
+        if (!mainTarget.id) mainTarget.id = 'main-content';
+        mainTarget.setAttribute('tabindex', '-1');
+        var skip = document.createElement('a');
+        skip.className = 'skip-link';
+        skip.href = '#' + mainTarget.id;
+        skip.textContent = '跳到主要内容';
+        document.body.insertBefore(skip, document.body.firstChild);
+    }
+
+    // Wrap bare tables in scrollable regions so narrow screens never squash cells
+    document.querySelectorAll('table').forEach(function (tbl) {
+        if (tbl.closest('.tbl-wrap')) return;
+        var firstRow = tbl.querySelector('tr');
+        var cols = firstRow ? firstRow.children.length : 2;
+        cols = Math.max(1, Math.min(10, cols));
+        var wrap = document.createElement('div');
+        wrap.className = 'tbl-wrap t-cols-' + cols;
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', '数据表（窄屏可左右滑动查看）');
+        wrap.setAttribute('tabindex', '0');
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+    });
+
+    // Mark div-grid tables (.kn-table) with true column counts and keep fr tracks from collapsing
+    document.querySelectorAll('.kn-table').forEach(function (kt) {
+        var rows = Array.prototype.slice.call(kt.querySelectorAll('.kn-tr'));
+        var cols = 0;
+        rows.forEach(function (r) { if (r.children.length > cols) cols = r.children.length; });
+        if (!cols) cols = 3;
+        kt.className = (kt.className.replace(/\bkn-cols-\d+\b/g, '').replace(/\s+/g, ' ').trim()) + ' kn-cols-' + Math.max(2, Math.min(12, cols));
+        kt.style.overflowX = 'auto';
+        kt.style.maxWidth = '100%';
+        rows.forEach(function (r) {
+            var gtc = r.style.gridTemplateColumns;
+            if (!gtc || gtc.indexOf('fr') === -1) return;
+            var cs = getComputedStyle(r);
+            var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+            var parts = gtc.trim().split(/\s+/);
+            var fixed = 0, frCount = 0;
+            parts.forEach(function (tok) {
+                if (/px$/.test(tok)) fixed += parseFloat(tok) || 0;
+                else if (/fr$/.test(tok)) frCount++;
+            });
+            var minFr = 200;
+            r.style.gridTemplateColumns = parts.map(function (tok) {
+                return /^[\d.]+fr$/.test(tok) ? 'minmax(' + minFr + 'px,' + tok + ')' : tok;
+            }).join(' ');
+            var needed = fixed + frCount * minFr + gap * Math.max(0, parts.length - 1) + 4;
+            var curMin = parseFloat(r.style.minWidth) || 0;
+            if (curMin < needed) r.style.minWidth = Math.round(needed) + 'px';
+        });
+    });
+
+    // Unify rows of in-page anchor chips (>=4 anchor links as direct children)
+    document.querySelectorAll('div, nav, p').forEach(function (el) {
+        if (el.classList.contains('tr-toc') || el.classList.contains('tool-index') || el.classList.contains('nav-links') || el.classList.contains('anchor-bar') || el.classList.contains('rm-overview')) return;
+        var links = Array.prototype.filter.call(el.children, function (c) {
+            return c.tagName === 'A' && (c.getAttribute('href') || '').charAt(0) === '#';
+        });
+        var shortLabels = links.every(function (a) { return a.children.length === 0 && a.textContent.trim().length <= 20; });
+        if (links.length >= 4 && links.length >= el.children.length - 1 && shortLabels) {
+            el.classList.add('anchor-bar');
+        }
+    });
+
+    // Roadmap "clear progress" disabled while nothing is checked
+    var resetBtn = document.getElementById('rmReset');
+    if (resetBtn) {
+        var syncReset = function () {
+            var anyChecked = false;
+            document.querySelectorAll('input[type="checkbox"]').forEach(function (b) {
+                if (b.checked) anyChecked = true;
+            });
+            resetBtn.disabled = !anyChecked;
+        };
+        syncReset();
+        document.addEventListener('change', function (e) {
+            if (e.target && e.target.type === 'checkbox') syncReset();
+        });
+        resetBtn.addEventListener('click', function () { setTimeout(syncReset, 60); });
+        window.addEventListener('storage', syncReset);
+        setInterval(syncReset, 2000);
     }
 }

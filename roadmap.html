@@ -11,11 +11,12 @@
 <meta property="og:description" content="从零基础到能独立做项目：阶段 0–6 路线、出关标准、四种起点走法、15 天教程怎么用、参考来源。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>学习路线图 · EmbLab</title>
-<link rel="stylesheet" href="css/style.css?v=14.7">
+<link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
 <link rel="stylesheet" href="css/roadmap.css?v=1.0">
 <link rel="stylesheet" href="css/tracks.css?v=1.2">
+    <link rel="stylesheet" href="css/polish.css?v=1.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
@@ -24,7 +25,7 @@
 <div class="rm-container">
 
     <!-- ==================== HERO ==================== -->
-    <header class="rm-hero">
+    <header class="rm-hero page-hero">
         <div class="rm-hero-badge">🗺️ 2026 版 · 参考 5 份公开路线整理</div>
         <h1>嵌入式<span class="rm-grad">学习路线图</span><br>从零基础到能独立做项目</h1>
         <p>网上的路线很多，但共识其实很清楚：<strong>先补电子手感与 C 语言 → 用一块板子吃透外设与调试 → 学 RTOS 与工程化 → 再选一个方向深耕</strong>。这一页把共识、本站资源、每一步的出关标准和参考出处放在一起，你可以边学边勾选进度；想先知道“学完能做什么”，直接看 <a href="tracks.html">4 条终点路线</a>。</p>
@@ -49,8 +50,18 @@
     </div>
 
     <!-- ==================== DIRECTIONS ==================== -->
-    <section class="rm-block" id="directions">
-        <h2 class="rm-h2">🎯 先选终点：4 条方向路线 <span class="rm-h2-sub">阶段 0–4 是公共主干，阶段 5 按方向分流</span></h2>
+    <nav class="tr-toc rm-toc" aria-label="本页目录">
+  <span class="tr-toc-label">本页目录</span>
+  <a href="#directions">选方向</a>
+  <a href="#overview">7 阶段总览</a>
+  <a href="#routes">起点路线</a>
+  <a href="#stages">阶段详解</a>
+  <a href="#howto">怎么推进</a>
+  <a href="#method">学习方法</a>
+  <a href="#sources">中文资料</a>
+</nav>
+<section class="rm-block" id="directions">
+        <h2 class="rm-h2">先选终点：4 条方向路线 <span class="rm-h2-sub">阶段 0–4 是公共主干，阶段 5 按方向分流</span></h2>
         <p class="rm-lead">这一页的 7 个阶段回答“怎么学”；“学完去哪、最后做什么”看下面 4 条终点路线。每条都写清了岗位、每天做什么、学习顺序和 3 个作品集项目。</p>
         <div class="tr-tracks">
             <a class="tr-track-card mcu" href="tracks.html#track-mcu"><span class="tr-k">ROUTE A · 单片机 / 固件</span><h3>单片机 / 固件工程师</h3><div class="tr-role">岗位：嵌入式软件 · 单片机 · 固件工程师</div><p>STM32 外设、协议、FreeRTOS、Bootloader；反馈最快，是转 Linux / IoT 的公共地基。</p><div class="tr-tags"><span class="tr-tag a">5–8 个月</span><span class="tr-tag a">零基础可入</span></div><span class="tr-go">查看 A 路线 →</span></a>
@@ -63,7 +74,7 @@
 
     <!-- ==================== OVERVIEW ==================== -->
     <section class="rm-block" id="overview">
-        <h2 class="rm-h2">🗺️ 路线总览 <span class="rm-h2-sub">点卡片跳到对应阶段</span></h2>
+        <h2 class="rm-h2">路线总览 <span class="rm-h2-sub">点卡片跳到对应阶段</span></h2>
         <p class="rm-lead">阶段 0–4 是所有人的共同主干，阶段 5 开始按 4 条终点路线分流（见 <a href="#directions">上方方向路线</a>）。时间估算按"每周 10–15 小时、边学边动手"计算，仅供排期参考，不是硬性期限。</p>
         <div class="rm-overview">
             <a class="rm-ov" href="#stage-0" data-ov="0"><div class="rm-ov-n">Stage 0</div><div class="rm-ov-t">电子手感与工具</div><div class="rm-ov-w">约 1 周 · 先会测再会写</div></a>
@@ -78,7 +89,7 @@
 
     <!-- ==================== ROUTES ==================== -->
     <section class="rm-block" id="routes">
-        <h2 class="rm-h2">🧭 选你的起点 <span class="rm-h2-sub">四条走法，不必从同一处出发</span></h2>
+        <h2 class="rm-h2">选你的起点 <span class="rm-h2-sub">四条走法，不必从同一处出发</span></h2>
         <p class="rm-lead">同样是学嵌入式，零基础、学过 C、玩过 51/Arduino、目标是 Linux，走法完全不同。点一下看属于你的那条：</p>
         <div class="rm-routes" role="tablist" aria-label="按起点选择路线">
             <button type="button" class="rm-route-btn" role="tab" id="rmTab-zero" aria-controls="rmPanel-zero" aria-selected="true" data-route="zero"><b>🌱 完全零基础</b><span>没写过代码，也没碰过电路和开发板</span></button>
@@ -122,7 +133,7 @@
 
     <!-- ==================== STAGES ==================== -->
     <section class="rm-block" id="stages">
-        <h2 class="rm-h2">📚 七个阶段详解 <span class="rm-h2-sub">每阶段都有"学什么 / 本站怎么学 / 动手做 / 出关标准 / 常见坑"</span></h2>
+        <h2 class="rm-h2">七个阶段详解 <span class="rm-h2-sub">每阶段都有"学什么 / 本站怎么学 / 动手做 / 出关标准 / 常见坑"</span></h2>
         <p class="rm-lead">"出关标准"是可以打勾的硬指标：全部勾上再进入下一阶段。勾选会保存在本机浏览器里，下次打开还在（换浏览器或清缓存会丢）。</p>
 
         <!-- Stage 0 -->
@@ -396,7 +407,7 @@
 
     <!-- ==================== HOWTO ==================== -->
     <section class="rm-block" id="howto">
-        <h2 class="rm-h2">🎯 本站 15 天教程怎么用 <span class="rm-h2-sub">诚实定位：它是阶段 2–4 的速通营与索引</span></h2>
+        <h2 class="rm-h2">本站 15 天教程怎么用 <span class="rm-h2-sub">诚实定位：它是阶段 2–4 的速通营与索引</span></h2>
         <p class="rm-lead">15 天教程的内容量足够扎实（15 课、代码与接线图齐全），但"15 天从零掌握嵌入式"是一个营销式说法。正确的用法是把它当作主干上的加速带：前置在阶段 0–1，学完后按阶段 3–6 继续走。</p>
         <div class="rm-table-wrap">
             <table class="rm-table">
@@ -447,7 +458,7 @@
 
     <!-- ==================== METHOD ==================== -->
     <section class="rm-block" id="method">
-        <h2 class="rm-h2">🔁 怎么学：一个闭环，而不是收藏夹 <span class="rm-h2-sub">来自公开 24 周路线的"学 → 做 → 拆 → 调 → 讲 → 记"</span></h2>
+        <h2 class="rm-h2">怎么学：一个闭环，而不是收藏夹 <span class="rm-h2-sub">来自公开 24 周路线的"学 → 做 → 拆 → 调 → 讲 → 记"</span></h2>
         <p class="rm-lead">同样的时间，有人学完能做项目，有人学完只会复述。差别不在看了多少课，而在有没有走完这个闭环：</p>
         <div class="rm-loop"><span>① 学 Learn</span><i>→</i><span>② 做 Implement</span><i>→</i><span>③ 故意搞坏 Break</span><i>→</i><span>④ 调试 Debug</span><i>→</i><span>⑤ 讲清楚 Explain</span><i>→</i><span>⑥ 写文档 Document</span></div>
         <div class="rm-two" style="margin-top:16px">
@@ -475,7 +486,7 @@
 
     <!-- ==================== SOURCES ==================== -->
     <section class="rm-block" id="sources">
-        <h2 class="rm-h2">📚 延伸阅读（全部中文页面） <span class="rm-h2-sub">外部链接，访问于 2026-12-25</span></h2>
+        <h2 class="rm-h2">延伸阅读（全部中文页面） <span class="rm-h2-sub">外部链接，访问于 2026-12-25</span></h2>
         <p class="rm-lead">本页路线是对公开学习路线、官方中文文档与一线学习者经验的归纳与改写，不是任何一家机构的官方课程表。时间估算、阶段划分与"出关标准"为本站在共识基础上做的整理，欢迎按自己的基础调整。下面的延伸阅读全部是中文页面，点开就能读。</p>
         <div class="rm-sources">
             <a class="rm-source" href="https://doc.embedfire.com/" target="_blank" rel="noopener noreferrer"><b>野火 · STM32 中文文档中心</b><span>中文文档：STM32 标准库 / HAL、FreeRTOS、Linux 驱动与项目实战，配合开发板学习。</span><em>doc.embedfire.com</em></a>
@@ -504,8 +515,8 @@
 </div>
 </main>
 
-<script src="js/common.js?v=14.8"></script>
-<script src="js/main.js?v=14.5"></script>
+<script src="js/common.js?v=14.14"></script>
+<script src="js/main.js?v=14.12"></script>
 <script>
 initLayout();
 

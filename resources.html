@@ -11,9 +11,10 @@
 <meta property="og:description" content="嵌入式调试技巧、30 条 Bug 速查、20 道面试真题与答案要点、43 个开源项目、书籍推荐，以及 MISRA C、OTA、EMC、功能安全与岗位地图。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>调试技巧 - 面试真题 - 开源资源 · EmbLab</title>
-<link rel="stylesheet" href="css/style.css?v=14.7">
+<link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
+    <link rel="stylesheet" href="css/polish.css?v=1.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -23,23 +24,26 @@
 <body data-page="resources">
 <section id="debug" class="section">
   <div class="container">
-    <h1 class="section-title">嵌入式调试与面试手册</h1>
-    <p class="section-subtitle">工具怎么选 · Bug 怎么查 · 面试怎么答 · 资源怎么用</p>
+    <div class="page-hero">
+<span class="page-eyebrow">调试工具 · 面试题 · 工程化</span>
+<h1 class="page-title">嵌入式调试与面试手册</h1>
+<p class="page-lead">工具怎么选 · Bug 怎么查 · 面试怎么答 · 资源怎么用</p>
+</div>
 
     <div class="debug-grid">
 
       <!-- ============ 1. 调试工具箱 ============ -->
       <div class="debug-card wide">
-        <h3>🧰 一、调试工具箱：7 件套怎么买</h3>
+        <h2 class="chapter-h2">一、调试工具箱：7 件套怎么买</h2>
         <div class="kn-table">
           <div class="kn-tr header"><div>工具</div><div>什么时候必须用 · 选购建议 · 价格</div></div>
-          <div class="kn-tr"><div>ST-Link V2</div><div><strong>必须用：</strong>程序下载、SWD 单步、看寄存器、读保护后的全片擦除。没有它就只能靠串口猜。<strong>选购：</strong>克隆版 25–35 元即可，认准 SWD 四线 + 3.3V/GND；<strong>价格：</strong>30 元左右，ST 原装 V3 约 200 元。</div></div>
-          <div class="kn-tr"><div>J-Link</div><div><strong>必须用：</strong>RTT 打印（不占串口）、SystemView 看任务切换、高速下载、GD32/国产芯片兼容性更好。<strong>选购：</strong>克隆 60–100 元；EDU 版约 400 元但仅限非商用。<strong>价格：</strong>学生用克隆，公司用正版 BASE（约 3000 元）。</div></div>
-          <div class="kn-tr"><div>逻辑分析仪</div><div><strong>必须用：</strong>验证 I²C/SPI/UART/CAN 时序、协议解码、没有示波器时看数字信号。<strong>选购：</strong>24 MHz、8 通道（CY7C68013A 方案）约 30 元，配 PulseView/sigrok 免驱好用；别买只有 8 MHz 的。<strong>价格：</strong>30–50 元。</div></div>
-          <div class="kn-tr"><div>USB 转 TTL</div><div><strong>必须用：</strong>看串口日志、给 ESP8266/ESP32 烧录、调试 GPS/蓝牙模块。<strong>选购：</strong>要能切 3.3V/5V；带 DTR/RTS 的可以自动进下载模式。CH340 约 8 元，CP2102 约 12 元，FT232 约 25 元。</div></div>
-          <div class="kn-tr"><div>万用表</div><div><strong>必须用：</strong>上电前查短路、量供电、测通断、测二极管压降、估电流。<strong>选购：</strong>要真有效值（True RMS）+ 通断蜂鸣，优利德 UT136B+ 约 90 元足够；不必买 1000 元的台式表。</div></div>
-          <div class="kn-tr"><div>示波器</div><div><strong>必须用：</strong>看电源纹波、上升沿、PWM 占空比、I²C 波形质量、电池跌落——这些逻辑分析仪看不到。<strong>选购：</strong>50 MHz、4 通道覆盖 90% 场景；Rigol DS1054Z 约 2000 元，二手 800–1200 元。<strong>价格：</strong>入门 1000–2000 元。</div></div>
-          <div class="kn-tr"><div>热风枪</div><div><strong>必须用：</strong>拆焊 QFN/LQFP、吹下贴片、返修自己画的板子。<strong>选购：</strong>858D 带数显与风量调节约 180 元，配锡膏 + 助焊剂；别用打火机烤。<strong>价格：</strong>150–300 元。</div></div>
+          <div class="kn-tr"><div>ST-Link V2</div><div><strong>必须用：</strong>程序下载、SWD 单步、看寄存器、读保护后的全片擦除。没有它就只能靠串口猜。<br><strong>选购：</strong>克隆版 25–35 元即可，认准 SWD 四线 + 3.3V/GND；<br><strong>价格：</strong>30 元左右，ST 原装 V3 约 200 元。</div></div>
+          <div class="kn-tr"><div>J-Link</div><div><strong>必须用：</strong>RTT 打印（不占串口）、SystemView 看任务切换、高速下载、GD32/国产芯片兼容性更好。<br><strong>选购：</strong>克隆 60–100 元；EDU 版约 400 元但仅限非商用。<br><strong>价格：</strong>学生用克隆，公司用正版 BASE（约 3000 元）。</div></div>
+          <div class="kn-tr"><div>逻辑分析仪</div><div><strong>必须用：</strong>验证 I²C/SPI/UART/CAN 时序、协议解码、没有示波器时看数字信号。<br><strong>选购：</strong>24 MHz、8 通道（CY7C68013A 方案）约 30 元，配 PulseView/sigrok 免驱好用；别买只有 8 MHz 的。<br><strong>价格：</strong>30–50 元。</div></div>
+          <div class="kn-tr"><div>USB 转 TTL</div><div><strong>必须用：</strong>看串口日志、给 ESP8266/ESP32 烧录、调试 GPS/蓝牙模块。<br><strong>选购：</strong>要能切 3.3V/5V；带 DTR/RTS 的可以自动进下载模式。CH340 约 8 元，CP2102 约 12 元，FT232 约 25 元。</div></div>
+          <div class="kn-tr"><div>万用表</div><div><strong>必须用：</strong>上电前查短路、量供电、测通断、测二极管压降、估电流。<br><strong>选购：</strong>要真有效值（True RMS）+ 通断蜂鸣，优利德 UT136B+ 约 90 元足够；不必买 1000 元的台式表。</div></div>
+          <div class="kn-tr"><div>示波器</div><div><strong>必须用：</strong>看电源纹波、上升沿、PWM 占空比、I²C 波形质量、电池跌落——这些逻辑分析仪看不到。<br><strong>选购：</strong>50 MHz、4 通道覆盖 90% 场景；Rigol DS1054Z 约 2000 元，二手 800–1200 元。<br><strong>价格：</strong>入门 1000–2000 元。</div></div>
+          <div class="kn-tr"><div>热风枪</div><div><strong>必须用：</strong>拆焊 QFN/LQFP、吹下贴片、返修自己画的板子。<br><strong>选购：</strong>858D 带数显与风量调节约 180 元，配锡膏 + 助焊剂；别用打火机烤。<br><strong>价格：</strong>150–300 元。</div></div>
         </div>
         <div class="tpl-note" style="margin-top:14px">预算顺序建议：<strong>ST-Link（30）→ 万用表（90）→ USB-TTL（12）→ 逻辑分析仪（30）</strong>，这 160 元能解决 80% 的问题；示波器等遇到电源/模拟问题再买。</div>
         <div class="code-block" style="margin-top:14px">
@@ -70,7 +74,7 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
 
       <!-- ============ 2. Bug 速查表 ============ -->
       <div class="debug-card wide">
-        <h3>🐛 二、常见 Bug 速查表（30 条）</h3>
+        <h2 class="chapter-h2">二、常见 Bug 速查表（30 条）</h2>
         <div class="tpl-note" style="margin-bottom:12px"><strong>定位五步法：</strong>① 先确认供电与时钟（量 3.3 V、用 MCO 看主频）；② 最小化复现，二分注释代码；③ 上调试器看调用栈与寄存器，不要猜；④ 用逻辑分析仪/示波器看硬件时序；⑤ 一次只改一处，改完立刻验证并记笔记。</div>
         <div class="bug-table">
           <div class="bug-row"><div>HardFault</div><div><b>原因</b> 数组越界、野指针、栈溢出、中断里调用阻塞 API。<b>排查</b> 打印 CFSR/HFSR/BFAR，看 LR 判断主栈还是任务栈。<b>解决</b> 查边界与空指针，开 <code>-fstack-usage</code> 看栈水位。</div></div>
@@ -108,7 +112,7 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
 
       <!-- ============ 3. 面试题 ============ -->
       <div class="debug-card wide">
-        <h3>💼 三、高频面试题 20 道（参考答案 + 追问）</h3>
+        <h2 class="chapter-h2">三、高频面试题 20 道（参考答案 + 追问）</h2>
         <div class="tpl-exercise" style="margin-bottom:18px">
           <span class="ex-badge">面试前 7 天冲刺</span>
           <ol>
@@ -307,7 +311,7 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
         </div>
 
         <div class="kn-card" style="margin-top:18px">
-          <h3 style="font-size:16px;color:var(--accent-primary);margin-bottom:12px">附：快问快答 10 条（一面常问）</h3>
+          <h3 class="tpl-sub">附：快问快答 10 条（一面常问）</h3>
           <div class="proj-features">
             <strong>1. 中断里能 printf 吗？</strong>不能，阻塞且不可重入；用环形缓冲 + 主循环打印，或 SEGGER RTT。<br>
             <strong>2. 全局变量和 static 全局变量差别？</strong>存储区相同，链接属性不同：static 只在本文件可见。<br>
@@ -331,10 +335,9 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
 
 <section id="resources" class="section section-alt">
   <div class="container">
-    <h2 class="section-title">开源资源与学习路线</h2>
     <p class="section-subtitle">43 个值得读源码的项目 · 10 本书 · 8 个新手最常问的问题</p>
 
-    <h3 class="tpl-sub" style="margin-top:0">四、开源项目与库（43 个，按用途分类）</h3>
+    <h2 class="chapter-h2" class="tpl-sub">四、开源项目与库（43 个，按用途分类）</h2>
     <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:8px">下面每一项都写了"是什么 + 适合谁"。读源码的顺序建议：<strong>先读 HAL 的一个外设驱动 → 再读 FreeRTOS 的 list.c/tasks.c → 然后挑一个你用得上的中间件（如 LittleFS 或 cJSON）→ 最后读一款完整飞控/固件（如 Betaflight）</strong>。不要一上来啃 Linux 内核。</p>
 
     <div class="tpl-note" style="margin-bottom:16px"><strong>新手选型：</strong>RTOS 先学 FreeRTOS，找工作够用；小屏用 u8g2、彩屏用 LVGL；SD 卡用 FatFs、SPI Flash 用 LittleFS；WiFi 产品直接上 ESP-IDF；调试工具链用 PlatformIO + OpenOCD，跨平台且不用装一堆 IDE。</div>
@@ -441,7 +444,7 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
     </div>
 
     <div class="debug-card wide" style="margin-top:28px">
-      <h3>📚 五、书籍与视频路线（入门 3 + 进阶 3 + Linux 2 + 经典 2）</h3>
+      <h2 class="chapter-h2">五、书籍与视频路线（入门 3 + 进阶 3 + Linux 2 + 经典 2）</h2>
       <table class="tpl-table">
         <thead><tr><th>阶段</th><th>书名 / 课程</th><th>一句话评价</th></tr></thead>
         <tbody>
@@ -485,7 +488,7 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
     </div>
 
     <div class="debug-card wide" style="margin-top:24px">
-      <h3>❓ 六、学习路线问答（8 个最常问的问题）</h3>
+      <h2 class="chapter-h2">六、学习路线问答（8 个最常问的问题）</h2>
       <div class="interview-list">
 
         <div class="iv-item">
@@ -535,14 +538,14 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
     </div>
 
     <!-- ============ 七、工程化与行业 ============ -->
-    <h2 class="section-title" style="margin-top:56px;">🛠 七、工程化与行业：从"能跑"到"能交付"</h2>
+    <h2 class="section-title">七、工程化与行业：从"能跑"到"能交付"</h2>
     <p class="section-subtitle">代码怎么过评审 · 版本怎么管 · 测试怎么做 · 产品怎么过认证 · 岗位怎么选</p>
 
     <div class="debug-grid">
 
       <!-- 7.1 编码规范 -->
       <div class="debug-card wide" style="margin-top:24px">
-        <h3>1. 嵌入式编码规范：MISRA C 到底在约束什么</h3>
+        <h3 class="tpl-sub">1. 嵌入式编码规范：MISRA C 到底在约束什么</h3>
         <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px"><strong>MISRA C</strong> 由汽车工业软件可靠性协会（Motor Industry Software Reliability Association）提出，最早服务汽车 ECU，如今工业控制、医疗、铁路、航空的静态检查也普遍引用。现行 <strong>MISRA C:2012</strong> 由 <strong>143 条规则 + 16 条指令</strong>组成，每条分 Mandatory（强制）/ Required（必须）/ Advisory（建议）三级。它管的不是"风格好不好看"，而是<strong>把那些会导致未定义行为、无法静态证明、无法测试的写法直接禁掉</strong>。</p>
         <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px"><strong>落地方式：</strong>用 PC-lint Plus、Helix QAC、Coverity、Polyspace 或 cppcheck（部分覆盖）接进 CI，先只卡 Required 级，老代码走"偏差记录（deviation）"逐条说明原因，新代码从第一天就守住。小团队全量合规代价很高，但下面 10 条属于"违规必出事故"的类型，值得无条件遵守。</p>
         <div class="kn-table">
@@ -563,7 +566,7 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
 
       <!-- 7.2 命名与工程结构 -->
       <div class="debug-card wide" style="margin-top:24px">
-        <h3>2. 命名与工程结构：让别人三天能接手你的代码</h3>
+        <h3 class="tpl-sub">2. 命名与工程结构：让别人三天能接手你的代码</h3>
         <div class="code-block" style="margin-bottom:14px">
           <div class="code-header"><span class="lang-tag">TREE</span><span>推荐目录结构（依赖方向单向：App → BSP → Drivers）</span></div>
 <pre><code>project/
@@ -618,7 +621,7 @@ int bsp_uart_register_rx_cb(bsp_uart_id_t id, bsp_uart_rx_cb_t cb);
 
       <!-- 7.3 Git 与版本管理 -->
       <div class="debug-card wide" style="margin-top:24px">
-        <h3>3. Git 与版本管理：现场那台设备烧的到底是哪一版</h3>
+        <h3 class="tpl-sub">3. Git 与版本管理：现场那台设备烧的到底是哪一版</h3>
         <div class="proj-features" style="margin-bottom:14px">
           <strong>提交信息规范（Conventional Commits）：</strong>标题用 <code>feat:</code> 新功能 / <code>fix:</code> 修缺陷 / <code>docs:</code> 文档 / <code>refactor:</code> 重构（不改行为）/ <code>test:</code> 测试 / <code>perf:</code> 性能 / <code>chore:</code> 构建与杂务。<strong>标题写"做了什么"，正文写"为什么"</strong>——因为 diff 已经说明改了什么，三个月后需要的是当时的判断依据。<br>
           <strong>分支策略：</strong><code>main</code> 永远可编译、可发版、随时能烧；功能在 <code>feature/xxx</code> 上做，修紧急问题用 <code>fix/xxx</code>，发版前拉 <code>release/v1.4</code> 只接收修 bug 的提交。小团队可以只保留 <code>main + feature</code>，但<strong>每次发版必须打 tag</strong>（<code>v1.4.2</code>），tag 与出货固件一一对应。
@@ -703,7 +706,7 @@ const char g_fw_version[] =
 
       <!-- 7.4 单元测试 -->
       <div class="debug-card wide" style="margin-top:24px">
-        <h3>4. 单元测试怎么做：在 PC 上跑，别每次都插板子</h3>
+        <h3 class="tpl-sub">4. 单元测试怎么做：在 PC 上跑，别每次都插板子</h3>
         <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px"><strong>Unity</strong> 是 ThrowTheSwitch 维护的纯 C 断言框架，核心只有两个 .c 文件，既能在 PC 上跑也能在 MCU 上跑；<strong>Ceedling</strong> 是基于 Ruby 的构建/测试编排工具，<code>ceedling new proj</code> 生成工程，<code>ceedling test:all</code> 一条命令完成"编译 → 链接 fake → 跑全部用例 → 出 gcov 覆盖率报告"。</p>
         <div class="kn-table" style="margin-bottom:14px">
           <div class="kn-tr header"><div>测试层</div><div>测什么 · 为什么必须分层</div></div>
@@ -745,7 +748,7 @@ void test_mid_rounds(void) { TEST_ASSERT_EQUAL_INT16(1650, raw_to_mv(2047, 3300)
 
       <!-- 7.5 OTA 与固件安全 -->
       <div class="debug-card wide" style="margin-top:24px">
-        <h3>5. OTA 与固件安全：别让升级通道变成后门</h3>
+        <h3 class="tpl-sub">5. OTA 与固件安全：别让升级通道变成后门</h3>
         <div class="proj-features" style="margin-bottom:12px">
           <strong>镜像签名（ECDSA P-256）：</strong>发布端用私钥对镜像的 SHA-256 摘要签名，Bootloader 用内置公钥验签；私钥只存在发布服务器或 HSM 中，<strong>永远不进固件</strong>。P-256 签名 64 字节，Cortex-M4 上验签约几十毫秒，mbedTLS / micro-ecc 都能跑。<br>
           <strong>A/B 双分区回滚：</strong>新固件写入非活动分区，CRC/签名校验通过后才改启动标志；校验失败或新固件启动后未"喂确认"，Boot 自动切回旧分区。代价是 Flash 需求翻倍；小 Flash 方案是"片上单区 + 外挂 Flash 备份 + 最小 Bootloader"。<br>
@@ -782,7 +785,7 @@ void test_mid_rounds(void) { TEST_ASSERT_EQUAL_INT16(1650, raw_to_mv(2047, 3300)
 
       <!-- 7.6 EMC / EMI -->
       <div class="debug-card wide" style="margin-top:24px">
-        <h3>6. EMC / EMI 与认证：板子能跑，还要能过实验室</h3>
+        <h3 class="tpl-sub">6. EMC / EMI 与认证：板子能跑，还要能过实验室</h3>
         <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px"><strong>CE</strong> 是欧盟的强制性符合性标志（EMC 指令 2014/30/EU 等），产品进欧盟必须贴；<strong>FCC</strong> 是美国联邦通信委员会，Part 15 管无意辐射，Class B 面向家用（限值更严），Class A 面向工业。测试依据主要是发射 EN 55032 / CISPR 32，抗扰 EN 55035 系列，以及下面几项基础抗扰标准。</p>
         <div class="kn-table" style="margin-bottom:14px">
           <div class="kn-tr header"><div>测试项</div><div>测什么 · 典型等级 · 超标常见来源</div></div>
@@ -810,7 +813,7 @@ void test_mid_rounds(void) { TEST_ASSERT_EQUAL_INT16(1650, raw_to_mv(2047, 3300)
 
       <!-- 7.7 功能安全与行业标准 -->
       <div class="debug-card wide" style="margin-top:24px">
-        <h3>7. 功能安全与行业标准：同一份代码，不同行业的"及格线"</h3>
+        <h3 class="tpl-sub">7. 功能安全与行业标准：同一份代码，不同行业的"及格线"</h3>
         <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px">这些标准的共同逻辑是：<strong>先有需求与追溯，再写代码，每一行代码都能追到一条需求和一个测试</strong>；等级越高，要求的验证手段（覆盖率、独立评审、形式化方法、工具鉴定）越重。下面的等级与适用行业为公开资料的概括，具体条款以标准原文为准。</p>
         <div style="overflow-x:auto">
           <table class="tpl-table">
@@ -829,7 +832,7 @@ void test_mid_rounds(void) { TEST_ASSERT_EQUAL_INT16(1650, raw_to_mv(2047, 3300)
 
       <!-- 7.8 岗位地图 -->
       <div class="debug-card wide" style="margin-top:24px">
-        <h3>8. 岗位地图与能力对照：你练的技能到底对应哪个岗</h3>
+        <h3 class="tpl-sub">8. 岗位地图与能力对照：你练的技能到底对应哪个岗</h3>
         <div style="overflow-x:auto">
           <table class="tpl-table">
             <thead><tr><th>岗位</th><th>日常工作</th><th>核心技能</th><th>常见招聘关键词</th><th>入门项目建议</th></tr></thead>
@@ -857,10 +860,10 @@ void test_mid_rounds(void) { TEST_ASSERT_EQUAL_INT16(1650, raw_to_mv(2047, 3300)
   </div>
 </section>
 
-<!-- 页脚由 js/common.js?v=14.8 统一注入，避免重复与失效锚点 -->
+<!-- 页脚由 js/common.js?v=14.14 统一注入，避免重复与失效锚点 -->
 
-<script src="js/common.js?v=14.8"></script>
-<script src="js/main.js?v=14.5"></script>
+<script src="js/common.js?v=14.14"></script>
+<script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>
 </html>

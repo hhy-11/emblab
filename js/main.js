@@ -14,30 +14,139 @@ document.addEventListener('DOMContentLoaded', () => {
 function initNavigation() {
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
-    const links = document.querySelectorAll('.nav-link');
+    const navBar = document.querySelector('.navbar');
+    const links = navLinks ? navLinks.querySelectorAll('a') : [];
+    const groups = navLinks ? Array.from(navLinks.querySelectorAll('.nav-group')) : [];
+    let closeTimer = null;
 
-    // 移动端展开/收起只在这里绑定一次（common.js 不再重复绑定）
+    const isMobileNav = () => window.innerWidth <= 1100;
+    const setToggleState = (open) => {
+        if (!navToggle) return;
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+        navToggle.textContent = open ? '✕' : '☰';
+    };
+    const closeGroup = (g) => {
+        g._hoverOpened = false;
+        g.classList.remove('open');
+        const b = g.querySelector('.nav-group-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+    };
+    const closeAllGroups = () => groups.forEach(closeGroup);
+    const openGroup = (g) => {
+        groups.forEach(other => { if (other !== g) closeGroup(other); });
+        g.classList.add('open');
+        const b = g.querySelector('.nav-group-btn');
+        if (b) b.setAttribute('aria-expanded', 'true');
+    };
+    const closeMobileMenu = () => {
+        if (!navLinks) return;
+        navLinks.classList.remove('open');
+        setToggleState(false);
+        closeAllGroups();
+    };
+
+    // 移动端菜单的展开/收起只在 main.js 绑定一次
     navToggle?.addEventListener('click', (e) => {
         e.stopPropagation();
         const open = navLinks?.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        setToggleState(!!open);
+        closeAllGroups();
+        if (open) {
+            const cur = groups.find(g => g.classList.contains('is-active'));
+            if (cur) openGroup(cur);
+        }
     });
+
+    groups.forEach(g => {
+        const btn = g.querySelector('.nav-group-btn');
+        const items = Array.from(g.querySelectorAll('.nav-sub-link'));
+
+        btn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearTimeout(closeTimer);
+            if (isMobileNav()) {
+                if (g.classList.contains('open')) closeGroup(g);
+                else openGroup(g);
+                g._hoverOpened = false;
+                return;
+            }
+            // 桌面端：若刚因鼠标移入而展开，点击按钮应保持展开（下一次点击再收起）
+            if (g.classList.contains('open') && g._hoverOpened) {
+                g._hoverOpened = false;
+                return;
+            }
+            if (g.classList.contains('open')) closeGroup(g);
+            else openGroup(g);
+            g._hoverOpened = false;
+        });
+
+        g.addEventListener('mouseenter', () => {
+            if (isMobileNav()) return;
+            clearTimeout(closeTimer);
+            if (!g.classList.contains('open')) {
+                openGroup(g);
+                g._hoverOpened = true;
+            }
+        });
+        g.addEventListener('mouseleave', () => {
+            if (isMobileNav()) return;
+            clearTimeout(closeTimer);
+            closeTimer = setTimeout(() => { closeGroup(g); g._hoverOpened = false; }, 180);
+        });
+
+        g.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' && e.target === btn && items.length) {
+                e.preventDefault();
+                openGroup(g);
+                items[0].focus();
+                requestAnimationFrame(() => { if (document.activeElement !== items[0]) items[0].focus(); });
+            } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target && e.target.classList && e.target.classList.contains('nav-sub-link') && items.length) {
+                e.preventDefault();
+                const idx = items.indexOf(e.target);
+                const next = e.key === 'ArrowDown' ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+                items[next].focus();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                closeGroup(g);
+                btn?.focus();
+            }
+        });
+
+        g.addEventListener('focusout', () => {
+            setTimeout(() => {
+                if (isMobileNav()) return;
+                if (!g.contains(document.activeElement)) closeGroup(g);
+            }, 0);
+        });
+    });
+
     links.forEach(link => link.addEventListener('click', () => {
-        navLinks?.classList.remove('open');
-        navToggle?.setAttribute('aria-expanded', 'false');
+        if (isMobileNav()) closeMobileMenu();
+        else closeAllGroups();
     }));
+
     document.addEventListener('click', (e) => {
-        if (!navLinks?.classList.contains('open')) return;
-        if (!navLinks.contains(e.target) && !navToggle?.contains(e.target)) {
-            navLinks.classList.remove('open');
-            navToggle?.setAttribute('aria-expanded', 'false');
+        if (navBar && !navBar.contains(e.target)) {
+            if (navLinks?.classList.contains('open')) closeMobileMenu();
+            else closeAllGroups();
         }
     });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && navLinks?.classList.contains('open')) {
-            navLinks.classList.remove('open');
-            navToggle?.setAttribute('aria-expanded', 'false');
+        if (e.key !== 'Escape') return;
+        if (navLinks?.classList.contains('open')) {
+            closeMobileMenu();
             navToggle?.focus();
+        } else {
+            closeAllGroups();
+        }
+    });
+    let lastMobile = isMobileNav();
+    window.addEventListener('resize', () => {
+        const m = isMobileNav();
+        if (m !== lastMobile) {
+            lastMobile = m;
+            closeMobileMenu();
         }
     });
 

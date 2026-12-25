@@ -11,17 +11,21 @@
 <meta property="og:description" content="嵌入式 Linux 学习路线：启动流程、开发板选型、交叉编译、字符设备驱动与设备树、Buildroot 根文件系统及常用排查命令。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>嵌入式 Linux · EmbLab</title>
-<link rel="stylesheet" href="css/style.css?v=14.7">
+<link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
+    <link rel="stylesheet" href="css/polish.css?v=1.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
 <body data-page="linux">
 <section id="linux" class="section">
 <div class="container">
-<h1 class="section-title">嵌入式 Linux：从点亮串口到写出第一个驱动</h1>
-<p class="section-subtitle">假设你会 C、玩过 STM32，现在要把 Linux 塞进一块 ARM 板子里</p>
+<div class="page-hero">
+<span class="page-eyebrow">嵌入式 Linux 入门与进阶</span>
+<h1 class="page-title">嵌入式 Linux：从点亮串口到写出第一个驱动</h1>
+<p class="page-lead">假设你会 C、玩过 STM32，现在要把 Linux 塞进一块 ARM 板子里</p>
+</div>
 
 <p>
 这一页不讲操作系统原理，只按"一个单片机工程师第一次碰 Linux 板子"的真实顺序走一遍：
@@ -43,7 +47,7 @@
 </div>
 
 <!-- ==================== 01 COMPARE ==================== -->
-<h2 class="section-title" id="l1" style="text-align:left;font-size:26px;margin:64px 0 6px;">01 · 先搞清楚：嵌入式 Linux 和单片机差在哪</h2>
+<h2 class="section-title" id="l1">01 · 先搞清楚：嵌入式 Linux 和单片机差在哪</h2>
 <p>
 差别不只是"有没有操作系统"，而是<strong>整个开发模型换了一套</strong>。
 单片机你编译出一个 .bin 或 .hex，烧进去就完事；Linux 要分别搞定 bootloader、内核、设备树、根文件系统，
@@ -138,7 +142,7 @@ OpenCV 的人脸检测、SQLite 存数据、FFmpeg 转码、TensorFlow Lite 推�
 </div>
 
 <!-- ==================== 02 BOOT ==================== -->
-<h2 class="section-title" id="l2" style="text-align:left;font-size:26px;margin:64px 0 6px;">02 · 启动全流程：从通电到 shell</h2>
+<h2 class="section-title" id="l2">02 · 启动全流程：从通电到 shell</h2>
 <p>
 板子通电到你敲下第一个 <code>ls</code>，
 中间至少有六段代码在接力。每一段都可能让你卡一整天，而现象高度相似——串口没输出。所以先把链条画出来，再逐层拆。
@@ -173,57 +177,57 @@ OpenCV 的人脸检测、SQLite 存数据、FFmpeg 转码、TensorFlow Lite 推�
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:8px 0 26px;">
 <div class="kn-card">
 <h3>① BootROM —— 硅片里烧死的第一段</h3>
-<p>
-<strong>做什么：</strong>芯片出厂时固化在硅片里的只读代码，只干最少的事——读 BOOT_MODE 引脚或 eFuse，决定从 SD、eMMC、NAND、SPI Flash、USB 还是 UART 启动，初始化最基础的时钟，把下一段代码读进片内 SRAM。<br>
-<strong>存在哪：</strong>不存在于你的板子上，刷不掉、改不了，也没有源码。<br>
-<strong>谁加载：</strong>上电复位后 CPU 直接从固定地址取指，它是整台机器执行的第一段代码。<br>
-<strong>失败：</strong>串口一个字都没有，板子像块砖。但多数 SoC 会退回 USB/UART 下载模式（NXP 的 Serial Download、全志的 FEL、瑞芯微的 MaskROM），这是救砖的最后一条路。
-</p>
+<div class="kv-box">
+<div class="kv-row"><span class="kv-k">做什么</span><span class="kv-v">芯片出厂时固化在硅片里的只读代码，只干最少的事——读 BOOT_MODE 引脚或 eFuse，决定从 SD、eMMC、NAND、SPI Flash、USB 还是 UART 启动，初始化最基础的时钟，把下一段代码读进片内 SRAM。</span></div>
+<div class="kv-row"><span class="kv-k">存在哪</span><span class="kv-v">不存在于你的板子上，刷不掉、改不了，也没有源码。</span></div>
+<div class="kv-row"><span class="kv-k">谁加载</span><span class="kv-v">上电复位后 CPU 直接从固定地址取指，它是整台机器执行的第一段代码。</span></div>
+<div class="kv-row"><span class="kv-k">失败</span><span class="kv-v">串口一个字都没有，板子像块砖。但多数 SoC 会退回 USB/UART 下载模式（NXP 的 Serial Download、全志的 FEL、瑞芯微的 MaskROM），这是救砖的最后一条路。</span></div>
+</div>
 </div>
 <div class="kn-card">
 <h3>② SPL —— 只为把 DDR 点亮</h3>
-<p>
-<strong>做什么：</strong>Secondary Program Loader，一小段 30–200KB、跑在片内 SRAM 的代码。核心任务就一个：按板子的实际布线初始化 DDR 控制器和时钟，然后把完整的 U-Boot 搬进 DDR。DDR 时序参数因板而异，所以同一颗 SoC 的 bootloader 不能随便跨板复制。<br>
-<strong>存在哪：</strong>SD/eMMC/SPI Flash 的固定偏移（例如 i.MX6ULL 在 SD 卡 1KB 偏移处），或者和 U-Boot 打成一个镜像。<br>
-<strong>谁加载：</strong>BootROM。<br>
-<strong>失败：</strong>DDR 参数不对就反复重启，串口可能只吐一个 SPL 就没了，表现为每隔一两秒重启一次。各家名字不同：NXP 叫 SPL、TI 叫 MLO、全志叫 boot0、瑞芯微叫 miniloader、树莓派是闭源的 bootcode.bin + start.elf。
-</p>
+<div class="kv-box">
+<div class="kv-row"><span class="kv-k">做什么</span><span class="kv-v">Secondary Program Loader，一小段 30–200KB、跑在片内 SRAM 的代码。核心任务就一个：按板子的实际布线初始化 DDR 控制器和时钟，然后把完整的 U-Boot 搬进 DDR。DDR 时序参数因板而异，所以同一颗 SoC 的 bootloader 不能随便跨板复制。</span></div>
+<div class="kv-row"><span class="kv-k">存在哪</span><span class="kv-v">SD/eMMC/SPI Flash 的固定偏移（例如 i.MX6ULL 在 SD 卡 1KB 偏移处），或者和 U-Boot 打成一个镜像。</span></div>
+<div class="kv-row"><span class="kv-k">谁加载</span><span class="kv-v">BootROM。</span></div>
+<div class="kv-row"><span class="kv-k">失败</span><span class="kv-v">DDR 参数不对就反复重启，串口可能只吐一个 SPL 就没了，表现为每隔一两秒重启一次。各家名字不同：NXP 叫 SPL、TI 叫 MLO、全志叫 boot0、瑞芯微叫 miniloader、树莓派是闭源的 bootcode.bin + start.elf。</span></div>
+</div>
 </div>
 <div class="kn-card">
 <h3>③ U-Boot —— 整条链上最好调试的一层</h3>
-<p>
-<strong>做什么：</strong>真正意义上的 bootloader，几百 KB 到 1MB。提供命令行、环境变量、网络（tftp/nfs）、USB、文件系统读写；负责把内核镜像和设备树从存储或网络加载到 DDR，填好 bootargs，最后跳转执行内核。<br>
-<strong>存在哪：</strong>紧跟 SPL，或单独一个分区；环境变量存在 eMMC 的 env 分区、SPI Flash 或 FAT 分区里的 env 文件。<br>
-<strong>谁加载：</strong>SPL。<br>
-<strong>失败：</strong>卡在 <code>Hit any key to stop autoboot</code> 是没找到可启动镜像；<code>Bad magic number</code> 是镜像格式不对；tftp 卡住是网络没通。好在它有命令行，能 printenv、能手动 boot，比前面两层友好太多。
-</p>
+<div class="kv-box">
+<div class="kv-row"><span class="kv-k">做什么</span><span class="kv-v">真正意义上的 bootloader，几百 KB 到 1MB。提供命令行、环境变量、网络（tftp/nfs）、USB、文件系统读写；负责把内核镜像和设备树从存储或网络加载到 DDR，填好 bootargs，最后跳转执行内核。</span></div>
+<div class="kv-row"><span class="kv-k">存在哪</span><span class="kv-v">紧跟 SPL，或单独一个分区；环境变量存在 eMMC 的 env 分区、SPI Flash 或 FAT 分区里的 env 文件。</span></div>
+<div class="kv-row"><span class="kv-k">谁加载</span><span class="kv-v">SPL。</span></div>
+<div class="kv-row"><span class="kv-k">失败</span><span class="kv-v">卡在 <code>Hit any key to stop autoboot</code> 是没找到可启动镜像；<code>Bad magic number</code> 是镜像格式不对；tftp 卡住是网络没通。好在它有命令行，能 printenv、能手动 boot，比前面两层友好太多。</span></div>
+</div>
 </div>
 <div class="kn-card">
 <h3>④ Kernel —— 把硬件管起来，但不给你命令</h3>
-<p>
-<strong>做什么：</strong>解压后初始化内存管理、中断控制器、调度器和驱动框架，解析设备树，逐个 probe 设备，最后按 root= 参数挂载根文件系统并执行 /sbin/init。内核只负责"管硬件"，<code>ls</code>、<code>cp</code> 这些命令不归它管。<br>
-<strong>存在哪：</strong>zImage/Image 在 boot 分区（FAT 最常见）或裸分区，几 MB；设备树 .dtb 是单独一个文件。<br>
-<strong>谁加载：</strong>U-Boot 的 bootz / bootm / booti 命令。<br>
-<strong>失败：</strong>最常见 <code>Kernel panic - not syncing: VFS: Unable to mount root fs</code>，说明内核活着但找不到根文件系统；如果 <code>Starting kernel ...</code> 之后彻底安静，通常是 console 参数写错或设备树不匹配——内核其实在跑，只是你看不见。
-</p>
+<div class="kv-box">
+<div class="kv-row"><span class="kv-k">做什么</span><span class="kv-v">解压后初始化内存管理、中断控制器、调度器和驱动框架，解析设备树，逐个 probe 设备，最后按 root= 参数挂载根文件系统并执行 /sbin/init。内核只负责"管硬件"，<code>ls</code>、<code>cp</code> 这些命令不归它管。</span></div>
+<div class="kv-row"><span class="kv-k">存在哪</span><span class="kv-v">zImage/Image 在 boot 分区（FAT 最常见）或裸分区，几 MB；设备树 .dtb 是单独一个文件。</span></div>
+<div class="kv-row"><span class="kv-k">谁加载</span><span class="kv-v">U-Boot 的 bootz / bootm / booti 命令。</span></div>
+<div class="kv-row"><span class="kv-k">失败</span><span class="kv-v">最常见 <code>Kernel panic - not syncing: VFS: Unable to mount root fs</code>，说明内核活着但找不到根文件系统；如果 <code>Starting kernel ...</code> 之后彻底安静，通常是 console 参数写错或设备树不匹配——内核其实在跑，只是你看不见。</span></div>
+</div>
 </div>
 <div class="kn-card">
 <h3>⑤ Rootfs —— 你熟悉的那个 Linux</h3>
-<p>
-<strong>做什么：</strong>一整套目录结构，提供 init、shell、动态库、配置文件和你的应用。内核只认一个 rootfs，/proc、/sys、/tmp 都是它下面的挂载点。<br>
-<strong>存在哪：</strong>SD/eMMC 上的 ext4 分区、NAND 上的 UBIFS，或者只读 squashfs + overlay。<br>
-<strong>谁加载：</strong>内核按 bootargs 里的 <code>root=/dev/mmcblk1p2</code> 挂载，rootfstype 可以显式指定。<br>
-<strong>失败：</strong><code>No filesystem could mount root</code> 是设备名或分区号错；<code>No working init found</code> 是 rootfs 里没有可执行的 /sbin/init，或者 init 是动态链接但 /lib 里的库没带全。
-</p>
+<div class="kv-box">
+<div class="kv-row"><span class="kv-k">做什么</span><span class="kv-v">一整套目录结构，提供 init、shell、动态库、配置文件和你的应用。内核只认一个 rootfs，/proc、/sys、/tmp 都是它下面的挂载点。</span></div>
+<div class="kv-row"><span class="kv-k">存在哪</span><span class="kv-v">SD/eMMC 上的 ext4 分区、NAND 上的 UBIFS，或者只读 squashfs + overlay。</span></div>
+<div class="kv-row"><span class="kv-k">谁加载</span><span class="kv-v">内核按 bootargs 里的 <code>root=/dev/mmcblk1p2</code> 挂载，rootfstype 可以显式指定。</span></div>
+<div class="kv-row"><span class="kv-k">失败</span><span class="kv-v"><code>No filesystem could mount root</code> 是设备名或分区号错；<code>No working init found</code> 是 rootfs 里没有可执行的 /sbin/init，或者 init 是动态链接但 /lib 里的库没带全。</span></div>
+</div>
 </div>
 <div class="kn-card">
 <h3>⑥ 应用 / 服务 —— 出问题别再折腾 U-Boot</h3>
-<p>
-<strong>做什么：</strong>你的业务程序，以及 init 拉起的网络、SSH、看门狗、日志等服务。<br>
-<strong>存在哪：</strong>rootfs 的 /usr/bin、/opt，或单独的数据分区。<br>
-<strong>谁加载：</strong>PID 1（systemd 或 busybox init），按 unit 文件或 /etc/inittab 启动。<br>
-<strong>失败：</strong>系统能登录但业务没起来。看 <code>systemctl status xxx</code>、<code>journalctl -u xxx</code>、<code>ps</code> 和程序自己的日志。这一层的问题和启动链无关。
-</p>
+<div class="kv-box">
+<div class="kv-row"><span class="kv-k">做什么</span><span class="kv-v">你的业务程序，以及 init 拉起的网络、SSH、看门狗、日志等服务。</span></div>
+<div class="kv-row"><span class="kv-k">存在哪</span><span class="kv-v">rootfs 的 /usr/bin、/opt，或单独的数据分区。</span></div>
+<div class="kv-row"><span class="kv-k">谁加载</span><span class="kv-v">PID 1（systemd 或 busybox init），按 unit 文件或 /etc/inittab 启动。</span></div>
+<div class="kv-row"><span class="kv-k">失败</span><span class="kv-v">系统能登录但业务没起来。看 <code>systemctl status xxx</code>、<code>journalctl -u xxx</code>、<code>ps</code> 和程序自己的日志。这一层的问题和启动链无关。</span></div>
+</div>
 </div>
 </div>
 
@@ -277,7 +281,7 @@ OpenCV 的人脸检测、SQLite 存数据、FFmpeg 转码、TensorFlow Lite 推�
 </div>
 
 <!-- ==================== 03 BOARDS ==================== -->
-<h2 class="section-title" id="l3" style="text-align:left;font-size:26px;margin:64px 0 6px;">03 · 选一块能真正学的板子</h2>
+<h2 class="section-title" id="l3">03 · 选一块能真正学的板子</h2>
 <p>
 "能学"的标准不是性能，而是：<strong>出问题时你能找到答案</strong>。
 一块 8 核 4GB 的板子，如果只有厂商一个几 GB 的 SDK 压缩包、没有原理图、DTS 里全是魔法数字，你连第一行串口日志都解释不了。
@@ -366,7 +370,7 @@ OpenCV 的人脸检测、SQLite 存数据、FFmpeg 转码、TensorFlow Lite 推�
 </div>
 
 <!-- ==================== 04 CROSS COMPILE ==================== -->
-<h2 class="section-title" id="l4" style="text-align:left;font-size:26px;margin:64px 0 6px;">04 · 交叉编译是怎么回事</h2>
+<h2 class="section-title" id="l4">04 · 交叉编译是怎么回事</h2>
 <p>
 一句话：<strong>用 x86 电脑的 CPU 和内存，生成 ARM 板子能执行的机器码。</strong>
 为什么不在板子上直接编？因为板子通常是 1GHz 单核、512MB 内存，编一次内核要 40 分钟起步，链接阶段还经常被 OOM killer 杀掉；
@@ -466,7 +470,7 @@ chmod +x /root/hello
 </div>
 
 <!-- ==================== 05 KERNEL MODULE ==================== -->
-<h2 class="section-title" id="l5" style="text-align:left;font-size:26px;margin:64px 0 6px;">05 · 写第一个内核模块（字符设备驱动）</h2>
+<h2 class="section-title" id="l5">05 · 写第一个内核模块（字符设备驱动）</h2>
 <p>
 内核模块就是<strong>一段可以热插拔进内核的代码</strong>：编译出来是一个 .ko 文件，insmod 进去就变成内核的一部分，
 能直接调用内核函数、访问硬件寄存器；rmmod 就撤出来。它跑在内核态，没有内存保护——数组越界不是段错误，是整机 panic，
@@ -627,7 +631,7 @@ rmmod embchar                          <span class="t-comment"># 卸载；提示
 </div>
 
 <!-- ==================== 06 DEVICE TREE ==================== -->
-<h2 class="section-title" id="l6" style="text-align:left;font-size:26px;margin:64px 0 6px;">06 · 设备树（Device Tree）入门</h2>
+<h2 class="section-title" id="l6">06 · 设备树（Device Tree）入门</h2>
 <p>
 <strong>设备树就是写给内核的硬件说明书。</strong>
 以前 ARM 内核里塞满了 <code>board-xxx.c</code>，同一颗 SoC 换一块板就要改内核源码、重新编译；
@@ -737,7 +741,7 @@ reg 的地址和长度写错时，驱动通常报 <code>resource size invalid</c
 </p>
 
 <!-- ==================== 07 ROOTFS ==================== -->
-<h2 class="section-title" id="l7" style="text-align:left;font-size:26px;margin:64px 0 6px;">07 · 构建根文件系统</h2>
+<h2 class="section-title" id="l7">07 · 构建根文件系统</h2>
 <p>
 内核只管硬件，<strong>rootfs 才是你能摸到的那部分 Linux</strong>：shell、动态库、/etc 配置、你的程序全在里面。
 三条主流路线，选错了不是多花几天，是后面每次加软件都想重来。
@@ -804,7 +808,7 @@ rootfs 里有几个目录<strong>必须有</strong>，缺一个系统就起不�
 </div>
 
 <!-- ==================== 08 DEBUG ==================== -->
-<h2 class="section-title" id="l8" style="text-align:left;font-size:26px;margin:64px 0 6px;">08 · 调试与 troubleshooting</h2>
+<h2 class="section-title" id="l8">08 · 调试与 troubleshooting</h2>
 <p>
 嵌入式 Linux 的调试和 PC 上最大的不同：<strong>你没有显示器、没有 IDE、程序挂了可能连日志都没写下来</strong>。
 所以工具要提前准备好，别等板子黑了才找线。下面这张表按"从最底层到最上层"排，出问题从上往下查。
@@ -930,8 +934,8 @@ rootfs 里有几个目录<strong>必须有</strong>，缺一个系统就起不�
 </div>
 </section>
 
-<script src="js/common.js?v=14.8"></script>
-<script src="js/main.js?v=14.5"></script>
+<script src="js/common.js?v=14.14"></script>
+<script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>
 </html>

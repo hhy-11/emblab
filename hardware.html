@@ -11,17 +11,21 @@
 <meta property="og:description" content="嵌入式硬件知识速查：STM32、ESP32 等 MCU 选型、最小系统、26 种传感器、电机与执行器驱动、电源设计与 PCB 布局规则。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>硬件模块速查 · EmbLab</title>
-<link rel="stylesheet" href="css/style.css?v=14.7">
+<link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
+    <link rel="stylesheet" href="css/polish.css?v=1.5">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
 <body data-page="hardware">
 <section id="hardware" class="section section-alt">
     <div class="container">
-        <h1 class="section-title">硬件选型与速查手册</h1>
-        <p class="section-subtitle">买什么、怎么接、为什么会炸——一页讲完</p>
+        <div class="page-hero">
+<span class="page-eyebrow">硬件选型与模块速查</span>
+<h1 class="page-title">硬件选型与速查手册</h1>
+<p class="page-lead">买什么、怎么接、为什么会炸——一页讲完</p>
+</div>
 
         <div class="tpl-success" style="max-width:900px;margin:0 auto 20px;text-align:left;">
             <b>第一次接触硬件、连电压和 GND 都不太熟？</b>不要先啃下面的选型表。请先走 <a href="hardware-start.html" style="color:var(--accent-primary);font-weight:700;">硬件零基础跟做第一课 →</a>，看实操视频、点亮 LED、用万用表验证；这页作为边做边查的手册。
@@ -44,7 +48,7 @@
         </div>
 
         <!-- ==================== 01 MCU ==================== -->
-        <h2 class="section-title" id="p1" style="text-align:left;font-size:26px;margin:64px 0 6px;">01 · 主控芯片怎么选</h2>
+        <h2 class="section-title" id="p1">01 · 主控芯片怎么选</h2>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">
             先看下面这张表。选型不是"性能越强越好"，而是<strong style="color:var(--text-primary);">电压、生态、封装、供货</strong>四件事同时满足。表里最后一列的星级只代表"新手第一次点亮它的难度"，不代表芯片好坏——nRF52840 只给两星，但它是低功耗蓝牙里最省心的选择之一。
         </p>
@@ -187,7 +191,7 @@
         </div>
 
         <!-- ==================== 02 MINIMAL SYSTEM ==================== -->
-        <h2 class="section-title" id="p2" style="text-align:left;font-size:26px;margin:72px 0 6px;">02 · 最小系统是什么</h2>
+        <h2 class="section-title" id="p2">02 · 最小系统是什么</h2>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
             最小系统指的是：<strong style="color:var(--text-primary);">除了 MCU 芯片本身，还必须焊上去、少一样就跑不起来</strong>的那几个元件。很多人画第一块板，芯片焊得漂漂亮亮，上电毫无反应，90% 的原因都在这五样东西里。按顺序检查，基本能定位。
         </p>
@@ -290,7 +294,7 @@ HAL_RCC_ClockConfig(&amp;clk, FLASH_LATENCY_2);/* 48–72MHz 需 2 个等待周�
         </div>
 
         <!-- ==================== 03 SENSORS ==================== -->
-        <h2 class="section-title" id="p3" style="text-align:left;font-size:26px;margin:72px 0 6px;">03 · 常见传感器大全</h2>
+        <h2 class="section-title" id="p3">03 · 常见传感器大全</h2>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
             下面 26 个模块，覆盖了 90% 的课程设计和 DIY 项目。每张卡片的六行信息分别是：<strong style="color:var(--text-primary);">量程、接口、供电、参考价、用途、一句话注意事项</strong>。买之前先看清楚"接口"和"供电"这两行——很多模块标着 5V 能用，实际是板载了 LDO，裸芯片并不耐 5V。
         </p>
@@ -598,7 +602,7 @@ HAL_RCC_ClockConfig(&amp;clk, FLASH_LATENCY_2);/* 48–72MHz 需 2 个等待周�
         </div>
 
         <!-- ==================== 04 ACTUATORS ==================== -->
-        <h2 class="section-title" id="p4" style="text-align:left;font-size:26px;margin:72px 0 6px;">04 · 执行器与驱动</h2>
+        <h2 class="section-title" id="p4">04 · 执行器与驱动</h2>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
             传感器是"读"，执行器是"动"。这一节的共同主题只有一个：<strong style="color:var(--text-primary);">MCU 的 GPIO 只能输出 3.3V / 几 mA，任何需要"大电流"的东西都必须经过驱动器件</strong>。把舵机、电机、继电器直接接到 IO 上，是新手烧板的第一大原因。
         </p>
@@ -743,7 +747,7 @@ __HAL_TIM_SET_COMPARE(&amp;htim2, TIM_CHANNEL_1, 500 + angle * 2000 / 180);</cod
         </div>
 
         <!-- ==================== 05 POWER ==================== -->
-        <h2 class="section-title" id="p5" style="text-align:left;font-size:26px;margin:72px 0 6px;">05 · 电源设计必读</h2>
+        <h2 class="section-title" id="p5">05 · 电源设计必读</h2>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
             电源是唯一"设计错了就整板报废"的部分。这一节不推导公式，只给结论和数字：<strong style="color:var(--text-primary);">什么时候用 LDO、什么时候必须上 DC-DC、电池怎么算能用多久、为什么 WiFi 一发射就复位</strong>。
         </p>
@@ -835,7 +839,7 @@ __HAL_TIM_SET_COMPARE(&amp;htim2, TIM_CHANNEL_1, 500 + angle * 2000 / 180);</cod
         </div>
 
         <!-- ==================== 06 PCB ==================== -->
-        <h2 class="section-title" id="p6" style="text-align:left;font-size:26px;margin:72px 0 6px;">06 · PCB 与面包板布线规则</h2>
+        <h2 class="section-title" id="p6">06 · PCB 与面包板布线规则</h2>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
             下面 12 条，每一条后面都写了"违反会怎样"。这些不是美学建议，而是能直接对应到"板子不亮 / 复位 / 花屏 / 测不准"的因果关系。画板前读一遍，能少打两次样。
         </p>
@@ -885,7 +889,7 @@ __HAL_TIM_SET_COMPARE(&amp;htim2, TIM_CHANNEL_1, 500 + angle * 2000 / 180);</cod
         </div>
 
         <!-- ==================== 07 SHOPPING ==================== -->
-        <h2 class="section-title" id="p7" style="text-align:left;font-size:26px;margin:72px 0 6px;">07 · 新手采购清单</h2>
+        <h2 class="section-title" id="p7">07 · 新手采购清单</h2>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:22px;">
             下面这张表按"没有它就没法开始 / 有了会顺很多 / 以后再说"分三档。<strong style="color:var(--text-primary);">必买档合计约 150 元，控制在 200 元以内</strong>，足够点亮第一个 LED、读完第一个传感器、烧完第一块板。价格为<strong style="color:var(--accent-warning);">参考价，2026 年淘宝</strong>。
         </p>
@@ -927,8 +931,8 @@ __HAL_TIM_SET_COMPARE(&amp;htim2, TIM_CHANNEL_1, 500 + angle * 2000 / 180);</cod
     </div>
 </section>
 
-<script src="js/common.js?v=14.8"></script>
-<script src="js/main.js?v=14.5"></script>
+<script src="js/common.js?v=14.14"></script>
+<script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>
 </html>
