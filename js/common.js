@@ -15,17 +15,18 @@ function initLayout() {
     </div>
     <div class="nav-links" id="navLinks">
         <a href="index.html" class="nav-link ${navActive==='home'?'active':''}">首页</a>
-        <a href="courses.html" class="nav-link ${navActive==='courses'?'active':''}">编程与架构</a>
+        <a href="tracks.html" class="nav-link ${navActive==='tracks'?'active':''}">🧭 方向</a>
+        <a href="roadmap.html" class="nav-link ${navActive==='roadmap'?'active':''}">🗺️ 路线</a>
+        <a href="tutorial.html" class="nav-link ${navActive==='tutorial'?'active':''}" style="background:linear-gradient(135deg,#00d4ff22,#7c3aed22);border:1px solid rgba(0,212,255,0.3);">🎯 跟我学</a>
         <a href="hardware.html" class="nav-link ${navActive==='hardware'?'active':''}">硬件</a>
-        <a href="nic.html" class="nav-link ${navActive==='nic'?'active':''}">网卡</a>
         <a href="protocols.html" class="nav-link ${navActive==='protocols'?'active':''}">协议</a>
         <a href="drivers.html" class="nav-link ${navActive==='drivers'?'active':''}">驱动</a>
         <a href="linux.html" class="nav-link ${navActive==='linux'?'active':''}">嵌入式Linux</a>
-        <a href="tutorial.html" class="nav-link ${navActive==='tutorial'?'active':''}" style="background:linear-gradient(135deg,#00d4ff22,#7c3aed22);border:1px solid rgba(0,212,255,0.3);">🎯 跟我学</a>
+        <a href="courses.html" class="nav-link ${navActive==='courses'?'active':''}">编程与架构</a>
+        <a href="nic.html" class="nav-link ${navActive==='nic'?'active':''}">网卡</a>
         <a href="videos.html" class="nav-link ${navActive==='videos'?'active':''}">📺 视频课</a>
-        <a href="roadmap.html" class="nav-link ${navActive==='roadmap'?'active':''}">🗺️ 路线</a>
-        <a href="tools.html" class="nav-link ${navActive==='tools'?'active':''}">🧮 工具箱</a>
         <a href="projects.html" class="nav-link ${navActive==='projects'?'active':''}">项目</a>
+        <a href="tools.html" class="nav-link ${navActive==='tools'?'active':''}">🧮 工具箱</a>
         <a href="resources.html" class="nav-link ${navActive==='resources'?'active':''}">资源</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
@@ -42,6 +43,8 @@ function initLayout() {
             </div>
             <div class="footer-col">
                 <h4>核心知识</h4>
+                <a href="tracks.html">方向路线图（4 条终点）</a>
+                <a href="roadmap.html">7 阶段学习路线</a>
                 <a href="courses.html">编程与架构</a>
                 <a href="courses.html#rtos">RTOS</a>
                 <a href="hardware-start.html">硬件零基础</a>

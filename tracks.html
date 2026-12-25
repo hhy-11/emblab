@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式方向路线图：4 条终点路线（单片机/固件、嵌入式 Linux、物联网 ESP32、硬件/PCB）分别对应什么岗位、学什么、按什么顺序学、做什么项目、面试问什么，以及全站页面地图。">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="方向路线图 · 学完能做什么 · EmbLab">
+<meta property="og:description" content="先选终点，再倒推路线：4 条嵌入式方向路线的岗位真相、核心技能、站内学习顺序、作品集与常见误区。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>方向路线图 · 学完能做什么 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.5">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/roadmap.css?v=1.0">
+<link rel="stylesheet" href="css/tracks.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="tracks">
+<main class="rm-page">
+<div class="rm-container">
+
+    <!-- ==================== HERO ==================== -->
+    <header class="rm-hero">
+        <div class="rm-hero-badge">🧭 方向路线图 · 2026 版 · 先选终点，再倒推路线</div>
+        <h1>学完能做什么？<br><span class="rm-grad">4 条终点路线</span>一次看清</h1>
+        <p>嵌入式不是一条路。本站版块多，是因为不同终点需要的课不一样。这一页先回答三个问题：<strong>最后去什么岗位、每天在做什么、要按什么顺序学</strong>；选定一条之后，再回 <a href="roadmap.html">7 阶段路线图</a> 用出关清单一步步推进。</p>
+        <div class="tr-hero-actions">
+            <a class="tr-primary" href="#choose">🤔 30 秒选方向</a>
+            <a class="tr-ghost" href="#compare">📊 直接看 4 条路线对比</a>
+            <a class="tr-ghost" href="roadmap.html">🗺️ 7 阶段路线图</a>
+        </div>
+        <div class="rm-meta">
+            <span>🧭 4 条终点路线</span>
+            <span>🧱 阶段 0–4 是公共主干</span>
+            <span>⏱️ 每条路线都标了零基础周期</span>
+            <span>🇨🇳 站内入口与中文资料优先</span>
+        </div>
+    </header>
+
+    <div class="rm-position">
+        <b>先说清楚：</b>这一页不承诺“学完就能就业”。嵌入式岗位看重的是<b>项目、调试能力和原理理解</b>，不是看完多少课。下面的周期是按每周 10–15 小时估算的参考值；方向也不是一辈子定死——阶段 0–4 的公共基础在 A / B / C 之间通用，先走起来比反复纠结更有用。
+    </div>
+
+    <!-- ==================== CHOOSE ==================== -->
+    <section class="rm-block" id="choose">
+        <h2 class="rm-h2">🤔 30 秒选方向 <span class="rm-h2-sub">回答三个问题，先找到你的候选路线</span></h2>
+        <p class="rm-lead">不用现在就做决定。先凭直觉回答下面三题，记下你选到的字母，再到对比表里核对。</p>
+        <div class="tr-pick">
+            <div class="tr-q">
+                <span class="tr-qn">Q1</span>
+                <h4>你更想和什么打交道？</h4>
+                <ul>
+                    <li><b>芯片、外设、电路板</b><br><span>→ 看 A（单片机/固件）或 D（硬件）</span></li>
+                    <li><b>Linux 系统、驱动、网络协议栈</b><br><span>→ 看 B（嵌入式 Linux）</span></li>
+                    <li><b>无线、云平台、手机远程控制</b><br><span>→ 看 C（物联网 / ESP32）</span></li>
+                </ul>
+            </div>
+            <div class="tr-q">
+                <span class="tr-qn">Q2</span>
+                <h4>你希望多快看到第一个能演示的成果？</h4>
+                <ul>
+                    <li><b>1–2 个月内</b>：灯亮、电机转、数据上屏<br><span>→ A（单片机）或 C（物联网）</span></li>
+                    <li><b>3–4 个月</b>：做出第一块能用的电路板<br><span>→ D（硬件）</span></li>
+                    <li><b>愿意等 4–6 个月</b>：系统跑起来、驱动跑通<br><span>→ B（嵌入式 Linux）</span></li>
+                </ul>
+            </div>
+            <div class="tr-q">
+                <span class="tr-qn">Q3</span>
+                <h4>你现在的底子是哪一种？</h4>
+                <ul>
+                    <li><b>完全零基础</b>：先按 A 的公共阶段 0–1 走 4–5 周<br><span>之后再决定 A / B / C，不浪费</span></li>
+                    <li><b>学过 C 语言</b>：从阶段 1 查漏，可直接走 A 或 B<br><span>硬件与调试不能跳</span></li>
+                    <li><b>玩过 51 / Arduino / 修过板子</b>：A、C、D 都能快速上手<br><span>重点补原理与调试</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="tr-default">
+            <b>还是选不出来？给零基础同学的默认答案：先走 A（单片机 / 固件）主线。</b>原因很实际：它反馈最快（灯立刻亮）、中文资料最多、阶段 0–4 是 A/B/C 三条路线的公共基础。学完 3–4 个月后再转 Linux（B）或物联网（C），只是多补对应方向的内容，前面的外设、协议、调试经验全部算数。<a href="#track-mcu">先看 A 路线 →</a>
+        </div>
+    </section>
+
+    <!-- ==================== COMPARE ==================== -->
+    <section class="rm-block" id="compare">
+        <h2 class="rm-h2">📊 4 条终点路线对比 <span class="rm-h2-sub">岗位、内容、周期、适合谁</span></h2>
+        <p class="rm-lead">周期均为“零基础、每周 10–15 小时”的参考值；有 C 基础或玩过单片机会更快。点路线名跳到详细计划。</p>
+        <div class="rm-table-wrap">
+            <table class="rm-table">
+                <thead>
+                    <tr><th>路线</th><th>终点岗位</th><th>核心内容</th><th>零基础周期</th><th>难点 / 门槛</th><th>适合谁</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tr-rowhead"><span class="tr-dot a"></span><a href="#track-mcu">A · 单片机 / 固件</a></td>
+                        <td>嵌入式软件工程师、单片机工程师、固件工程师</td>
+                        <td>C 语言 → STM32 外设 → 协议与调试 → FreeRTOS → Bootloader / 低功耗</td>
+                        <td>约 5–8 个月</td>
+                        <td>外设与寄存器细节多；调试靠仪器；要能读数据手册</td>
+                        <td>想最快看到“代码控制硬件”的正反馈；目标智能硬件、家电、电机、工业控制</td>
+                    </tr>
+                    <tr>
+                        <td class="tr-rowhead"><span class="tr-dot b"></span><a href="#track-linux">B · 嵌入式 Linux</a></td>
+                        <td>嵌入式 Linux 工程师、驱动工程师、BSP 工程师</td>
+                        <td>扎实的 C → Linux 系统编程 → 内核模块与驱动 → 设备树 → U-Boot / 内核 / 根文件系统</td>
+                        <td>约 7–10 个月（有 MCU 基础 5–7 个月）</td>
+                        <td>反馈周期长；概念多（进程、虚拟内存、设备模型）；英文文档多但有中文资料</td>
+                        <td>喜欢追根究底；目标车载、网关、芯片原厂 BSP、工业 Linux 设备</td>
+                    </tr>
+                    <tr>
+                        <td class="tr-rowhead"><span class="tr-dot c"></span><a href="#track-iot">C · 物联网 / ESP32</a></td>
+                        <td>物联网工程师、IoT 开发工程师、嵌入式联网设备开发</td>
+                        <td>C/C++ → 外设 → Wi-Fi / BLE → MQTT / HTTP → ESP-IDF + FreeRTOS → OTA / 低功耗</td>
+                        <td>约 5–8 个月</td>
+                        <td>联网稳定性、配网体验、内存与功耗；云平台更新快</td>
+                        <td>想做出“手机能看、能远程控制”的完整作品；毕设、副业、智能家居产品方向</td>
+                    </tr>
+                    <tr>
+                        <td class="tr-rowhead"><span class="tr-dot d"></span><a href="#track-hw">D · 硬件 / 板级</a></td>
+                        <td>硬件工程师、PCB 设计工程师、单板测试工程师</td>
+                        <td>电路基础 → 元器件与测量 → 选型 → 原理图 → PCB 布局布线 → 打样、焊接、上电测试</td>
+                        <td>约 6–9 个月</td>
+                        <td>要动手、要买板子和仪器；细节决定成败（封装、电源、地）</td>
+                        <td>喜欢拆东西、动手接线、和仪器打交道；想做软硬兼修的“全栈硬件”</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="tr-extra">
+            <b>还有两条常见的行业延伸：</b><br>
+            · <b>E · 汽车电子 / 工业控制</b>：不是独立的新路线，而是 A（或 B）打底后进入的行业方向。在 A 的基础上补 <b>CAN / CAN FD、LIN、UDS 诊断、AUTOSAR 概念、功能安全</b>；本站可先看 <a href="protocols.html">通信协议</a> 的 CAN 部分与 <a href="roadmap.html#stage-5">路线图阶段 5</a>。<br>
+            · <b>F · 网卡 / 网络硬件与驱动</b>：偏 D + B 的细分方向，本站有专题：<a href="nic.html">网卡与网络硬件</a> 和 <a href="nic-dev.html">网卡实战（小白版）</a>，适合已经在做网卡、交换机或服务器硬件的同学。
+        </div>
+    </section>
+
+    <!-- ==================== TRACK A ==================== -->
+    <section class="rm-block" id="tracks">
+        <h2 class="rm-h2">🧭 四条路线详解 <span class="rm-h2-sub">每条都按“终点 → 学什么 → 怎么学 → 做出什么”展开</span></h2>
+        <p class="rm-lead">下面每条路线都对应一种岗位。建议只精读你选中的那一条，其他路线扫一眼即可——不要四条一起学。</p>
+
+        <article class="rm-stage tr-track" id="track-mcu">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">A</div>
+                <div class="rm-stage-title"><h3>单片机 / 固件工程师</h3><div class="rm-stage-sub">让一颗 MCU 在资源受限、实时约束下稳定地跑起来</div></div>
+                <div class="rm-stage-time">零基础约 5–8 个月</div>
+            </div>
+            <div class="tr-outcome">
+                <div>
+                    <span class="tr-outcome-k">🎯 你最后会做什么</span>
+                    <p>为家电、穿戴设备、电机控制器、工业仪表写固件：配时钟与 GPIO、写中断和定时器、调通传感器与通信协议（UART / I2C / SPI / CAN）、用逻辑分析仪和示波器定位时序与电源问题；用 FreeRTOS 划分任务与队列；做低功耗、看门狗、Bootloader / OTA；新板子回来时和硬件工程师一起 bring-up（上电点亮、逐项验证）。</p>
+                </div>
+                <div>
+                    <span class="tr-outcome-k">🔑 招聘里常见的岗位关键词</span>
+                    <div class="tr-tags">
+                        <span class="tr-tag a">嵌入式软件工程师</span><span class="tr-tag a">单片机工程师</span><span class="tr-tag a">固件工程师</span><span class="tr-tag a">STM32</span><span class="tr-tag a">FreeRTOS</span><span class="tr-tag a">C 语言</span><span class="tr-tag a">UART / I2C / SPI / CAN</span><span class="tr-tag a">ADC / PWM / DMA</span><span class="tr-tag a">低功耗</span><span class="tr-tag a">Bootloader / OTA</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box">
+                    <h4>📖 核心技能</h4>
+                    <ul>
+                        <li><b>必须：</b>C 语言（指针、结构体、位运算、<code>volatile</code> / <code>const</code> / <code>static</code>、内存分区）</li>
+                        <li><b>必须：</b>STM32 外设（GPIO、时钟、中断、定时器、UART、I2C、SPI、ADC、DMA）</li>
+                        <li><b>必须：</b>FreeRTOS 基础（任务、队列、信号量、优先级、栈与阻塞）</li>
+                        <li><b>必须：</b>调试能力（串口日志、断点、逻辑分析仪、示波器、读数据手册）</li>
+                        <li><b>加分：</b>CAN / CAN FD、USB、低功耗、Bootloader / OTA、RT-Thread / Zephyr、能看懂原理图</li>
+                        <li><b>了解即可：</b>AUTOSAR、功能安全、DSP、FPGA——没有基础前不要碰</li>
+                    </ul>
+                </div>
+                <div class="rm-box">
+                    <h4>🔗 本站学习顺序</h4>
+                    <ol class="tr-steps">
+                        <li><b>阶段 0 · 电子手感</b><span class="tr-w">约 1 周</span><br><a href="hardware-start.html">硬件零基础 3 课</a>：认元件、面包板点亮 LED、万用表；再看 <a href="hardware.html#p6">面包板布线规则</a>。</li>
+                        <li><b>阶段 1 · C 语言与嵌入式 C</b><span class="tr-w">3–4 周</span><br><a href="courses.html">编程与架构</a> 的 C 语言部分；用 <a href="tutorial.html">15 天教程 Day 2</a> 当复习提纲，能脱稿写指针与位操作。</li>
+                        <li><b>阶段 2 · STM32 核心外设</b><span class="tr-w">4–5 周</span><br><a href="tutorial.html">15 天 STM32 教程</a> Day 0–9 + <a href="drivers.html">外设驱动</a> + <a href="tools.html">工具箱</a>（算 PSC / ARR、波特率、ADC 换算）。</li>
+                        <li><b>阶段 3 · 通信协议与调试</b><span class="tr-w">3–4 周</span><br><a href="protocols.html">通信协议</a>（UART / I2C / SPI / CAN 时序）+ <a href="roadmap.html#stage-3">阶段 3 出关标准</a>，至少用逻辑分析仪抓过一次 I2C 波形。</li>
+                        <li><b>阶段 4 · FreeRTOS 与工程化</b><span class="tr-w">4–5 周</span><br><a href="tutorial.html">15 天教程</a> Day 10–14 + <a href="courses.html#rtos">RTOS 对比</a> + <a href="roadmap.html#stage-4">阶段 4 出关标准</a>。</li>
+                        <li><b>阶段 5–6 · 主项目与作品集</b><span class="tr-w">2–4 个月</span><br>从 <a href="projects.html">实战项目</a> 挑一个做深（加需求、改需求、写文档），按 <a href="roadmap.html#stage-6">作品集清单</a> 收尾。</li>
+                    </ol>
+                </div>
+                <div class="rm-box">
+                    <h4>🛠️ 作品集：三个项目（由浅入深）</h4>
+                    <ul class="tr-projects">
+                        <li><span class="tr-lv l1">入门</span><b>多任务环境监测站</b><br>STM32 + I2C 温湿度/光照传感器 + OLED + 串口；FreeRTOS 两个任务：采集、显示，用队列传数据。<span class="tr-acc">验收：逻辑分析仪能抓到 I2C 波形；串口 1 Hz 输出；连续跑 24 小时不死机；能讲清为什么用队列而不是全局变量。</span></li>
+                        <li><span class="tr-lv l2">进阶</span><b>电机控制 / CAN 节点</b><br>PWM 驱动直流电机 + 编码器测速 + PID 闭环，或做一个 CAN 节点定时上报数据并响应指令。<span class="tr-acc">验收：上位机能画出阶跃响应曲线；给出超调量与稳态误差数据；CAN 帧能用分析仪/转接板抓到并解释每一段。</span></li>
+                        <li><span class="tr-lv l3">挑战</span><b>Bootloader + OTA 双分区升级</b><br>UART 或 CAN 接收新固件，写入备用分区，CRC 校验通过后切换启动；升级失败能回滚。<span class="tr-acc">验收：升级中途拔电能重新启动旧固件；有升级日志与版本号；README 能让别人照着复现。</span></li>
+                    </ul>
+                </div>
+                <div class="rm-box rm-pitfall">
+                    <h4>⚠️ 常见误区 & 适合谁</h4>
+                    <ul>
+                        <li>只会用 HAL 库调例程，不知道寄存器在做什么——面试一问时钟树就露馅</li>
+                        <li>项目全是跟着视频一字不改敲的，没有自己加过需求、踩过坑</li>
+                        <li>完全不碰硬件：看不懂原理图、不会用万用表，板子回来就抓瞎</li>
+                        <li>同时学 STM32、Linux、硬件、ESP32——每样都停在点灯水平</li>
+                    </ul>
+                    <p><b>适合你，如果：</b>你喜欢写一行代码立刻看到灯亮/电机转；愿意看数据手册；想尽快做出能演示的作品。</p>
+                </div>
+            </div>
+            <div class="tr-verdict"><b>一句话判断：</b>如果你想“最快做出能动的实物、看到正反馈”，选 A；它也是转 B、C、E 的公共地基。</div>
+        </article>
+
+        <!-- ==================== TRACK B ==================== -->
+        <article class="rm-stage tr-track" id="track-linux">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">B</div>
+                <div class="rm-stage-title"><h3>嵌入式 Linux 工程师</h3><div class="rm-stage-sub">从应用、驱动到板级系统，让 Linux 在一块板子上真正跑起来</div></div>
+                <div class="rm-stage-time">零基础约 7–10 个月</div>
+            </div>
+            <div class="tr-outcome">
+                <div>
+                    <span class="tr-outcome-k">🎯 你最后会做什么</span>
+                    <p>做嵌入式 Linux 应用与驱动：写守护进程、网络服务、进程间通信；移植 U-Boot、裁剪内核、配置设备树、制作根文件系统（Buildroot / Yocto）；写字符设备与平台驱动；负责板级 bring-up 和稳定性问题定位（启动时间、内存泄漏、死机、功耗）；配合硬件与量产。</p>
+                </div>
+                <div>
+                    <span class="tr-outcome-k">🔑 招聘里常见的岗位关键词</span>
+                    <div class="tr-tags">
+                        <span class="tr-tag b">嵌入式 Linux 工程师</span><span class="tr-tag b">Linux 驱动工程师</span><span class="tr-tag b">BSP 工程师</span><span class="tr-tag b">设备树</span><span class="tr-tag b">U-Boot</span><span class="tr-tag b">Buildroot / Yocto</span><span class="tr-tag b">交叉编译</span><span class="tr-tag b">C / C++</span><span class="tr-tag b">Shell / Makefile</span><span class="tr-tag b">进程 / 线程 / Socket / IPC</span><span class="tr-tag b">内核模块</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box">
+                    <h4>📖 核心技能</h4>
+                    <ul>
+                        <li><b>必须：</b>C 语言扎实——指针、内存、链表、结构体、回调、位操作</li>
+                        <li><b>必须：</b>Linux 用户态——命令、Shell、Makefile / CMake、进程与线程、Socket、IPC、信号、GDB</li>
+                        <li><b>必须：</b>交叉编译与构建系统；内核模块、字符设备、并发与中断、设备树</li>
+                        <li><b>必须：</b>启动链路——Bootloader → 内核 → 根文件系统 → 第一个用户进程</li>
+                        <li><b>加分：</b>U-Boot 移植、内核裁剪、Buildroot / Yocto、platform 驱动、I2C / SPI 子系统、USB、网络协议栈、性能与功耗调优、C++ / Qt</li>
+                        <li><b>了解即可：</b>调度器源码、PREEMPT_RT 实时 Linux、虚拟化</li>
+                    </ul>
+                </div>
+                <div class="rm-box">
+                    <h4>🔗 本站学习顺序</h4>
+                    <ol class="tr-steps">
+                        <li><b>阶段 0–1 · 电子手感 + C 语言</b><span class="tr-w">4–5 周</span><br><a href="hardware-start.html">硬件零基础 3 课</a> + <a href="courses.html">编程与架构</a>；Linux 方向对 C 的要求比 A 更高，指针和内存必须过关。</li>
+                        <li><b>阶段 2–3 · UART / I2C / SPI 与调试</b><span class="tr-w">约 2 个月</span><br><a href="protocols.html">通信协议</a> + <a href="drivers.html">外设驱动</a>；可把 <a href="tutorial.html">15 天教程</a> 的 Day 0–9 当外设参考，不要求全做完。</li>
+                        <li><b>Linux 用户态</b><span class="tr-w">4–6 周</span><br><a href="linux.html">嵌入式 Linux 导览</a> 01–04：与单片机的区别、启动流程、选板子、交叉编译；视频见 <a href="videos.html">视频课</a> 的韦东山线。</li>
+                        <li><b>驱动入门</b><span class="tr-w">4–6 周</span><br><a href="linux.html">嵌入式 Linux 导览</a> 05–06：第一个内核模块（字符设备驱动）与设备树入门。</li>
+                        <li><b>系统构建与调试</b><span class="tr-w">4–6 周</span><br><a href="linux.html">嵌入式 Linux 导览</a> 07–08：根文件系统、调试与 troubleshooting。</li>
+                        <li><b>阶段 5–6 · 板级主项目</b><span class="tr-w">2–4 个月</span><br>用 <a href="projects.html">实战项目</a> 或下面的作品集题目做深；按 <a href="roadmap.html#stage-6">作品集清单</a> 整理文档与演示。</li>
+                    </ol>
+                </div>
+                <div class="rm-box">
+                    <h4>🛠️ 作品集：三个项目（由浅入深）</h4>
+                    <ul class="tr-projects">
+                        <li><span class="tr-lv l1">入门</span><b>串口数据转发守护进程</b><br>交叉编译到开发板：打开串口、解析协议帧、写日志（轮转）、断线重连，用 systemd 或 init 脚本托管。<span class="tr-acc">验收：反复拔插串口 100 次不崩溃；内存不持续增长；拔线后自动重连；能讲清进程模型与日志级别。</span></li>
+                        <li><span class="tr-lv l2">进阶</span><b>按键 / LED 字符设备驱动 + 设备树</b><br>在设备树里描述引脚与中断，驱动导出 <code>/dev</code> 节点，支持阻塞读、<code>ioctl</code> 与中断防抖。<span class="tr-acc">验收：改设备树引脚后驱动源码不改即可工作；<code>/proc/interrupts</code> 能看到中断计数；能解释并发保护怎么做的。</span></li>
+                        <li><span class="tr-lv l3">挑战</span><b>最小 Linux 系统 bring-up</b><br>U-Boot + 裁剪内核 + Buildroot 根文件系统 + 自启动应用，做成可重复构建的镜像。<span class="tr-acc">验收：从串口上电到应用自动启动的时间有实测数据；能完整讲出每一步；镜像重新烧录能复现；有踩坑记录。</span></li>
+                    </ul>
+                </div>
+                <div class="rm-box rm-pitfall">
+                    <h4>⚠️ 常见误区 & 适合谁</h4>
+                    <ul>
+                        <li>一上来就啃 Linux 内核源码，没学过系统编程和驱动基础</li>
+                        <li>只写应用不看硬件：不知道寄存器、中断、设备树和板子的关系</li>
+                        <li>把 15 天 STM32 教程当成 Linux 课程——它只覆盖到外设与 RTOS 基础</li>
+                        <li>只看视频不动手：驱动编译不过、板子起不来才是常态，必须自己调</li>
+                    </ul>
+                    <p><b>适合你，如果：</b>你喜欢追根究底、能接受较长的反馈周期；目标车载、网关、芯片原厂 BSP 或工业 Linux 设备。</p>
+                </div>
+            </div>
+            <div class="tr-verdict"><b>一句话判断：</b>B 的门槛最高、周期最长，但一旦跑通驱动和系统构建，岗位壁垒也更高；先有 A 的外设与调试基础再转 B 最稳。</div>
+        </article>
+
+        <!-- ==================== TRACK C ==================== -->
+        <article class="rm-stage tr-track" id="track-iot">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">C</div>
+                <div class="rm-stage-title"><h3>物联网 / 联网设备开发（ESP32）</h3><div class="rm-stage-sub">让设备连上网、说上话、能远程控制，还能稳定跑很久</div></div>
+                <div class="rm-stage-time">零基础约 5–8 个月</div>
+            </div>
+            <div class="tr-outcome">
+                <div>
+                    <span class="tr-outcome-k">🎯 你最后会做什么</span>
+                    <p>做 ESP32 / ESP8266 联网设备：Wi-Fi / BLE 配网、传感器采集、屏幕交互、MQTT / HTTP 上云、OTA 远程升级、低功耗睡眠；交付智能家居、环境监测、远程控制、LoRa / RS485 网关等产品；排查联网稳定性、内存与功耗问题。</p>
+                </div>
+                <div>
+                    <span class="tr-outcome-k">🔑 招聘里常见的岗位关键词</span>
+                    <div class="tr-tags">
+                        <span class="tr-tag c">物联网工程师</span><span class="tr-tag c">IoT 开发工程师</span><span class="tr-tag c">ESP32</span><span class="tr-tag c">ESP-IDF</span><span class="tr-tag c">FreeRTOS</span><span class="tr-tag c">MQTT / HTTP</span><span class="tr-tag c">Wi-Fi / BLE</span><span class="tr-tag c">OTA</span><span class="tr-tag c">低功耗</span><span class="tr-tag c">物联网网关</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box">
+                    <h4>📖 核心技能</h4>
+                    <ul>
+                        <li><b>必须：</b>C / C++ 基础；能看懂原理图与数据手册的接口部分</li>
+                        <li><b>必须：</b>ESP-IDF（或先 Arduino 入门再转 IDF）；GPIO / UART / I2C / SPI / ADC / PWM</li>
+                        <li><b>必须：</b>FreeRTOS 任务、队列、事件组；Wi-Fi / BLE 基础；MQTT / HTTP；JSON 与自定义协议帧</li>
+                        <li><b>必须：</b>联网问题排查：日志、抓包、断线重连、内存与看门狗</li>
+                        <li><b>加分：</b>OTA、低功耗设计（睡眠模式与唤醒源）、LVGL 显示、蓝牙配网、Modbus / RS485、Linux 网关、Docker / 云函数</li>
+                        <li><b>了解即可：</b>Zigbee / Matter、Thread、LoRaWAN 协议栈细节</li>
+                    </ul>
+                </div>
+                <div class="rm-box">
+                    <h4>🔗 本站学习顺序</h4>
+                    <ol class="tr-steps">
+                        <li><b>阶段 0–1 · 电子手感 + C 语言</b><span class="tr-w">4–5 周</span><br><a href="hardware-start.html">硬件零基础 3 课</a> + <a href="courses.html">编程与架构</a>；先把 C 的指针、结构体、位运算过一遍。</li>
+                        <li><b>阶段 2 · 外设基础</b><span class="tr-w">约 4 周</span><br><a href="tutorial.html">15 天 STM32 教程</a> Day 0–9 的 GPIO / 定时器 / 串口 / ADC / PWM + <a href="drivers.html">外设驱动</a>；用 STM32 打底，ESP32 同理。</li>
+                        <li><b>阶段 3 · 协议与联网基础</b><span class="tr-w">3–4 周</span><br><a href="protocols.html">通信协议</a>（UART / I2C / SPI / MQTT）+ <a href="nic.html">网卡与网络硬件</a> 的“数据怎么从网线进内存”一节（选读）。</li>
+                        <li><b>ESP-IDF 与 RTOS</b><span class="tr-w">4–6 周</span><br>乐鑫官方 <a href="https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/index.html" target="_blank" rel="noopener noreferrer">ESP-IDF 中文编程指南</a>（Wi-Fi / BLE / 外设 / 例程）+ <a href="courses.html#rtos">RTOS 对比</a> + <a href="tutorial.html">15 天教程</a> Day 10–14 的 RTOS 部分。</li>
+                        <li><b>联网项目与上云</b><span class="tr-w">2–3 个月</span><br>从 <a href="projects.html">实战项目</a> 的 LoRa GPS 追踪器 / 智能小夜灯起步，再按下面作品集做一个完整上云项目。</li>
+                    </ol>
+                </div>
+                <div class="rm-box">
+                    <h4>🛠️ 作品集：三个项目（由浅入深）</h4>
+                    <ul class="tr-projects">
+                        <li><span class="tr-lv l1">入门</span><b>环境监测站上云</b><br>ESP32 + 温湿度/光照传感器 + OLED + MQTT；断网时本地缓存，恢复后补传。<span class="tr-acc">验收：手机能看实时曲线与历史数据；断网 10 分钟再恢复不丢数据；连续运行 7×24 小时；能讲清 QoS 与重连策略。</span></li>
+                        <li><span class="tr-lv l2">进阶</span><b>BLE / Wi-Fi 配网 + 远程控制 + OTA</b><br>手机给设备配网、远程开关与调参；固件支持 OTA 升级。<span class="tr-acc">验收：换 Wi-Fi 不用重新烧固件；OTA 中途断网能回滚或重试；配网失败有明确提示；有版本号与升级日志。</span></li>
+                        <li><span class="tr-lv l3">挑战</span><b>LoRa / RS485 网关</b><br>多个节点采集 → 网关汇总 → MQTT 上云；网关掉电恢复自动重连。<span class="tr-acc">验收：空旷环境 100 米以上稳定收包（或按模块规格实测）；丢包率有统计；节点低功耗续航有实测数据；网关支持 3 个以上节点。</span></li>
+                    </ul>
+                </div>
+                <div class="rm-box rm-pitfall">
+                    <h4>⚠️ 常见误区 & 适合谁</h4>
+                    <ul>
+                        <li>只会用 Arduino 调库，不学 RTOS、内存和协议——做不出稳定的产品</li>
+                        <li>云平台换一个就重学一遍：先把 MQTT / HTTP 和 JSON 学通，平台只是适配层</li>
+                        <li>只做“能亮”的 demo，不考虑配网、断网、OTA、功耗——这些才是产品难点</li>
+                        <li>同时追 Zigbee、Matter、LoRaWAN——先把 Wi-Fi + MQTT 一条线走通</li>
+                    </ul>
+                    <p><b>适合你，如果：</b>你想做“手机能看、能远程控制”的完整作品；有产品思维；目标是智能家居、环境监测、网关或毕设/副业项目。</p>
+                </div>
+            </div>
+            <div class="tr-verdict"><b>一句话判断：</b>C 的上手最快、作品最直观；但它不是“只会 Arduino”——真正拉开差距的是 RTOS、协议、稳定性和低功耗。</div>
+        </article>
+
+        <!-- ==================== TRACK D ==================== -->
+        <article class="rm-stage tr-track" id="track-hw">
+            <div class="rm-stage-head">
+                <div class="rm-stage-num">D</div>
+                <div class="rm-stage-title"><h3>硬件 / 板级工程师</h3><div class="rm-stage-sub">从电路图到一块能上电工作的板子：选型、画板、打样、测试</div></div>
+                <div class="rm-stage-time">零基础约 6–9 个月</div>
+            </div>
+            <div class="tr-outcome">
+                <div>
+                    <span class="tr-outcome-k">🎯 你最后会做什么</span>
+                    <p>做板级硬件设计：器件选型、画原理图、设计电源树、去耦与地、PCB 布局布线、出 BOM 与贴片文件；跟打样、焊接、上电测试、信号与接口测试；配合固件工程师 bring-up；配合 EMC / 认证与量产问题定位。进阶可做网卡、PCIe 等高速板（见本站网卡专题）。</p>
+                </div>
+                <div>
+                    <span class="tr-outcome-k">🔑 招聘里常见的岗位关键词</span>
+                    <div class="tr-tags">
+                        <span class="tr-tag d">硬件工程师</span><span class="tr-tag d">PCB 设计工程师</span><span class="tr-tag d">电子工程师</span><span class="tr-tag d">单板测试工程师</span><span class="tr-tag d">原理图</span><span class="tr-tag d">立创EDA / Altium / KiCad</span><span class="tr-tag d">电源设计</span><span class="tr-tag d">去耦 / 信号完整性</span><span class="tr-tag d">EMC</span><span class="tr-tag d">BOM / DFM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-stage-grid">
+                <div class="rm-box">
+                    <h4>📖 核心技能</h4>
+                    <ul>
+                        <li><b>必须：</b>电路基础——欧姆定律、分压、上拉/下拉、推挽/开漏、二极管/三极管/MOS 管</li>
+                        <li><b>必须：</b>会读数据手册；会用万用表、示波器、可调电源；会焊接与飞线</li>
+                        <li><b>必须：</b>原理图与 PCB——立创EDA / Altium / KiCad 任选其一；封装、BOM、丝印、DRC</li>
+                        <li><b>必须：</b>电源树与去耦、最小系统、上电测试流程（先测短路再上电）</li>
+                        <li><b>加分：</b>LDO / DC-DC 选型、地平面与回流、I2C / SPI / 串口电平、USB / 以太网 / PCIe、EMC / ESD、DFM</li>
+                        <li><b>了解即可：</b>高速信号完整性仿真、射频、结构设计</li>
+                    </ul>
+                </div>
+                <div class="rm-box">
+                    <h4>🔗 本站学习顺序</h4>
+                    <ol class="tr-steps">
+                        <li><b>阶段 0 · 电路基础 + 电子手感</b><span class="tr-w">3–4 周</span><br><a href="courses.html">编程与架构</a> 的电子与电路基础、怎么读数据手册 + <a href="hardware-start.html">硬件零基础 3 课</a>。</li>
+                        <li><b>硬件模块与选型</b><span class="tr-w">3–4 周</span><br><a href="hardware.html">硬件模块</a> 的 <a href="hardware.html#p1">主控芯片怎么选</a>、<a href="hardware.html#p2">最小系统</a>、<a href="hardware.html#p3">传感器</a>、<a href="hardware.html#p4">执行器</a>、<a href="hardware.html#p5">电源设计</a>、<a href="hardware.html#p7">采购清单</a>。</li>
+                        <li><b>画第一块板</b><span class="tr-w">4–6 周</span><br>用中文工具 <a href="https://lceda.cn/" target="_blank" rel="noopener noreferrer">立创EDA</a> 画 STM32 最小系统板；先看 <a href="hardware.html#p6">PCB 与面包板布线规则</a>。</li>
+                        <li><b>打样、焊接与上电测试</b><span class="tr-w">2–3 周</span><br>按“先测电源对地短路 → 再上电测 3.3V → 再测复位与晶振 → 再下载程序”的顺序；记录每一步数据。</li>
+                        <li><b>进阶方向</b><span class="tr-w">2–4 个月</span><br><a href="nic.html">网卡与网络硬件</a> + <a href="nic-dev.html">网卡实战（小白版）</a>（4 周硬件上手路线）；或做下面的传感器扩展板 / 电机驱动板。</li>
+                    </ol>
+                </div>
+                <div class="rm-box">
+                    <h4>🛠️ 作品集：三个项目（由浅入深）</h4>
+                    <ul class="tr-projects">
+                        <li><span class="tr-lv l1">入门</span><b>STM32F103 最小系统板</b><br>原理图 + 2 层 PCB + 打样 + 焊接 + 点亮 LED。<span class="tr-acc">验收：BOM 齐全、封装逐个核对过；上电 3.3V 正常；SWD 能下载程序；附测试记录与问题清单。</span></li>
+                        <li><span class="tr-lv l2">进阶</span><b>传感器扩展板</b><br>I2C / SPI 传感器 + 电平转换 + 电源保护 + 清晰的丝印与测试点。<span class="tr-acc">验收：接主控能读到数据；无地址冲突；电源反接/过流保护有效；能讲清每个器件为什么选它。</span></li>
+                        <li><span class="tr-lv l3">挑战</span><b>电机驱动板 / 双口千兆网卡学习板</b><br>按 <a href="nic-dev.html">网卡实战</a> 的路线，或做带电流采样的电机驱动板。<span class="tr-acc">验收：能画出电源树并说明余量；关键测试点都有实测波形；能讲清选型理由与布局取舍。</span></li>
+                    </ul>
+                </div>
+                <div class="rm-box rm-pitfall">
+                    <h4>⚠️ 常见误区 & 适合谁</h4>
+                    <ul>
+                        <li>只画原理图不核对封装，打样回来才发现引脚全错</li>
+                        <li>忽略电源和地：去耦电容乱放、地平面被割裂——板子能亮但不稳定</li>
+                        <li>一上来就学高速信号与 EMC，连最小系统都没独立做过</li>
+                        <li>不写测试记录：面试问你“怎么证明这块板子没问题”就答不上来</li>
+                    </ul>
+                    <p><b>适合你，如果：</b>你喜欢动手、爱拆东西、愿意和仪器打交道；想做软硬兼修（D + A 的组合在中小公司很吃香）。</p>
+                </div>
+            </div>
+            <div class="tr-verdict"><b>一句话判断：</b>D 的成果最“摸得着”，但细节最多；做完一块能工作的最小系统板，比看十套画板视频更有说服力。</div>
+        </article>
+    </section>
+
+    <!-- ==================== SITEMAP ==================== -->
+    <section class="rm-block" id="sitemap">
+        <h2 class="rm-h2">🗂️ 全站页面地图 <span class="rm-h2-sub">每个版块到底归哪条路线、什么时候看</span></h2>
+        <p class="rm-lead">本站版块多，但不需要全看。按你选定的路线，只读“主线”那几页；其余页面学到哪查到哪。</p>
+        <div class="rm-table-wrap">
+            <table class="rm-table">
+                <thead>
+                    <tr><th>页面</th><th>讲什么</th><th>属于哪条路线 / 阶段</th><th>什么时候看</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><a href="tracks.html">方向路线图</a></td><td>4 条终点路线的岗位、技能、学习顺序与作品集；全站页面地图</td><td>总控 · 选方向</td><td>现在。先选定一条主线</td></tr>
+                    <tr><td><a href="roadmap.html">7 阶段路线图</a></td><td>阶段 0–6 详解、28 条可勾选出的出关标准、4 种起点路线、每周节奏</td><td>总控 · 全路线</td><td>选完方向后，用它排期与检查出关</td></tr>
+                    <tr><td><a href="hardware-start.html">硬件零基础 3 课</a></td><td>面包板、点亮 LED、限流电阻、万用表；白色面包板示意图</td><td>阶段 0 · A/B/C/D 公共</td><td>第一周，零基础从这里开始</td></tr>
+                    <tr><td><a href="tutorial.html">15 天 STM32 速通营</a></td><td>Day 0–14：环境、C 速通、GPIO 到 DMA、FreeRTOS、Bootloader、综合项目</td><td>阶段 2–4 · 主线 A（B/C 选读）</td><td>过完阶段 0–1 之后，按 4–6 周节奏学</td></tr>
+                    <tr><td><a href="courses.html">编程与架构</a></td><td>电子与电路基础、数据手册、MCU 架构、C 语言、RTOS 对比</td><td>阶段 1 / 4 · 公共基础</td><td>补 C、补原理；面试前复习</td></tr>
+                    <tr><td><a href="protocols.html">通信协议</a></td><td>UART / SPI / I2C / CAN / MQTT / 1-Wire 时序、速率与驱动库</td><td>阶段 3 · A/B/C 公共</td><td>调协议、看波形时；面试前速查</td></tr>
+                    <tr><td><a href="drivers.html">外设驱动</a></td><td>ADC + DMA、PWM、EXTI 防抖、Flash、编码器</td><td>阶段 2–3 · 主线 A（B/C 选读）</td><td>写驱动卡住时；做项目时</td></tr>
+                    <tr><td><a href="hardware.html">硬件模块</a></td><td>主控选型、最小系统、传感器、执行器、电源、PCB、采购</td><td>阶段 0–3 · 主线 D + A 查漏</td><td>选型、接线、画板、买器件时</td></tr>
+                    <tr><td><a href="linux.html">嵌入式 Linux 导览</a></td><td>Linux 与 MCU 的区别、启动流程、选板、交叉编译、字符设备驱动、设备树、根文件系统、调试</td><td>阶段 5 · 主线 B</td><td>选 B 之后，从 01 按顺序读到 08</td></tr>
+                    <tr><td><a href="projects.html">实战项目</a></td><td>智能小夜灯、蓝牙小车、LoRa GPS 追踪器、简易示波器、飞控等完整方案</td><td>阶段 5–6 · 全路线</td><td>选主项目、做作品集时</td></tr>
+                    <tr><td><a href="nic.html">网卡与网络硬件</a> / <a href="nic-dev.html">网卡实战</a></td><td>网卡结构、芯片对照、DMA、硬件开发流程、调试手册；小白版 4 周上手路线</td><td>进阶 · D + B 细分方向</td><td>做网卡/网络硬件或想转高速板时</td></tr>
+                    <tr><td><a href="videos.html">视频课程精选</a></td><td>B 站等中文视频课怎么选、按什么顺序看、配本站哪几天</td><td>全路线辅助</td><td>看书看不进去时；不要替代动手</td></tr>
+                    <tr><td><a href="tools.html">计算工具箱</a></td><td>定时器 PWM、波特率误差、ADC 换算、LED 限流、分压、I2C 上拉、进制换算</td><td>全路线工具</td><td>做实验、算参数时随手用</td></tr>
+                    <tr><td><a href="resources.html">资源与面试</a></td><td>开源项目、调试技巧、常见 Bug、高频面试题、中文学习资源</td><td>阶段 6 · 全路线</td><td>查漏补缺、准备面试时</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="tr-map-note">阅读顺序建议：方向路线图（本页）→ 7 阶段路线图 → 硬件零基础 3 课 → 按所选路线的阶段页面推进 → 实战项目 → 资源与面试。遇到不会的概念再回对应手册页查，不需要从头到尾读完所有版块。</p>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <div class="rm-cta">
+        <h3>选定方向后，下一步只做两件事</h3>
+        <p>① 打开 <a href="roadmap.html" style="color:#7de6ff;">7 阶段路线图</a>，把当前阶段的出关标准勾上进度；② 今天就开始第一课：<a href="hardware-start.html" style="color:#7de6ff;">硬件零基础 3 课</a>（约 30 分钟）或 <a href="tutorial.html" style="color:#7de6ff;">15 天 STM32 教程 Day 0</a>。</p>
+        <div class="rm-cta-actions">
+            <a class="rm-primary" href="roadmap.html">🗺️ 打开 7 阶段路线图</a>
+            <a class="rm-ghost" href="hardware-start.html">🔌 从零基础第一课开始</a>
+            <a class="rm-ghost" href="projects.html">🧪 看项目清单</a>
+        </div>
+    </div>
+
+</div>
+</main>
+
+<script src="js/common.js?v=14.6"></script>
+<script src="js/main.js?v=14.5"></script>
+<script>initLayout();</script>
+</body>
+</html>

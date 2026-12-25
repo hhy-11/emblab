@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
 <link rel="stylesheet" href="css/roadmap.css?v=1.0">
+<link rel="stylesheet" href="css/tracks.css?v=1.0">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
@@ -26,11 +27,11 @@
     <header class="rm-hero">
         <div class="rm-hero-badge">🗺️ 2026 版 · 参考 5 份公开路线整理</div>
         <h1>嵌入式<span class="rm-grad">学习路线图</span><br>从零基础到能独立做项目</h1>
-        <p>网上的路线很多，但共识其实很清楚：<strong>先补电子手感与 C 语言 → 用一块板子吃透外设与调试 → 学 RTOS 与工程化 → 再选一个方向深耕</strong>。这一页把共识、本站资源、每一步的出关标准和参考出处放在一起，你可以边学边勾选进度。</p>
+        <p>网上的路线很多，但共识其实很清楚：<strong>先补电子手感与 C 语言 → 用一块板子吃透外设与调试 → 学 RTOS 与工程化 → 再选一个方向深耕</strong>。这一页把共识、本站资源、每一步的出关标准和参考出处放在一起，你可以边学边勾选进度；想先知道“学完能做什么”，直接看 <a href="tracks.html">4 条终点路线</a>。</p>
         <div class="rm-meta">
             <span>📅 全职节奏约 5–6 个月到能独立做项目</span>
             <span>⏱️ 建议每周 10–15 小时</span>
-            <span>🧭 7 个阶段 · 4 种起点路线</span>
+            <span>🧭 7 个阶段 · 4 条终点路线 · 4 种起点走法</span>
             <span>💾 进度只保存在本机浏览器</span>
         </div>
     </header>
@@ -47,10 +48,23 @@
         <button type="button" class="rm-reset" id="rmReset">清空进度</button>
     </div>
 
+    <!-- ==================== DIRECTIONS ==================== -->
+    <section class="rm-block" id="directions">
+        <h2 class="rm-h2">🎯 先选终点：4 条方向路线 <span class="rm-h2-sub">阶段 0–4 是公共主干，阶段 5 按方向分流</span></h2>
+        <p class="rm-lead">这一页的 7 个阶段回答“怎么学”；“学完去哪、最后做什么”看下面 4 条终点路线。每条都写清了岗位、每天做什么、学习顺序和 3 个作品集项目。</p>
+        <div class="tr-tracks">
+            <a class="tr-track-card mcu" href="tracks.html#track-mcu"><span class="tr-k">ROUTE A · 单片机 / 固件</span><h3>单片机 / 固件工程师</h3><div class="tr-role">岗位：嵌入式软件 · 单片机 · 固件工程师</div><p>STM32 外设、协议、FreeRTOS、Bootloader；反馈最快，是转 Linux / IoT 的公共地基。</p><div class="tr-tags"><span class="tr-tag a">5–8 个月</span><span class="tr-tag a">零基础可入</span></div><span class="tr-go">查看 A 路线 →</span></a>
+            <a class="tr-track-card linux" href="tracks.html#track-linux"><span class="tr-k">ROUTE B · 嵌入式 LINUX</span><h3>嵌入式 Linux 工程师</h3><div class="tr-role">岗位：嵌入式 Linux · 驱动 · BSP 工程师</div><p>系统编程、内核模块、设备树、U-Boot 与根文件系统；门槛高、壁垒也高。</p><div class="tr-tags"><span class="tr-tag b">7–10 个月</span><span class="tr-tag b">有 MCU 基础 5–7 个月</span></div><span class="tr-go">查看 B 路线 →</span></a>
+            <a class="tr-track-card iot" href="tracks.html#track-iot"><span class="tr-k">ROUTE C · 物联网 / ESP32</span><h3>物联网 / 联网设备开发</h3><div class="tr-role">岗位：物联网 · IoT 开发工程师</div><p>ESP-IDF、Wi-Fi / BLE、MQTT、OTA、低功耗；最容易做出手机可看的完整作品。</p><div class="tr-tags"><span class="tr-tag c">5–8 个月</span><span class="tr-tag c">作品直观</span></div><span class="tr-go">查看 C 路线 →</span></a>
+            <a class="tr-track-card hw" href="tracks.html#track-hw"><span class="tr-k">ROUTE D · 硬件 / 板级</span><h3>硬件 / 板级工程师</h3><div class="tr-role">岗位：硬件 · PCB 设计 · 单板测试工程师</div><p>电路基础、选型、原理图、PCB、打样焊接与上电测试；成果摸得着，细节最多。</p><div class="tr-tags"><span class="tr-tag d">6–9 个月</span><span class="tr-tag d">爱动手</span></div><span class="tr-go">查看 D 路线 →</span></a>
+        </div>
+        <p class="tr-more">🤔 不知道选哪条？<a href="tracks.html#choose">30 秒选方向</a> · <a href="tracks.html#compare">4 条路线对比表</a> · <a href="tracks.html#sitemap">全站页面地图</a>；选不出来就默认先走 A（单片机）主线。</p>
+    </section>
+
     <!-- ==================== OVERVIEW ==================== -->
     <section class="rm-block" id="overview">
         <h2 class="rm-h2">🗺️ 路线总览 <span class="rm-h2-sub">点卡片跳到对应阶段</span></h2>
-        <p class="rm-lead">阶段 0–4 是所有人的共同主干，阶段 5 开始分流。时间估算按"每周 10–15 小时、边学边动手"计算，仅供排期参考，不是硬性期限。</p>
+        <p class="rm-lead">阶段 0–4 是所有人的共同主干，阶段 5 开始按 4 条终点路线分流（见 <a href="#directions">上方方向路线</a>）。时间估算按"每周 10–15 小时、边学边动手"计算，仅供排期参考，不是硬性期限。</p>
         <div class="rm-overview">
             <a class="rm-ov" href="#stage-0" data-ov="0"><div class="rm-ov-n">Stage 0</div><div class="rm-ov-t">电子手感与工具</div><div class="rm-ov-w">约 1 周 · 先会测再会写</div></a>
             <a class="rm-ov" href="#stage-1" data-ov="1"><div class="rm-ov-n">Stage 1</div><div class="rm-ov-t">C 语言与嵌入式 C</div><div class="rm-ov-w">约 3–4 周 · 指针与位运算</div></a>
@@ -312,14 +326,15 @@
                 <div class="rm-box"><h4>📖 五个主流方向</h4><ul>
                     <li><b>A · MCU / 固件 / RTOS：</b>启动文件、链接脚本、寄存器级外设、CAN、USB、低功耗、Bootloader / OTA、Zephyr / RT-Thread。项目：数据记录仪、电机控制。</li>
                     <li><b>B · 嵌入式 Linux：</b>先 Linux 系统编程（进程 / 线程 / Socket / IPC / Makefile / 交叉编译），再 U-Boot、内核裁剪、设备树、Buildroot / Yocto、字符设备驱动。项目：串口网卡驱动、按键 LED 驱动。</li>
-                    <li><b>C · 硬件 / PCB：</b>原理图、电源树、选型、去耦、布局、打样与上电测试。项目：最小系统板、传感器扩展板。</li>
-                    <li><b>D · 物联网 / ESP32：</b>Wi-Fi / BLE、MQTT / HTTP、云平台、低功耗。项目：环境数据上云 + 远程控制。</li>
+                    <li><b>D · 硬件 / PCB：</b>原理图、电源树、选型、去耦、布局、打样与上电测试。项目：最小系统板、传感器扩展板。</li>
+                    <li><b>C · 物联网 / ESP32：</b>Wi-Fi / BLE、MQTT / HTTP、云平台、低功耗。项目：环境数据上云 + 远程控制。</li>
                     <li><b>E · 汽车电子 / 工业控制：</b>CAN / CAN FD、LIN、UDS、AUTOSAR 概念、功能安全；需先打牢 C 与 CAN。</li>
                 </ul></div>
                 <div class="rm-box rm-links"><h4>🔗 本站对应入口</h4><ul>
                     <li><a href="linux.html">嵌入式 Linux</a>：命令、交叉编译、驱动、设备树概念导览</li>
                     <li><a href="drivers.html">外设驱动</a> 与 <a href="protocols.html">通信协议</a>：A / B / E 方向的基础</li>
-                    <li><a href="hardware.html">硬件模块</a> 与 <a href="nic.html">网卡</a> / <a href="nic-dev.html">网卡开发</a>：C 方向与 B 方向的硬件视角</li>
+                    <li><a href="hardware.html">硬件模块</a> 与 <a href="nic.html">网卡</a> / <a href="nic-dev.html">网卡开发</a>：D 方向与 B 方向的硬件视角</li>
+                    <li><a href="tracks.html">方向路线图</a>：A/B/C/D 四条路线的岗位、技能、学习顺序与作品集（含 <a href="tracks.html#compare">对比表</a>）</li>
                     <li><a href="projects.html">项目</a>：选一个方向的项目做到能演示、能讲透</li>
                     <li><a href="resources.html">资源</a>：各方向书目、工具与社区</li>
                 </ul></div>
@@ -489,7 +504,7 @@
 </div>
 </main>
 
-<script src="js/common.js?v=14.5"></script>
+<script src="js/common.js?v=14.6"></script>
 <script src="js/main.js?v=14.5"></script>
 <script>
 initLayout();

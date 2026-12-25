@@ -5,6 +5,7 @@
 ## 在线访问
 
 - 站点主页：<https://hhy-11.github.io/emblab/>
+- 方向路线图（4 条终点路线 · 学完能做什么）：<https://hhy-11.github.io/emblab/tracks.html>
 - 学习路线图（7 阶段 · 28 条出关项 · 可勾选进度）：<https://hhy-11.github.io/emblab/roadmap.html>
 - 15 天 STM32 速通营：<https://hhy-11.github.io/emblab/tutorial.html>
 - 硬件零基础 3 课：<https://hhy-11.github.io/emblab/hardware-start.html>
@@ -16,7 +17,8 @@
 | 页面 | 内容 |
 | --- | --- |
 | `index.html` | 首页与学习入口 |
-| `roadmap.html` | 7 阶段学习路线图：起点分流、出关清单、15 天教程与路线图的对应关系 |
+| `tracks.html` | 方向路线图：4 条终点路线（单片机/固件、嵌入式 Linux、物联网 ESP32、硬件/PCB）的岗位、技能、学习顺序、作品集，以及全站页面地图 |
+| `roadmap.html` | 7 阶段学习路线图：起点分流、出关清单、15 天教程与路线图的对应关系、4 条终点方向入口 |
 | `tutorial.html` | 15 天 STM32 速通营（Day 0–14） |
 | `hardware-start.html` | 零基础硬件 3 课：认识元件、点亮 LED、万用表 |
 | `hardware.html` | 硬件速查：主控选型、最小系统、传感器、电源、PCB 与面包板布线 |
@@ -30,7 +32,7 @@
 ```
 .
 ├── *.html            # 各页面（纯静态）
-├── css/              # style.css / content.css / tutorial.css / roadmap.css
+├── css/              # style.css / content.css / tutorial.css / roadmap.css / tracks.css
 ├── js/               # common.js（导航与页脚）、main.js、player.js、tools.js、tutorial-init.js
 ├── favicon.svg
 ├── script.js / styles.css   # 早期遗留文件，保留兼容
@@ -48,6 +50,13 @@ python -m http.server 8765
 ```
 
 也可以直接用浏览器打开 `index.html`（部分交互与视频需要联网）。
+
+## 网站怎么组织（先选方向，再按路线走）
+
+- **选方向**：`tracks.html` 给出 4 条终点路线——A 单片机/固件、B 嵌入式 Linux、C 物联网 ESP32、D 硬件/PCB，每条写清岗位、真实工作内容、核心技能、站内学习顺序、3 个作品集项目与常见误区，并提供全站页面地图。
+- **按阶段学**：`roadmap.html` 的 7 个阶段、28 条可勾选出关标准；阶段 0–4 是公共主干，阶段 5 按方向分流。
+- **做作品**：`projects.html` 的 8 个实战项目 + 各路线作品集的验收标准。
+- 首页按「三步走 → 4 条终点路线 → 学习主线 → 专题手册 → 实战与工具」分组，不再把 14 张卡片平铺在一起；导航把「方向 / 路线 / 跟我学」放在最前。
 
 ## 中文优先约定
 
