@@ -583,7 +583,52 @@
         </article>
     </section>
 
-    <!-- ==================== SITEMAP ==================== -->
+    <!-- ==================== FAQ ==================== -->
+<section class="rm-block" id="faq">
+<h2 class="rm-h2">❓ 常见问题 <span class="rm-h2-sub">零基础、时间、英语、买板子、找工作——先把这些想清楚</span></h2>
+<p class="rm-lead">下面这些问题几乎每个刚入门的人都会问。答案尽量说实话，不画饼。</p>
+<div class="tr-faq">
+<details class="tr-faq-item" open>
+<summary>完全零基础，能直接学吗？从哪开始？</summary>
+<p>能，但别一上来就啃 Linux 驱动源码或 FreeRTOS 内核。先做一遍 <a href="hardware-start.html">硬件零基础 3 课</a>（约 30 分钟），确认自己愿意动手；再按上面「3 道选择题」选方向——零基础默认建议 A 单片机 / 固件：反馈快、中文资料最多，阶段 0–4 是 A/B/C 的公共基础，之后转 B/C 不浪费。有 C 语言基础的话，阶段 1 的语法部分可以快速扫过。</p>
+</details>
+<details class="tr-faq-item">
+<summary>学完要多久？能保证找到工作吗？</summary>
+<p>按每周 10–15 小时估算：A 单片机 5–8 个月、B Linux 7–10 个月、C 物联网 5–8 个月、D 硬件/PCB 6–9 个月。这是「打基础 + 做出 3 个作品集项目」的时间，不是就业承诺——能不能拿到 offer 还取决于学历、城市、岗位数量与面试表现。你能控制的是：作品拿得出手、原理讲得清楚、面试题答得上来。</p>
+</details>
+<details class="tr-faq-item">
+<summary>英语不好怎么办？</summary>
+<p>本站正文、路线、逐周计划、教材清单全部中文；真正绕不开英文的只有芯片数据手册和部分官方文档。方法：先看中文资料和本站手册页；读手册时只查寄存器表和时序图，配合浏览器翻译或划词工具；术语第一次出现时记住英文原词（比如 interrupt、watchdog），以后看手册反而更快。不需要先过四六级。</p>
+</details>
+<details class="tr-faq-item">
+<summary>一定要买开发板吗？买什么？</summary>
+<p>不买也能先把硬件 3 课、C 语言和教程前半段学完。要动手时，A 路线：STM32F103C8T6 最小系统板 + ST-Link + 面包板 + LED/电阻/按键 + USB 转串口，百元内能配齐；C 路线：一块 ESP32 开发板；B 路线：可以先用虚拟机 + QEMU 学应用与系统编程，再买树莓派/香橙派或一块能跑 Linux 的板子。原则：学到哪买到哪，不必一次买齐。</p>
+</details>
+<details class="tr-faq-item">
+<summary>先学 STM32 还是直接学嵌入式 Linux？</summary>
+<p>零基础建议先走 A（单片机）打底：反馈快、中文资料多，C 语言、外设、中断、RTOS 都是后面学 Linux 驱动的基础。有 C/Linux 基础，或者目标岗位明确是 Linux 应用/驱动/BSP，可以直接走 B（零基础按 32 周，有 MCU 基础可从第 12 周切入约 24 周）。两条都学也可以，但先选一条走通再扩展。</p>
+</details>
+<details class="tr-faq-item">
+<summary>每天要学多久？只有周末有时间行不行？</summary>
+<p>周计划按每周 12–15 小时写：工作日每天 1.5–2 小时 + 周末半天比较稳；只有周末有时间也行，把周期拉长、别跳步。判断有没有学会不看学了几小时，看每周的「动手产出」能不能拿出来——代码、波形、日志、截图，能复现、能讲清。</p>
+</details>
+<details class="tr-faq-item">
+<summary>学完能找到什么工作？</summary>
+<p>各路线页面顶部的「招聘关键词」就是搜索岗位时的用词：A 嵌入式软件工程师 / 单片机工程师 / 固件工程师；B Linux 应用工程师 / 驱动工程师 / BSP 工程师；C 物联网嵌入式工程师；D 硬件工程师 / PCB 工程师。本站不评价考研和培训机构的好坏——先去招聘网站搜这些关键词，看目标城市的岗位要求，再决定要不要走这条路。</p>
+</details>
+<details class="tr-faq-item">
+<summary>怎么算学会？学完这些就够了吗？</summary>
+<p>能独立做出作品集里的项目、能解释每一行为什么这么写、遇到 bug 能判断问题在硬件、驱动、协议还是应用层，就算过了一阶段。路线给的是骨架，技术会更新；工作后还要持续查手册和官方文档。</p>
+</details>
+<details class="tr-faq-item">
+<summary>勾选的进度存在哪？换设备会同步吗？</summary>
+<p>本页的逐周勾选存在当前浏览器的 localStorage（键名 emblab_tracks_progress_v1），不上传服务器；换设备、换浏览器或清除浏览器数据后不同步。7 阶段路线图页的 28 条出关项是另一套进度（emblab_roadmap_checks_v1），两边互不影响。</p>
+</details>
+</div>
+<p class="tr-faq-note">还有问题？把「现在的基础 + 每天能投入的时间 + 目标城市/岗位」写下来，对照 <a href="#choose">3 道选择题</a> 和 <a href="#compare">四条路线对比</a> 做决定，比问“哪个最好”更有用。</p>
+</section>
+
+<!-- ==================== SITEMAP ==================== -->
     <section class="rm-block" id="sitemap">
         <h2 class="rm-h2">🗂️ 全站页面地图 <span class="rm-h2-sub">每个版块到底归哪条路线、什么时候看</span></h2>
         <p class="rm-lead">本站版块多，但不需要全看。按你选定的路线，只读“主线”那几页；其余页面学到哪查到哪。</p>
@@ -629,6 +674,7 @@
 
 <script src="js/common.js?v=14.6"></script>
 <script src="js/main.js?v=14.5"></script>
+<script src="js/tracks.js?v=1.0"></script>
 <script>initLayout();</script>
 </body>
 </html>

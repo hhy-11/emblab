@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hhy-11.github.io/emblab/sitemap.xml
