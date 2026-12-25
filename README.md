@@ -32,8 +32,8 @@
 ```
 .
 ├── *.html            # 各页面（纯静态）
-├── css/              # style.css / content.css / tutorial.css / roadmap.css / tracks.css / polish.css（统一覆盖层，最后加载）
-├── js/               # common.js（导航与页脚）、main.js、player.js、tools.js、tutorial-init.js、tracks.js（逐周进度）
+├── css/              # style.css / content.css / tutorial.css / roadmap.css / tracks.css / polish.css（统一覆盖层）/ learn-path.css（路线直学面板与上下文条）
+├── js/               # common.js（导航与页脚）、main.js、player.js、tools.js、tutorial-init.js、tracks.js（逐周进度）、learn-path.js（路线直学步骤、打卡进度同步与继续学习）
 ├── favicon.svg
 ├── 404.html / sitemap.xml / robots.txt   # 404 页、站点地图、爬虫规则
 ├── script.js / styles.css   # 早期遗留文件，保留兼容
@@ -57,6 +57,7 @@ python -m http.server 8765
 - **选方向**：`tracks.html` 给出 4 条终点路线——A 单片机/固件、B 嵌入式 Linux、C 物联网 ESP32、D 硬件/PCB，每条写清岗位、真实工作内容、核心技能、站内学习顺序、3 个作品集项目与常见误区，并提供全站页面地图。
 - **按公认路线落地到每周**：`tracks.html#refs` 列出参照的公认路线（Embedded Engineering Roadmap、24-Week Embedded Engineer Roadmap、韦东山 / 正点原子 / 野火 / FreeRTOS / RT-Thread / ESP-IDF / 立创 EDA 中文文档），每条路线末尾的「📅 逐周学习计划」把周次、学什么、每周动手产出和中文教材排成表格（A 24 周、B 32 周、C 24 周、D 28 周），可按自己的节奏加快或放慢。
 - **按阶段学**：`roadmap.html` 的 7 个阶段、28 条可勾选出关标准；阶段 0–4 是公共主干，阶段 5 按方向分流。
+- **选完即学（54 步直学）**：`tracks.html` 每条路线新增「开学面板」（A 18 步 / B、C、D 各 12 步，共 54 步），第 1 步起逐步点亮，每步直达对应课文/章节；课程页顶部出现「路线上下文条」，点「标记本步已学完」或勾完本课打卡项会自动同步进度，与 `tutorial.html`、`hardware-start.html` 的打卡 localStorage 完全同源。首页路线区显示「继续学习」入口，自动记住所选路线与最后学习位置。
 - **打卡进度**：`tracks.html` 每条路线的逐周计划可逐行勾选「已完成」，每条路线有进度条，顶部有四条路线总进度；进度存在浏览器 `localStorage`（键 `emblab_tracks_progress_v1`），不上传服务器，可随时「重置本路线进度」。
 - **做作品**：`projects.html` 的 8 个实战项目 + 各路线作品集的验收标准。
 - 首页按「三步走 → 4 条终点路线 → 学习主线 → 专题手册 → 实战与工具」分组，不再把 14 张卡片平铺在一起。

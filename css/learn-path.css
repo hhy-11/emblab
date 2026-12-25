@@ -1,0 +1,443 @@
+/* =========================================================
+   EmbLab · 路线「点开即学」体系（learn-path.css v1.0）
+   只覆盖 transform/opacity/color/background-color/border-color 过渡
+   ========================================================= */
+
+body { color-scheme: dark; }
+
+/* ---------- #choose 直接开学卡 ---------- */
+.lp-quick {
+  margin: 22px 0 28px;
+  padding: 24px 26px;
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.07), rgba(0, 212, 255, 0.02));
+  border: 1px solid rgba(0, 212, 255, 0.26);
+  border-radius: 16px;
+}
+.lp-quick-head h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #f8fafc;
+  text-wrap: balance;
+}
+.lp-quick-head p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #a5b4c8;
+  max-width: 780px;
+}
+.lp-qgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.lp-qcard {
+  padding: 18px 20px;
+  background: #0f1828;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 3px solid var(--lp-color, #00d4ff);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.lp-qcard.is-chosen {
+  border-color: rgba(0, 212, 255, 0.55);
+  background: #122036;
+}
+.lp-qcard-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #f1f5f9;
+}
+.lp-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #07121f;
+  background: var(--lp-color, #00d4ff);
+  flex: none;
+}
+.lp-qcard-meta {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #9fb0c7;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.lp-qcard-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- 通用按钮与链接 ---------- */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.lp-btn-p {
+  background: #00d4ff;
+  color: #05131d;
+  border-color: #00d4ff;
+}
+.lp-btn-p:hover {
+  background: #38deff;
+  border-color: #38deff;
+  color: #05131d;
+  transform: translateY(-1px);
+}
+.lp-btn-s {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.lp-btn-s:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 212, 255, 0.4);
+  color: #7de6ff;
+}
+.lp-btn-lg { padding: 11px 20px; font-size: 14.5px; white-space: normal; text-align: center; }
+.lp-link-quiet {
+  font-size: 13px;
+  color: #94a3b8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lp-link-quiet:hover { color: #7de6ff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 路线页完整步骤面板 ---------- */
+/* 注意：tracks 路线页轨道与吸顶目录 */
+.lp-panel {
+  margin: 22px 0 26px;
+  padding: 24px 26px;
+  background: rgba(255, 255, 255, 0.026);
+  border: 1px solid rgba(0, 212, 255, 0.24);
+  border-left: 4px solid var(--lp-color, #00d4ff);
+  border-radius: 16px;
+  scroll-margin-top: calc(var(--nav-h, 71px) + 78px);
+}
+#track-mcu, #track-linux, #track-iot, #track-hw {
+  scroll-margin-top: calc(var(--nav-h, 71px) + 78px);
+}
+.lp-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.lp-panel-headtxt { flex: 1 1 380px; min-width: 0; }
+.lp-kicker {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7de6ff;
+  margin-bottom: 6px;
+}
+.lp-panel-title {
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.4;
+  color: #f8fafc;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.lp-panel-sub {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #a5b4c8;
+}
+.lp-panel-cta {
+  flex: 0 0 310px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lp-prog-txt {
+  font-size: 13px;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.lp-prog {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.lp-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--lp-color, #00d4ff);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.lp-cta-btns {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.lp-cta-btns .lp-link-quiet { align-self: flex-start; }
+
+.lp-steps {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.lp-step {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 156px;
+  gap: 16px;
+  align-items: start;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(13, 20, 34, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.lp-step.is-next {
+  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(0, 212, 255, 0.06);
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.18);
+}
+.lp-step.is-done {
+  background: rgba(34, 197, 94, 0.04);
+  border-color: rgba(34, 197, 94, 0.24);
+}
+.lp-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--lp-color, #00d4ff);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.lp-step.is-next .lp-num {
+  background: var(--lp-color, #00d4ff);
+  color: #06131d;
+  border-color: var(--lp-color, #00d4ff);
+}
+.lp-step.is-done .lp-num {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.4);
+}
+.lp-body { min-width: 0; }
+.lp-step-title {
+  margin: 0 0 7px;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #f1f5f9;
+}
+.lp-step.is-done .lp-step-title { color: #cbd5e1; }
+.lp-how, .lp-goal {
+  margin: 0 0 5px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #b6c3d6;
+}
+.lp-how strong { color: #7de6ff; font-weight: 600; }
+.lp-goal strong { color: #86efac; font-weight: 600; }
+.lp-subs {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.lp-subs a {
+  font-size: 12.5px;
+  color: #7dd3fc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(125, 211, 252, 0.35);
+}
+.lp-subs a:hover { color: #e0f2fe; text-decoration-color: #e0f2fe; }
+.lp-subs .lp-host-link { color: #94a3b8; text-decoration: none; }
+.lp-act {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.lp-act .lp-btn { width: 100%; }
+.lp-chk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #a5b4c8;
+  cursor: pointer;
+  user-select: none;
+}
+.lp-chk input { width: 15px; height: 15px; accent-color: #22c55e; cursor: pointer; margin: 0; }
+
+/* ---------- 课程页顶部「步骤上下文条」 ---------- */
+.lp-ctx-wrap {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0 0 16px;
+  scroll-margin-top: calc(var(--nav-h, 71px) + 16px);
+}
+body.has-progress-bar .lp-ctx-wrap {
+  scroll-margin-top: calc(var(--nav-h, 71px) + 74px);
+}
+.lp-ctx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  padding: 15px 20px;
+  border-radius: 13px;
+  background: #102036;
+  border: 1px solid rgba(0, 212, 255, 0.42);
+  border-left: 4px solid #00d4ff;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+}
+.lp-ctx-info { flex: 1 1 340px; min-width: 0; }
+.lp-ctx-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7de6ff;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.lp-ctx-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.45;
+  margin-bottom: 3px;
+}
+.lp-ctx-hint {
+  font-size: 12.5px;
+  color: #a5b4c8;
+  line-height: 1.55;
+}
+.lp-ctx-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.lp-ctx-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.lp-ctx-done:hover { border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+.lp-ctx-done.is-done {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #4ade80;
+}
+.lp-ctx-map {
+  font-size: 12.5px;
+  color: #94a3b8;
+  text-decoration: none;
+  padding: 6px 4px;
+  white-space: nowrap;
+}
+.lp-ctx-map:hover { color: #7de6ff; }
+.lp-ctx-close {
+  background: transparent;
+  border: 0;
+  color: #94a3b8;
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.lp-ctx-close:hover { color: #f8fafc; background: rgba(255, 255, 255, 0.08); }
+
+/* ---------- 首页「继续学习」条 ---------- */
+.lp-home-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 18px 0 20px;
+  padding: 14px 20px;
+  background: rgba(0, 212, 255, 0.06);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 12px;
+}
+.lp-home-resume-txt { font-size: 14px; color: #e2e8f0; line-height: 1.6; }
+.lp-home-resume-txt strong { color: #7de6ff; }
+.lp-home-resume-btns { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+  .lp-step { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .lp-act { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .lp-act .lp-btn { width: auto; }
+}
+@media (max-width: 768px) {
+  .lp-quick { padding: 18px 16px; margin: 16px 0 22px; }
+  .lp-quick-head h3 { font-size: 18px; }
+  .lp-qgrid { grid-template-columns: 1fr; }
+  .lp-panel { padding: 18px 14px; margin: 18px 0 20px; scroll-margin-top: calc(var(--nav-h, 67px) + 70px); }
+  .lp-panel-title { font-size: 18px; }
+  .lp-panel-cta { flex: 1 1 100%; }
+  .lp-step { grid-template-columns: 1fr; }
+  .lp-num { width: 36px; height: 32px; font-size: 14px; }
+  .lp-act { grid-column: 1; }
+  .lp-act .lp-btn { flex: 1 1 100%; }
+  .lp-ctx { padding: 13px 14px; gap: 12px; }
+  .lp-ctx-actions { width: 100%; justify-content: flex-start; }
+  .lp-ctx-actions .lp-btn-p { flex: 1 1 auto; }
+  .lp-btn { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn, .lp-qcard, .lp-step, .lp-prog-fill, .lp-ctx-done { transition: none !important; }
+}
