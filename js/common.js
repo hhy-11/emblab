@@ -78,4 +78,22 @@ function initLayout() {
 
     // 移动端菜单的交互统一由 main.js 的 initNavigation() 绑定，
     // 这里不要再次 toggle，否则两次取反会互相抵消。
+
+    // 返回顶部按钮（全站）：滚动超过一屏后出现
+    if (!document.querySelector('.to-top')) {
+        var toTop = document.createElement('button');
+        toTop.type = 'button';
+        toTop.className = 'to-top';
+        toTop.setAttribute('aria-label', '返回顶部');
+        toTop.innerHTML = '<span aria-hidden="true">↑</span><span>顶部</span>';
+        document.body.appendChild(toTop);
+        var syncToTop = function () {
+            toTop.classList.toggle('is-visible', (window.scrollY || window.pageYOffset || 0) > 600);
+        };
+        window.addEventListener('scroll', syncToTop, { passive: true });
+        syncToTop();
+        toTop.addEventListener('click', function () {
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+        });
+    }
 }

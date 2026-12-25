@@ -279,9 +279,26 @@ body {
     margin-top: 2px;
 }
 
+/* 首页 hero 按钮：主按钮独占一行，两个次按钮并排等宽；行内文字不折行，高度一致 */
 .hero-actions {
-    display: flex;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+.hero-actions .btn {
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    padding-left: 16px;
+    padding-right: 16px;
+    min-height: 54px;
+    line-height: 1.4;
+}
+
+.hero-actions .btn-primary {
+    grid-column: 1 / -1;
 }
 
 .btn {
@@ -380,6 +397,14 @@ textarea:focus-visible,
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
     border-radius: 4px;
+}
+
+/* 14 个导航项在 1101–1320 区间收紧，留出余量；<=1100 仍折叠为汉堡菜单 */
+@media (min-width: 1101px) and (max-width: 1320px) {
+    .navbar { padding-left: 20px; padding-right: 20px; }
+    .nav-brand { font-size: 18px; }
+    .nav-links { gap: 0; }
+    .nav-link { padding: 6px 7px; font-size: 12.5px; }
 }
 
 @media (max-width: 1100px) {
@@ -1075,6 +1100,15 @@ textarea:focus-visible,
         padding: 60px 20px;
     }
 
+    /* 固定导航高约 67px：首个 section 的顶部留白必须让开，否则 h1 / 徽标被遮挡 */
+    body > section.section:first-of-type {
+        padding-top: 92px;
+    }
+
+    .hero-terminal {
+        overflow-x: auto;
+    }
+
     .section-title {
         font-size: 28px;
     }
@@ -1117,7 +1151,11 @@ textarea:focus-visible,
     }
 
     .hero-actions {
-        flex-direction: column;
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions .btn-primary {
+        grid-column: auto;
     }
 
     .btn {
@@ -1158,4 +1196,47 @@ textarea:focus-visible,
 ::selection {
     background: rgba(0, 212, 255, 0.3);
     color: white;
+}
+
+/* ============================================
+   Back to top（全站，由 common.js 注入）
+   ============================================ */
+.to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    background: rgba(10, 14, 23, 0.92);
+    color: var(--accent-primary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.to-top:hover {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+@media (max-width: 768px) {
+    .to-top { right: 14px; bottom: 16px; padding: 9px 12px; }
 }
