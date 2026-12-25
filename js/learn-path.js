@@ -213,31 +213,55 @@
     syncChosenHighlight();
   }
 
+  function stickyOffset() {
+    var maxB = 0;
+    var els = document.querySelectorAll('.navbar, .tpl-progress, .tr-toc, .tg-filter-wrap');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var cs = window.getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      var h = el.offsetHeight;
+      if (!h) continue;
+      if (cs.position === 'fixed') {
+        var r = el.getBoundingClientRect();
+        maxB = Math.max(maxB, r.bottom > 0 ? r.bottom : h);
+      } else {
+        var top = parseFloat(cs.top);
+        if (isNaN(top)) top = 0;
+        maxB = Math.max(maxB, top + h);
+      }
+    }
+    return maxB;
+  }
+
   function scrollToEl(el) {
     if (!el) return;
-    el.scrollIntoView({ block: 'start', behavior: 'auto' });
+    var y = el.getBoundingClientRect().top + window.pageYOffset - stickyOffset() - 12;
+    window.scrollTo({ top: Math.max(0, Math.round(y)), left: 0, behavior: 'auto' });
   }
 
   var userTookOver = false;
   window.addEventListener('wheel', function () { userTookOver = true; }, { passive: true });
   window.addEventListener('touchstart', function () { userTookOver = true; }, { passive: true });
 
-  function handleInitialTrackHash() {
+  function scrollToPanelFromHash() {
     if (document.body.dataset.page !== 'tracks') return;
     var m = /^#(?:track|start)-(mcu|linux|iot|hw)$/.exec(location.hash || '');
     if (!m) return;
     var key = m[1];
     rememberChosen(key);
-    // 统一落到「直接开学」面板，而不是纯文字周计划
-    var jump = function () {
-      if (userTookOver) return;
-      var panel = document.getElementById('start-' + key);
-      if (panel) scrollToEl(panel);
-    };
-    jump();
-    setTimeout(jump, 80);
-    setTimeout(jump, 260);
-    window.addEventListener('load', jump, { once: true });
+    var panel = document.getElementById('start-' + key);
+    if (panel) scrollToEl(panel);
+  }
+
+  function handleInitialTrackHash() {
+    if (document.body.dataset.page !== 'tracks') return;
+    var m = /^#(?:track|start)-(mcu|linux|iot|hw)$/.exec(location.hash || '');
+    if (!m) return;
+    scrollToPanelFromHash();
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { if (!userTookOver) scrollToPanelFromHash(); });
+    }
   }
 
   // ---------- 2. 课程页上下文条 ----------
@@ -251,7 +275,7 @@
     return null;
   }
 
-  var ctx = { wrap: null, key: null, idx: null };
+  var ctx = { wrap: null, key: null, idx: null, dismissed: false };
 
   function placeCtxBar(wrap, target) {
     if (!target) { (document.querySelector('main') || document.body).prepend(wrap); return; }
@@ -264,6 +288,9 @@
     } else if (target.classList.contains('driver-card') || target.classList.contains('proto-card') || target.classList.contains('project-card')) {
       target.prepend(wrap);
       wrap.style.marginBottom = '14px';
+    } else if (target.classList.contains('tpl-lesson') || target.tagName === 'ARTICLE') {
+      // 课程正文：上下文条放进课文顶部，锚点落到课文时它就在标题上方，不留下空白带
+      target.prepend(wrap);
     } else if (target.parentElement) {
       target.parentElement.insertBefore(wrap, target);
     } else {
@@ -271,12 +298,30 @@
     }
   }
 
+  function ctxNextInfo(key, idx) {
+    var t = LP_DATA[key];
+    var nextStep = idx + 1 < t.steps.length ? t.steps[idx + 1] : null;
+    if (!nextStep) return null;
+    var curFile = location.pathname.split('/').pop() || 'index.html';
+    var ext = isExtHref(nextStep);
+    var label, plain;
+    if (ext) {
+      var url = nextStep.url || '';
+      if (/bilibili\.com|b23\.tv/i.test(url) || /B 站|B站/i.test(nextStep.title || '')) { label = '去 B 站看 ↗'; plain = '去 B 站看'; }
+      else { label = '打开网页 ↗'; plain = '打开网页'; }
+    } else if (nextStep.page === curFile) { label = '下一节 →'; plain = '下一节'; }
+    else { label = '下一页 →'; plain = '下一页'; }
+    return { step: nextStep, label: label, plain: plain, ext: ext };
+  }
+
   function renderCtxContent(bar, key, idx) {
     var t = LP_DATA[key];
     var st = t.steps[idx];
     var total = t.steps.length;
     var d = isDone(key, idx);
-    var nextStep = idx + 1 < total ? t.steps[idx + 1] : null;
+    var nextInfo = ctxNextInfo(key, idx);
+    var nextStep = nextInfo ? nextInfo.step : null;
+    var prevStep = idx > 0 ? t.steps[idx - 1] : null;
 
     bar.style.setProperty('--lp-color', t.color);
     bar.innerHTML = '';
@@ -292,14 +337,24 @@
     var hint = document.createElement('div');
     hint.className = 'lp-ctx-hint';
     hint.textContent = isAutoStep(st)
-      ? '下方就是这一课的完整教学内容；把本课 ' + st.count + ' 个学习打卡项全部勾选后，本步会自动点亮为已完成。'
-      : '看完或跟做完这一步的内容后，点右侧「标记本步完成」，再点「下一课」继续。';
+      ? '下方就是这一课的完整教学内容；把本步 ' + st.count + ' 个学习打卡项全部勾选后，本步会自动点亮为已完成。'
+      : '看完或跟做完这一步的内容后，点「标记本步完成」' + (nextInfo ? '，再点「' + nextInfo.plain + '」继续。' : '即可。');
     info.appendChild(kick);
     info.appendChild(title);
     info.appendChild(hint);
 
     var acts = document.createElement('div');
     acts.className = 'lp-ctx-actions';
+    if (prevStep) {
+      var aPrev = document.createElement('a');
+      aPrev.className = 'lp-btn lp-btn-s lp-ctx-prev';
+      aPrev.href = stepHref(key, idx - 1);
+      applyExtAttrs(aPrev, prevStep);
+      aPrev.textContent = '← 上一步';
+      aPrev.title = '上一步：第 ' + idx + ' 步 · ' + (prevStep.title || prevStep.short);
+      aPrev.setAttribute('aria-label', aPrev.title);
+      acts.appendChild(aPrev);
+    }
     var btnDone = document.createElement('button');
     btnDone.type = 'button';
     btnDone.className = 'lp-ctx-done' + (d ? ' is-done' : '');
@@ -310,15 +365,14 @@
       setDone(key, idx, now);
       renderCtxContent(bar, key, idx);
     });
-
     acts.appendChild(btnDone);
     if (nextStep) {
       var aNext = document.createElement('a');
       aNext.className = 'lp-btn lp-btn-p lp-ctx-next';
       aNext.href = stepHref(key, idx + 1);
-      if (isExtHref(nextStep)) { aNext.target = '_blank'; aNext.rel = 'noopener noreferrer'; }
-      aNext.textContent = '下一课' + (isExtHref(nextStep) ? ' ↗' : ' →');
-      aNext.title = '下一课：第 ' + (idx + 2) + ' 课 · ' + (nextStep.title || nextStep.short);
+      applyExtAttrs(aNext, nextStep);
+      aNext.textContent = nextInfo.label;
+      aNext.title = '下一步：第 ' + (idx + 2) + ' 步 · ' + (nextStep.title || nextStep.short);
       aNext.setAttribute('aria-label', aNext.title);
       acts.appendChild(aNext);
     } else {
@@ -338,11 +392,18 @@
     close.type = 'button';
     close.className = 'lp-ctx-close';
     close.setAttribute('aria-label', '收起学习步骤导航');
-    close.title = '收起（刷新页面可恢复）';
+    close.title = '收起（本页不再显示）';
     close.textContent = '×';
     close.addEventListener('click', function () {
+      ctx.dismissed = true;
       if (ctx.wrap && ctx.wrap.parentNode) ctx.wrap.parentNode.removeChild(ctx.wrap);
       ctx.wrap = null;
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.delete('track');
+        u.searchParams.delete('step');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) { /* 忽略 */ }
     });
     acts.appendChild(close);
 
@@ -351,7 +412,7 @@
   }
 
   function mountCtxBar(key, idx, doScroll) {
-    if (!LP_DATA[key]) return;
+    if (ctx.dismissed || !LP_DATA[key]) return;
     var st = LP_DATA[key].steps[idx];
     var target = st.anchor ? document.getElementById(st.anchor) : null;
     if (!target) {
@@ -379,18 +440,20 @@
     writeJSON(LS_LAST, { track: key, step: idx, ts: Date.now() });
 
     if (doScroll) {
-      var targetWrap = ctx.wrap;
-      var doIt = function () { if (!userTookOver) scrollToEl(targetWrap); };
-      doIt();
-      setTimeout(doIt, 90);
-      setTimeout(doIt, 280);
-      window.addEventListener('load', doIt, { once: true });
+      // 条已放进课文顶部时直接滚到课文；否则滚到条，保证目标/标题不被吸顶栏压住
+      var scrollTarget = target && target.contains(ctx.wrap) ? target : ctx.wrap;
+      scrollToEl(scrollTarget);
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () {
+          if (!userTookOver && !ctx.dismissed) scrollToEl(scrollTarget);
+        });
+      }
     }
   }
 
   function initCtxBar() {
     var q = currentStepFromQuery();
-    if (!q) return;
+    if (!q || ctx.dismissed) return;
     mountCtxBar(q.track, q.step, true);
 
     // 勾选课程自带打卡项 → 上下文条自动变绿
@@ -402,8 +465,9 @@
       }, 40);
     }, true);
 
-    // 点课程页自带的下一课锚点链接（如 #lesson-day6）→ 自动换步骤条，无需重新加载
+    // 点课程页自带的锚点链接 → 换步骤并滚到目标本身；已收起则不再复活
     window.addEventListener('hashchange', function () {
+      if (ctx.dismissed || !ctx.key) return;
       var id = (location.hash || '').slice(1);
       if (!id) return;
       var steps = LP_DATA[ctx.key].steps;
@@ -414,6 +478,9 @@
             userTookOver = false;
             syncUrlStep(ctx.key, i + 1);
             mountCtxBar(ctx.key, i, true);
+          } else {
+            var sameTarget = document.getElementById(id);
+            if (sameTarget) scrollToEl(sameTarget);
           }
           return;
         }
@@ -520,8 +587,42 @@
     if (document.querySelector('[data-lp-panel]')) refreshTrackUI();
   });
 
+  function initPanelSwitches() {
+    if (document.body.dataset.page !== 'tracks') return;
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.lp-panel[data-lp-panel]'));
+    if (!panels.length) return;
+    var keys = ['mcu', 'linux', 'iot', 'hw'].filter(function (k) { return !!LP_DATA[k]; });
+    panels.forEach(function (panel) {
+      var current = panel.getAttribute('data-lp-panel');
+      function makeBar(pos) {
+        var nav = document.createElement('nav');
+        nav.className = 'lp-switch lp-switch-' + pos;
+        nav.setAttribute('aria-label', '切换学习路线');
+        var lab = document.createElement('span');
+        lab.className = 'lp-switch-label';
+        lab.textContent = '切换路线';
+        nav.appendChild(lab);
+        keys.forEach(function (k) {
+          var a = document.createElement('a');
+          a.href = '#start-' + k;
+          a.textContent = LP_DATA[k].letter + ' · ' + LP_DATA[k].name;
+          if (k === current) { a.className = 'is-current'; a.setAttribute('aria-current', 'true'); }
+          nav.appendChild(a);
+        });
+        return nav;
+      }
+      var head = panel.querySelector('.lp-panel-head');
+      var top = makeBar('top');
+      if (head && head.nextSibling) panel.insertBefore(top, head.nextSibling); else panel.insertBefore(top, panel.firstChild);
+      panel.appendChild(makeBar('bottom'));
+    });
+    window.addEventListener('hashchange', function () {
+      if (/^#(?:track|start)-(mcu|linux|iot|hw)$/.test(location.hash || '')) scrollToPanelFromHash();
+    });
+  }
+
   // ---------- 启动 ----------
-  [refreshTrackUI, handleInitialTrackHash, initCtxBar, initHomeResume, syncChosenHighlight].forEach(function (fn) {
+  [refreshTrackUI, handleInitialTrackHash, initCtxBar, initHomeResume, syncChosenHighlight, initPanelSwitches].forEach(function (fn) {
     try { fn(); } catch (err) { if (window.console && console.error) console.error('[learn-path]', fn.name, err); }
   });
 })();

@@ -40,7 +40,7 @@ body { color-scheme: dark; }
 .tg-cat-count { font-size: 13px; font-weight: 500; color: #7de6ff; background: rgba(0,212,255,0.1); border-radius: 999px; padding: 2px 10px; vertical-align: middle; margin-left: 6px; }
 .tg-cat-sub { font-size: 14px; color: #94a3b8; margin: 0; }
 .tg-cat-list { display: flex; flex-direction: column; gap: 20px; }
-.tg-card { background: #0f1523; border: 1px solid rgba(148,163,184,0.16); border-radius: 16px; padding: 24px 26px; scroll-margin-top: calc(var(--nav-h, 64px) + 130px); }
+.tg-card { background: #0f1523; border: 1px solid rgba(148,163,184,0.16); border-radius: 16px; padding: 24px 26px; scroll-margin-top: calc(var(--nav-h, 64px) + var(--tg-filter-h, 134px) + 16px); }
 .tg-card:target { border-color: rgba(0,212,255,0.65); box-shadow: 0 0 0 3px rgba(0,212,255,0.12); }
 .tg-card-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 14px; }
 .tg-title-wrap { display: flex; gap: 14px; align-items: flex-start; }
@@ -99,16 +99,31 @@ body { color-scheme: dark; }
 .tg-rel a { color: #7de6ff; text-decoration: none; background: rgba(0,212,255,0.08); padding: 3px 9px; border-radius: 6px; }
 .tg-rel a:hover { text-decoration: underline; }
 .tg-empty { text-align: center; color: #94a3b8; padding: 40px 20px; font-size: 15px; border: 1px dashed rgba(255,255,255,0.15); border-radius: 12px; margin-bottom: 30px; }
+.tg-filter-toggle { display: none; }
+.tg-filter-caret { margin-left: auto; font-size: 12px; }
+.tg-toggle { display: inline-flex; align-items: center; gap: 6px; margin: -4px 0 14px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(0,212,255,0.3); background: rgba(0,212,255,0.08); color: #7de6ff; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.tg-toggle:hover { background: rgba(0,212,255,0.16); border-color: rgba(0,212,255,0.55); color: #fff; }
+.tg-card .tg-grid2 { display: none; }
+.tg-card.is-open .tg-grid2 { display: grid; }
+.tg-backtop { position: fixed; right: 18px; bottom: 18px; z-index: 45; display: none; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(0,212,255,0.45); background: rgba(16,32,54,0.96); color: #7de6ff; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.35); backdrop-filter: blur(8px); }
+.tg-backtop.is-visible { display: inline-flex; }
+.tg-backtop:hover { background: #163252; color: #fff; }
 [hidden] { display: none !important; }
 @media (max-width: 980px) { .tg-grid2 { grid-template-columns: 1fr; gap: 16px; } }
 @media (max-width: 768px) {
   .tg-filter-inner, .tg-main { padding-left: 16px; padding-right: 16px; }
-  .tg-filter-wrap { position: static; }
+  .tg-filter-wrap { position: sticky; top: var(--nav-h, 64px); padding: 6px 0; margin-bottom: 18px; }
+  .tg-filter-toggle { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 12px; border-radius: 9px; border: 1px solid rgba(0,212,255,0.32); background: rgba(0,212,255,0.08); color: #cbd5e1; font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: left; }
+  .tg-filter-toggle b { color: #7de6ff; font-family: 'JetBrains Mono', Consolas, monospace; }
+  .tg-filter-body { display: none; padding-top: 10px; }
+  .tg-filter-wrap.is-open .tg-filter-body { display: block; }
+  .tg-filter-wrap.is-open { padding-bottom: 12px; }
   .tg-card { padding: 18px 16px; }
   .tg-card-head { flex-direction: column; }
   .tg-badges { justify-content: flex-start; }
   .tg-title { font-size: 19px; }
   .tg-cat-title { font-size: 20px; }
+  .tg-backtop { right: 12px; bottom: 12px; padding: 9px 12px; font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .tg-chip, .tg-offbtn { transition: none !important; } }
 </style>
@@ -148,8 +163,10 @@ body { color-scheme: dark; }
   </div>
 </section>
 
-<div class="tg-filter-wrap" role="region" aria-label="工具筛选与搜索">
+<div class="tg-filter-wrap" id="tgFilterWrap" role="region" aria-label="工具筛选与搜索">
   <div class="tg-filter-inner">
+    <button type="button" class="tg-filter-toggle" id="tgFilterToggle" aria-expanded="false" aria-controls="tgFilterBody">🔍 筛选与搜索 · <b id="tgToggleCount">33</b> 个工具 <span class="tg-filter-caret" aria-hidden="true">▾</span></button>
+    <div class="tg-filter-body" id="tgFilterBody">
     <div class="tg-filter-top">
       <div class="tg-search-box">
         <label for="tgSearch">🔍 搜工具：</label>
@@ -167,6 +184,7 @@ body { color-scheme: dark; }
       <span class="tg-chip-label">路线</span>
       <button type="button" class="tg-chip" data-tr-btn="all" aria-pressed="true">全部路线</button>
       <button type="button" class="tg-chip" data-tr-btn="mcu" aria-pressed="false">STM32 单片机</button><button type="button" class="tg-chip" data-tr-btn="linux" aria-pressed="false">嵌入式 Linux</button><button type="button" class="tg-chip" data-tr-btn="iot" aria-pressed="false">物联网 IoT</button><button type="button" class="tg-chip" data-tr-btn="hw" aria-pressed="false">硬件基础</button>
+    </div>
     </div>
   </div>
 </div>
@@ -2119,7 +2137,7 @@ body { color-scheme: dark; }
 
 <script src="js/player.js?v=14.5"></script>
 <script src="js/common.js?v=14.15"></script>
-<script src="js/learn-path.js?v=1.3"></script>
+<script src="js/learn-path.js?v=1.4"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>
 initLayout();
@@ -2130,7 +2148,53 @@ initLayout();
   var input = document.getElementById('tgSearch');
   var shownEl = document.getElementById('tgShown');
   var emptyEl = document.getElementById('tgEmpty');
+  var filterWrap = document.getElementById('tgFilterWrap');
+  var filterToggle = document.getElementById('tgFilterToggle');
+  var toggleCount = document.getElementById('tgToggleCount');
   document.getElementById('tgTotal').textContent = String(cards.length);
+
+  function syncFilterHeight() {
+    if (!filterWrap) return;
+    document.documentElement.style.setProperty('--tg-filter-h', filterWrap.offsetHeight + 'px');
+    if (toggleCount) toggleCount.textContent = String(cards.filter(function (c) { return !c.hidden; }).length);
+  }
+
+  function stickyOffset() {
+    var nav = document.querySelector('.navbar');
+    var nh = nav ? nav.offsetHeight : 0;
+    return nh + (filterWrap ? filterWrap.offsetHeight : 0);
+  }
+
+  function scrollToCard(card) {
+    if (!card) return;
+    syncFilterHeight();
+    var y = card.getBoundingClientRect().top + window.pageYOffset - stickyOffset() - 12;
+    window.scrollTo({ top: Math.max(0, Math.round(y)), left: 0, behavior: 'auto' });
+  }
+
+  // 每张卡片：生成「展开详情/收起详情」，默认收起
+  cards.forEach(function (c, i) {
+    var body = c.querySelector('.tg-grid2');
+    if (!body) return;
+    body.classList.add('tg-card-body');
+    if (!body.id) body.id = 'tg-body-' + (c.id ? c.id.replace(/^tool-/, '') : i);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tg-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', body.id);
+    btn.textContent = '展开详情 ▾';
+    var after = c.querySelector('.tg-need-row') || c.querySelector('.tg-card-head');
+    if (after && after.parentNode === c) after.insertAdjacentElement('afterend', btn); else c.insertBefore(btn, body);
+    function setOpen(open) {
+      c.classList.toggle('is-open', !!open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起详情 ▴' : '展开详情 ▾';
+    }
+    btn.addEventListener('click', function () { setOpen(!c.classList.contains('is-open')); });
+    c.__setOpen = setOpen;
+    c.__body = body;
+  });
 
   function apply() {
     var q = state.q.trim().toLowerCase();
@@ -2142,6 +2206,10 @@ initLayout();
       var vis = okCat && okTr && okQ;
       c.hidden = !vis;
       if (vis) shown++;
+      if (c.__setOpen) {
+        if (q && vis) c.__setOpen(true);
+        else if (!q && c.getAttribute('data-auto-open') !== '1') c.__setOpen(false);
+      }
     });
     secs.forEach(function (s) {
       var any = Array.prototype.some.call(s.querySelectorAll('.tg-card'), function (c) { return !c.hidden; });
@@ -2149,6 +2217,31 @@ initLayout();
     });
     shownEl.textContent = String(shown);
     emptyEl.hidden = shown !== 0;
+    syncFilterHeight();
+  }
+
+  function openHashCard() {
+    var id = '';
+    try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { id = (location.hash || '').slice(1); }
+    var card = id ? document.getElementById(id) : null;
+    if (!card || !card.classList.contains('tg-card')) return false;
+    if (card.hidden) {
+      state = { cat: 'all', track: 'all', q: '' };
+      input.value = '';
+      document.querySelectorAll('[data-cat-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cat-btn') === 'all')); });
+      document.querySelectorAll('[data-tr-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tr-btn') === 'all')); });
+      apply();
+    }
+    cards.forEach(function (c) {
+      if (c !== card && c.getAttribute('data-auto-open') === '1') {
+        c.removeAttribute('data-auto-open');
+        if (c.__setOpen) c.__setOpen(false);
+      }
+    });
+    card.setAttribute('data-auto-open', '1');
+    if (card.__setOpen) card.__setOpen(true);
+    scrollToCard(card);
+    return true;
   }
 
   document.querySelectorAll('[data-cat-btn]').forEach(function (btn) {
@@ -2173,6 +2266,35 @@ initLayout();
     document.querySelectorAll('[data-tr-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tr-btn') === 'all')); });
     apply();
   });
+
+  if (filterToggle && filterWrap) {
+    filterToggle.addEventListener('click', function () {
+      var open = filterWrap.classList.toggle('is-open');
+      filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      syncFilterHeight();
+    });
+  }
+
+  var back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'tg-backtop';
+  back.textContent = '↑ 回筛选栏';
+  back.setAttribute('aria-label', '回到筛选栏和页面顶部');
+  document.body.appendChild(back);
+  back.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (filterToggle && filterToggle.offsetParent !== null) { try { filterToggle.focus({ preventScroll: true }); } catch (e) {} }
+    else if (input) { try { input.focus({ preventScroll: true }); } catch (e) {} }
+  });
+  function updateBack() { back.classList.toggle('is-visible', window.pageYOffset > 480); }
+  window.addEventListener('scroll', updateBack, { passive: true });
+  window.addEventListener('resize', syncFilterHeight);
+  window.addEventListener('hashchange', function () { openHashCard(); });
+  syncFilterHeight();
+  updateBack();
+  if (location.hash) openHashCard();
+  window.addEventListener('load', function () { if (location.hash) openHashCard(); });
 })();
 </script>
 </body>

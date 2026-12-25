@@ -445,3 +445,39 @@ body.has-progress-bar .lp-ctx-wrap {
 /* v1.1: avoid awkward orphan breaks and split day kickers */
 .lp-panel-title, .lp-step-title, .lp-ctx-title, .lp-ctx-hint { text-wrap: pretty; }
 .lp-ctx-kicker { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* v1.2: route switch bars inside each track panel + context-bar prev button */
+.lp-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 4px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 12.5px;
+}
+.lp-switch-label { color: #94a3b8; margin-right: 2px; white-space: nowrap; }
+.lp-switch a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.lp-switch a:hover { color: #7de6ff; border-color: rgba(0, 212, 255, 0.35); background: rgba(0, 212, 255, 0.08); }
+.lp-switch a.is-current { color: #05131d; background: #00d4ff; font-weight: 700; }
+.lp-switch-bottom { margin-top: 18px; }
+.lp-ctx-prev { padding: 8px 12px; }
+@media (max-width: 768px) {
+  .lp-switch { gap: 4px; padding: 7px 8px; font-size: 12px; }
+  .lp-switch a { padding: 4px 8px; }
+  .lp-ctx-actions .lp-ctx-prev { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-switch a { transition: none !important; }
+}
