@@ -441,3 +441,7 @@ body.has-progress-bar .lp-ctx-wrap {
 @media (prefers-reduced-motion: reduce) {
   .lp-btn, .lp-qcard, .lp-step, .lp-prog-fill, .lp-ctx-done { transition: none !important; }
 }
+
+/* v1.1: avoid awkward orphan breaks and split day kickers */
+.lp-panel-title, .lp-step-title, .lp-ctx-title, .lp-ctx-hint { text-wrap: pretty; }
+.lp-ctx-kicker { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
