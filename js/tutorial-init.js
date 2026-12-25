@@ -11,7 +11,8 @@
 
     // 1. 读取“勾选框”状态。进度不再由滚动位置自动判定，
     //    只有一节课的所有验证项都打勾，这一课才算完成。
-    const checked = new Set(JSON.parse(localStorage.getItem(checkKey) || '[]'));
+    const checked = new Set();
+    try { const _parsed = JSON.parse(localStorage.getItem(checkKey) || '[]'); if (Array.isArray(_parsed)) _parsed.forEach(k => checked.add(String(k))); } catch (e) {}
     const done = new Set();
 
     const isTutorialPage = document.body.dataset.page === 'tutorial';

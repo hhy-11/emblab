@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="css/learn-path.css?v=1.1">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>/* l0-measure */ #lesson0 .l0-p, #lesson0 .l0-plain { max-width: 900px; } #lesson0 .l0-p { line-height: 1.85; }</style>
 </head>
 <body data-page="hardware" data-progress-key="emblab_hardware_start_checks_v2">
 
@@ -28,14 +29,14 @@
     <div class="tpl-hero page-hero">
         <div class="tpl-hero-badge">第一次碰电路 · 跟视频做 · 不用先学编程</div>
         <h1 class="tpl-title">先别学模电，<br><span class="highlight">跟着点亮第一颗 LED</span></h1>
-        <p class="tpl-desc">这不是一份“硬件工程师知识大全”。你只需要准备面包板、LED、电阻和低压电源，<br><b>看一段演示 → 照接线表插线 → 观察亮不亮 → 用万用表验证</b>。不懂的名词先照着做，课后再解释。</p>
+        <p class="tpl-desc">这不是一份“硬件工程师知识大全”。你只需要准备面包板、LED、电阻和低压电源，<br><b>看一段演示 → 照接线表插线 → 观察亮不亮 → 用万用表验证</b>。每个名词都先用大白话讲明白再动手，从第 0 课认识面包板和回路开始。</p>
         <div class="tpl-stats">
             <div class="ts-item"><strong>3</strong><span>节跟做课</span></div>
             <div class="ts-item"><strong>60–90</strong><span>分钟完成第一轮</span></div>
             <div class="ts-item"><strong>0</strong><span>编程 / 高数要求</span></div>
         </div>
         <div class="hs-hero-actions">
-            <a class="hs-primary" href="#lesson1">从第 1 课开始 ↓</a>
+            <a class="hs-primary" href="#lesson0">从第 0 课（纯小白起点）开始 ↓</a>
             <a class="hs-secondary" href="#simulate">没有器材，先用电脑仿真</a>
         </div>
     </div>
@@ -62,14 +63,221 @@
     <div class="hs-kit" id="kit">
         <h2>准备这些就够了</h2>
         <div class="hs-kit-grid">
-            <div><b>必备器材</b><p>面包板、红/绿 LED 各一颗、220Ω 与 1kΩ 电阻、公对公杜邦线、3V 电池盒（两节 5 号）或 USB 供电的单片机开发板。</p></div>
-            <div><b>第 3 课再加</b><p>数字万用表。暂时没有，可以先完成第 1、2 课和仿真，不必等全部买齐。</p></div>
+            <div><b>必备器材（前 5 样 ¥20～40）</b><p>面包板（搜 <code>MB-102</code>）、红/绿 LED（搜 <code>直插 LED 5mm</code>）、220Ω 与 1kΩ 直插电阻、公对公杜邦线（20cm）、2 节 5 号电池盒（带开关）。<b>照着下面第 0 课末尾的「照着买」表格搜关键词不会买错。</b></p></div>
+            <div><b>第 3 课再加</b><p>数字万用表（搜 <code>DT830B</code> 或 <code>优利德 UT33B+</code>，约 ¥20～35）。第 1 课要用表笔测孔通不通——暂时没有万用表，先看懂示意图和视频，跳过表笔那几步即可，第 2 课点 LED 不需要万用表。</p></div>
             <div><b>先不用买</b><p>示波器、电烙铁、昂贵主板、高速网卡。现在买了也用不上。</p></div>
-        </div>
         <p class="hs-small">用开发板供电时，只使用它支持的 <code>3V3</code> 或 <code>5V</code> 与 <code>GND</code>，不要把信号线接到其他引脚；不同板子以自己的丝印和原理图为准。下文统一以 <b>3V 电池盒</b>为例。</p>
     </div>
 
     <div class="tpl-timeline" id="tplTimeline"></div>
+
+    <!-- Lesson 1 -->
+    <style>
+.l0-plain{background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.25);border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.85;color:#dbeafe;margin-bottom:8px;}
+.l0-p{font-size:14px;line-height:1.85;color:var(--text-secondary);margin:10px 0 14px;}
+.l0-p b,.l0-plain b{color:#f1f5f9;}
+.l0-ul{margin:8px 0 16px;padding-left:20px;font-size:14px;line-height:1.85;color:var(--text-secondary);}
+.l0-ul li{margin-bottom:8px;}
+.l0-ul li b{color:#f1f5f9;}
+.l0-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 18px;}
+.l0-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:16px 18px;}
+.l0-box h4{margin:0 0 8px;font-size:15px;color:#f8fafc;}
+.l0-box p{margin:0;font-size:13.5px;line-height:1.8;color:var(--text-secondary);}
+.l0-danger{background:rgba(239,68,68,0.07);border-color:rgba(239,68,68,0.3);}
+.l0-danger h4{color:#fca5a5;}
+.l0-formula{background:rgba(124,58,237,0.09);border:1px solid rgba(167,139,250,0.28);border-radius:12px;padding:16px 20px;margin:12px 0 20px;font-size:14px;line-height:1.85;color:var(--text-secondary);}
+.l0-formula b{color:#ede9fe;}
+.l0-meter-wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;margin-bottom:18px;}
+.l0-buy-table{font-size:13px;}
+.l0-buy-table code{white-space:nowrap;}
+@media(max-width:820px){.l0-grid4{grid-template-columns:1fr}.l0-meter-wrap{grid-template-columns:1fr}}
+</style>
+
+    <!-- Lesson 0 -->
+    <article class="tpl-lesson" data-lesson="0" id="lesson0">
+        <div class="tpl-ln">00</div>
+        <div class="tpl-lbody">
+            <header class="tpl-lhead">
+                <div class="tpl-lhead-badge green">学前第 0 课 · 完全没碰过电路从这里开始</div>
+                <h2>认识面包板、电的回路和万用表：先把名词听明白</h2>
+                <p class="tpl-lhead-sub">约 15 分钟 · 不用买器材也能先学完。后面用到的「电源轨 / GND / 回路 / 短路 / 表笔 / 欧姆定律」全部在这里用大白话讲清。</p>
+                <span class="meta-big" hidden>15 分钟</span>
+            </header>
+
+            <div class="l0-plain">
+                <b>给纯小白的一句话：</b>这一课不讲公式推导，只回答你刚打开这页时心里最可能的几个问号——<i>面包板是个啥？为什么孔分好几排？电凭什么让灯亮？GND 又是什么鬼？什么叫短路？表笔是哪两根？</i> 读完下面 5 小节，再往下接第 1 课就不会懵了。
+            </div>
+
+            <h3 class="tpl-sub">1. 面包板是什么？为什么接错了可以直接拔下来？</h3>
+            <p class="l0-p"><b>面包板（Breadboard）是一块免焊接的试验板。</b>它看上去就是一块带很多方孔的白色塑料板，里面藏着一排排金属弹片。你把元件的金属脚或者导线插进孔里，弹片会「夹住」金属脚导通电路；做错了直接拔出来换个孔再插就行，<b>不用电烙铁、不用焊锡、也不会把板子弄坏</b>。</p>
+            <p class="l0-p">为什么叫「面包板」？早年无线电爱好者没有现成电路板，就在切面包的厚木板上钉钉子、绕铜线搭电路，后来才做成现在这种塑料成品板。它<b>只适合放在桌面上做实验</b>，经常被挪动、震动容易接触不良，所以真正做成产品时才改焊到电路板上。</p>
+
+            <figure class="hs-wiring-figure">
+                <div class="hs-diagram-scroll">
+                    <svg viewBox="0 0 880 330" role="img" aria-label="面包板实物结构示意：红色蓝色电源轨、中间凹槽、同一列5个孔一组" style="width:100%;min-width:680px;height:auto;display:block;font-family:sans-serif;">
+                        <rect x="20" y="20" width="840" height="290" rx="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                        <text x="440" y="44" text-anchor="middle" fill="#334155" font-size="14" font-weight="bold">MB-102 面包板俯视图（简化示意，真实常见为 830 孔）</text>
+                        <!-- 电源轨条 -->
+                        <rect x="50" y="62" width="780" height="24" rx="6" fill="#f8fafc"/>
+                        <line x1="65" y1="74" x2="815" y2="74" stroke="#ef4444" stroke-width="3"/>
+                        <text x="56" y="79" fill="#ef4444" font-size="15" font-weight="bold">+</text>
+                        <rect x="50" y="90" width="780" height="24" rx="6" fill="#f8fafc"/>
+                        <line x1="65" y1="102" x2="815" y2="102" stroke="#3b82f6" stroke-width="3"/>
+                        <text x="56" y="108" fill="#3b82f6" font-size="15" font-weight="bold">−</text>
+                        <!-- 上排孔 12列x5行 -->
+                        <g fill="#475569"><rect x="70" y="134" width="9" height="7" rx="1.5"/><rect x="70" y="147" width="9" height="7" rx="1.5"/><rect x="70" y="160" width="9" height="7" rx="1.5"/><rect x="70" y="173" width="9" height="7" rx="1.5"/><rect x="70" y="186" width="9" height="7" rx="1.5"/><rect x="136" y="134" width="9" height="7" rx="1.5"/><rect x="136" y="147" width="9" height="7" rx="1.5"/><rect x="136" y="160" width="9" height="7" rx="1.5"/><rect x="136" y="173" width="9" height="7" rx="1.5"/><rect x="136" y="186" width="9" height="7" rx="1.5"/><rect x="202" y="134" width="9" height="7" rx="1.5"/><rect x="202" y="147" width="9" height="7" rx="1.5"/><rect x="202" y="160" width="9" height="7" rx="1.5"/><rect x="202" y="173" width="9" height="7" rx="1.5"/><rect x="202" y="186" width="9" height="7" rx="1.5"/><rect x="268" y="134" width="9" height="7" rx="1.5"/><rect x="268" y="147" width="9" height="7" rx="1.5"/><rect x="268" y="160" width="9" height="7" rx="1.5"/><rect x="268" y="173" width="9" height="7" rx="1.5"/><rect x="268" y="186" width="9" height="7" rx="1.5"/><rect x="334" y="134" width="9" height="7" rx="1.5"/><rect x="334" y="147" width="9" height="7" rx="1.5"/><rect x="334" y="160" width="9" height="7" rx="1.5"/><rect x="334" y="173" width="9" height="7" rx="1.5"/><rect x="334" y="186" width="9" height="7" rx="1.5"/><rect x="400" y="134" width="9" height="7" rx="1.5"/><rect x="400" y="147" width="9" height="7" rx="1.5"/><rect x="400" y="160" width="9" height="7" rx="1.5"/><rect x="400" y="173" width="9" height="7" rx="1.5"/><rect x="400" y="186" width="9" height="7" rx="1.5"/><rect x="466" y="134" width="9" height="7" rx="1.5"/><rect x="466" y="147" width="9" height="7" rx="1.5"/><rect x="466" y="160" width="9" height="7" rx="1.5"/><rect x="466" y="173" width="9" height="7" rx="1.5"/><rect x="466" y="186" width="9" height="7" rx="1.5"/><rect x="532" y="134" width="9" height="7" rx="1.5"/><rect x="532" y="147" width="9" height="7" rx="1.5"/><rect x="532" y="160" width="9" height="7" rx="1.5"/><rect x="532" y="173" width="9" height="7" rx="1.5"/><rect x="532" y="186" width="9" height="7" rx="1.5"/><rect x="598" y="134" width="9" height="7" rx="1.5"/><rect x="598" y="147" width="9" height="7" rx="1.5"/><rect x="598" y="160" width="9" height="7" rx="1.5"/><rect x="598" y="173" width="9" height="7" rx="1.5"/><rect x="598" y="186" width="9" height="7" rx="1.5"/><rect x="664" y="134" width="9" height="7" rx="1.5"/><rect x="664" y="147" width="9" height="7" rx="1.5"/><rect x="664" y="160" width="9" height="7" rx="1.5"/><rect x="664" y="173" width="9" height="7" rx="1.5"/><rect x="664" y="186" width="9" height="7" rx="1.5"/><rect x="730" y="134" width="9" height="7" rx="1.5"/><rect x="730" y="147" width="9" height="7" rx="1.5"/><rect x="730" y="160" width="9" height="7" rx="1.5"/><rect x="730" y="173" width="9" height="7" rx="1.5"/><rect x="730" y="186" width="9" height="7" rx="1.5"/><rect x="796" y="134" width="9" height="7" rx="1.5"/><rect x="796" y="147" width="9" height="7" rx="1.5"/><rect x="796" y="160" width="9" height="7" rx="1.5"/><rect x="796" y="173" width="9" height="7" rx="1.5"/><rect x="796" y="186" width="9" height="7" rx="1.5"/></g>
+                        <!-- 凹槽 -->
+                        <rect x="40" y="208" width="800" height="16" rx="3" fill="#cbd5e1"/>
+                        <text x="440" y="220" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">中 间 凹 槽（IC 芯片跨在这里，上下两边互不相通）</text>
+                        <!-- 下排孔 -->
+                        <g fill="#475569"><rect x="70" y="232" width="9" height="6" rx="1.5"/><rect x="70" y="243" width="9" height="6" rx="1.5"/><rect x="70" y="254" width="9" height="6" rx="1.5"/><rect x="70" y="265" width="9" height="6" rx="1.5"/><rect x="70" y="276" width="9" height="6" rx="1.5"/><rect x="136" y="232" width="9" height="6" rx="1.5"/><rect x="136" y="243" width="9" height="6" rx="1.5"/><rect x="136" y="254" width="9" height="6" rx="1.5"/><rect x="136" y="265" width="9" height="6" rx="1.5"/><rect x="136" y="276" width="9" height="6" rx="1.5"/><rect x="202" y="232" width="9" height="6" rx="1.5"/><rect x="202" y="243" width="9" height="6" rx="1.5"/><rect x="202" y="254" width="9" height="6" rx="1.5"/><rect x="202" y="265" width="9" height="6" rx="1.5"/><rect x="202" y="276" width="9" height="6" rx="1.5"/><rect x="268" y="232" width="9" height="6" rx="1.5"/><rect x="268" y="243" width="9" height="6" rx="1.5"/><rect x="268" y="254" width="9" height="6" rx="1.5"/><rect x="268" y="265" width="9" height="6" rx="1.5"/><rect x="268" y="276" width="9" height="6" rx="1.5"/><rect x="334" y="232" width="9" height="6" rx="1.5"/><rect x="334" y="243" width="9" height="6" rx="1.5"/><rect x="334" y="254" width="9" height="6" rx="1.5"/><rect x="334" y="265" width="9" height="6" rx="1.5"/><rect x="334" y="276" width="9" height="6" rx="1.5"/><rect x="400" y="232" width="9" height="6" rx="1.5"/><rect x="400" y="243" width="9" height="6" rx="1.5"/><rect x="400" y="254" width="9" height="6" rx="1.5"/><rect x="400" y="265" width="9" height="6" rx="1.5"/><rect x="400" y="276" width="9" height="6" rx="1.5"/><rect x="466" y="232" width="9" height="6" rx="1.5"/><rect x="466" y="243" width="9" height="6" rx="1.5"/><rect x="466" y="254" width="9" height="6" rx="1.5"/><rect x="466" y="265" width="9" height="6" rx="1.5"/><rect x="466" y="276" width="9" height="6" rx="1.5"/><rect x="532" y="232" width="9" height="6" rx="1.5"/><rect x="532" y="243" width="9" height="6" rx="1.5"/><rect x="532" y="254" width="9" height="6" rx="1.5"/><rect x="532" y="265" width="9" height="6" rx="1.5"/><rect x="532" y="276" width="9" height="6" rx="1.5"/><rect x="598" y="232" width="9" height="6" rx="1.5"/><rect x="598" y="243" width="9" height="6" rx="1.5"/><rect x="598" y="254" width="9" height="6" rx="1.5"/><rect x="598" y="265" width="9" height="6" rx="1.5"/><rect x="598" y="276" width="9" height="6" rx="1.5"/><rect x="664" y="232" width="9" height="6" rx="1.5"/><rect x="664" y="243" width="9" height="6" rx="1.5"/><rect x="664" y="254" width="9" height="6" rx="1.5"/><rect x="664" y="265" width="9" height="6" rx="1.5"/><rect x="664" y="276" width="9" height="6" rx="1.5"/><rect x="730" y="232" width="9" height="6" rx="1.5"/><rect x="730" y="243" width="9" height="6" rx="1.5"/><rect x="730" y="254" width="9" height="6" rx="1.5"/><rect x="730" y="265" width="9" height="6" rx="1.5"/><rect x="730" y="276" width="9" height="6" rx="1.5"/><rect x="796" y="232" width="9" height="6" rx="1.5"/><rect x="796" y="243" width="9" height="6" rx="1.5"/><rect x="796" y="254" width="9" height="6" rx="1.5"/><rect x="796" y="265" width="9" height="6" rx="1.5"/><rect x="796" y="276" width="9" height="6" rx="1.5"/></g>
+                        <rect x="50" y="288" width="780" height="0" fill="none"/>
+                        <!-- 高亮第5列 -->
+                        <rect x="118" y="128" width="30" height="74" rx="5" fill="#22c55e" fill-opacity="0.28" stroke="#16a34a" stroke-width="2"/>
+                        <rect x="118" y="230" width="30" height="0" fill="none"/>
+                        <!-- 标注 -->
+                        <text x="440" y="120" text-anchor="middle" fill="#334155" font-size="13" font-weight="bold">① 上半区：每一列的 5 个孔内部相通（不同列互不相通）</text>
+                        <text x="440" y="308" text-anchor="middle" fill="#334155" font-size="13" font-weight="bold">② 下半区：同样每列 5 孔相通 ｜ ③ 上下边缘红/蓝长线旁是「电源轨」，给整块板子供电用</text>
+                    </svg>
+                </div>
+                <figcaption>认记三句话就够：<b>同一列上 5 孔相通、下 5 孔相通；中间凹槽隔开的两边不通；边缘红线和蓝线旁的长条叫「电源轨」</b>（红线旁通常接正极 +，蓝线旁通常接负极 −）。</figcaption>
+            </figure>
+
+            <h3 class="tpl-sub">2. 电凭什么让灯亮？回路、正极负极、GND、短路一次说清</h3>
+            <div class="l0-grid4">
+                <div class="l0-box">
+                    <h4>🔁 闭合回路（最重要）</h4>
+                    <p>电流像水在水管里循环，<b>必须绕满一整圈</b>：从电池正极（<code>+</code>，红线）出发 → 流过电阻、LED → 再回到电池负极（<code>−</code>，黑线）。中间任何一处断开（叫<b>断路</b>），灯就不亮。所以接线时最常查的就是：电有没有路能「回家」（回到负极）。</p>
+                </div>
+                <div class="l0-box">
+                    <h4>⚡ 电压 / 电流 / 电阻</h4>
+                    <p>用「水压」打比方：<b>电压</b>（伏特 <code>V</code>）是推动电的压力（两节 5 号电池约 3V，USB 口是 5V）；<b>电流</b>（安培 <code>A</code>、毫安 <code>mA</code>）是真正流过灯、让它发光的「流量」；<b>电阻</b>（欧姆 <code>Ω</code>）是把电流掐小的元件，防止电流太大把灯烧坏。</p>
+                </div>
+                <div class="l0-box">
+                    <h4>⏚ GND（地）是什么</h4>
+                    <p><code>GND</code> 是 Ground 的缩写，中文叫「地」。在低压小电路里，你直接把它理解成<b>「公共负极 / 所有负线汇合的地方」</b>就行。开发板丝印、接线表里的 <code>GND</code> 都指它；以后接传感器、串口模块时，模块的 GND 和板子的 GND 要连在一起（叫「共地」）。</p>
+                </div>
+                <div class="l0-box l0-danger">
+                    <h4>🔥 短路（为什么警告反复提）</h4>
+                    <p>如果<b>不用任何元件，直接拿一根导线把 <code>+</code> 和 <code>−</code> 连起来</b>，电流会「抄近路」直来直去，电阻几乎为零、电流瞬间暴涨：电池烫手、导线发烫、烧电源甚至起火，这叫<b>短路</b>。规矩只有一条：<b>正负极之间绝不能直接用导线连通</b>，中间必须隔电阻、LED 或模块。同理，LED 两个脚插进同一组 5 孔，电流也会绕过灯直接走金属片——灯不亮还可能烧灯。</p>
+                </div>
+            </div>
+
+            <figure class="hs-wiring-figure">
+                <div class="hs-diagram-scroll">
+                    <svg viewBox="0 0 880 170" role="img" aria-label="闭合回路与短路对比示意图" style="width:100%;min-width:660px;height:auto;display:block;font-family:sans-serif;">
+                        <!-- 正常回路 -->
+                        <rect x="20" y="18" width="400" height="132" rx="10" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.45)"/>
+                        <text x="40" y="44" fill="#4ade80" font-size="14" font-weight="bold">✔ 正确：电流绕一圈（闭合回路）</text>
+                        <rect x="45" y="78" width="58" height="40" rx="5" fill="#1e293b" stroke="#94a3b8"/>
+                        <text x="56" y="95" fill="#f87171" font-size="12" font-weight="bold">+</text>
+                        <text x="84" y="95" fill="#60a5fa" font-size="12" font-weight="bold">−</text>
+                        <text x="48" y="134" fill="#94a3b8" font-size="11">3V 电池盒</text>
+                        <line x1="55" y1="78" x2="55" y2="64" stroke="#ef4444" stroke-width="3"/>
+                        <line x1="55" y1="64" x2="150" y2="64" stroke="#ef4444" stroke-width="3"/>
+                        <rect x="150" y="53" width="70" height="22" rx="4" fill="#f59e0b"/>
+                        <text x="158" y="69" fill="#1e293b" font-size="12" font-weight="bold">220Ω 电阻</text>
+                        <line x1="220" y1="64" x2="300" y2="64" stroke="#cbd5e1" stroke-width="3"/>
+                        <circle cx="315" cy="64" r="15" fill="#22c55e" fill-opacity="0.3" stroke="#22c55e" stroke-width="3"/>
+                        <line x1="305" y1="53" x2="325" y2="75" stroke="#22c55e" stroke-width="2"/>
+                        <text x="338" y="69" fill="#e2e8f0" font-size="12">LED</text>
+                        <line x1="315" y1="79" x2="315" y2="104" stroke="#60a5fa" stroke-width="3"/>
+                        <line x1="315" y1="104" x2="93" y2="104" stroke="#60a5fa" stroke-width="3"/>
+                        <text x="150" y="142" fill="#94a3b8" font-size="11">红进(+) → 电阻 → LED → 蓝回(−)</text>
+                        <!-- 短路 -->
+                        <rect x="450" y="18" width="410" height="132" rx="10" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.45)"/>
+                        <text x="470" y="44" fill="#f87171" font-size="14" font-weight="bold">✘ 危险：正负极直连（短路！）</text>
+                        <rect x="475" y="78" width="58" height="40" rx="5" fill="#1e293b" stroke="#94a3b8"/>
+                        <text x="486" y="95" fill="#f87171" font-size="12" font-weight="bold">+</text>
+                        <text x="514" y="95" fill="#60a5fa" font-size="12" font-weight="bold">−</text>
+                        <path d="M485 78 L485 64 L615 64 L615 98 L523 98" fill="none" stroke="#ef4444" stroke-width="4"/>
+                        <text x="555" y="56" fill="#fca5a5" font-size="12" font-weight="bold">一根光导线 = 零电阻近路</text>
+                        <text x="638" y="86" fill="#f87171" font-size="13" font-weight="bold">⚠ 发烫！烧坏！</text>
+                        <text x="470" y="136" fill="#94a3b8" font-size="11">中间没有任何元件消耗电能，电流瞬间失控</text>
+                    </svg>
+                </div>
+            </figure>
+
+            <h3 class="tpl-sub">3. 欧姆定律是什么？为什么 LED 非要串一颗 220Ω 电阻？</h3>
+            <p class="l0-p"><b>欧姆定律一句话：<code>电压 = 电流 × 电阻</code>（写作 <code>U = I × R</code>，所以 <code>I = U ÷ R</code>）。</b>在电压不变时，电阻越大，流过的电流就越小——这就是为什么第 2 课、第 3 课换大电阻灯会变暗。</p>
+            <div class="l0-formula">
+                <div><b>拿 3V 电池盒算一笔账（第 3 课真会用到）：</b></div>
+                <p>一颗红色 LED 点亮大约需要 2V 电压、几毫安（比如 5mA = 0.005A）电流；剩下的 <code>3V − 2V = 1V</code> 要由串联的电阻来分担。代入公式：<code>R = U ÷ I = 1V ÷ 0.005A = 200Ω</code>，所以选最接近的常见规格 <b>220Ω</b> 正好！LED 自己几乎不限流，<b>不串这颗电阻直接接电源，电流会远超安全值，灯很快就烧了</b>。</p>
+                <p style="margin:6px 0 0;">想自己换颜色/电压试算？打开站内 <a href="tools.html#t-led" style="color:#7de6ff;">LED 限流电阻计算器 →</a></p>
+            </div>
+
+            <h3 class="tpl-sub">4. 万用表和「表笔」是什么？（第 1 课和第 3 课要用）</h3>
+            <div class="l0-meter-wrap">
+                <div class="l0-meter-svg">
+                    <svg viewBox="0 0 220 300" role="img" aria-label="数字万用表外观与红黑表笔插孔示意图" style="width:100%;max-width:210px;height:auto;display:block;margin:0 auto;">
+                        <rect x="30" y="10" width="160" height="280" rx="22" fill="#1f2937" stroke="#f59e0b" stroke-width="5"/>
+                        <rect x="50" y="28" width="120" height="50" rx="6" fill="#dcfce7"/>
+                        <text x="110" y="63" text-anchor="middle" fill="#14532d" font-size="24" font-family="monospace" font-weight="bold">0.00</text>
+                        <circle cx="110" cy="145" r="48" fill="#374151" stroke="#6b7280" stroke-width="3"/>
+                        <path d="M 110 145 L 88 108" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+                        <text x="68" y="98" fill="#fbbf24" font-size="12" font-weight="bold">V⎓</text>
+                        <text x="130" y="96" fill="#fbbf24" font-size="12" font-weight="bold">Ω</text>
+                        <text x="62" y="178" fill="#fbbf24" font-size="11" font-weight="bold">蜂鸣))</text>
+                        <text x="136" y="178" fill="#fbbf24" font-size="11" font-weight="bold">A⎓</text>
+                        <!-- 插孔 -->
+                        <circle cx="66" cy="240" r="10" fill="#111827" stroke="#9ca3af" stroke-width="2"/>
+                        <circle cx="110" cy="240" r="10" fill="#111827" stroke="#9ca3af" stroke-width="2"/>
+                        <circle cx="154" cy="240" r="10" fill="#111827" stroke="#9ca3af" stroke-width="2"/>
+                        <text x="66" y="265" text-anchor="middle" fill="#e5e7eb" font-size="10">COM</text>
+                        <text x="110" y="265" text-anchor="middle" fill="#e5e7eb" font-size="10">VΩ</text>
+                        <text x="154" y="265" text-anchor="middle" fill="#e5e7eb" font-size="10">mA</text>
+                        <!-- 表笔线 -->
+                        <path d="M66 250 C 50 288, 12 286, 14 248" fill="none" stroke="#111" stroke-width="4"/>
+                        <path d="M110 250 C 125 292, 210 290, 206 244" fill="none" stroke="#ef4444" stroke-width="4"/>
+                        <rect x="5" y="218" width="16" height="32" rx="4" fill="#111827"/>
+                        <polygon points="10,218 16,218 13,202" fill="#d1d5db"/>
+                        <rect x="198" y="214" width="16" height="32" rx="4" fill="#ef4444"/>
+                        <polygon points="203,214 209,214 206,198" fill="#d1d5db"/>
+                        <text x="13" y="292" text-anchor="middle" fill="#9ca3af" font-size="11">黑表笔</text>
+                        <text x="206" y="292" text-anchor="middle" fill="#f87171" font-size="11">红表笔</text>
+                    </svg>
+                </div>
+                <div>
+                    <p class="l0-p" style="margin-top:0;"><b>万用表</b>就是测电压、电阻、通断的手持电子表（上图绿屏下面那个大圆盘是旋钮，转到哪档就测什么）。<b>「表笔」</b>就是它下面拖着的<b>那两支像圆珠笔一样的测试棒</b>：笔尖是金属针，碰哪里就测哪里，读数显示在上面屏幕上。</p>
+                    <ul class="l0-ul">
+                        <li><b>插孔死记：</b>黑表笔永远插 <code>COM</code> 孔；平时测电压/电阻/通断，红表笔插 <code>VΩ</code> 孔。图里写的 <code>mA</code>（电流孔）<b>新手先别用</b>——红笔插错电流孔去测电压会短路烧保险丝。</li>
+                        <li><b>「通断档 / 蜂鸣档」是什么：</b>旋钮转到<b>喇叭 / 声波图标</b>那一档（像 <code>·)))</code>），两支表笔碰在一起会「滴——」响。它只告诉你两点之间「通不通」，不用盯着屏幕看数字，所以第 1 课用它检查面包板的孔哪几个相通。</li>
+                        <li><b>没有万用表怎么办？</b>第 0 课、第 1 课你完全可以<b>先看懂原理和示意图</b>，第 1 课的「表笔跟做」跳过即可（第 2 课点 LED 不需要万用表）；到第 3 课要量电压了再买，搜 <code>DT830B 数字万用表</code> 或 <code>优利德 UT33B+</code>，约 ¥20～35。</li>
+                    </ul>
+                    <p class="l0-p" style="font-size:13px;color:#94a3b8;">想看万用表真机怎么用？<a href="tool-guide.html#tool-multimeter" style="color:#7de6ff;">工具使用指南 · 万用表（含实测 B 站视频与常见坑）→</a></p>
+                </div>
+            </div>
+
+            <h3 class="tpl-sub">5. 插元件的正确姿势 & 照着买不出错的清单</h3>
+            <ul class="l0-ul">
+                <li><b>断电接线：</b>插拔元件前，先关掉电池盒开关或拔掉正极红线；通电前沿着「+ → 元件 → −」走一遍，确认没有把 + 和 − 直接用导线连起来。</li>
+                <li><b>插到底、捏对地方拔：</b>金属脚对准孔垂直按下去，轻晃不掉就行。拔杜邦线时捏住<b>黑色/彩色塑料胶壳</b>拔，别只拽那根细电线（里面铜丝很细，一拽就断在皮里，外面看不出来，后面怎么测都是断路——新手最崩溃的暗坑！）。</li>
+                <li><b>公头和母头：</b>杜邦线一头是露出来的金属针（叫<b>公头</b>），一头是带小孔的插座（叫<b>母头</b>）。插在面包板孔里用的是<b>公对公</b>。</li>
+            </ul>
+            <div class="hs-diagram-scroll">
+                <table class="kn-table l0-buy-table">
+                    <thead><tr><th>要买的东西</th><th>购物软件直接复制搜</th><th>参考价</th><th>小提醒</th></tr></thead>
+                    <tbody>
+                        <tr><td>面包板</td><td><code>MB-102 面包板</code></td><td>¥8～15</td><td>选 830 孔标准款，红蓝电源轨清楚</td></tr>
+                        <tr><td>导线</td><td><code>杜邦线 公对公 20cm</code></td><td>¥4～8</td><td>一排 40 根，买 1 排就够</td></tr>
+                        <tr><td>发光二极管 LED</td><td><code>直插 LED 5mm 红 绿</code></td><td>¥2～5</td><td>红、绿各来十几个备用（插反不亮不亏）</td></tr>
+                        <tr><td>电阻</td><td><code>直插电阻 1/4W 220欧 1k欧</code></td><td>¥2～5</td><td>或直接搜 <code>电阻包 混装</code> 一小包几块钱</td></tr>
+                        <tr><td>电源</td><td><code>2节5号电池盒 带开关 带盖</code></td><td>¥5～10</td><td>选「带开关」不用老拔线；另备 2 节 5 号电池</td></tr>
+                        <tr><td>万用表（第 3 课再买）</td><td><code>DT830B 万用表</code> 或 <code>优利德 UT33B+</code></td><td>¥20～35</td><td>只玩低压电池电路入门款足够</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="l0-p" style="color:#86efac;"><b>预算小结：</b>前 5 样加起来大约 <b>¥20～40 包邮</b>就能把第 0～2 课全做下来；什么都不想买的话，先看懂原理再往下看，或点上方「没有器材，先用电脑仿真」。</p>
+
+            <div class="tpl-checklist">
+                <div class="tc-badge">✅ 第 0 课完成标准（看懂即可打勾，不要求手上有器材）</div>
+                <label><input type="checkbox" class="tc-check"> 我能用一句话说出面包板是干嘛的、为什么接错可以直接拔下来重插</label>
+                <label><input type="checkbox" class="tc-check"> 我知道电流要从正极（+）出发、经过元件、回到负极（− / GND）绕成一圈灯才会亮</label>
+                <label><input type="checkbox" class="tc-check"> 我懂为什么电源正负极不能直接拿导线连起来（短路），以及 LED 为什么要串一颗电阻（欧姆定律）</label>
+                <label><input type="checkbox" class="tc-check"> 我知道万用表的「表笔」和「通断档（蜂鸣档）」是什么，没有万用表也知道第 1 课哪一步可以先跳过</label>
+            </div>
+        </div>
+    </article>
 
     <!-- Lesson 1 -->
     <article class="tpl-lesson" data-lesson="1" id="lesson1">
@@ -484,9 +692,9 @@ LED 两端电压：______ V
 </section>
 
 <script src="js/player.js?v=14.5"></script>
-<script src="js/common.js?v=14.14"></script>
-<script src="js/learn-path.js?v=1.0"></script>
-<script src="js/tutorial-init.js?v=14.5"></script>
+<script src="js/common.js?v=14.15"></script>
+<script src="js/learn-path.js?v=1.3"></script>
+<script src="js/tutorial-init.js?v=14.6"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>

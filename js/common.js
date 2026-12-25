@@ -47,6 +47,7 @@ function initLayout() {
                 subLink('projects.html', '实战项目精选', '完整项目拆解，含电路、代码与原理') +
                 subLink('videos.html', '视频课程精选', '怎么挑 B 站课、怎么配合本站学') +
                 subLink('tools.html', '计算工具箱', '定时器、波特率、分压电阻等速算') +
+                subLink('tool-guide.html', '工具使用指南', '33 款软硬件工具：怎么装/买、上手 5 步、避坑与 B 站视频') +
                 subLink('resources.html', '调试与面试手册', 'Bug 速查、面试题与开源资源')
         }
     ];
