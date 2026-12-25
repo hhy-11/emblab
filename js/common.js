@@ -7,6 +7,7 @@ function initLayout() {
     const navActive = document.body.dataset.page || '';
     const navHTML = `
 <nav class="navbar">
+  <div class="nav-inner">
     <div class="nav-brand">
         <a href="index.html" style="text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center;">
             <span class="logo-icon">⚡</span>
@@ -17,7 +18,7 @@ function initLayout() {
         <a href="index.html" class="nav-link ${navActive==='home'?'active':''}">首页</a>
         <a href="tracks.html" class="nav-link ${navActive==='tracks'?'active':''}">🧭 方向</a>
         <a href="roadmap.html" class="nav-link ${navActive==='roadmap'?'active':''}">🗺️ 路线</a>
-        <a href="tutorial.html" class="nav-link ${navActive==='tutorial'?'active':''}" style="background:linear-gradient(135deg,#00d4ff22,#7c3aed22);border:1px solid rgba(0,212,255,0.3);">🎯 跟我学</a>
+        <a href="tutorial.html" class="nav-link ${navActive==='tutorial'?'active':''}">🎯 跟我学</a>
         <a href="hardware.html" class="nav-link ${navActive==='hardware'?'active':''}">硬件</a>
         <a href="protocols.html" class="nav-link ${navActive==='protocols'?'active':''}">协议</a>
         <a href="drivers.html" class="nav-link ${navActive==='drivers'?'active':''}">驱动</a>
@@ -30,6 +31,7 @@ function initLayout() {
         <a href="resources.html" class="nav-link ${navActive==='resources'?'active':''}">资源</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
 </nav>`;
 
     const footerHTML = `
@@ -75,6 +77,8 @@ function initLayout() {
     // Inject
     document.body.insertAdjacentHTML('afterbegin', navHTML);
     document.body.insertAdjacentHTML('beforeend', footerHTML);
+    var currentNav = document.querySelector('.nav-link.active');
+    if (currentNav) currentNav.setAttribute('aria-current', 'page');
 
     // 移动端菜单的交互统一由 main.js 的 initNavigation() 绑定，
     // 这里不要再次 toggle，否则两次取反会互相抵消。

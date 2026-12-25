@@ -11,15 +11,15 @@
 <meta property="og:description" content="4 条终点路线 + 7 阶段路线图 + 全中文学习资料：学什么、走哪条路线、最后去什么岗位，一页看清。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>EmbLab · 先选方向，再走路线学嵌入式</title>
-<link rel="stylesheet" href="css/style.css?v=14.6">
+<link rel="stylesheet" href="css/style.css?v=14.7">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
-<link rel="stylesheet" href="css/tracks.css?v=1.1">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
-.home-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; padding:0 32px; max-width:1200px; margin:18px auto 34px; }
-.home-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; text-decoration:none; color:inherit; transition:all 0.3s; display:block; }
+.home-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; padding:0 32px; max-width:1264px; margin:18px auto 34px; }
+.home-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; text-decoration:none; color:inherit; transition:border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; display:block; }
 .home-card:hover { border-color:rgba(0,212,255,0.4); transform:translateY(-4px); background:rgba(0,212,255,0.06); box-shadow:0 10px 30px rgba(0,0,0,0.3); }
 .home-card .hc-icon { font-size:36px; margin-bottom:12px; }
 .home-card h3 { font-size:17px; margin-bottom:8px; color:#f1f5f9; }
@@ -31,20 +31,21 @@
 .home-cta .big-btn { display:inline-block; padding:14px 40px; background:linear-gradient(135deg,#00d4ff,#7c3aed); color:white; border-radius:12px; text-decoration:none; font-weight:600; font-size:16px; transition:transform 0.3s; margin:6px; }
 .home-cta .big-btn.ghost { background:transparent; border:1px solid rgba(0,212,255,.45); color:#7de6ff; }
 .home-cta .big-btn:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(0,212,255,0.4); }
-.home-section { max-width:1200px; margin:52px auto 0; padding:0 32px; }
-.home-h2 { font-size:26px; color:#f1f5f9; margin:0 0 8px; line-height:1.4; }
+.home-section { max-width:1264px; margin:52px auto 0; padding:0 32px; }
+.home-h2 { font-size:26px; color:#f1f5f9; margin:0 0 8px; line-height:1.4; text-wrap:balance; }
 .home-h2 span { color:#00d4ff; }
 .home-lead { color:#94a3b8; font-size:14px; line-height:1.8; margin:0 0 6px; }
 .home-lead a, .home-note a { color:#7de6ff; }
 .home-note { margin-top:16px; font-size:13px; color:#94a3b8; line-height:1.8; }
-@media(max-width:820px) { .home-section { padding:0 16px; } .home-h2 { font-size:22px; } }
-@media(max-width:480px) { .home-cards { padding:0 16px; } .home-cta { margin:0 16px 40px; } }
+@media(max-width:820px) { .home-section { padding:0 20px; } .home-cards { padding:0 20px; } .home-cta { padding:28px 20px; margin-left:20px; margin-right:20px; } .home-h2 { font-size:22px; } }
+@media(max-width:480px) { .home-cta { margin:0 20px 40px; } }
 </style>
 </head>
 <body data-page="home">
 
 <section id="home" class="section hero-section">
     <div class="hero-bg"></div>
+    <div class="hero-inner">
     <div class="hero-content">
         <div class="hero-badge">🧭 先选方向，再走路线 · 全中文嵌入式学习站</div>
         <h1 class="hero-title">
@@ -61,7 +62,7 @@
         <div class="hero-actions">
             <a href="tracks.html#choose" class="btn btn-primary">🧭 先选方向：4 条终点路线 →</a>
             <a href="roadmap.html" class="btn btn-outline">🗺️ 7 阶段学习路线图</a>
-            <a href="hardware-start.html" class="btn btn-outline">🔌 硬件零基础第一课</a>
+            <a href="hardware-start.html" class="hero-link">🔌 硬件零基础第一课</a>
         </div>
     </div>
     <div class="hero-terminal">
@@ -85,6 +86,7 @@
     }
 }</code></pre>
         </div>
+    </div>
     </div>
 </section>
 
@@ -256,7 +258,7 @@
     <a href="tutorial.html" class="big-btn ghost">🚀 开始第一天</a>
 </div>
 
-<script src="js/common.js?v=14.7"></script>
+<script src="js/common.js?v=14.8"></script>
 <script src="js/main.js?v=14.5"></script>
 <script>initLayout();</script>
 </body>
