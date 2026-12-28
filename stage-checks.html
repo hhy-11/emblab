@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式 7 阶段出关自测：28 项可勾选验收标准与 14 个现场演示，与 7 阶段路线图共用本机进度，配 12 道自测题，每阶段过关有据可查。">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="每阶段出关自测 · EmbLab">
+<meta property="og:description" content="把 7 阶段出关标准变成可勾选、可现场演示的自测清单，配 12 道自测题。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>每阶段出关自测 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.8">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/roadmap.css?v=1.0">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
+<link rel="stylesheet" href="css/polish.css?v=1.5">
+<link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.3">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+.tpl-sub3 { margin: 26px 0 8px; font-size: 17px; font-weight: 700; color: var(--text-primary, #e2e8f0); }
+.tpl-tag { margin-left: 8px; font-size: 12px; font-weight: 500; color: var(--text-secondary, #94a3b8); }
+</style>
+</head>
+<body data-page="stage-checks">
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero page-hero">
+            <div class="tpl-hero-badge">学习验收 · 7 阶段出关自测</div>
+            <h1 class="tpl-title">每阶段出关自测</h1>
+            <p class="tpl-desc">路线图写了 28 条出关标准，但很多人读到「全部勾上再进入下一阶段」时，并不确定自己到底算不算过关。这一页把 <b>7 个阶段 × 4 项标准</b> 拆成可勾选清单，每阶段再配 <b>2 个现场演示</b>：能脱稿做出来、讲清楚、故意改坏还能修回来，才算真过关。勾选进度与 <a href="roadmap.html">7 阶段路线图</a> 共用，配 12 道自测题。</p>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>验收内容</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#howto">怎么用这份出关自测</a></td><td>判定规则与进度共享</td></tr>
+<tr><td>2</td><td><a href="#s0">阶段 0 · 电子手感与工具</a></td><td>4 项出关标准 + 2 个现场演示</td></tr>
+<tr><td>3</td><td><a href="#s1">阶段 1 · C 语言与嵌入式 C</a></td><td>4 项出关标准 + 2 个现场演示</td></tr>
+<tr><td>4</td><td><a href="#s2">阶段 2 · STM32 核心外设</a></td><td>4 项出关标准 + 2 个现场演示</td></tr>
+<tr><td>5</td><td><a href="#s3">阶段 3 · 通信协议与调试</a></td><td>4 项出关标准 + 2 个现场演示</td></tr>
+<tr><td>6</td><td><a href="#s4">阶段 4 · FreeRTOS 与工程化</a></td><td>4 项出关标准 + 2 个现场演示</td></tr>
+<tr><td>7</td><td><a href="#s5">阶段 5 · 选一个方向深耕</a></td><td>4 项出关标准 + 2 个现场演示</td></tr>
+<tr><td>8</td><td><a href="#s6">阶段 6 · 作品集与求职复盘</a></td><td>4 项出关标准 + 2 个现场演示</td></tr>
+                    <tr><td>9</td><td><a href="#quiz">12 道自测题</a></td><td>检验对验收标准的理解</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-note">
+            <b>怎么用这一页：</b>每完成一个阶段，先对照 <a href="roadmap.html">路线图</a> 的对应阶段学完内容，再回到这里逐项勾选并做现场演示；还没确定买什么器材，先看 <a href="starter-kit.html">《最小器材清单与选路小测验》</a>。名词不熟查 <a href="glossary.html">嵌入式术语表</a>，排查问题看 <a href="resources.html">调试与面试手册</a>。
+        </div>
+
+        <section class="tpl-section" id="howto">
+            <h2 class="tpl-sub">怎么用这份出关自测</h2>
+            <p class="tpl-p">这是一份「验收表」，不是又一份教材。三条判定规则：</p>
+            <table class="tpl-table">
+                <thead><tr><th>规则</th><th>具体做法</th><th>不算过关的情况</th></tr></thead>
+                <tbody>
+                    <tr><td>脱稿复现</td><td>合上教程，从空白工程或空面包板独立做出验收现象</td><td>照着例程敲一遍、跑通就打勾</td></tr>
+                    <tr><td>讲得清楚</td><td>能解释每个关键参数为什么这么选，而不是「例程这么写」</td><td>只会说「网上这么抄的」</td></tr>
+                    <tr><td>故意搞坏再修好</td><td>改一处接线或参数制造故障，按供电→时钟→配置→接线定位回来</td><td>从来没单独调试过失败案例</td></tr>
+                </tbody>
+            </table>
+            <div class="rm-progress-card" id="scProgressCard">
+                <div class="rm-pg-label">总出关进度</div>
+                <div class="rm-progress-track" id="scProgressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rm-progress-fill" id="scProgressFill"></div></div>
+                <div class="rm-progress-num" id="scProgressNum" aria-live="polite">已完成 0 / 28 项</div>
+                <button type="button" class="rm-reset" id="scReset">清空勾选</button>
+            </div>
+            <p class="tpl-p">勾选状态保存在当前浏览器 <code>localStorage</code> 的 <code>emblab_roadmap_checks_v1</code>，与路线图完全同步；换设备或清浏览器数据后需要重新自测。</p>
+        </section>
+
+        <section class="tpl-section" id="s0">
+            <h2 class="tpl-sub">阶段 0 · 电子手感与工具 <span class="tpl-tag">约 1 周</span></h2>
+            <p class="tpl-p">核心：<b>电子手感与最小系统</b>。勾选进度与 <a href="roadmap.html">7 阶段路线图</a> 共用同一份本机记录，任何一边勾上，另一边同步显示。</p>
+            <div class="rm-check-title">✅ 出关标准（4 项全勾上再进入下一阶段）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s0-1"><span>不看教程能独立接出 电源 → 限流电阻 → LED → GND，并算对电阻值</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s0-2"><span>能用万用表测通断、测电压，并说出为什么测电流要串联</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s0-3"><span>能解释上拉 / 下拉、推挽 / 开漏各用在什么场合</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s0-4"><span>能说出最小系统四要素，并知道 3.3V 引脚为什么怕 5V</span></label>
+            </div>
+            <div class="stage-progress" data-stage-progress="0" aria-live="polite">本阶段进度：0 / 4</div>
+            <table class="tpl-table">
+                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <tbody><tr><td>现场演示 1</td><td>当面从空面包板接出 3.3V → 330Ω → LED → GND，用万用表量出电阻两端压降并与欧姆定律对照</td></tr><tr><td>现场演示 2</td><td>故意把按键上拉接成下拉，说出 LED 初始状态会怎么变，再用通断档找出接错的那根线</td></tr></tbody>
+            </table>
+            <p class="tpl-p">配套页面：<a href="hardware-start.html">硬件零基础入门</a> · <a href="hardware.html">硬件选型与速查</a> · <a href="tool-guide.html">工具使用指南</a> · <a href="roadmap.html#stage-0">回到路线图阶段 0</a></p>
+        </section>
+
+        <section class="tpl-section" id="s1">
+            <h2 class="tpl-sub">阶段 1 · C 语言与嵌入式 C <span class="tpl-tag">约 3–4 周</span></h2>
+            <p class="tpl-p">核心：<b>C 语言与嵌入式 C</b>。勾选进度与 <a href="roadmap.html">7 阶段路线图</a> 共用同一份本机记录，任何一边勾上，另一边同步显示。</p>
+            <div class="rm-check-title">✅ 出关标准（4 项全勾上再进入下一阶段）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s1-1"><span>能解释 <code>volatile</code> / <code>const</code> / <code>static</code> / <code>extern</code> 各自解决什么问题</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s1-2"><span>能说清 <code>*p++</code> 与 <code>(*p)++</code> 的区别，以及指针与数组的本质关系</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s1-3"><span>不查资料能写出置位、清位、翻转、读位四个位操作宏并解释为什么用 <code>1u</code></span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s1-4"><span>手写过环形缓冲区 + 函数指针表 + 一个结构体数据包，并能讲清每行为什么这么写</span></label>
+            </div>
+            <div class="stage-progress" data-stage-progress="1" aria-live="polite">本阶段进度：0 / 4</div>
+            <table class="tpl-table">
+                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <tbody><tr><td>现场演示 1</td><td>限时手写 volatile/const/static 的四行声明，并说明省掉 volatile 后寄存器轮询可能出的 bug</td></tr><tr><td>现场演示 2</td><td>不查资料写出 SET_BIT / CLR_BIT / TOG_BIT / READ_BIT 四个宏，解释 1u 与 1 的区别</td></tr></tbody>
+            </table>
+            <p class="tpl-p">配套页面：<a href="courses.html">编程与电路基础</a> · <a href="c-language.html">《嵌入式 C 语言》专栏</a> · <a href="glossary.html">嵌入式术语表</a> · <a href="roadmap.html#stage-1">回到路线图阶段 1</a></p>
+        </section>
+
+        <section class="tpl-section" id="s2">
+            <h2 class="tpl-sub">阶段 2 · STM32 核心外设 <span class="tpl-tag">约 4–5 周</span></h2>
+            <p class="tpl-p">核心：<b>STM32 外设与中断</b>。勾选进度与 <a href="roadmap.html">7 阶段路线图</a> 共用同一份本机记录，任何一边勾上，另一边同步显示。</p>
+            <div class="rm-check-title">✅ 出关标准（4 项全勾上再进入下一阶段）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s2-1"><span>不看例程能配置出 1kHz、50% 占空比的 PWM，并能手算 PSC / ARR</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s2-2"><span>能写出串口中断 / DMA 接收 + 环形缓冲 + 命令行解析的小框架</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s2-3"><span>能用定时器中断 + 状态机实现按键短按 / 长按 / 双击，全程无 <code>delay</code></span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s2-4"><span>串口乱码、程序跑飞、看门狗复位时，能按"供电 → 时钟 → 配置 → 接线"顺序自查并定位</span></label>
+            </div>
+            <div class="stage-progress" data-stage-progress="2" aria-live="polite">本阶段进度：0 / 4</div>
+            <table class="tpl-table">
+                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <tbody><tr><td>现场演示 1</td><td>给定系统时钟和目标 1kHz/50%，手算 PSC、ARR 并配出 PWM，用示波器或逻辑分析仪核对周期</td></tr><tr><td>现场演示 2</td><td>把项目里所有 delay 换成定时器中断 + 状态机，再故意制造一次串口溢出并定位到环形缓冲</td></tr></tbody>
+            </table>
+            <p class="tpl-p">配套页面：<a href="drivers.html">外设驱动开发</a> · <a href="tutorial.html">15 天 STM32 跟练课</a> · <a href="tools.html">计算工具箱</a> · <a href="roadmap.html#stage-2">回到路线图阶段 2</a></p>
+        </section>
+
+        <section class="tpl-section" id="s3">
+            <h2 class="tpl-sub">阶段 3 · 通信协议与调试 <span class="tpl-tag">约 3–4 周</span></h2>
+            <p class="tpl-p">核心：<b>协议、波形与调试</b>。勾选进度与 <a href="roadmap.html">7 阶段路线图</a> 共用同一份本机记录，任何一边勾上，另一边同步显示。</p>
+            <div class="rm-check-title">✅ 出关标准（4 项全勾上再进入下一阶段）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s3-1"><span>能说出 UART / SPI / I²C 各自的速度、线数、典型场景与优缺点</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s3-2"><span>看着逻辑分析仪波形，能判断是地址错、上拉缺失、时钟过快还是时序模式不对</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s3-3"><span>能用数据手册查到引脚复用、最大额定和时序参数，而不是只搜例程</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s3-4"><span>独立写过至少一份故障排查记录，并讲得出根因</span></label>
+            </div>
+            <div class="stage-progress" data-stage-progress="3" aria-live="polite">本阶段进度：0 / 4</div>
+            <table class="tpl-table">
+                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <tbody><tr><td>现场演示 1</td><td>看一段 I²C/SPI 波形，指出 SCL 是否被拉死、ACK 是否缺失、CPOL/CPHA 是否配错</td></tr><tr><td>现场演示 2</td><td>打开数据手册定位引脚复用与最大额定值，讲清一次真实故障的根因与排查记录</td></tr></tbody>
+            </table>
+            <p class="tpl-p">配套页面：<a href="protocols.html">通信协议详解</a> · <a href="spi-labs.html">《SPI 外设跟做实验》专栏</a> · <a href="resources.html">调试与面试手册</a> · <a href="roadmap.html#stage-3">回到路线图阶段 3</a></p>
+        </section>
+
+        <section class="tpl-section" id="s4">
+            <h2 class="tpl-sub">阶段 4 · FreeRTOS 与工程化 <span class="tpl-tag">约 4–5 周</span></h2>
+            <p class="tpl-p">核心：<b>RTOS 与工程化</b>。勾选进度与 <a href="roadmap.html">7 阶段路线图</a> 共用同一份本机记录，任何一边勾上，另一边同步显示。</p>
+            <div class="rm-check-title">✅ 出关标准（4 项全勾上再进入下一阶段）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s4-1"><span>能解释为什么中断里不能调用普通 <code>vTaskDelay</code>，以及 <code>FromISR</code> 版本的区别</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s4-2"><span>能画出自己项目的任务 / 队列 / 中断数据流图，并说清每个任务优先级与栈大小的依据</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s4-3"><span>项目接入看门狗、分级日志和 Bootloader / OTA 中的至少两项，并实际验证过异常恢复</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s4-4"><span>能用 Git 管理代码，仓库里有 README、架构图、引脚表和测试 / 验证记录</span></label>
+            </div>
+            <div class="stage-progress" data-stage-progress="4" aria-live="polite">本阶段进度：0 / 4</div>
+            <table class="tpl-table">
+                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <tbody><tr><td>现场演示 1</td><td>画出任务/队列/中断数据流图，说明每个任务优先级与栈大小的依据，并实测栈水位</td></tr><tr><td>现场演示 2</td><td>用 Git 提交一个可复现固件：README、架构图、引脚表、主机侧单测与一次异常恢复验证记录</td></tr></tbody>
+            </table>
+            <p class="tpl-p">配套页面：<a href="rtos.html">《RTOS 原理深入》专栏</a> · <a href="engineering.html">《嵌入式工程化》专栏</a> · <a href="resources.html">调试与面试手册</a> · <a href="roadmap.html#stage-4">回到路线图阶段 4</a></p>
+        </section>
+
+        <section class="tpl-section" id="s5">
+            <h2 class="tpl-sub">阶段 5 · 选一个方向深耕 <span class="tpl-tag">约 按方向</span></h2>
+            <p class="tpl-p">核心：<b>方向分流与主项目</b>。勾选进度与 <a href="roadmap.html">7 阶段路线图</a> 共用同一份本机记录，任何一边勾上，另一边同步显示。</p>
+            <div class="rm-check-title">✅ 出关标准（4 项全勾上再进入下一阶段）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s5-1"><span>已经选定一个方向，并能说出它 3 个核心技能和对应岗位的招聘关键词</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s5-2"><span>完成一个该方向的主项目，能现场演示并讲清架构、难点和取舍</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s5-3"><span>读过该方向至少一本系统教材 / 官方文档的关键章节，并做过笔记</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s5-4"><span>能说出该方向自己还不会的 3 件事，以及接下来 3 个月的学习计划</span></label>
+            </div>
+            <div class="stage-progress" data-stage-progress="5" aria-live="polite">本阶段进度：0 / 4</div>
+            <table class="tpl-table">
+                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <tbody><tr><td>现场演示 1</td><td>说出所选方向的 3 个核心技能和对应岗位关键词，并展示主项目现场演示</td></tr><tr><td>现场演示 2</td><td>对照招聘 JD 列出自己还不会的 3 件事，给出接下来 3 个月的具体补齐计划</td></tr></tbody>
+            </table>
+            <p class="tpl-p">配套页面：<a href="tracks.html">4 条终点路线</a> · <a href="roadmap.html#directions">路线图方向分流</a> · <a href="projects.html">实战项目精选</a> · <a href="roadmap.html#stage-5">回到路线图阶段 5</a></p>
+        </section>
+
+        <section class="tpl-section" id="s6">
+            <h2 class="tpl-sub">阶段 6 · 作品集与求职复盘 <span class="tpl-tag">约 求职前</span></h2>
+            <p class="tpl-p">核心：<b>作品集与面试验收</b>。勾选进度与 <a href="roadmap.html">7 阶段路线图</a> 共用同一份本机记录，任何一边勾上，另一边同步显示。</p>
+            <div class="rm-check-title">✅ 出关标准（4 项全勾上再进入下一阶段）</div>
+            <div class="rm-checks">
+                <label class="rm-check"><input type="checkbox" data-rm-check="s6-1"><span>主项目能从零复现，仓库有 README、架构图、引脚表、测试 / 验证记录</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s6-2"><span>能不看稿用 3 分钟讲清主项目：需求、架构、难点、取舍、结果</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s6-3"><span>能限时手写环形缓冲区、字符串处理、位操作和结构体对齐相关题目</span></label>
+                <label class="rm-check"><input type="checkbox" data-rm-check="s6-4"><span>整理过至少 20 道自己答不上来的面试题，并逐条补上了答案</span></label>
+            </div>
+            <div class="stage-progress" data-stage-progress="6" aria-live="polite">本阶段进度：0 / 4</div>
+            <table class="tpl-table">
+                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <tbody><tr><td>现场演示 1</td><td>不看稿用 3 分钟讲清主项目：需求、架构、难点、取舍、结果</td></tr><tr><td>现场演示 2</td><td>限时手写环形缓冲区、字符串处理、位操作和结构体对齐题，并讲清边界条件</td></tr></tbody>
+            </table>
+            <p class="tpl-p">配套页面：<a href="resources.html">调试与面试手册</a> · <a href="glossary.html">嵌入式术语表</a> · <a href="projects.html">实战项目精选</a> · <a href="roadmap.html#stage-6">回到路线图阶段 6</a></p>
+        </section>
+
+        <section class="tpl-section" id="quiz">
+            <h2 class="tpl-sub">12 道自测题</h2>
+            <p class="tpl-p">先自己回答，再点开答案；这些题检验的是「怎么判定过关」，而不是背某一段代码。</p>
+        <details class="tr-faq-item">
+            <summary>1. 出关标准里「能解释 / 能说出」和「能独立接出 / 手写」有什么本质区别？</summary>
+            <p>前者只验证记忆，后者验证动手能力。嵌入式出关以「不看教程能复现并讲清每一步」为准，能背概念但接不出电路、写不出代码不算过关。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>2. 为什么阶段 0 的万用表实操不能靠看视频跳过？</summary>
+            <p>通断档、电压档、电流档的接法与误用后果（电流档并联会短路烧保险）只有通过真实接线才能形成手感；这是后面排查供电与电平问题的基本功。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>3. 阶段 1 为什么把环形缓冲区和函数指针表列为出关项，而不是只考语法？</summary>
+            <p>它们是后续串口收包、状态机、命令解析和 RTOS 任务解耦的通用积木；手写过一遍才能看懂驱动与协议代码，而不是每次都从零拼凑。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>4. 阶段 2 中「全程无 delay」的按键状态机考察的是什么能力？</summary>
+            <p>考察定时中断、时间基准与非阻塞设计：主循环不阻塞才能同时处理串口、显示和按键，这也是之后上 RTOS 前必须建立的并发直觉。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>5. 阶段 2 的串口乱码、跑飞、看门狗复位，推荐的排查顺序是什么？</summary>
+            <p>按「供电 → 时钟 → 配置 → 接线」逐层排除：先量电压与参考地，再确认时钟源与波特率，然后核对寄存器/外设配置，最后查线序与接触。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>6. 阶段 3 看波形时，如何区分「上拉缺失」和「时钟过快」？</summary>
+            <p>上拉缺失常见于 SDA/SCL 被拉低后回不到高电平或一直为低；时钟过快则表现为波形边沿畸变、从机 ACK 丢失或采样错位，可按规格降频复测验证。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>7. 阶段 3 为什么要查数据手册而不是只搜例程？</summary>
+            <p>例程只覆盖某一颗芯片、某一组引脚复用；引脚最大额定、时序参数、电平容忍与复用冲突必须以对应型号的数据手册/参考手册为准，换芯片时才能迁移。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>8. 阶段 4 为什么中断里不能调用普通 vTaskDelay()？</summary>
+            <p>普通阻塞 API 需要任务上下文与调度器参与，ISR 中不可用；应使用 xQueueSendFromISR 等 FromISR 版本，并用 portYIELD_FROM_ISR() 在退出中断时请求切换。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>9. 阶段 4 的「优先级与栈大小依据」应该怎么给？</summary>
+            <p>优先级按实时性/截止时间分配，栈大小按最坏调用路径加 20%–30% 余量，并用 uxTaskGetStackHighWaterMark() 实测确认，而不是凭感觉填数字。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>10. 阶段 5 为什么要求「说出 3 个还不会的事」才算过关？</summary>
+            <p>选定方向后，能明确边界与下一阶段计划，才不会陷入「收藏了很多课、却不知道自己差在哪」；这也是 3 个月学习计划的输入。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>11. 阶段 6 的 3 分钟项目陈述应该包含哪几部分？</summary>
+            <p>需求、架构、难点、取舍、结果五部分：先说解决什么问题，再讲模块划分与关键决策，最后用实测数据或演示证明结果，而不是从头念代码。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>12. 这套出关清单的勾选记录保存在哪里，换浏览器会同步吗？</summary>
+            <p>保存在当前浏览器的 localStorage（键 emblab_roadmap_checks_v1），与 roadmap.html 共用；不会跨设备或跨浏览器同步，换机器需要重新勾选。</p>
+        </details>
+        </section>
+    </div>
+</section>
+
+<script src="js/common.js?v=14.24"></script>
+<script src="js/learn-path.js?v=1.5"></script>
+<script src="js/main.js?v=14.12"></script>
+<script>initLayout();</script>
+<script>
+/* 与 roadmap.html 共用 emblab_roadmap_checks_v1，保证两页勾选同步 */
+(function () {
+    var KEY = 'emblab_roadmap_checks_v1';
+    var checks = Array.prototype.slice.call(document.querySelectorAll('input[data-rm-check]'));
+    var fill = document.getElementById('scProgressFill');
+    var num = document.getElementById('scProgressNum');
+    var track = document.getElementById('scProgressTrack');
+    var reset = document.getElementById('scReset');
+    function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+    function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+    function apply(list) {
+        checks.forEach(function (c) { c.checked = list.indexOf(c.getAttribute('data-rm-check')) !== -1; });
+        for (var n = 0; n <= 6; n++) {
+            var own = checks.filter(function (c) { return c.getAttribute('data-rm-check').indexOf('s' + n + '-') === 0; });
+            var box = document.querySelector('[data-stage-progress="' + n + '"]');
+            if (box) box.textContent = '本阶段进度：' + own.filter(function (c) { return c.checked; }).length + ' / ' + own.length;
+        }
+        var done = checks.filter(function (c) { return c.checked; }).length;
+        var pct = checks.length ? Math.round(done * 100 / checks.length) : 0;
+        if (fill) fill.style.width = pct + '%';
+        if (num) num.textContent = '已完成 ' + done + ' / ' + checks.length + ' 项';
+        if (track) track.setAttribute('aria-valuenow', String(pct));
+    }
+    apply(load());
+    checks.forEach(function (c) {
+        c.addEventListener('change', function () {
+            var list = checks.filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-rm-check'); });
+            save(list); apply(list);
+        });
+    });
+    if (reset) reset.addEventListener('click', function () { save([]); apply([]); });
+    window.addEventListener('storage', function (e) { if (e.key === KEY) apply(load()); });
+})();
+</script>
+</body>
+</html>

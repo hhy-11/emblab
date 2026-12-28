@@ -54,6 +54,8 @@ function initLayout() {
                 subLink('tools.html', '计算工具箱', '定时器、波特率、分压电阻等速算') +
                 subLink('tool-guide.html', '工具使用指南', '33 款软硬件工具：怎么装/买、上手 5 步、避坑与 B 站视频') +
                 subLink('glossary.html', '嵌入式术语表', '按阶段查缩写与名词，一句话解释＋站内跳转') +
+                subLink('stage-checks.html', '每阶段出关自测', '7 阶段 28 项出关标准 + 现场演示，与路线图进度同步') +
+                subLink('starter-kit.html', '最小器材与选路', '8 题选路小测验 + 三档最小器材清单') +
                 subLink('resources.html', '调试与面试手册', 'Bug 速查、面试题与开源资源')
         }
     ];
@@ -124,6 +126,8 @@ function initLayout() {
                 <a href="projects.html">项目</a>
                 <a href="resources.html">调试与面试手册</a>
                 <a href="glossary.html">嵌入式术语表</a>
+                <a href="stage-checks.html">每阶段出关自测</a>
+                <a href="starter-kit.html">最小器材与选路</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -395,7 +399,9 @@ function buildSeqNav(curFile) {
         'tools.html': { prev: S('hardware.html'), next: S('protocols.html'), rel: [['tool-guide.html', '工具使用指南'], ['glossary.html', '术语表']] },
         'tool-guide.html': { prev: S('hardware-start.html'), next: S('hardware.html'), rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
         'resources.html': { prev: S('engineering.html'), next: S('projects.html'), rel: [['glossary.html', '术语表'], ['tool-guide.html', '工具使用指南']] },
-        'videos.html': { prev: S('tracks.html'), next: S('tutorial.html'), rel: [['tutorial.html', '15 天 STM32 跟练课'], ['tool-guide.html', '工具使用指南']] }
+        'videos.html': { prev: S('tracks.html'), next: S('tutorial.html'), rel: [['tutorial.html', '15 天 STM32 跟练课'], ['tool-guide.html', '工具使用指南']] },
+        'starter-kit.html': { prev: S('tracks.html'), next: S('hardware-start.html'), rel: [['roadmap.html', '7 阶段路线图'], ['stage-checks.html', '每阶段出关自测']] },
+        'stage-checks.html': { prev: S('tracks.html'), next: S('hardware-start.html'), rel: [['roadmap.html', '7 阶段路线图'], ['starter-kit.html', '最小器材与选路']] }
     };
     var cur = byFile[curFile] || extras[curFile];
     if (!cur || (!cur.prev && !cur.next)) return '';
