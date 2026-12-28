@@ -40,7 +40,8 @@ function initLayout() {
                 '<div class="nav-drop-col"><div class="nav-sub-label">协议与系统</div>' +
                 subLink('protocols.html', '通信协议详解', 'UART / SPI / I²C / CAN / MQTT') +
                 subLink('drivers.html', '外设驱动开发', 'GPIO、中断、定时器、ADC、DMA') +
-                subLink('linux.html', '嵌入式 Linux', '交叉编译、设备树到第一个驱动') + '</div>'
+                subLink('linux.html', '嵌入式 Linux', '交叉编译、设备树到第一个驱动') +
+                subLink('engineering.html', '嵌入式工程化', 'Git、构建、单测、CI 与可复现发布') + '</div>'
         },
         {
             key: 'practice',
@@ -99,6 +100,7 @@ function initLayout() {
                 <a href="roadmap.html">7 阶段学习路线</a>
                 <a href="courses.html">编程与架构</a>
                 <a href="c-language.html">嵌入式 C 语言</a>
+                <a href="engineering.html">嵌入式工程化</a>
                 <a href="courses.html#rtos">RTOS</a>
                 <a href="hardware-start.html">硬件零基础</a>
                 <a href="hardware.html">硬件模块</a>

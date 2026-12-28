@@ -9,6 +9,7 @@
 - 学习路线图（7 阶段 · 28 条出关项 · 可勾选进度）：<https://hhy-11.github.io/emblab/roadmap.html>
 - 15 天 STM32 跟练课：<https://hhy-11.github.io/emblab/tutorial.html>
 - 嵌入式 C 语言专栏（内存布局 / 位运算 / 指针与函数表 / 链接脚本 · 6 练习 + 12 自测）：<https://hhy-11.github.io/emblab/c-language.html>
+- 嵌入式工程化专栏（Git / Makefile 与 CMake / 单测 / CI / 静态分析 / 可复现发布 · 6 练习 + 12 自测）：<https://hhy-11.github.io/emblab/engineering.html>
 - 硬件零基础 4 课（第 0–3 课）：<https://hhy-11.github.io/emblab/hardware-start.html>
 
 > 本仓库是站点的**源码**，使用 GitHub Pages 直接发布静态页面，没有后端、没有构建步骤。
@@ -25,6 +26,7 @@
 | `hardware.html` | 硬件速查：主控选型、最小系统、传感器、电源、PCB 与面包板布线 |
 | `courses.html` / `videos.html` | 课程与视频精选（以中文资源为主） |
 | `c-language.html` | 嵌入式 C 语言专栏：变量在 Flash/SRAM 的布局、位运算与寄存器、指针与函数指针表、volatile/const/static/extern、编译链接与启动、未定义行为，配 6 道动手练习与 12 道自测题 |
+| `engineering.html` | 嵌入式工程化专栏：Git 工作流、Makefile / CMake 交叉编译、主机侧单元测试、GitHub Actions CI、clang-format / cppcheck / clang-tidy、版本与可复现发布，配 6 道动手练习与 12 道自测题 |
 | `protocols.html` / `drivers.html` / `nic.html` / `nic-dev.html` | 通信协议、外设驱动、网卡与网卡开发 |
 | `projects.html` / `tools.html` / `resources.html` | 项目清单、在线工具、开源资源与面试资料 |
 | `linux.html` | 嵌入式 Linux 专题 |
@@ -66,6 +68,7 @@ python -m http.server 8765
 - **按公认路线落地到每周**：`tracks.html#refs` 列出参照的公认路线（Embedded Engineering Roadmap、24-Week Embedded Engineer Roadmap、韦东山 / 正点原子 / 野火 / FreeRTOS / RT-Thread / ESP-IDF / 立创 EDA 中文文档），每条路线末尾的「📅 逐周学习计划」把周次、学什么、每周动手产出和中文教材排成表格（A 24 周、B 32 周、C 24 周、D 28 周），可按自己的节奏加快或放慢。
 - **按阶段学**：`roadmap.html` 的 7 个阶段、28 条可勾选出关标准；阶段 0–4 是公共主干，阶段 5 按方向分流。
 - **补 C 语言短板**：`c-language.html` 对应路线图阶段 1，按「为什么不一样 → 内存布局 → 位运算 → 指针与函数表 → 限定符 → 编译链接与启动 → 未定义行为 → 4 周计划 → 12 道自测」组织，每节配可运行代码与练习。
+- **补工程化短板**：`engineering.html` 对应路线图阶段 4，按「为什么需要 → Git → Makefile / CMake → 单元测试 → CI → 规范与静态分析 → 可复现发布 → 3 周计划 → 12 道自测」组织，每节配可照抄的配置与练习。
 - **选完即学（56 步直学）**：`tracks.html` 每条路线新增「开学面板」（A 19 步 / B、C、D 分别为 12、12、13 步，共 56 步；A、D 路线第 1 步为学前第 0 课），第 1 步起逐步点亮，每步直达对应课文/章节；课程页顶部出现「路线上下文条」，点「标记本步已学完」或勾完本课打卡项会自动同步进度，与 `tutorial.html`、`hardware-start.html` 的打卡 localStorage 完全同源。首页路线区显示「继续学习」入口，自动记住所选路线与最后学习位置。
 - **打卡进度**：`tracks.html` 每条路线的逐周计划可逐行勾选「已完成」，每条路线有进度条，顶部有四条路线总进度；进度存在浏览器 `localStorage`（键 `emblab_tracks_progress_v1`），不上传服务器，可随时「重置本路线进度」。
 - **做作品**：`projects.html` 的 8 个实战项目 + 各路线作品集的验收标准。

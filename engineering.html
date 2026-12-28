@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式工程化专栏：Git 工作流、Makefile 与 CMake 交叉编译、主机侧单元测试、GitHub Actions CI、代码规范与静态分析、可复现发布，配 6 道动手练习和 12 道自测题。">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="嵌入式工程化 · EmbLab">
+<meta property="og:description" content="从能跑通到能交付：Git、Makefile/CMake、单元测试、CI、代码规范与可复现发布，6 道练习 + 12 道自测。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>嵌入式工程化 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.8">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
+<link rel="stylesheet" href="css/polish.css?v=1.5">
+<link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.1">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="engineering">
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero page-hero">
+            <div class="tpl-hero-badge">知识手册 · 全路线通用配套</div>
+            <h1 class="tpl-title">嵌入式工程化</h1>
+            <p class="tpl-desc">能点亮一盏灯，和能把固件交到别人手上，是两回事。这一页讲清从「我本地跑通了」到「任何人拉下代码都能复现同一份固件」之间的五件事：<b>Git 版本管理、Makefile / CMake 构建、主机侧单元测试、CI 自动检查、代码规范与静态分析</b>。每节配一段可直接照抄的配置和一道必须自己动手的练习。</p>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#why">为什么嵌入式更需要工程化</a></td><td>「我这边是好的」为什么在项目里代价最高</td></tr>
+                    <tr><td>2</td><td><a href="#git">Git：让每一次改动可追溯</a></td><td>提交粒度、分支、忽略规则、第三方库怎么管</td></tr>
+                    <tr><td>3</td><td><a href="#build">Makefile 与 CMake：一条命令构建</a></td><td>编译参数、交叉编译、target 设计、两者怎么选</td></tr>
+                    <tr><td>4</td><td><a href="#test">单元测试：没板子也能验证逻辑</a></td><td>把硬件依赖隔出去，主机侧跑测试</td></tr>
+                    <tr><td>5</td><td><a href="#ci">CI：让检查自动发生</a></td><td>GitHub Actions 跑编译、单测、体积检查</td></tr>
+                    <tr><td>6</td><td><a href="#style">代码规范与静态分析</a></td><td>格式、命名、告警、clang-tidy 与评审清单</td></tr>
+                    <tr><td>7</td><td><a href="#release">版本与可复现发布</a></td><td>版本号、固件内嵌 git hash、发布包清单</td></tr>
+                    <tr><td>8</td><td><a href="#plan">3 周训练计划</a></td><td>每天做什么、怎么算过关、配套工具</td></tr>
+                    <tr><td>9</td><td><a href="#quiz">12 道自测题</a></td><td>能解释清楚并独立配出来，才算过关</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-note">
+            <b>怎么用这一页：</b>它不限定某一条路线，对应 <a href="roadmap.html">7 阶段路线图</a> 中「阶段 2 之后的所有动手环节」，以及 <a href="tracks.html">4 条终点路线</a> 的共同要求。建议在第 2 个实战项目之前至少完成第 1–3 章，之后每加一个功能就顺手补一条测试；已有工程想直接体检，可从 <a href="#style">代码规范</a> 和 <a href="#ci">CI</a> 两章入手。C 语言本身不熟的话先看 <a href="c-language.html">《嵌入式 C 语言》专栏</a>。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WHY ==================== -->
+<section id="why" class="section">
+    <div class="container">
+        <h2 class="section-title">为什么嵌入式更需要工程化</h2>
+        <p class="section-subtitle">代码量不大，但「不可复现」的代价极高</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">个人练习时，点开 IDE 改两行、点下载，能跑就行。一旦代码要给同事、要交给客户、要半年后回来维护，下面这些场景就会反复出现：</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>常见翻车</th><th>根因</th><th>工程化对应的做法</th></tr></thead>
+            <tbody>
+                <tr><td>「我这边是好的，你那边不行」</td><td>编译器版本、宏定义、头文件路径、生成文件不一致</td><td>构建脚本 + 工具链版本写进仓库，一条命令重建</td></tr>
+                <tr><td>回滚找不到能用的旧版本</td><td>整个工程只留一个目录，靠复制粘贴备份</td><td>Git 提交 + tag，任何一次发布都能取回源码</td></tr>
+                <tr><td>改一个模块，另一个功能悄悄坏了</td><td>全靠手动点下载验证，没有回归测试</td><td>纯逻辑放主机侧单测，提交前自动跑一遍</td></tr>
+                <tr><td>固件烧进去，不知道对应哪份源码</td><td>版本信息只写在文档或口头</td><td>固件内嵌版本号与 git hash，串口可查</td></tr>
+                <tr><td>告警一大堆，真正的错误被淹没</td><td>编译参数默认宽松、没有静态检查</td><td>统一 -Wall -Wextra -Werror + clang-tidy</td></tr>
+                <tr><td>第三方驱动升级后全项目崩</td><td>库文件直接拷进工程，来源与版本无记录</td><td>子模块或明确版本锁，升级走独立提交</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            <b>本页约定：</b>命令以 Linux / macOS 终端和 Windows Git Bash 为例，路径用 <code>/</code>；示例工程按 STM32F103 + <code>arm-none-eabi-gcc</code> 说明，但 Git、CMake、单元测试、CI、规范五章对 ESP32、Linux 嵌入式、FPGA 软核同样适用。所有练习都能在电脑上先完成，不需要额外买器材。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GIT ==================== -->
+<section id="git" class="section">
+    <div class="container">
+        <h2 class="section-title">Git：让每一次改动可追溯</h2>
+        <p class="section-subtitle">版本控制不是备份工具，是「为什么这样改」的记录</p>
+
+        <h3 class="tpl-sub">① 一个嵌入式仓库该有什么结构</h3>
+        <div class="tpl-code">
+            <pre><code>blink-f103/
+├── CMakeLists.txt          # 顶层构建入口（或 Makefile）
+├── README.md               # 怎么编译、怎么烧录、板子型号
+├── .gitignore              # 忽略 build/、*.elf、*.hex、IDE 用户文件
+├── Core/                   # 自己写的代码：Inc/、Src/
+├── Drivers/                # 第三方库：CMSIS、HAL，注明来源与版本
+├── Tests/                  # 主机侧单元测试
+└── tools/                  # 烧录脚本、链接脚本、CI 配置</code></pre>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">最关键的一条：<b>只提交源文件与构建脚本，不提交编译产物</b>。<code>.elf</code>、<code>.hex</code>、<code>.bin</code>、<code>build/</code>、IDE 自动生成的 <code>.ioc</code> 用户配置看情况，但编译输出一律不进版本库——它们可以由源码确定性重建，进库只会让 diff 和回滚变脏。</p>
+
+        <h3 class="tpl-sub">② 最小 .gitignore 模板</h3>
+        <div class="tpl-code">
+            <pre><code>build/
+out/
+*.o
+*.a
+*.elf
+*.hex
+*.bin
+*.map
+*.log
+# Keil / IAR / CubeIDE 的本地用户文件
+*.uvoptx
+*.user
+.settings/
+.launch/
+# 本地环境变量与密钥
+.env
+*.pem</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">③ 提交粒度与分支</h3>
+        <table class="tpl-table">
+            <thead><tr><th>做法</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>一次提交只做一件事</td><td>「修复串口波特率计算」和「整理目录结构」分两次提交，回滚才不会连带丢功能</td></tr>
+                <tr><td>提交信息说清「为什么」</td><td>标题写动作，如 <code>fix(uart): use 16-bit BRR divisor for f103</code>；正文写现象与原因</td></tr>
+                <tr><td>main 保持可编译</td><td>个人项目可以只在 main 上提交，但每次提交前必须能构建通过</td></tr>
+                <tr><td>功能用短分支</td><td>改驱动、加协议这类超过两天的改动开分支，验证完再合并</td></tr>
+                <tr><td>发布打 tag</td><td><code>git tag -a v1.0.0 -m "first field test"</code>，固件与 tag 一一对应</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">④ 第三方库怎么管</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">优先用包管理器（ESP-IDF 组件、PlatformIO lib_deps、CMSIS pack），其次是 <code>git submodule</code> 并在 README 写明上游地址与版本号；最不推荐的是把整个 HAL 库 copied 进仓库却不说来自哪个版本。升级第三方库要单独一次提交，方便出问题时一键回退。</p>
+
+        <div class="tpl-code">
+            <pre><code>git init
+git add CMakeLists.txt Core/ Drivers/ Tests/ .gitignore
+git commit -m "feat: initial blink project for STM32F103"
+git status --short              # 每次提交前确认没有误加产物
+git log --oneline --graph       # 看提交历史</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 1 · 把一个乱工程整理成可复现仓库</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">拿你之前做过的任意一个工程（或 <a href="tutorial.html">15 天 STM32 跟练课</a> Day 0 的代码）：补 <code>.gitignore</code>、删掉已跟踪的构建产物（<code>git rm --cached</code>）、把源文件与构建脚本分两次提交、打一个 <code>v0.1.0</code> tag。过关标准：在另一个空目录 <code>git clone</code> 后能直接构建。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>已经误提交 <code>*.hex</code> 时，光加 <code>.gitignore</code> 不会取消跟踪，必须 <code>git rm --cached build/*.hex</code> 再提交。<code>git clone</code> 后构建失败，通常就是 README 漏写了工具链版本或某个生成文件没进库。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== BUILD ==================== -->
+<section id="build" class="section">
+    <div class="container">
+        <h2 class="section-title">Makefile 与 CMake：一条命令构建</h2>
+        <p class="section-subtitle">把 IDE 里的「点一下编译」变成可复现、可自动化的命令</p>
+
+        <h3 class="tpl-sub">① 构建脚本到底在做什么</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">点 IDE 的编译按钮，背后是三步：<b>预处理 / 编译</b>（每个 .c → .o）、<b>链接</b>（.o + 启动文件 + 链接脚本 → .elf）、<b>转换</b>（.elf → .hex / .bin）。构建脚本就是把这三步的参数固定下来，并且只重编改过的文件。</p>
+
+        <div class="tpl-code">
+            <pre><code>arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -std=c11 \
+  -Wall -Wextra -Werror -Os -DSTM32F103xB \
+  -ICore/Inc -IDrivers/CMSIS/Device/ST/STM32F1xx/Include \
+  -c Core/Src/main.c -o build/main.o
+
+arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb \
+  -Ttools/STM32F103C8Tx_FLASH.ld \
+  build/main.o build/startup.o -Wl,-Map=build/app.map \
+  -o build/app.elf
+
+arm-none-eabi-size build/app.elf
+arm-none-eabi-objcopy -O ihex build/app.elf build/app.hex</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">② 最小 Makefile 骨架</h3>
+        <div class="tpl-code">
+            <pre><code>CC      := arm-none-eabi-gcc
+OBJCOPY := arm-none-eabi-objcopy
+SIZE    := arm-none-eabi-size
+CFLAGS  := -mcpu=cortex-m3 -mthumb -std=c11 -Os -Wall -Wextra -Werror \
+           -DSTM32F103xB -ICore/Inc
+LDFLAGS := -mcpu=cortex-m3 -mthumb -Ttools/STM32F103C8Tx_FLASH.ld \
+           -Wl,-Map=build/app.map
+SRC     := $(wildcard Core/Src/*.c) Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/gcc/startup_stm32f103xb.s
+OBJ     := $(patsubst %,build/%.o,$(notdir $(SRC)))
+
+build/%.o: Core/Src/%.c | build
+	$(CC) $(CFLAGS) -c $&lt; -o $@
+
+all: build/app.hex
+build/app.elf: $(OBJ)
+	$(CC) $(LDFLAGS) $(OBJ) -o $@
+	$(SIZE) $@
+build/app.hex: build/app.elf
+	$(OBJCOPY) -O ihex $&lt; $@
+build:
+	mkdir -p build
+clean:
+	rm -rf build
+flash: all
+	openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
+	  -c "program build/app.elf verify reset exit"
+.PHONY: all clean flash</code></pre>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">注意 <code>all</code>、<code>clean</code>、<code>flash</code> 都是 <code>.PHONY</code> 目标：它们不对应同名文件，每次调用都要执行。编写 Makefile 时<b>命令行必须用 Tab 缩进</b>，用空格会报 <code>missing separator</code>。</p>
+
+        <h3 class="tpl-sub">③ 最小 CMake 骨架与工具链文件</h3>
+        <div class="tpl-code">
+            <pre><code># CMakeLists.txt
+cmake_minimum_required(VERSION 3.20)
+project(blink_f103 C ASM)
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_C_STANDARD 11)
+add_executable(app.elf
+    Core/Src/main.c
+    Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/gcc/startup_stm32f103xb.s)
+target_include_directories(app.elf PRIVATE Core/Inc)
+target_compile_options(app.elf PRIVATE -mcpu=cortex-m3 -mthumb -Os -Wall -Wextra -Werror)
+target_link_options(app.elf PRIVATE -mcpu=cortex-m3 -mthumb
+    -T${CMAKE_SOURCE_DIR}/tools/STM32F103C8Tx_FLASH.ld -Wl,-Map=app.map)
+add_custom_command(TARGET app.elf POST_BUILD
+    COMMAND ${CMAKE_OBJCOPY} -O ihex app.elf app.hex
+    COMMAND ${CMAKE_SIZE} app.elf)</code></pre>
+        </div>
+        <div class="tpl-code">
+            <pre><code># tools/arm-none-eabi.cmake
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+set(CMAKE_C_COMPILER arm-none-eabi-gcc)
+set(CMAKE_ASM_COMPILER arm-none-eabi-gcc)
+set(CMAKE_OBJCOPY arm-none-eabi-objcopy)
+set(CMAKE_SIZE arm-none-eabi-size)
+
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=tools/arm-none-eabi.cmake
+cmake --build build</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">④ Makefile 还是 CMake</h3>
+        <table class="tpl-table">
+            <thead><tr><th></th><th>Makefile</th><th>CMake</th></tr></thead>
+            <tbody>
+                <tr><td>适合</td><td>单芯片、小工程、想看清每条编译命令</td><td>多目标（固件 + 主机测试）、多平台、要接 IDE 或 CI</td></tr>
+                <tr><td>上手成本</td><td>低，但复杂规则容易写乱</td><td>略高，生成器抽象统一</td></tr>
+                <tr><td>与本页后续配合</td><td>主机单测要另写一份规则</td><td>同一份配置可同时生成固件目标与主机测试目标</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">建议：练习阶段先手写一次 Makefile 弄懂编译与链接参数；正式项目与需要单测 / CI 的工程用 CMake。</p>
+
+        <h3 class="tpl-sub">练习 2 · 手写构建并读懂体积</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">给 <a href="tutorial.html">跟练课</a> Day 0 的 blink 工程写一份 Makefile，至少提供 <code>all</code>、<code>clean</code>、<code>size</code> 三个目标；编译后运行 <code>arm-none-eabi-size</code>，记录 text / data / bss，再开 <code>-Os</code> 与不开优化各对比一次。过关标准：删掉 <code>build/</code> 后 <code>make</code> 能从零重建，并能说出 Flash 与 RAM 各占多少（参看 <a href="c-language.html#build">C 专栏第 6 章</a>）。</p>
+        <details class="tr-faq-item">
+            <summary>参考要点</summary>
+            <p>Flash 占用 ≈ text + data；RAM 静态占用 ≈ data + bss，另留栈与堆。<code>-Os</code> 通常比默认 -O0 小很多；如果优化后行为变了，多半是漏了 <code>volatile</code> 或触发了未定义行为，正好回到 C 专栏排查。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== TEST ==================== -->
+<section id="test" class="section">
+    <div class="container">
+        <h2 class="section-title">单元测试：没板子也能验证逻辑</h2>
+        <p class="section-subtitle">把「纯逻辑」和「碰寄存器的代码」分开，是嵌入式可测性的核心</p>
+
+        <h3 class="tpl-sub">① 哪些代码值得在主机侧测</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">协议解析、CRC 与校验、环形缓冲区、状态机、PID / 滤波算法、波特率与分频计算、命令表分发——这些只依赖输入与输出，不直接读写寄存器。它们在电脑上用 <code>gcc</code> 跑测试，比烧录一次板子快几十倍，还容易构造极端输入（空帧、越界、溢出）。真正碰硬件的那一层尽量做薄，只负责把字节收发给纯逻辑模块。</p>
+
+        <h3 class="tpl-sub">② 用接口把硬件隔出去</h3>
+        <div class="tpl-code">
+            <pre><code>/* ring.h —— 纯逻辑，不含任何 STM32 头文件 */
+#ifndef RING_H
+#define RING_H
+#include &lt;stdint.h&gt;
+#include &lt;stddef.h&gt;
+
+typedef struct {
+    uint8_t *buf;
+    size_t cap, head, tail;
+} ring_t;
+
+void   ring_init(ring_t *r, uint8_t *buf, size_t cap);
+size_t ring_free(const ring_t *r);
+bool   ring_push(ring_t *r, uint8_t b);
+bool   ring_pop(ring_t *r, uint8_t *out);
+#endif</code></pre>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">串口中断里只做 <code>ring_push(&amp;rx, DR)</code>，主循环只做 <code>ring_pop</code>；算法本身一行 MCU 代码都不需要。要不要在 MCU 上跑同一套测试？不必——主机侧验证逻辑，板子上验证时序与电气特性，各管一层。</p>
+
+        <h3 class="tpl-sub">③ 一个最小 Unity 测试</h3>
+        <div class="tpl-code">
+            <pre><code>/* test_ring.c */
+#include "unity.h"
+#include "ring.h"
+static uint8_t buf[4];
+static ring_t r;
+
+void setUp(void)    { ring_init(&amp;r, buf, sizeof buf); }
+void tearDown(void) { }
+
+void test_empty_and_full(void) {
+    uint8_t v = 0;
+    TEST_ASSERT_FALSE(ring_pop(&amp;r, &amp;v));
+    TEST_ASSERT_EQUAL_UINT(4, ring_free(&amp;r));
+    for (int i = 0; i &lt; 4; i++) TEST_ASSERT_TRUE(ring_push(&amp;r, (uint8_t)i));
+    TEST_ASSERT_FALSE(ring_push(&amp;r, 99));
+    for (int i = 0; i &lt; 4; i++) {
+        TEST_ASSERT_TRUE(ring_pop(&amp;r, &amp;v));
+        TEST_ASSERT_EQUAL_UINT8(i, v);
+    }
+}
+
+int main(void) { UNITY_BEGIN(); RUN_TEST(test_empty_and_full); return UNITY_END(); }</code></pre>
+        </div>
+        <div class="tpl-code">
+            <pre><code>gcc -Wall -Wextra -Werror -ICore/Inc -IUnity/src \
+    Core/Src/ring.c Tests/test_ring.c Unity/src/unity.c -o build/test_ring
+./build/test_ring</code></pre>
+        </div>
+        <table class="tpl-table">
+            <thead><tr><th>框架</th><th>特点</th></tr></thead>
+            <tbody>
+                <tr><td>Unity</td><td>单个 .c/.h，零依赖，最适合 C 嵌入式入门</td></tr>
+                <tr><td>CMocka</td><td>支持 mock，适合给硬件接口打桩、测调用顺序</td></tr>
+                <tr><td>Ceedling</td><td>Unity + CMock + Ruby 的构建/生成工具，工程大时省事</td></tr>
+                <tr><td>GoogleTest</td><td>C++ 项目或 Linux 嵌入式更顺手</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">练习 3 · 给环形缓冲区写一组测试</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">照上面的接口实现 <code>ring.c</code>，再写至少 4 个测试：空读失败、写满后拒绝写入、写满后再读按顺序出来、绕回（wrap-around）后顺序仍正确。用 <code>gcc -fsanitize=address,undefined</code> 编译运行确认无内存错误。过关标准：故意把 <code>head</code> 更新漏掉一行，测试必须能抓出来。</p>
+        <details class="tr-faq-item">
+            <summary>参考要点</summary>
+            <p><code>ring_free</code> 用 <code>(cap - head + tail) % cap</code> 或留一个空槽的写法都可以，但同一份实现里要一致；绕回测试一定要写满、读出一部分、再写入，覆盖 head 与 tail 分别跨过数组末尾的情况。相关 C 语言细节见 <a href="c-language.html">《嵌入式 C 语言》专栏</a>。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== CI ==================== -->
+<section id="ci" class="section">
+    <div class="container">
+        <h2 class="section-title">CI：让检查自动发生</h2>
+        <p class="section-subtitle">把「我记得测过了」换成「每次提交都由机器跑过」</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">持续集成（CI）就是在你 push 或提 PR 时，让一台干净的机器自动拉代码、装工具链、跑构建和测试。它的价值不是炫技，而是防止「上周还能编、这周不知谁改坏了」。GitHub 公开仓库的 Actions 有免费额度，私有仓库也有一定免费分钟数；本地也可以用 <code>pre-commit</code> 钩子先拦一道。</p>
+
+        <h3 class="tpl-sub">① 一条最小 GitHub Actions 工作流</h3>
+        <div class="tpl-code">
+            <pre><code># .github/workflows/ci.yml
+name: firmware-ci
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM toolchain
+        run: sudo apt-get update &amp;&amp; sudo apt-get install -y gcc-arm-none-eabi
+      - name: Build firmware
+        run: cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=tools/arm-none-eabi.cmake
+             &amp;&amp; cmake --build build
+      - name: Run host unit tests
+        run: |
+          gcc -Wall -Wextra -Werror -ICore/Inc -IUnity/src \
+            Core/Src/ring.c Tests/test_ring.c Unity/src/unity.c -o build/test_ring
+          ./build/test_ring
+      - name: Check firmware size
+        run: arm-none-eabi-size build/app.elf</code></pre>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">注意两点：CI 机器<b>不接开发板</b>，所以只跑主机侧能做的事（交叉编译、单元测试、体积检查、静态分析）；烧录与硬件在环测试要单独接自托管 runner 或本地执行。另外把工具链版本固定下来（如 apt 包名加版本或在容器内跑），否则某天工具链升级可能让旧工程突然编不过。</p>
+
+        <h3 class="tpl-sub">② 本地 pre-commit 钩子</h3>
+        <div class="tpl-code">
+            <pre><code># .git/hooks/pre-commit（chmod +x）
+#!/bin/sh
+set -e
+cmake --build build --target test_ring
+cmake --build build</code></pre>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">更可维护的做法是用 <code>pre-commit</code> 框架把配置写进 <code>.pre-commit-config.yaml</code> 一起提交，这样团队里每个人自动拿到同样的检查，而不是靠口头约定手动复制钩子文件。</p>
+
+        <h3 class="tpl-sub">练习 4 · 给仓库接一条会失败的 CI</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">把上面的 <code>ci.yml</code> 放进练习 2 的仓库，push 到 GitHub 确认四项步骤全绿；然后故意在 <code>ring.c</code> 里删掉一行，确认 CI 变红并能从日志定位失败步骤，再修回来。过关标准：CI 的红色与绿色都亲眼见过，且能解释为什么烧录步骤不在托管 CI 里跑。</p>
+        <details class="tr-faq-item">
+            <summary>常见排查</summary>
+            <p>CI 报 <code>arm-none-eabi-gcc: not found</code> 是漏装工具链；本地能过 CI 不能过，多半是大小写不一致（Linux 区分 <code>Main.c</code> 与 <code>main.c</code>）或漏提交文件。把 <code>git status</code> 和 CI 日志对照看，通常一眼就能找到。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== STYLE ==================== -->
+<section id="style" class="section">
+    <div class="container">
+        <h2 class="section-title">代码规范与静态分析</h2>
+        <p class="section-subtitle">让编译器和工具先替你审一遍，人只讨论设计</p>
+
+        <h3 class="tpl-sub">① 编译器告警先开足</h3>
+        <div class="tpl-code">
+            <pre><code>-Wall -Wextra -Werror -Wshadow -Wconversion -Wundef
+# 调试阶段可加：-fsanitize=address,undefined（主机侧）
+# 头文件一律写 include guard 或 #pragma once，避免重复定义</code></pre>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">把 <code>-Werror</code> 打开，告警就会变成构建失败，不会日积月累成一屏噪声。<code>-Wconversion</code> 在嵌入式里特别有用，能抓出 <code>uint16_t</code> 传进 <code>uint8_t</code> 这类静默截断。老工程一步到位开齐可能报几百条，做法是先把现有告警清单记录下来，按模块逐步清零。</p>
+
+        <h3 class="tpl-sub">② 命名与头文件约定</h3>
+        <table class="tpl-table">
+            <thead><tr><th>对象</th><th>建议</th><th>例子</th></tr></thead>
+            <tbody>
+                <tr><td>文件</td><td>小写 + 下划线，模块名与文件名一致</td><td><code>ring_buf.c</code> / <code>ring_buf.h</code></td></tr>
+                <tr><td>函数 / 变量</td><td>小写下划线；模块内私有函数加 <code>static</code></td><td><code>ring_push()</code>、<code>static void sync_tail()</code></td></tr>
+                <tr><td>类型 / 宏</td><td>类型驼峰或下划线后缀 <code>_t</code>，宏全大写</td><td><code>ring_t</code>、<code>RING_CAP_MAX</code></td></tr>
+                <tr><td>头文件职责</td><td>只暴露「要用什么」，不塞全局变量定义</td><td>extern 声明放 .h，定义唯一放 .c</td></tr>
+                <tr><td>单位与取值范围</td><td>变量名或注释写明单位与合法区间</td><td><code>uint32_t baud_hz;</code> <code>/* 1200..115200 */</code></td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">③ 静态分析工具</h3>
+        <table class="tpl-table">
+            <thead><tr><th>工具</th><th>管什么</th><th>常用命令</th></tr></thead>
+            <tbody>
+                <tr><td>clang-format</td><td>缩进、换行、空格，自动格式化</td><td><code>clang-format -i Core/Src/*.c</code></td></tr>
+                <tr><td>cppcheck</td><td>越界、未初始化、冗余判断等常见缺陷</td><td><code>cppcheck --enable=warning,performance -I Core/Inc Core/</code></td></tr>
+                <tr><td>clang-tidy</td><td>更深的风格与缺陷检查，可接 MISRA 规则</td><td><code>clang-tidy Core/Src/main.c -- -I Core/Inc</code></td></tr>
+                <tr><td>MISRA-C</td><td>汽车/安全关键行业的 C 子集规范</td><td>先学其思想（禁动态内存、限隐式转换），再谈工具认证</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">格式问题不要放在代码评审里吵：定一份 <code>.clang-format</code> 提交进仓库，格式化交给工具，评审只讨论逻辑、边界与可维护性。</p>
+
+        <h3 class="tpl-sub">④ 提交前自检清单</h3>
+        <div class="tpl-code">
+            <pre><code>[ ] 构建通过，且没有新告警
+[ ] 纯逻辑改动补了对应的主机侧测试，测试全绿
+[ ] 中断里没有阻塞调用、没有 printf、没有动态分配
+[ ] 共享变量考虑过 volatile 与临界区（见 c-language.html）
+[ ] 缓冲区写入前检查了容量；数组下标有上界
+[ ] 新加的头文件有 include guard，没有在 .h 里定义变量
+[ ] 改动涉及外设时确认了时钟使能、引脚复用与电源
+[ ] README / 版本号同步更新</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 5 · 给旧文件做一次静态体检</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">选自己写过的任意一个 <code>.c</code> 文件，依次运行 <code>clang-format --dry-run --Werror</code>、<code>cppcheck</code> 和开启 <code>-Wall -Wextra -Wconversion</code> 的编译；把报出的每一条分类为「真缺陷 / 误报 / 风格」，只修真缺陷与风格，误报在提交信息里说明。过关标准：能说出至少两条「工具抓到但肉眼漏掉」的问题。</p>
+        <details class="tr-faq-item">
+            <summary>为什么不能全信工具</summary>
+            <p>静态分析器不掌握你的硬件语义：它会把「寄存器地址强转成指针」判成可疑，也会漏掉时序竞争与中断临界区。工具负责把常见错误挡在前面，真正的判断仍要靠人懂 <a href="c-language.html">内存模型</a> 与 <a href="protocols.html">总线时序</a>。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== RELEASE ==================== -->
+<section id="release" class="section">
+    <div class="container">
+        <h2 class="section-title">版本与可复现发布</h2>
+        <p class="section-subtitle">半年后有人问「板子上跑的是哪版」，你要能答出来</p>
+
+        <h3 class="tpl-sub">① 固件里带上一张「身份证」</h3>
+        <div class="tpl-code">
+            <pre><code>/* 构建时由 Makefile / CMake 注入 */
+#ifndef FW_VERSION
+#define FW_VERSION "dev"
+#endif
+#ifndef FW_GIT_HASH
+#define FW_GIT_HASH "unknown"
+#endif
+const char fw_version[] = FW_VERSION;
+const char fw_git_hash[] = FW_GIT_HASH;
+
+# Makefile 中：
+CFLAGS += -DFW_VERSION=\"$(shell git describe --tags --always)\" \
+          -DFW_GIT_HASH=\"$(shell git rev-parse --short HEAD)\"</code></pre>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">上电串口打印一行 <code>EmbLab v1.0.0-3-gab12cd3</code>，以后拿到任何一块板子，看日志就能定位到仓库里的具体提交。<code>git describe --tags --always --dirty</code> 还能标出「距上个 tag 几次提交、工作区是否有未提交改动」。</p>
+
+        <h3 class="tpl-sub">② 语义化版本与发布包</h3>
+        <table class="tpl-table">
+            <thead><tr><th>版本号</th><th>什么时候升</th><th>例子</th></tr></thead>
+            <tbody>
+                <tr><td>MAJOR</td><td>协议/接口不兼容，升级需要改上位机或硬件</td><td>1.0.0 → 2.0.0</td></tr>
+                <tr><td>MINOR</td><td>加新功能，向下兼容</td><td>1.0.0 → 1.1.0</td></tr>
+                <tr><td>PATCH</td><td>修 bug、调参数，不改变对外行为</td><td>1.0.0 → 1.0.1</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">一次发布包建议包含：<code>firmware.hex</code> / <code>firmware.bin</code>、<code>CHANGELOG.md</code>（改了什么、已知问题）、烧录步骤与所需工具版本、对应 git tag。把二进制放进 GitHub Release 附件而不是源码仓库，源码仓库保持干净；二进制本身可由 tag 重建，因此可复现性靠的是「工具链版本 + 构建脚本 + tag」，而不是留着一堆历史 bin。</p>
+
+        <h3 class="tpl-sub">练习 6 · 做一次可复现发布</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">给练习 2 的工程注入 <code>FW_VERSION</code> 与 <code>FW_GIT_HASH</code>，写一份 <code>CHANGELOG.md</code>，打 <code>v0.2.0</code> tag，用 tag 对应的干净源码在临时目录重建固件，核对两次生成的 <code>.hex</code> 一致（或说明为何不一致，如时间戳）。过关标准：只凭 tag 与 README 能让第二个人重建出同一份固件。</p>
+        <details class="tr-faq-item">
+            <summary>常见不可复现来源</summary>
+            <p>构建时间宏（<code>__DATE__</code> / <code>__TIME__</code>）、绝对路径写进二进制、工具链版本变化、未锁定的第三方库版本。把时间戳从固件里去掉或改成由发布脚本固定传入，二进制通常就能逐字节一致。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== PLAN ==================== -->
+<section id="plan" class="section">
+    <div class="container">
+        <h2 class="section-title">3 周训练计划</h2>
+        <p class="section-subtitle">跟着做完，第二个实战项目就可以按交付标准来写</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>周</th><th>学什么</th><th>动手做</th><th>过关标准</th></tr></thead>
+            <tbody>
+                <tr><td>第 1 周</td><td><a href="#why">第 1–2 章</a>：工程化动机、Git 工作流</td><td>整理已有工程为规范仓库；练习 1</td><td>换目录 clone 后能构建，历史里没有编译产物</td></tr>
+                <tr><td>第 2 周</td><td><a href="#build">第 3 章</a>、<a href="#test">第 4 章</a>：构建与单元测试</td><td>写 Makefile / CMake；实现 ring 并写 4 个测试；练习 2、3</td><td>一条命令重建固件与跑测试，知道 Flash/RAM 占用</td></tr>
+                <tr><td>第 3 周</td><td><a href="#ci">第 5 章</a>、<a href="#style">第 6 章</a>、<a href="#release">第 7 章</a></td><td>接 CI、跑静态分析、打 tag 发一次版；练习 4、5、6</td><td>提交即自动检查，固件内可查版本号与 git hash</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">配套工具速查</h3>
+        <table class="tpl-table">
+            <thead><tr><th>用途</th><th>工具</th><th>站内延伸</th></tr></thead>
+            <tbody>
+                <tr><td>版本控制与托管</td><td>Git、GitHub / Gitee</td><td><a href="resources.html">调试与面试手册</a> · 开源项目与 Git 资料</td></tr>
+                <tr><td>交叉编译与构建</td><td>arm-none-eabi-gcc、Make、CMake、Ninja</td><td><a href="tool-guide.html">工具使用指南</a></td></tr>
+                <tr><td>单元测试</td><td>Unity、CMocka、Ceedling</td><td><a href="c-language.html">嵌入式 C 语言</a> · 防御式写法</td></tr>
+                <tr><td>自动检查</td><td>GitHub Actions、pre-commit</td><td><a href="projects.html">实战项目精选</a> · 把流程用起来</td></tr>
+                <tr><td>格式与静态分析</td><td>clang-format、cppcheck、clang-tidy</td><td><a href="tools.html">计算工具箱</a></td></tr>
+            </tbody>
+        </table>
+        <div class="tpl-note">
+            回到 <a href="roadmap.html">7 阶段路线图</a> 继续往下走，或按 <a href="tracks.html">4 条终点路线</a> 挑一个实战项目，把这套流程完整跑一遍；C 语言基础还没补齐的话，先看 <a href="c-language.html">《嵌入式 C 语言》专栏</a>。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== QUIZ ==================== -->
+<section id="quiz" class="section">
+    <div class="container">
+        <h2 class="section-title">12 道自测题</h2>
+        <p class="section-subtitle">先自己写出答案，再点开核对；能答对 10 题以上再进下一个实战项目</p>
+
+        <details class="tr-faq-item">
+            <summary>1. 为什么编译产物（.elf / .hex / build/）不该提交进 Git？举两个理由。</summary>
+            <p>它们可由源码与构建脚本确定性重建，重复提交只会让仓库膨胀、diff 变脏；不同人本地生成的二进制可能带时间戳或路径差异，回滚时反而分不清哪份是真正的源码状态；另外发布产物应放在 Release 附件，与源码 tag 对应。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>2. 已经把 <code>build/app.hex</code> 提交进仓库后，只加 .gitignore 够不够？该怎么做？</summary>
+            <p>不够，.gitignore 只忽略未跟踪文件，不会取消已跟踪文件的版本管理。需要 <code>git rm --cached build/app.hex</code> 再提交，之后 .gitignore 才生效；文件本身会保留在本地磁盘上。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>3. Makefile 里把 <code>clean</code> 声明为 .PHONY 是为什么？</summary>
+            <p>告诉 make 这个目标不对应名为 clean 的文件，每次都要执行规则；否则若目录里恰好存在同名文件，<code>make clean</code> 会被判为「已是最新」而跳过清理。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>4. 交叉编译时 <code>-mcpu=cortex-m3 -mthumb</code> 分别起什么作用？</summary>
+            <p><code>-mcpu=cortex-m3</code> 指定目标 CPU，决定可用指令集与 ABI；<code>-mthumb</code> 选择 Thumb 指令集（Cortex-M 只执行 Thumb）。两者要与启动文件和链接脚本的目标匹配，否则会链接失败或运行异常。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>5. 为什么建议把协议解析、状态机、滤波算法与 GPIO 操作分开？</summary>
+            <p>前者是纯逻辑，只依赖输入输出，能在主机侧用 gcc 快速跑单元测试并构造极端输入；后者依赖具体芯片寄存器，只能上板验证。分开后测试更快、覆盖更全，换芯片时纯逻辑模块也不用重写。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>6. <code>-Werror</code> 和 <code>-Wconversion</code> 各自解决什么问题？老工程一次开齐报几百条怎么办？</summary>
+            <p><code>-Werror</code> 把告警升级为构建错误，防止告警被长期忽略；<code>-Wconversion</code> 抓隐式类型转换（如 uint16_t 截断进 uint8_t），对寄存器与协议字段尤其重要。老工程应先记录现有告警清单，按模块逐步清零，而不是一口气全改。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>7. 托管 CI（GitHub Actions）里为什么通常不跑「烧录并验证板子」这一步？</summary>
+            <p>云端 runner 没有接开发板与调试器，也无法访问串口和供电；硬件在环测试需要自托管 runner 或本地机器连接真实设备。托管 CI 适合跑交叉编译、主机侧单测、静态分析与体积检查。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>8. CI 本地能过、云端却失败，最可能查哪几处？</summary>
+            <p>文件名大小写（Linux 区分大小写而 Windows 不区分）、漏提交的文件或子模块、工具链版本差异、依赖系统包未安装、相对路径假设了特定工作目录。先对照 CI 日志第一条错误与 <code>git status</code> 逐项排查。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>9. 为什么头文件里只写 <code>extern</code> 声明而不定义全局变量？</summary>
+            <p>头文件会被多个 .c 包含，若在头文件里定义变量，每个包含它的编译单元都会生成一份定义，链接时报 multiple definition。定义应唯一放在某个 .c 中，头文件只放 extern 声明、类型与函数原型，并加 include guard。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>10. 为什么把格式化交给 clang-format，而不是在代码评审里讨论缩进？</summary>
+            <p>格式是客观、可自动化的，交给工具能保证全仓库一致且零争议；评审时间应该花在逻辑、边界条件、并发与可维护性这些更需要人判断的地方。把 <code>.clang-format</code> 提交进仓库即可让所有人统一。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>11. 固件里内嵌 <code>FW_VERSION</code> 与 <code>FW_GIT_HASH</code> 有什么实际价值？</summary>
+            <p>上电或查询时打印一行版本信息，就能把现场任意一块板子对应回仓库里的具体提交与 tag，排查问题时不会猜「板子上到底烧的是哪份代码」。<code>git describe --tags --always --dirty</code> 还能显示距上个 tag 的提交数与工作区是否干净。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>12. 两次用同一个 tag 编译出的 .hex 字节不一致，最可能有哪些来源？</summary>
+            <p>编译宏里带了 <code>__DATE__</code> / <code>__TIME__</code>、绝对路径被写进二进制、工具链版本不同、第三方库未锁定版本。去掉或固定时间宏、用相对路径构建、固定工具链与库版本后，通常可以做到逐字节可复现。</p>
+        </details>
+    </div>
+</section>
+
+<script src="js/common.js?v=14.21"></script>
+<script src="js/learn-path.js?v=1.5"></script>
+<script src="js/main.js?v=14.12"></script>
+<script>initLayout();</script>
+</body>
+</html>
