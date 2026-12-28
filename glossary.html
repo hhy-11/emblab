@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式术语表：按 7 个学习阶段整理电路、单片机、C 语言、外设、通信协议、RTOS、工程化与 Linux 的常用名词与英文缩写，每条配一句话解释和站内去处。">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="嵌入式术语表 · EmbLab">
+<meta property="og:description" content="看不懂的缩写与名词，按阶段查一句话解释，并直接跳到对应教程。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>嵌入式术语表 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.8">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
+<link rel="stylesheet" href="css/polish.css?v=1.5">
+<link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.3">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="glossary">
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero page-hero">
+            <div class="tpl-hero-badge">随手速查 · 全路线通用</div>
+            <h1 class="tpl-title">嵌入式术语表</h1>
+            <p class="tpl-desc">看数据手册和教程时，最劝退的往往不是原理，而是一堆没解释过的缩写。这一页按 <a href="roadmap.html">7 阶段路线图</a> 的顺序把常用名词收在一起：每条给<b>一句话人话解释</b>和<b>站内去处</b>。遇到不认识的词，直接在下面输入框里搜中文、英文或缩写即可。</p>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 按阶段跳转（点标题直达分类）</div>
+            <table>
+                <thead><tr><th>阶段</th><th>分类</th><th>典型场景</th></tr></thead>
+                <tbody>
+                    <tr><td>阶段 0</td><td><a href="#g-circuit">电路与元件</a></td><td>看懂接线、点亮第一颗 LED</td></tr>
+                    <tr><td>阶段 0 / 2</td><td><a href="#g-mcu">单片机与最小系统</a></td><td>认识芯片、烧录、时钟与中断</td></tr>
+                    <tr><td>阶段 1</td><td><a href="#g-c">C 语言与内存</a></td><td>读寄存器代码、排查内存问题</td></tr>
+                    <tr><td>阶段 2</td><td><a href="#g-periph">外设与驱动</a></td><td>定时器、ADC、DMA、看门狗</td></tr>
+                    <tr><td>阶段 3</td><td><a href="#g-proto">通信协议与测量</a></td><td>UART / SPI / I²C / CAN 与看波形</td></tr>
+                    <tr><td>阶段 4</td><td><a href="#g-rtos">RTOS 与工程化</a></td><td>多任务、Git、构建与测试</td></tr>
+                    <tr><td>阶段 5–6</td><td><a href="#g-linux">Linux、物联网与制板</a></td><td>设备树、驱动、ESP32、PCB</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-note" style="margin-bottom:18px;">
+            <label for="glossarySearch" style="display:block;font-weight:700;margin-bottom:8px;">🔎 搜一个词（中文 / 英文 / 缩写都行）</label>
+            <input id="glossarySearch" type="search" autocomplete="off" placeholder="例如：volatile、上拉、波特率、BOOT0、DMA、ACK" style="width:100%;box-sizing:border-box;padding:11px 14px;border-radius:8px;border:1px solid var(--border-color, rgba(148,163,184,.3));background:var(--bg-card, rgba(255,255,255,.04));color:var(--text-primary, #e2e8f0);font-size:14px;">
+            <p id="glossaryCount" style="font-size:12.5px;color:var(--text-muted, #8b9bb0);margin:8px 0 0;" aria-live="polite">共 100 条术语，输入关键词可即时筛选。</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 阶段 0：电路与元件 ==================== -->
+<section id="g-circuit" class="section">
+    <div class="container">
+        <h2 class="section-title">电路与元件 <span class="section-subtitle">阶段 0 · 先把线接对</span></h2>
+        <table class="tpl-table glossary-table">
+            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <tbody>
+                <tr data-k="电压 voltage v 电位差"><td>电压</td><td>Voltage / V</td><td>两点之间的「电势差」，像水压；STM32 常用 3.3 V，USB 是 5 V。</td><td><a href="hardware-start.html#lesson0">硬件第 0 课</a></td></tr>
+                <tr data-k="电流 current a 安培"><td>电流</td><td>Current / A</td><td>电荷流动的速率，像水流量；单位是安培（A），板子上常用 mA。</td><td><a href="hardware-start.html#lesson0">硬件第 0 课</a></td></tr>
+                <tr data-k="地 gnd ground 负极 参考点 共地"><td>地 / 共地</td><td>GND / Ground</td><td>全电路的 0 V 参考点；两块板子要串口通信，必须先「共地」。</td><td><a href="hardware-start.html#lesson0">硬件第 0 课</a></td></tr>
+                <tr data-k="电源 vcc 3v3 5v 供电"><td>电源正极</td><td>VCC / 3V3 / 5V</td><td>给芯片供电的正电压端；3V3 就是 3.3 V，千万别把 5 V 接到 3.3 V 引脚。</td><td><a href="hardware-start.html#lesson0">硬件第 0 课</a></td></tr>
+                <tr data-k="电阻 resistor r 限流"><td>电阻</td><td>Resistor / R</td><td>阻碍电流通过的元件，最常见用途是给 LED 限流和把引脚拉到固定电平。</td><td><a href="hardware-start.html#lesson1">硬件第 1 课</a></td></tr>
+                <tr data-k="上拉 下拉 pull-up pull-down 默认电平"><td>上拉 / 下拉电阻</td><td>Pull-up / Pull-down</td><td>按键没按时把引脚"托"到高电平或"压"到低电平，避免悬空乱跳。</td><td><a href="hardware-start.html#lesson2">硬件第 2 课</a></td></tr>
+                <tr data-k="分压 voltage divider 分压电阻 adc"><td>分压</td><td>Voltage Divider</td><td>用两个电阻把高电压按比例降到芯片能测的范围，例如 5 V 降到 3.3 V。</td><td><a href="tools.html">计算工具箱</a></td></tr>
+                <tr data-k="电容 capacitor c 储能 滤波"><td>电容</td><td>Capacitor / C</td><td>能临时存电荷的元件，常用来滤掉电源抖动或给芯片复位延时。</td><td><a href="hardware.html">硬件模块</a></td></tr>
+                <tr data-k="去耦电容 decoupling bypass 旁路电容"><td>去耦电容</td><td>Decoupling / Bypass Cap</td><td>紧贴芯片电源脚的 0.1 µF 小电容，负责就地补电、压住芯片开关瞬间的毛刺。</td><td><a href="hardware.html">硬件模块</a></td></tr>
+                <tr data-k="二极管 diode 单向导通"><td>二极管</td><td>Diode</td><td>电流基本只能单向通过，常用于防反接和续流保护。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
+                <tr data-k="led 发光二极管 限流电阻"><td>LED</td><td>Light Emitting Diode</td><td>发光二极管，必须串限流电阻；长脚一般是正极，反接不会亮也不会坏。</td><td><a href="hardware-start.html#lesson1">硬件第 1 课</a></td></tr>
+                <tr data-k="三极管 mosfet 开关 放大 场效应管"><td>三极管 / MOS 管</td><td>BJT / MOSFET</td><td>用小电流或小幅值电压控制大电流通断的「电子开关」，驱动电机、蜂鸣器必用。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
+                <tr data-k="短路 short 过流 烧板"><td>短路</td><td>Short Circuit</td><td>正负极被导线或焊锡直接连上，电流猛冲；上电前用万用表通断档先查一遍。</td><td><a href="tool-guide.html#tool-multimeter">万用表</a></td></tr>
+                <tr data-k="断路 open 虚焊 不通"><td>断路 / 虚焊</td><td>Open Circuit</td><td>本该连通的地方没连上，常见于焊点虚焊、杜邦线松动或插错面包板行。</td><td><a href="tool-guide.html#tool-multimeter">万用表</a></td></tr>
+                <tr data-k="面包板 breadboard 免焊"><td>面包板</td><td>Breadboard</td><td>不用焊接就能插元件搭电路的白色板子，孔内靠金属弹片导通。</td><td><a href="tool-guide.html#tool-breadboard">面包板与杜邦线</a></td></tr>
+                <tr data-k="杜邦线 dupont 跳线 公头 母头"><td>杜邦线</td><td>Dupont Wire</td><td>两头带小针或套筒的连接线，用来在面包板与开发板之间拉线。</td><td><a href="tool-guide.html#tool-breadboard">面包板与杜邦线</a></td></tr>
+                <tr data-k="万用表 multimeter dmm 通断档 电压档"><td>万用表</td><td>Multimeter / DMM</td><td>测电压、电流、电阻和通断的仪表，排障第一工具。</td><td><a href="tool-guide.html#tool-multimeter">万用表</a></td></tr>
+                <tr data-k="限流保护 current limit 电源"><td>限流保护</td><td>Current Limit</td><td>直流电源设一个最大电流，一旦短路就把电流压住，保住芯片和走线。</td><td><a href="tool-guide.html#tool-bench-power">直流电源</a></td></tr>
+                <tr data-k="rc 时间常数 rc 充放电 延时"><td>RC 时间常数</td><td>RC Time Constant</td><td>电阻 × 电容（τ = R·C），决定电容充放电快慢，常用于延时、滤波与按键消抖。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
+                <tr data-k="逻辑电平 高电平 低电平 ttl cmos 阈值"><td>逻辑电平</td><td>Logic Level</td><td>用电压范围表示 0 和 1；STM32 是 3.3 V 逻辑，1 不是必须正好 3.3 V。</td><td><a href="hardware-start.html#lesson1">硬件第 1 课</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ==================== 阶段 0 / 2：单片机与最小系统 ==================== -->
+<section id="g-mcu" class="section">
+    <div class="container">
+        <h2 class="section-title">单片机与最小系统 <span class="section-subtitle">阶段 0 / 2 · 认识芯片和调试入口</span></h2>
+        <table class="tpl-table glossary-table">
+            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <tbody>
+                <tr data-k="mcu 单片机 微控制器 microcontroller"><td>单片机 / MCU</td><td>Microcontroller Unit</td><td>把 CPU、内存、Flash 和各种外设都塞进一颗芯片的小电脑。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
+                <tr data-k="stm32 st 意法半导体"><td>STM32</td><td>STMicroelectronics 32-bit MCU</td><td>意法半导体出的 32 位 ARM 单片机系列，本站点灯与跟练课的主力芯片。</td><td><a href="hardware.html">硬件选型与速查</a></td></tr>
+                <tr data-k="arm cortex-m m3 m4 m0"><td>ARM Cortex-M</td><td>Cortex-M0 / M3 / M4 / M7</td><td>STM32 内部 CPU 内核的型号，决定指令集与性能档次。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
+                <tr data-k="最小系统 minimal system 晶振 复位 供电"><td>最小系统</td><td>Minimal System</td><td>一颗芯片能跑起来最少要配的东西：供电、复位、时钟，加下载口。</td><td><a href="hardware.html">硬件选型与速查</a></td></tr>
+                <tr data-k="晶振 时钟树 oscillator clock tree hse hsi pll mhz"><td>晶振 / 时钟树</td><td>Oscillator / Clock Tree</td><td>给芯片提供节拍的「心脏」；时钟树负责把晶振倍频分频分给各个外设。</td><td><a href="tutorial.html">15 天 STM32 跟练课</a></td></tr>
+                <tr data-k="复位 reset nrst 重启"><td>复位</td><td>Reset / NRST</td><td>把芯片状态清空、从起点重新执行，按下复位键或上电时都会发生。</td><td><a href="hardware-start.html#lesson0">硬件第 0 课</a></td></tr>
+                <tr data-k="boot0 boot1 启动模式 串口下载"><td>BOOT0</td><td>Boot Mode Pin</td><td>决定上电后从 Flash 启动还是从系统 bootloader 启动；串口烧录时要拨对。</td><td><a href="tool-guide.html#tool-uart-isp">串口 ISP 烧录</a></td></tr>
+                <tr data-k="swd swdio swclk 调试口"><td>SWD</td><td>Serial Wire Debug</td><td>只用两根线（SWDIO、SWCLK）的调试接口，能烧程序、打断点、看变量。</td><td><a href="tool-guide.html#tool-st-link">ST-Link</a></td></tr>
+                <tr data-k="jtag 调试接口"><td>JTAG</td><td>Joint Test Action Group</td><td>比 SWD 线多的老牌调试接口，STM32 上一般优先用 SWD。</td><td><a href="tool-guide.html#tool-st-link">ST-Link</a></td></tr>
+                <tr data-k="st-link stlink 烧录器 调试器"><td>ST-Link</td><td>ST-Link V2 / V3</td><td>ST 官方调试器，接 SWD 给 STM32 下载程序并在线单步调试。</td><td><a href="tool-guide.html#tool-st-link">ST-Link</a></td></tr>
+                <tr data-k="usb-ttl ch340 cp2102 ft232 串口模块"><td>USB-TTL / CH340</td><td>USB to UART Bridge</td><td>让只有 USB 口的电脑和单片机串口「对话」的小板子，CH340 是最常见芯片。</td><td><a href="tool-guide.html#tool-usb-ttl">USB 转 TTL</a></td></tr>
+                <tr data-k="gpio 通用输入输出 引脚 输入 输出"><td>GPIO</td><td>General Purpose I/O</td><td>可程序控制的通用引脚，能输出高低电平点灯，也能读取按键状态。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="推挽 开漏 push-pull open-drain 输出模式"><td>推挽 / 开漏</td><td>Push-Pull / Open-Drain</td><td>推挽能主动输出高和低；开漏只能拉低，高电平要靠外部上拉，I²C 必须用开漏。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="复用功能 af alternate function 引脚映射"><td>复用功能</td><td>Alternate Function / AF</td><td>同一个物理引脚可以切换成 UART、SPI、PWM 等不同功能，需配置 AF 编号。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="flash 闪存 程序存储"><td>Flash</td><td>Flash Memory</td><td>掉电不丢的程序存储空间，编译出来的固件就烧在这里。</td><td><a href="c-language.html#memory">嵌入式 C 语言</a></td></tr>
+                <tr data-k="sram 内存 ram 运行时"><td>SRAM</td><td>Static RAM</td><td>程序运行时的内存，放变量、栈和堆；掉电清空，容量比 Flash 小得多。</td><td><a href="c-language.html#memory">嵌入式 C 语言</a></td></tr>
+                <tr data-k="启动文件 startup 复位向量"><td>启动文件</td><td>Startup File</td><td>芯片上电后第一段汇编代码，负责初始化栈、.data/.bss，再跳进 main。</td><td><a href="c-language.html#build">编译链接与启动</a></td></tr>
+                <tr data-k="寄存器 register 位 配置"><td>寄存器</td><td>Register</td><td>芯片内部按地址编号的配置开关，往某一位写 0/1 就能控制外设。</td><td><a href="c-language.html#bitops">位运算与寄存器</a></td></tr>
+                <tr data-k="datasheet 数据手册 引脚 电气参数"><td>数据手册</td><td>Datasheet</td><td>芯片的「说明书」：引脚定义、电气极限、封装尺寸，接线前必查。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
+                <tr data-k="reference manual 参考手册 寄存器描述"><td>参考手册</td><td>Reference Manual</td><td>比数据手册厚得多，逐章讲每个外设的寄存器每一位怎么用。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
+                <tr data-k="nvic 嵌套向量中断控制器 中断优先级"><td>NVIC</td><td>Nested Vectored Interrupt Controller</td><td>管理所有中断的开关与优先级，决定多个中断同时来时先处理谁。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="中断向量表 vector table"><td>中断向量表</td><td>Interrupt Vector Table</td><td>存着每个中断对应处理函数入口地址的表，发生中断时 CPU 按表跳转。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="systick 系统滴答定时器 时基"><td>SysTick</td><td>System Tick Timer</td><td>Cortex-M 内置的简单定时器，常用来产生 1 ms 节拍或给 RTOS 当心跳。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ==================== 阶段 1：C 语言与内存 ==================== -->
+<section id="g-c" class="section">
+    <div class="container">
+        <h2 class="section-title">C 语言与内存 <span class="section-subtitle">阶段 1 · 看懂指针和内存布局</span></h2>
+        <table class="tpl-table glossary-table">
+            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <tbody>
+                <tr data-k="指针 pointer 地址 解引用"><td>指针</td><td>Pointer</td><td>存「变量地址」的变量；<code>*p</code> 表示取这个地址上的值。</td><td><a href="c-language.html#pointers">嵌入式 C 语言</a></td></tr>
+                <tr data-k="数组 array 下标 连续内存"><td>数组</td><td>Array</td><td>一串连续排列的同类型元素，数组名在多数表达式里会退化成首元素地址。</td><td><a href="c-language.html#memory">嵌入式 C 语言</a></td></tr>
+                <tr data-k="结构体 struct 成员 对齐"><td>结构体</td><td>Struct</td><td>把多个不同类型字段打包成一个类型，常用来映射寄存器或协议帧。</td><td><a href="c-language.html#bitops">嵌入式 C 语言</a></td></tr>
+                <tr data-k="位运算 bitops 与 或 异或 移位"><td>位运算</td><td>Bitwise Operations</td><td><code>&amp;</code>、<code>|</code>、<code>^</code>、<code>&lt;&lt;</code>、<code>&gt;&gt;</code>，直接操作二进制位，配置寄存器必备。</td><td><a href="c-language.html#bitops">位运算与寄存器</a></td></tr>
+                <tr data-k="掩码 mask 位掩码 清零 置位"><td>掩码</td><td>Bit Mask</td><td>用 <code>&amp;</code> 保留指定位、用 <code>|=</code> 置位、用 <code>&amp;=~</code> 清零的一串二进制常量。</td><td><a href="c-language.html#bitops">位运算与寄存器</a></td></tr>
+                <tr data-k="volatile 易变 编译器优化 寄存器"><td>volatile</td><td>Volatile</td><td>告诉编译器「这个变量随时会被硬件改」，别optimise掉读写；用在寄存器和中断共享变量上。</td><td><a href="c-language.html#qualifiers">限定符</a></td></tr>
+                <tr data-k="const 常量 只读"><td>const</td><td>Constant</td><td>声明「不该被修改」，编译器会帮你拦住误写，常量表也常放 Flash。</td><td><a href="c-language.html#qualifiers">限定符</a></td></tr>
+                <tr data-k="static 静态 文件作用域 生命周期"><td>static</td><td>Static</td><td>修饰全局变量/函数时限制只在本文件可见；修饰局部变量时值在调用间保留。</td><td><a href="c-language.html#qualifiers">限定符</a></td></tr>
+                <tr data-k="extern 外部声明 跨文件"><td>extern</td><td>External</td><td>声明「这个变量或函数在别的文件里定义」，头文件里只写声明不写定义。</td><td><a href="c-language.html#qualifiers">限定符</a></td></tr>
+                <tr data-k="typedef 类型别名"><td>typedef</td><td>Type Definition</td><td>给复杂类型起短名字，例如把 <code>unsigned int</code> 起名为 <code>uint32_t</code>。</td><td><a href="c-language.html#pointers">嵌入式 C 语言</a></td></tr>
+                <tr data-k="函数指针 function pointer 回调 表驱动"><td>函数指针</td><td>Function Pointer</td><td>存函数入口地址的变量，可放进数组做「命令表」，实现表驱动状态机。</td><td><a href="c-language.html#pointers">嵌入式 C 语言</a></td></tr>
+                <tr data-k="回调函数 callback"><td>回调函数</td><td>Callback</td><td>把函数地址交给底层库，等事件发生（如串口收完一帧）时由库反过来调用它。</td><td><a href="c-language.html#pointers">嵌入式 C 语言</a></td></tr>
+                <tr data-k="栈 stack 局部变量 溢出"><td>栈</td><td>Stack</td><td>放局部变量、函数参数和返回地址的高速内存；嵌套太深或局部大数组会栈溢出。</td><td><a href="c-language.html#memory">内存布局</a></td></tr>
+                <tr data-k="堆 heap malloc 动态分配"><td>堆</td><td>Heap</td><td>运行时用 <code>malloc</code> 申请的内存区；单片机上内存少，通常尽量少用。</td><td><a href="c-language.html#memory">内存布局</a></td></tr>
+                <tr data-k="段 text data bss 内存布局"><td>.text / .data / .bss</td><td>Sections</td><td>代码放 .text，已初始化非零全局变量放 .data，未初始化/全零变量放 .bss。</td><td><a href="c-language.html#memory">内存布局</a></td></tr>
+                <tr data-k="链接脚本 linker script ld 段地址"><td>链接脚本</td><td>Linker Script / .ld</td><td>告诉链接器 Flash 和 SRAM 各从哪个地址开始、各段该放哪里的规则文件。</td><td><a href="c-language.html#build">编译链接与启动</a></td></tr>
+                <tr data-k="elf hex bin 固件 文件格式"><td>ELF / HEX / BIN</td><td>Firmware Formats</td><td>ELF 带调试符号供调试器用；HEX 带地址信息；BIN 是纯二进制，烧录通常按地址写入。</td><td><a href="c-language.html#build">编译链接与启动</a></td></tr>
+                <tr data-k="未定义行为 ub undefined behavior"><td>未定义行为</td><td>Undefined Behavior / UB</td><td>越界访问、有符号溢出等 C 标准不规定结果的代码，编译器可能任意优化，必须避免。</td><td><a href="c-language.html#debug">未定义行为</a></td></tr>
+                <tr data-k="对齐 alignment 字节对齐 结构体填充"><td>内存对齐</td><td>Alignment</td><td>数据地址按字长倍数存放更快，结构体因此可能插入「填充字节」导致大小变大。</td><td><a href="c-language.html#memory">内存布局</a></td></tr>
+                <tr data-k="大小端 endianness 字节序 little-endian"><td>大小端</td><td>Endianness</td><td>多字节数在内存里低位在前（小端）还是高位在前（大端）；STM32 与 x86 都是小端。</td><td><a href="c-language.html#bitops">位运算与寄存器</a></td></tr>
+                <tr data-k="环形缓冲区 ring buffer 循环队列 串口"><td>环形缓冲区</td><td>Ring Buffer</td><td>头尾指针绕圈复用的 FIFO 缓冲区，串口不定长收包几乎都离不开它。</td><td><a href="c-language.html#plan">动手练习</a></td></tr>
+                <tr data-k="状态机 state machine 按键消抖"><td>状态机</td><td>State Machine</td><td>把程序拆成若干状态与转移条件，按键短按/长按、协议解析都靠它避免 <code>delay</code> 卡死。</td><td><a href="tutorial.html">15 天 STM32 跟练课</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ==================== 阶段 2：外设与驱动 ==================== -->
+<section id="g-periph" class="section">
+    <div class="container">
+        <h2 class="section-title">外设与驱动 <span class="section-subtitle">阶段 2 · 让芯片和真实世界打交道</span></h2>
+        <table class="tpl-table glossary-table">
+            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <tbody>
+                <tr data-k="pwm 脉宽调制 调光 舵机"><td>PWM</td><td>Pulse Width Modulation</td><td>靠快速开关输出「等效电压」，用来调 LED 亮度、舵机角度和电机转速。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="占空比 duty cycle pwm"><td>占空比</td><td>Duty Cycle</td><td>一个 PWM 周期里高电平所占的比例，50% 表示一半时间高、一半时间低。</td><td><a href="tools.html">计算工具箱</a></td></tr>
+                <tr data-k="预分频 psc prescaler 定时器"><td>预分频</td><td>PSC / Prescaler</td><td>把时钟先除一个系数再喂给定时器计数器，用来把计数频率降下来。</td><td><a href="tools.html">计算工具箱</a></td></tr>
+                <tr data-k="自动重装载 arr reload 定时器 周期"><td>自动重装载</td><td>ARR / Auto-Reload Register</td><td>定时器从 0 数到 ARR 就溢出并重新从头数，和 PSC 一起决定定时周期。</td><td><a href="tools.html">计算工具箱</a></td></tr>
+                <tr data-k="定时器 timer 计数 中断"><td>定时器</td><td>Timer</td><td>按时钟节拍计数的外设，可用来产生精确延时、PWM 波形或周期性中断。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="输入捕获 input capture 测频率 脉宽"><td>输入捕获</td><td>Input Capture</td><td>引脚电平变化时锁存当前计数值，用来精确测量脉冲宽度或信号频率。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="adc 模数转换 模拟 采样"><td>ADC</td><td>Analog-to-Digital Converter</td><td>把 0–3.3 V 的连续电压转成数字值（如 12 位对应 0–4095），用于读传感器。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="参考电压 vref adc 精度"><td>参考电压</td><td>Reference Voltage / VREF</td><td>ADC 换算的标尺：3.3 V 参考时，读到满量程就代表 3.3 V。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="dma 直接内存访问 搬运 不占cpu"><td>DMA</td><td>Direct Memory Access</td><td>让硬件自己在外设和内存之间搬数据，CPU 不用逐字节搬运，省算力也降中断频率。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="hal 库 hal library stm32"><td>HAL 库</td><td>Hardware Abstraction Layer</td><td>ST 官方的硬件抽象层函数库，封装寄存器细节，上手快但代码体积偏大。</td><td><a href="tool-guide.html#tool-cubemx">STM32CubeMX</a></td></tr>
+                <tr data-k="ll 库 low layer 底层库"><td>LL 库</td><td>Low-Layer API</td><td>ST 官方贴近寄存器的轻量库，比 HAL 更接近硬件、开销更小。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="寄存器级开发 bare metal 裸机"><td>寄存器级开发</td><td>Bare-Metal / Register Level</td><td>直接读写芯片寄存器控制外设，不依赖库；最能搞懂硬件原理。</td><td><a href="c-language.html#bitops">位运算与寄存器</a></td></tr>
+                <tr data-k="波特率 baud rate 串口 速率"><td>波特率</td><td>Baud Rate</td><td>串口每秒传输的码元速率，常见 9600、115200；收发双方必须设成一致。</td><td><a href="tools.html">计算工具箱</a></td></tr>
+                <tr data-k="看门狗 iwdg wwdg 喂狗 死机复位"><td>看门狗</td><td>Watchdog / IWDG / WWDG</td><td>程序跑飞后没人「喂狗」就自动复位芯片，是无人值守设备的保命机制。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="rtc 实时时钟 时间 日历"><td>RTC</td><td>Real-Time Clock</td><td>靠电池维持走时的实时时钟，掉电也能记住年月日时分秒。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
+                <tr data-k="低功耗 sleep stop standby 休眠"><td>低功耗模式</td><td>Sleep / Stop / Standby</td><td>关掉暂时不用的时钟和模块省电，靠外部中断或 RTC 唤醒。</td><td><a href="tutorial.html">15 天 STM32 跟练课</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ==================== 阶段 3：通信协议与测量 ==================== -->
+<section id="g-proto" class="section">
+    <div class="container">
+        <h2 class="section-title">通信协议与测量 <span class="section-subtitle">阶段 3 · 让两块板子说同一种话</span></h2>
+        <table class="tpl-table glossary-table">
+            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <tbody>
+                <tr data-k="uart 串口 usart异步 收发"><td>UART / USART</td><td>Universal Async Receiver/Transmitter</td><td>最常见的异步串口，只需 TX、RX、GND 三根线，调试打印首选。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="tx rx 发送 接收 交叉接"><td>TX / RX</td><td>Transmit / Receive</td><td>发送脚与接收脚；两块板子对接时 TX 接 RX、RX 接 TX，别直连同名脚。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="起始位 停止位 奇偶校验 数据位 帧格式"><td>起始位 / 停止位</td><td>Start / Stop Bit</td><td>UART 每帧数据前后加的同步位；奇偶校验用来粗略检错。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="spi 同步串行 高速四线"><td>SPI</td><td>Serial Peripheral Interface</td><td>四线制高速同步总线（SCK、MOSI、MISO、NSS），常用于 OLED、Flash、SD 卡。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="mosi miso sck nss cs spi 引脚"><td>MOSI / MISO / SCK / NSS</td><td>SPI Signals</td><td>主机出从机入 / 从机出主机入 / 时钟 / 片选，片选拉低表示「叫这个设备说话」。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="i2c i²c iic sda scl 两线总线"><td>I²C / I2C</td><td>Inter-Integrated Circuit</td><td>只用 SDA（数据）和 SCL（时钟）两根线，靠设备地址区分多个从机。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="sda scl i2c 数据线 时钟线"><td>SDA / SCL</td><td>I²C Data / Clock</td><td>I²C 的数据线和时钟线，必须加上拉电阻并用开漏输出。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="ack nack 应答 确认"><td>ACK / NACK</td><td>Acknowledge / Not Acknowledge</td><td>I²C 每传一个字节后接收方的应答位；NACK 常表示「没这个设备」或「没准备好」。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="7位地址 i2c 地址 0x"><td>7 位地址</td><td>7-bit I²C Address</td><td>I²C 设备地址通常写成 <code>0x68</code> 这类十六进制，发字节时要左移一位再带读写位。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="can 总线 汽车 工业 差分"><td>CAN</td><td>Controller Area Network</td><td>抗干扰强的差分总线，汽车与工业常用，靠报文 ID 仲裁谁先发。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="仲裁 can 优先级 冲突"><td>仲裁</td><td>Arbitration</td><td>多个节点同时发时逐位比较 ID，ID 数值小的赢，不破坏已发出的报文。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="rs485 rs-485 差分 抗干扰 距离"><td>RS-485</td><td>EIA-485</td><td>用 A/B 两根差分线传输，抗干扰远距强，工业传感器和 Modbus 常用。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="modbus 工业协议 寄存器 主从"><td>Modbus</td><td>Modbus RTU / TCP</td><td>工业界最普及的主从读写协议，用功能码读写从站寄存器。</td><td><a href="tool-guide.html#tool-modbus-poll">Modbus 调试工具</a></td></tr>
+                <tr data-k="mqtt 物联网 发布 订阅 主题"><td>MQTT</td><td>Message Queuing Telemetry Transport</td><td>物联网轻量发布/订阅协议，设备往主题发消息，服务器和其他端订阅接收。</td><td><a href="tool-guide.html#tool-mqttx">MQTTX</a></td></tr>
+                <tr data-k="topic 主题 mqtt"><td>主题</td><td>Topic</td><td>MQTT 消息的分类路径，例如 <code>home/light/state</code>，订阅者按路径匹配。</td><td><a href="tool-guide.html#tool-mqttx">MQTTX</a></td></tr>
+                <tr data-k="qos 服务质量 mqtt 送达"><td>QoS</td><td>Quality of Service</td><td>MQTT 的送达保证等级：0 最多一次、1 至少一次、2 恰好一次。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+                <tr data-k="逻辑分析仪 logic analyzer 抓协议 时序"><td>逻辑分析仪</td><td>Logic Analyzer</td><td>专抓多路数字信号并把 UART/I²C/SPI 字节「翻译」出来，比示波器更适合调协议。</td><td><a href="tool-guide.html#tool-logic-analyzer">逻辑分析仪</a></td></tr>
+                <tr data-k="示波器 oscilloscope 波形 模拟 纹波"><td>示波器</td><td>Oscilloscope</td><td>把电压随时间变化的波形画出来，用来看 PWM、电源纹波、晶振是否起振。</td><td><a href="tool-guide.html#tool-oscilloscope">示波器</a></td></tr>
+                <tr data-k="时序图 timing diagram 建立 保持 边沿"><td>时序图</td><td>Timing Diagram</td><td>画清时钟边沿与数据信号先后顺序的图，对协议和寄存器配置至关重要。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ==================== 阶段 4：RTOS 与工程化 ==================== -->
+<section id="g-rtos" class="section">
+    <div class="container">
+        <h2 class="section-title">RTOS 与工程化 <span class="section-subtitle">阶段 4 · 从「跑起来」到「可交付」</span></h2>
+        <table class="tpl-table glossary-table">
+            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <tbody>
+                <tr data-k="rtos 实时操作系统 freertos"><td>RTOS</td><td>Real-Time Operating System</td><td>实时操作系统，把复杂功能拆成多个并发任务，按优先级调度；本站以 FreeRTOS 为主。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="任务 task 线程"><td>任务</td><td>Task / Thread</td><td>RTOS 里独立运行的一段程序，有自己的栈和优先级。</td><td><a href="tutorial.html">15 天 STM32 跟练课</a></td></tr>
+                <tr data-k="调度器 scheduler 抢占"><td>调度器</td><td>Scheduler</td><td>决定此刻哪个任务占用 CPU 的核心机制，支持抢占与时间片轮转。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="优先级 priority 高优先级"><td>优先级</td><td>Priority</td><td>数字越大/越小谁先跑由具体 RTOS 定义；FreeRTOS 是数值越大优先级越高。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="时间片 time slicing 同优先级"><td>时间片</td><td>Time Slicing</td><td>同优先级多个任务轮流各跑一个 tick，避免某个任务一直独占 CPU。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="阻塞延时 vTaskDelay 让出cpu"><td>阻塞延时</td><td>Blocking Delay</td><td>任务主动「睡一会儿」并让出 CPU 给别的任务，区别于死等空转的 <code>while</code>。</td><td><a href="tutorial.html">15 天 STM32 跟练课</a></td></tr>
+                <tr data-k="空闲任务 idle task"><td>空闲任务</td><td>Idle Task</td><td>没有其他任务可运行时 RTOS 自动运行的任务，常用于进入低功耗或释放内存。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="队列 queue 消息传递"><td>队列</td><td>Queue</td><td>任务之间传递数据的线程安全管道，典型用法是采集任务把数据发给显示任务。</td><td><a href="tutorial.html">15 天 STM32 跟练课</a></td></tr>
+                <tr data-k="信号量 semaphore 计数 二值 同步"><td>信号量</td><td>Semaphore</td><td>用来做事件通知或资源计数，二值信号量常用来等一个中断发生。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="互斥锁 mutex 独占 优先级继承"><td>互斥锁</td><td>Mutex</td><td>同一时刻只允许一个任务访问共享资源，比二值信号量多了优先级继承。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="优先级反转 priority inversion"><td>优先级反转</td><td>Priority Inversion</td><td>高优先级任务被低优先级任务占着锁堵住、中等优先级又插队，导致实时性失效。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="优先级继承 priority inheritance"><td>优先级继承</td><td>Priority Inheritance</td><td>持锁的低优先级任务临时升到等待者的高优先级，用来缓解优先级反转。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="临界区 critical section 关中断"><td>临界区</td><td>Critical Section</td><td>不允许被打断的一小段代码，通常通过短暂关中断或关调度实现。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="死锁 deadlock 互相等待"><td>死锁</td><td>Deadlock</td><td>两个任务各握着一把锁又等对方的锁，谁都走不下去；固定加锁顺序可避免。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="栈高水位 stack high water mark"><td>栈高水位</td><td>Stack High Water Mark</td><td>任务运行至今剩余栈空间的最小值，用来判断给任务分配的栈够不够。</td><td><a href="engineering.html#release">嵌入式工程化</a></td></tr>
+                <tr data-k="fromisr 中断中调用 rtos api"><td>FromISR</td><td>Interrupt Service Routine API</td><td>FreeRTOS 里专供中断服务函数调用的 API 后缀，普通 API 不能在中断里直接用。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
+                <tr data-k="git 版本管理 提交 分支 仓库"><td>Git</td><td>Version Control</td><td>记录每次代码改动的「时光机」，可回退版本、建分支和协作。</td><td><a href="engineering.html#git">嵌入式工程化</a></td></tr>
+                <tr data-k="makefile 构建 编译规则 make"><td>Makefile</td><td>Build Rules</td><td>用规则描述「谁依赖谁、怎么编译链接」，敲 <code>make</code> 只重编改动过的文件。</td><td><a href="engineering.html#build">嵌入式工程化</a></td></tr>
+                <tr data-k="cmake cmakelists 跨平台构建"><td>CMake</td><td>Cross-Platform Build</td><td>在 <code>CMakeLists.txt</code> 里声明目标，自动生成 Makefile 或 IDE 工程。</td><td><a href="engineering.html#build">嵌入式工程化</a></td></tr>
+                <tr data-k="交叉编译 cross compile x86 arm"><td>交叉编译</td><td>Cross Compilation</td><td>在 x86 电脑上用专用工具链编译出 ARM 芯片能执行的程序。</td><td><a href="engineering.html#build">嵌入式工程化</a></td></tr>
+                <tr data-k="单元测试 unit test unity 主机侧"><td>单元测试</td><td>Unit Test</td><td>把纯逻辑和硬件依赖隔开，在电脑上直接跑测试函数，比烧板验证快得多。</td><td><a href="engineering.html#test">嵌入式工程化</a></td></tr>
+                <tr data-k="ci 持续集成 github actions"><td>CI</td><td>Continuous Integration</td><td>每次提交后由服务器自动跑编译、单测和静态检查，及时拦住破坏性改动。</td><td><a href="engineering.html#ci">嵌入式工程化</a></td></tr>
+                <tr data-k="静态分析 clang-tidy cppcheck lint"><td>静态分析</td><td>Static Analysis</td><td>不运行程序就扫描源码找隐患（未初始化、越界、可移植性问题）。</td><td><a href="engineering.html#style">嵌入式工程化</a></td></tr>
+                <tr data-k="可复现构建 reproducible build"><td>可复现构建</td><td>Reproducible Build</td><td>固定工具链与依赖后，同一份源码在任何机器上都能编译出逐字节一致的固件。</td><td><a href="engineering.html#release">嵌入式工程化</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ==================== 阶段 5–6：Linux、物联网与制板 ==================== -->
+<section id="g-linux" class="section">
+    <div class="container">
+        <h2 class="section-title">Linux、物联网与制板 <span class="section-subtitle">阶段 5–6 · 选方向后的高频词</span></h2>
+        <table class="tpl-table glossary-table">
+            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <tbody>
+                <tr data-k="交叉编译工具链 toolchain arm-none-eabi gnueabihf"><td>交叉编译工具链</td><td>Toolchain</td><td>跑在 PC 上、产出 ARM 目标代码的编译器套装，如 <code>arm-none-eabi-gcc</code>。</td><td><a href="tool-guide.html#tool-cross-gcc">交叉编译工具链</a></td></tr>
+                <tr data-k="设备树 dts dtb device tree 硬件描述"><td>设备树</td><td>Device Tree / DTS / DTB</td><td>用文本描述板子上有哪些硬件和地址，内核启动时据此加载对应驱动。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
+                <tr data-k="内核 kernel linux"><td>内核</td><td>Kernel</td><td>管理 CPU、内存、进程与硬件驱动的系统核心。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
+                <tr data-k="根文件系统 rootfs 根目录"><td>根文件系统</td><td>Root Filesystem / RootFS</td><td>Linux 启动后挂载的 <code>/</code> 目录内容，含命令、库、配置文件与应用。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
+                <tr data-k="shell 命令行 终端 bash"><td>Shell / 终端</td><td>Shell / Terminal</td><td>输入命令操作 Linux 的命令行环境，嵌入式开发大多数操作都在里面完成。</td><td><a href="tool-guide.html#tool-mobaxterm">MobaXterm</a></td></tr>
+                <tr data-k="ssh 远程登录 终端"><td>SSH</td><td>Secure Shell</td><td>加密远程登录开发板或 Ubuntu 虚拟机的协议，常见命令 <code>ssh user@ip</code>。</td><td><a href="tool-guide.html#tool-mobaxterm">MobaXterm</a></td></tr>
+                <tr data-k="字符设备驱动 char device driver"><td>字符设备驱动</td><td>Character Device Driver</td><td>以字节流方式访问硬件的 Linux 驱动，入门驱动常从 <code>open/read/write</code> 起步。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
+                <tr data-k="insmod modprobe 加载内核模块 ko"><td>insmod / modprobe</td><td>Load Kernel Module</td><td>把编译好的 <code>.ko</code> 驱动模块加载进运行中的内核。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
+                <tr data-k="设备节点 /dev 设备文件"><td>设备节点</td><td>Device Node / /dev</td><td>Linux 里「一切皆文件」，硬件设备常表现为 <code>/dev/ttyS0</code> 这样的文件。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
+                <tr data-k="bsp 板级支持包"><td>BSP</td><td>Board Support Package</td><td>让某块开发板能跑起系统的底层包：引导程序、内核配置、设备树与驱动。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
+                <tr data-k="buildroot yocto 根文件系统构建"><td>Buildroot / Yocto</td><td>Embedded Linux Build System</td><td>自动交叉编译内核、库和根文件系统，生成可烧录的整包系统镜像。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
+                <tr data-k="esp32 乐鑫 wifi 蓝牙 物联网"><td>ESP32</td><td>Espressif ESP32</td><td>自带 Wi-Fi 与蓝牙的双核物联网芯片，做联网小项目性价比很高。</td><td><a href="tracks.html">4 条终点路线</a></td></tr>
+                <tr data-k="esp-idf 乐鑫开发框架"><td>ESP-IDF</td><td>Espressif IoT Dev Framework</td><td>乐鑫官方 ESP32 开发框架，底层基于 FreeRTOS，适合正式项目。</td><td><a href="tool-guide.html#tool-esp-idf">ESP-IDF</a></td></tr>
+                <tr data-k="wifi  ble 蓝牙 低功耗"><td>Wi-Fi / BLE</td><td>Wireless / Bluetooth Low Energy</td><td>物联网常用的两种无线连接方式，BLE 侧重低功耗短距离。</td><td><a href="tracks.html">4 条终点路线</a></td></tr>
+                <tr data-k="pcb 印刷电路板 打样"><td>PCB</td><td>Printed Circuit Board</td><td>把元件焊上去、用铜线连通的绿色（或其他颜色）电路板。</td><td><a href="tool-guide.html#tool-lceda-pcb">立创EDA PCB</a></td></tr>
+                <tr data-k="原理图 schematic 电路图"><td>原理图</td><td>Schematic</td><td>用符号画清元件与连接关系的电路图，是画 PCB 的输入。</td><td><a href="tool-guide.html#tool-lceda-sch">立创EDA 原理图</a></td></tr>
+                <tr data-k="drc 设计规则检查 pcb"><td>DRC</td><td>Design Rule Check</td><td>PCB 布线完成后自动检查线宽、间距、未连接网络等制造规则错误。</td><td><a href="tool-guide.html#tool-lceda-pcb">立创EDA PCB</a></td></tr>
+                <tr data-k="smd tht 贴片 直插 封装"><td>SMD / THT</td><td>Surface Mount / Through-Hole</td><td>贴片元件焊在板子表面，直插元件引脚穿过板孔；新手常从直插练起。</td><td><a href="hardware.html">硬件选型与速查</a></td></tr>
+                <tr data-k="网卡 nic 以太网  phy mac"><td>网卡 / NIC</td><td>Network Interface Card</td><td>让设备接入以太网的硬件，通常由 MAC 控制器加 PHY 芯片组成。</td><td><a href="nic.html">网卡原理与设计</a></td></tr>
+                <tr data-k="mac phy 以太网 mdio"><td>MAC / PHY</td><td>Media Access Control / Physical Layer</td><td>MAC 负责数据链路帧，PHY 负责把信号变成网线上的电平，两者常经 MDIO 配置。</td><td><a href="nic.html">网卡原理与设计</a></td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            没找到要查的词？试试 <a href="resources.html">调试与面试手册</a> 的 Bug 速查与面试题，或 <a href="tool-guide.html">工具使用指南</a> 里按 33 款工具整理的「怎么装 / 上手 5 步 / 避坑」。想按学习顺序往下走，回 <a href="roadmap.html">7 阶段路线图</a> 看当前阶段该做什么。
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    var input = document.getElementById('glossarySearch');
+    var count = document.getElementById('glossaryCount');
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.glossary-table tbody tr'));
+    var total = rows.length;
+    if (!input || !count) return;
+    count.textContent = '共 ' + total + ' 条术语，输入关键词可即时筛选。';
+    input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        rows.forEach(function (r) {
+            var hit = !q || (r.getAttribute('data-k') || '').toLowerCase().indexOf(q) !== -1 || r.textContent.toLowerCase().indexOf(q) !== -1;
+            r.hidden = !hit;
+            if (hit) shown++;
+        });
+        document.querySelectorAll('.glossary-table thead').forEach(function (h) { h.hidden = shown === 0; });
+        count.textContent = q ? ('匹配 ' + shown + ' / ' + total + ' 条术语') : ('共 ' + total + ' 条术语，输入关键词可即时筛选。');
+    });
+})();
+</script>
+<script src="js/common.js?v=14.22"></script>
+<script src="js/main.js?v=14.12"></script>
+<script>initLayout();</script>
+</body>
+</html>

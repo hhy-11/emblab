@@ -51,6 +51,7 @@ function initLayout() {
                 subLink('videos.html', '视频课程精选', '怎么挑 B 站课、怎么配合本站学') +
                 subLink('tools.html', '计算工具箱', '定时器、波特率、分压电阻等速算') +
                 subLink('tool-guide.html', '工具使用指南', '33 款软硬件工具：怎么装/买、上手 5 步、避坑与 B 站视频') +
+                subLink('glossary.html', '嵌入式术语表', '按阶段查缩写与名词，一句话解释＋站内跳转') +
                 subLink('resources.html', '调试与面试手册', 'Bug 速查、面试题与开源资源')
         }
     ];
@@ -119,6 +120,7 @@ function initLayout() {
                 <div class="footer-title">实战</div>
                 <a href="projects.html">项目</a>
                 <a href="resources.html">调试与面试手册</a>
+                <a href="glossary.html">嵌入式术语表</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -129,6 +131,7 @@ function initLayout() {
 
     // Inject
     document.body.insertAdjacentHTML('afterbegin', navHTML);
+    document.body.insertAdjacentHTML('beforeend', buildSeqNav(curFile));
     document.body.insertAdjacentHTML('beforeend', footerHTML);
 
     // 移动端菜单与下拉交互统一由 main.js 的 initNavigation() 绑定。
@@ -357,4 +360,47 @@ function initThemeToggle() {
   window.addEventListener('storage', function (e) {
     if (e.key === 'emblab_theme' && (e.newValue === 'light' || e.newValue === 'dark')) applyTheme(e.newValue);
   });
+}
+
+
+/* Bottom learning-order bar: prev / next / related, ordered by the 7 roadmap stages. */
+function buildSeqNav(curFile) {
+    var seq = [
+        { f: 'tracks.html', s: '起点', t: '4 条终点路线', rel: [['roadmap.html', '7 阶段路线图'], ['glossary.html', '术语表']] },
+        { f: 'hardware-start.html', s: '阶段 0', t: '硬件零基础入门（第 0–3 课）', rel: [['tool-guide.html', '工具使用指南'], ['glossary.html', '术语表']] },
+        { f: 'hardware.html', s: '阶段 0', t: '硬件选型与速查', rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
+        { f: 'courses.html', s: '阶段 1', t: '编程与电路基础', rel: [['hardware-start.html', '硬件零基础'], ['glossary.html', '术语表']] },
+        { f: 'c-language.html', s: '阶段 1', t: '嵌入式 C 语言', rel: [['courses.html', '编程与电路基础'], ['glossary.html', '术语表']] },
+        { f: 'drivers.html', s: '阶段 2', t: '外设驱动开发', rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
+        { f: 'tutorial.html', s: '阶段 2–4', t: '15 天 STM32 跟练课', rel: [['drivers.html', '外设驱动开发'], ['glossary.html', '术语表']] },
+        { f: 'protocols.html', s: '阶段 3', t: '通信协议详解', rel: [['tool-guide.html', '工具使用指南'], ['glossary.html', '术语表']] },
+        { f: 'engineering.html', s: '阶段 4', t: '嵌入式工程化', rel: [['c-language.html', '嵌入式 C 语言'], ['resources.html', '调试与面试手册']] },
+        { f: 'projects.html', s: '阶段 5–6', t: '实战项目精选', rel: [['engineering.html', '嵌入式工程化'], ['videos.html', '视频课程']] },
+        { f: 'linux.html', s: '方向 B', t: '嵌入式 Linux', rel: [['projects.html', '实战项目精选'], ['tool-guide.html', '工具使用指南']] },
+        { f: 'nic.html', s: '方向 A', t: '网卡原理与设计', rel: [['nic-dev.html', '网卡硬件实战'], ['glossary.html', '术语表']] },
+        { f: 'nic-dev.html', s: '方向 A', t: '网卡硬件实战', rel: [['nic.html', '网卡原理与设计'], ['projects.html', '实战项目精选']] }
+    ];
+    var byFile = {};
+    seq.forEach(function (x, i) { byFile[x.f] = { prev: i > 0 ? seq[i - 1] : null, next: i < seq.length - 1 ? seq[i + 1] : null, rel: x.rel }; });
+    var extras = {
+        'index.html': { prev: null, next: seq[0], rel: [['roadmap.html', '7 阶段路线图'], ['glossary.html', '术语表']] },
+        'roadmap.html': { prev: seq[0], next: seq[1], rel: [['tracks.html', '4 条终点路线'], ['glossary.html', '术语表']] },
+        'glossary.html': { prev: seq[3], next: seq[4], rel: [['roadmap.html', '7 阶段路线图'], ['tool-guide.html', '工具使用指南']] },
+        'tools.html': { prev: seq[2], next: seq[7], rel: [['tool-guide.html', '工具使用指南'], ['glossary.html', '术语表']] },
+        'tool-guide.html': { prev: seq[1], next: seq[2], rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
+        'resources.html': { prev: seq[8], next: seq[9], rel: [['glossary.html', '术语表'], ['tool-guide.html', '工具使用指南']] },
+        'videos.html': { prev: seq[0], next: seq[6], rel: [['tutorial.html', '15 天 STM32 跟练课'], ['tool-guide.html', '工具使用指南']] }
+    };
+    var cur = byFile[curFile] || extras[curFile];
+    if (!cur || (!cur.prev && !cur.next)) return '';
+    function card(item, dir) {
+        if (!item) return '';
+        var arrow = dir === 'prev' ? '← 上一页 · ' + item.s : '下一页 · ' + item.s + ' →';
+        return '<a class="seq-card seq-' + dir + '" href="' + item.f + '"><span class="seq-k">' + arrow + '</span><strong>' + item.t + '</strong></a>';
+    }
+    var rel = (cur.rel || []).map(function (r) { return '<a href="' + r[0] + '">' + r[1] + '</a>'; }).join(' <span aria-hidden="true">·</span> ');
+    return '<nav class="seq-nav" aria-label="学习顺序导航"><div class="seq-nav-inner">' +
+        '<div class="seq-nav-main">' + card(cur.prev, 'prev') + card(cur.next, 'next') + '</div>' +
+        (rel ? '<div class="seq-rel">相关阅读：' + rel + '</div>' : '') +
+        '</div></nav>';
 }
