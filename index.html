@@ -80,7 +80,9 @@
             <span class="terminal-title">stm32@bluepill · ~/blink</span>
         </div>
         <div class="terminal-body">
-<pre><code><span class="t-comment">// STM32F103：寄存器版 PA5 LED 闪烁（Blue Pill）</span>
+<pre><code><span class="t-comment">// 测试环境：STM32F103 Blue Pill，裸机寄存器，arm-none-eabi-gcc -O0</span>
+<span class="t-kw">#include</span> <span class="t-type">&lt;stdint.h&gt;</span>
+<span class="t-comment">// PA5 板载 LED 闪烁（Blue Pill）</span>
 <span class="t-kw">#define</span> RCC_APB2ENR (*(<span class="t-type">volatile</span> uint32_t*)<span class="t-num">0x40021018</span>)
 <span class="t-kw">#define</span> GPIOA_CRL   (*(<span class="t-type">volatile</span> uint32_t*)<span class="t-num">0x40010800</span>)
 <span class="t-kw">#define</span> GPIOA_ODR   (*(<span class="t-type">volatile</span> uint32_t*)<span class="t-num">0x4001080C</span>)
@@ -91,7 +93,7 @@
               | (<span class="t-num">0x3</span> << <span class="t-num">20</span>);              <span class="t-comment">// PA5 推挽输出 50MHz</span>
     <span class="t-kw">while</span> (<span class="t-num">1</span>) {
         GPIOA_ODR ^= (<span class="t-num">1u</span> << <span class="t-num">5</span>);           <span class="t-comment">// 翻转 PA5 输出</span>
-        <span class="t-kw">for</span> (<span class="t-type">volatile</span> uint32_t i = <span class="t-num">0</span>; i &lt; <span class="t-num">200000</span>; i++);
+        <span class="t-kw">for</span> (<span class="t-type">volatile</span> uint32_t i = <span class="t-num">0</span>; i &lt; <span class="t-num">200000</span>; i++); <span class="t-comment">// 软件延时，仅演示；产品用定时器</span>
     }
 }</code></pre>
         </div>
@@ -124,10 +126,10 @@
 <!-- 4 条终点路线 -->
 <section class="home-section" id="home-tracks">
     <h2 class="home-h2">4 条终点路线，学完能做什么</h2>
-    <p class="home-lead">这一站版块多，是因为不同终点需要的课不一样。<strong>你不需要全学</strong>——先挑一条终点，只读那条路线的主线。每条路线的完整技能、学习顺序、作品集与常见误区见 <a href="tracks.html">方向路线图</a>。</p>
+    <p class="home-lead">这一站版块多，是因为不同终点需要的课不一样。<strong>你不需要全学</strong>——先挑一条终点，只读那条路线的主线。每条路线的完整技能、学习顺序、作品集与常见误区见 <a href="tracks.html">方向路线图</a>。<strong>工期按每天 2–3 小时业余学习估算，全天学习约减半</strong>；卡住一两周很正常，按出关标准验收而不是按日历赶进度。</p>
     <div class="tr-tracks">
         <a class="tr-track-card mcu" href="tracks.html#track-mcu">
-            <span class="tr-k">ROUTE A · 单片机 / 固件</span>
+            <span class="tr-k">路线 A · 单片机 / 固件</span>
             <h3>单片机 / 固件工程师</h3>
             <div class="tr-role">岗位：嵌入式软件工程师 · 单片机工程师 · 固件工程师</div>
             <p>写固件让硬件动起来：STM32 外设、通信协议、FreeRTOS、Bootloader / 低功耗。反馈最快、中文资料最多，也是转 Linux 或 IoT 的公共地基。</p>
@@ -135,7 +137,7 @@
             <span class="tr-go">查看 A 路线：技能 · 顺序 · 3 个项目</span>
         </a>
         <a class="tr-track-card linux" href="tracks.html#track-linux">
-            <span class="tr-k">ROUTE B · 嵌入式 LINUX</span>
+            <span class="tr-k">路线 B · 嵌入式 LINUX</span>
             <h3>嵌入式 Linux 工程师</h3>
             <div class="tr-role">岗位：嵌入式 Linux 工程师 · 驱动工程师 · BSP 工程师</div>
             <p>从应用、驱动到板级系统：Linux 系统编程、内核模块与设备树、U-Boot、内核裁剪、Buildroot / Yocto 根文件系统。门槛最高，但岗位壁垒也更高。</p>
@@ -143,7 +145,7 @@
             <span class="tr-go">查看 B 路线：技能 · 顺序 · 3 个项目</span>
         </a>
         <a class="tr-track-card iot" href="tracks.html#track-iot">
-            <span class="tr-k">ROUTE C · 物联网 / ESP32</span>
+            <span class="tr-k">路线 C · 物联网 / ESP32</span>
             <h3>物联网 / 联网设备开发</h3>
             <div class="tr-role">岗位：物联网工程师 · IoT 开发工程师</div>
             <p>让设备连上网、能远程控制：ESP32 + ESP-IDF、Wi-Fi / BLE、MQTT / HTTP、OTA、低功耗。最容易做出“手机能看、能远程控制”的完整作品。</p>
@@ -151,7 +153,7 @@
             <span class="tr-go">查看 C 路线：技能 · 顺序 · 3 个项目</span>
         </a>
         <a class="tr-track-card hw" href="tracks.html#track-hw">
-            <span class="tr-k">ROUTE D · 硬件 / 板级</span>
+            <span class="tr-k">路线 D · 硬件 / 板级</span>
             <h3>硬件 / 板级工程师</h3>
             <div class="tr-role">岗位：硬件工程师 · PCB 设计工程师 · 单板测试工程师</div>
             <p>从电路图到一块能上电工作的板子：电路基础、器件选型、原理图、PCB 布局布线、打样、焊接、上电测试。成果摸得着，细节最多。</p>
@@ -166,7 +168,7 @@
 </section>
 
 <!-- 学习主线 -->
-<h3 class="home-group-title"><span class="hg-n">01</span>学习主线 <small>按顺序走：先建电子手感 → 补 C → 学 STM32 → 做项目</small></h3>
+<h3 class="home-group-title"><span class="hg-n">01</span>学习主线 <span class="hp-kind">📖 顺序学习</span> <small>按顺序走：先建电子手感 → 补 C → 学 STM32 → 做项目</small></h3>
 <div class="home-cards">
     <a href="hardware-start.html" class="home-card">
         <span class="hc-icon" aria-hidden="true">01</span>
@@ -195,7 +197,7 @@
 </div>
 
 <!-- 专题手册 -->
-<h3 class="home-group-title"><span class="hg-n">02</span>专题手册 <small>不用从头读：学到哪、卡在哪，再翻对应那页</small></h3>
+<h3 class="home-group-title"><span class="hg-n">02</span>专题手册 <span class="hp-kind">📎 查阅手册</span> <small>不用从头读：学到哪、卡在哪，再翻对应那页</small></h3>
 <div class="home-cards">
     <a href="hardware.html" class="home-card">
         <span class="hc-icon" aria-hidden="true">05</span>
@@ -223,14 +225,14 @@
     </a>
     <a href="nic-dev.html" class="home-card">
         <span class="hc-icon" aria-hidden="true">09</span>
-        <h3>网卡实战（小白版）</h3>
-        <p>拿公司常见网卡（双口千兆、万兆、25G）当教材：规格书怎么读、板子上的器件在哪、硬件 4 周上手、驱动 6 步。</p>
+        <h3>网卡实战（进阶 · 拿产品练手）</h3>
+        <p>需 Linux 命令与网络基础；拿公司常见网卡（双口千兆、万兆、25G）当教材：规格书怎么读、板子上的器件在哪、硬件 4 周上手、驱动 6 步。</p>
         <span class="hc-tag">进阶 · 拿产品练手</span>
     </a>
 </div>
 
 <!-- 实战与工具 -->
-<h3 class="home-group-title"><span class="hg-n">03</span>实战与工具 <small>做项目时用：项目清单、视频辅助、计算工具、面试查漏</small></h3>
+<h3 class="home-group-title"><span class="hg-n">03</span>实战与工具 <span class="hp-kind">📎 按需取用</span> <small>做项目时用：项目清单、视频辅助、计算工具、面试查漏</small></h3>
 <div class="home-cards">
     <a href="projects.html" class="home-card">
         <span class="hc-icon" aria-hidden="true">10</span>
@@ -258,6 +260,35 @@
     </a>
 </div>
 
+
+<!-- 学习体验缓冲：出关样例 / 项目难度 / 避坑与安全 / 阅读方式 -->
+<div class="home-extra" style="padding:0 32px;">
+<section class="hp-box" style="max-width:1264px;margin:0 auto 18px;padding:20px 32px;border:1px solid var(--border-color,rgba(28,36,31,.16));border-radius:12px;background:var(--bg-card,rgba(255,255,255,.03));color:var(--text-secondary,#94a3b8);font-size:13.5px;line-height:1.85;">
+<h3 style="margin:0 0 10px;font-size:16px;color:var(--text-primary,#1c241f);">出关标准长什么样？先看 2 条样例</h3>
+<p style="margin:0 0 6px;"><b style="color:var(--text-primary,#1c241f);">阶段 0 · 通断测量：</b>不靠笔记说出「短路」与「断路」的区别，用万用表通断档查出面包板同一组 5 孔哪两个相通、跨过中间凹槽是否不通。</p>
+<p style="margin:0;"><b style="color:var(--text-primary,#1c241f);">阶段 2 · GPIO 配置：</b>不看教程写出 RCC 时钟使能和 PA5 推挽输出配置，让 LED 稳定闪烁，并能说清每一行寄存器在做什么。28 条完整标准见 <a href="stage-checks.html" style="color:var(--accent-primary,#1f6f43);text-decoration:underline;text-underline-offset:3px;">每阶段出关自测</a>（可勾选，与路线图同步）。</p>
+</section>
+<section class="hp-box" style="max-width:1264px;margin:0 auto 18px;padding:20px 32px;border:1px solid var(--border-color,rgba(28,36,31,.16));border-radius:12px;background:var(--bg-card,rgba(255,255,255,.03));color:var(--text-secondary,#94a3b8);font-size:13.5px;line-height:1.85;">
+<h3 style="margin:0 0 10px;font-size:16px;color:var(--text-primary,#1c241f);">项目难度预览：别一上来挑最难的</h3>
+<p style="margin:0 0 6px;"><b style="color:var(--text-primary,#1c241f);">⭐⭐ 智能小夜灯（约 2–3 周 · ¥60–100）：</b>光照 + 人体感应 + 非阻塞渐变；高频坑是 BH1750 地址写错、PIR 需要预热 30–60 秒。</p>
+<p style="margin:0;"><b style="color:var(--text-primary,#1c241f);">⭐⭐⭐⭐ LoRa GPS 追踪器（约 4–6 周 · ¥150–250）：</b>环形缓冲收 NMEA + 定长帧 + 低功耗；高频坑是室内无卫星定位、天线阻抗不匹配。8 个项目的难度、工时、成本与失败排查见 <a href="projects.html" style="color:var(--accent-primary,#1f6f43);text-decoration:underline;text-underline-offset:3px;">实战项目清单</a>。</p>
+</section>
+<section class="hp-box" style="max-width:1264px;margin:0 auto 18px;padding:20px 32px;border:1px solid var(--border-color,rgba(28,36,31,.16));border-radius:12px;background:var(--bg-card,rgba(255,255,255,.03));color:var(--text-secondary,#94a3b8);font-size:13.5px;line-height:1.85;">
+<h3 style="margin:0 0 10px;font-size:16px;color:var(--text-primary,#1c241f);">自学避坑与动手安全</h3>
+<p style="margin:0 0 6px;">① <b style="color:var(--text-primary,#1c241f);">只看视频不动手</b>：看懂不等于会接、会调；② <b style="color:var(--text-primary,#1c241f);">一次买齐一堆板子</b>：学到哪买到哪；③ <b style="color:var(--text-primary,#1c241f);">零基础直接啃内核源码</b>：先走阶段 0–4；④ <b style="color:var(--text-primary,#1c241f);">把调库当成懂原理</b>：每完成一个实验，试着改坏再修回来。</p>
+<p style="margin:0;">⚠ <b style="color:var(--text-primary,#1c241f);">安全底线：</b>入门只碰 3.3 V / 5 V 低压直流，<b>严禁把电源正负极直接短接</b>；LED 必须串联限流电阻；接线与插拔前先断电、核对丝印与 GND；万用表红笔别插电流孔去测电压。</p>
+</section>
+<section class="hp-box" style="max-width:1264px;margin:0 auto 18px;padding:20px 32px;border:1px solid var(--border-color,rgba(28,36,31,.16));border-radius:12px;background:var(--bg-card,rgba(255,255,255,.03));color:var(--text-secondary,#94a3b8);font-size:13.5px;line-height:1.85;">
+<h3 style="margin:0 0 10px;font-size:16px;color:var(--text-primary,#1c241f);">怎么读这一站</h3>
+<p style="margin:0;"><span class="hp-kind" style="color:var(--accent-primary,#1f6f43);text-decoration:underline;text-underline-offset:3px;">📖 顺序学习</span>：主线从硬件手感、C 语言到 STM32 逐周推进；<span class="hp-kind" style="color:var(--accent-primary,#1f6f43);text-decoration:underline;text-underline-offset:3px;">📎 查阅手册</span> 专题页按「学到哪、卡在哪再翻」使用，不必从头通读。卡住 1–2 周是常态，先按 <a href="resources.html#debug" style="color:var(--accent-primary,#1f6f43);text-decoration:underline;text-underline-offset:3px;">调试技巧</a> 逐项排故，再对照出关标准确认是不是漏了前置步骤。</p>
+</section>
+</div>
+<style>
+.hp-kind { display:inline-block; margin-left:6px; padding:2px 8px; border:1px solid var(--border-color,rgba(28,36,31,.16)); border-radius:20px; font-size:11px; font-weight:600; color:var(--accent-primary,#1f6f43); vertical-align:middle; }
+.home-extra .hp-box { margin-top:22px; }
+@media(max-width:820px){ .home-extra { padding:0 20px; } .home-extra .hp-box { padding:18px 20px; } }
+</style>
+
 <!-- CTA -->
 <div class="home-cta">
     <h3>我完全是零基础，第一步做什么？</h3>
@@ -271,5 +302,27 @@
 <script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>

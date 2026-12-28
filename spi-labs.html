@@ -30,6 +30,7 @@
             <div class="tpl-hero-badge">知识手册 · 阶段 3 配套跟做</div>
             <h1 class="tpl-title">SPI 外设跟做实验</h1>
             <p class="tpl-desc">看过 <a href="protocols.html">SPI 时序图</a> 仍然不会接线、不会配置模式、一上电就读出 0xFF？这一页把 SPI 拆成 <b>6 个逐级递进、每步都有验收现象的实验</b>：先做环回自测确认总线通，再依次驱动 W25Q64 Flash、SSD1306 OLED、MCP3008 ADC，用独立看门狗兜底，最后做一遍综合排查。配 6 道动手练习与 12 道自测题。</p>
+            <div class="tpl-prereq" style="margin:18px 0 0;padding:14px 18px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-left:3px solid var(--accent-primary,#1f6f43);border-radius:10px;background:var(--bg-card,rgba(255,255,255,.03));font-size:13.5px;line-height:1.85;color:var(--text-secondary,#94a3b8);"><b style="color:var(--text-primary,#e2e8f0);">开始之前 · 前置条件：</b>了解 STM32 HAL 或寄存器版 GPIO 配置、SPI 四线职责；器材需 STM32F103 开发板 + W25Q64 / SSD1306 / MCP3008 模块 + 杜邦线，示波器或逻辑分析仪可选（排故时很有用）。</div>
         </div>
 
         <div class="tpl-roadmap">
@@ -97,6 +98,7 @@
             </tbody>
         </table>
 
+        <div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：STM32F103C8T6 · STM32CubeMX 6.x + HAL（F1 包 1.8.x）· arm-none-eabi-gcc 12.x · 逻辑分析仪可选</div>
         <div class="tpl-code">
             <pre><code>SPI_HandleTypeDef hspi1;
 hspi1.Instance = SPI1;
@@ -358,5 +360,27 @@ while (1) {
 <script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>

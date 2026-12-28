@@ -30,6 +30,7 @@
             <div class="tpl-hero-badge">知识手册 · 全路线通用配套</div>
             <h1 class="tpl-title">嵌入式工程化</h1>
             <p class="tpl-desc">能点亮一盏灯，和能把固件交到别人手上，是两回事。这一页讲清从「我本地跑通了」到「任何人拉下代码都能复现同一份固件」之间的五件事：<b>Git 版本管理、Makefile / CMake 构建、主机侧单元测试、CI 自动检查、代码规范与静态分析</b>。每节配一段可直接照抄的配置和一道必须自己动手的练习。</p>
+            <div class="tpl-prereq" style="margin:18px 0 0;padding:14px 18px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-left:3px solid var(--accent-primary,#1f6f43);border-radius:10px;background:var(--bg-card,rgba(255,255,255,.03));font-size:13.5px;line-height:1.85;color:var(--text-secondary,#94a3b8);"><b style="color:var(--text-primary,#e2e8f0);">开始之前 · 前置条件：</b>至少完成过一个能烧录的 STM32 工程，会基本终端命令；本页所有练习都在电脑上完成，不需要额外买器材，Git / CMake / 单测 / CI / 规范五章对 ESP32 与 Linux 嵌入式同样适用。</div>
         </div>
 
         <div class="tpl-roadmap">
@@ -89,6 +90,7 @@
         <p class="section-subtitle">版本控制不是备份工具，是「为什么这样改」的记录</p>
 
         <h3 class="tpl-sub">① 一个嵌入式仓库该有什么结构</h3>
+        <div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：Ubuntu 22.04 / Windows Git Bash · git 2.40+ · arm-none-eabi-gcc 12.x · cmake 3.22+ · gcc 12 / Unity</div>
         <div class="tpl-code">
             <pre><code>blink-f103/
 ├── CMakeLists.txt          # 顶层构建入口（或 Makefile）
@@ -590,5 +592,27 @@ CFLAGS += -DFW_VERSION=\"$(shell git describe --tags --always)\" \
 <script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>

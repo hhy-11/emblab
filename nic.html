@@ -559,5 +559,27 @@ iperf3 -c 192.168.1.100 -t 30 -P 4</code></pre>
 <script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>

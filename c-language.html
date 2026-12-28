@@ -30,6 +30,7 @@
             <div class="tpl-hero-badge">知识手册 · 路线图阶段 1 配套</div>
             <h1 class="tpl-title">嵌入式 C 语言</h1>
             <p class="tpl-desc">语法只是入场券。真正让你在单片机上“不死机、看得懂、改得动”的，是<b>指针、内存布局、位运算和链接过程</b>这四件事。这一页按顺序讲清它们，每节配一段能直接跑的代码和一道必须自己动手的练习。大部分例子在电脑上用 gcc 就能验证，不需要开发板；涉及寄存器的例子以 STM32F103（Cortex-M3，64KB Flash / 20KB SRAM）为例。</p>
+            <div class="tpl-prereq" style="margin:18px 0 0;padding:14px 18px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-left:3px solid var(--accent-primary,#1f6f43);border-radius:10px;background:var(--bg-card,rgba(255,255,255,.03));font-size:13.5px;line-height:1.85;color:var(--text-secondary,#94a3b8);"><b style="color:var(--text-primary,#e2e8f0);">开始之前 · 前置条件：</b>不需要额外器材；建议先完成 <a href="hardware-start.html">硬件零基础 4 课</a> 建立电路手感，再边学边在电脑上编译运行示例，遇到位运算与指针时对照 GPIO 寄存器地址理解会更快。</div>
         </div>
 
         <div class="tpl-roadmap">
@@ -90,6 +91,7 @@
 
         <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">编译出来的程序并不是整块塞进 RAM。STM32F103 的 Flash 从 <code>0x08000000</code> 开始，SRAM 从 <code>0x20000000</code> 开始。烧录时写进 Flash；运行时 SRAM 里同时住着已初始化的全局变量、未初始化的全局变量、堆和栈。</p>
 
+        <div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：gcc 12（x86_64 主机）· C11 · 示例不依赖 MCU，可直接编译运行</div>
         <div class="tpl-code">
             <pre><code>Flash 0x08000000
   .isr_vector   中断向量表（第一项是栈顶地址，第二项是复位入口）
@@ -658,5 +660,27 @@ int buf_append(uint8_t *dst, size_t cap, size_t *used,
 <script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>

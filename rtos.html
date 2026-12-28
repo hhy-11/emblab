@@ -30,6 +30,7 @@
             <div class="tpl-hero-badge">知识手册 · 阶段 4 配套跟做</div>
             <h1 class="tpl-title">RTOS 原理深入</h1>
             <p class="tpl-desc">会用 <code>xTaskCreate()</code> 建任务，不代表能解释「高优先级任务为什么没跑」「为什么加了互斥量反而卡住」。这一页以 <b>FreeRTOS + Cortex-M3</b> 为例，用 <b>6 个能复现、能打点验证的实验</b> 拆开就绪表、PendSV 上下文切换、优先级反转与继承、死锁、栈水位与中断通信。配 6 道动手练习与 12 道自测题。</p>
+            <div class="tpl-prereq" style="margin:18px 0 0;padding:14px 18px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-left:3px solid var(--accent-primary,#1f6f43);border-radius:10px;background:var(--bg-card,rgba(255,255,255,.03));font-size:13.5px;line-height:1.85;color:var(--text-secondary,#94a3b8);"><b style="color:var(--text-primary,#e2e8f0);">开始之前 · 前置条件：</b>C 语言（函数指针、结构体、<code>volatile</code>）与 STM32 GPIO / 中断 / 串口实操经验；建议先完成 <a href="tutorial.html">15 天 STM32 跟练课</a> Day 0–7，再回来做这 6 个可复现实验。</div>
         </div>
 
         <div class="tpl-roadmap">
@@ -87,6 +88,7 @@
 
         <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">FreeRTOS 为每个优先级维护一条就绪列表，并用一个位图变量记录「当前最高非空优先级」。调度时不需要遍历所有任务，直接找到最高优先级就绪列表里的任务运行。任务有运行、就绪、阻塞、挂起四种主要状态：<b>调用 <code>vTaskDelay()</code> 或等信号量会进入阻塞态并主动让出 CPU</b>；纯计算死循环且不阻塞的低优先级任务，则会一直霸占 CPU。</p>
 
+        <div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：STM32F103C8T6 · FreeRTOS v10.4.x + Cortex-M3 · arm-none-eabi-gcc / STM32CubeIDE 1.13 · 串口打点</div>
         <div class="tpl-code">
             <pre><code>void vHighTask(void *arg) {
     for (;;) {
@@ -354,5 +356,27 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
 <script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>

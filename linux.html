@@ -29,6 +29,7 @@
 <span class="page-eyebrow">嵌入式 Linux 入门与进阶</span>
 <h1 class="page-title">嵌入式 Linux：从点亮串口到写出第一个驱动</h1>
 <p class="page-lead">假设你会 C、玩过 STM32，现在要把 Linux 塞进一块 ARM 板子里</p>
+            <div class="tpl-prereq" style="margin:18px 0 0;padding:14px 18px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-left:3px solid var(--accent-primary,#1f6f43);border-radius:10px;background:var(--bg-card,rgba(255,255,255,.03));font-size:13.5px;line-height:1.85;color:var(--text-secondary,#94a3b8);"><b style="color:var(--text-primary,#e2e8f0);">开始之前 · 前置条件：</b>C 语言（指针 / 结构体 / 位运算）、基础 Linux 命令行（<code>cd</code> / <code>ls</code> / <code>vim</code> / <code>make</code>），并至少玩过一块 STM32 或相近 MCU；器材需 Ubuntu 22.04 主机 + ARM Linux 开发板 + USB-TTL 串口线。建议先走完 <a href="tracks.html#track-mcu">A 路线阶段 0–4</a> 再来。</div>
 </div>
 
 <p>
@@ -403,7 +404,8 @@ OpenCV 的人脸检测、SQLite 存数据、FFmpeg 转码、TensorFlow Lite 推�
 
 <div class="code-block">
 <div class="code-header"><span class="lang-tag">BASH</span> 装工具链 + 编译 + 传到板子</div>
-<pre><code><span class="t-comment"># 1. 装交叉编译器（32 位 ARM 用 gnueabihf，64 位用 aarch64）</span>
+<div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：Ubuntu 22.04 LTS 主机 · ARM 32/64 位开发板 · Linux 6.8 内核 · U-Boot 2024.xx · arm-linux-gnueabihf-gcc</div>
+        <pre><code><span class="t-comment"># 1. 装交叉编译器（32 位 ARM 用 gnueabihf，64 位用 aarch64）</span>
 sudo apt install gcc-arm-linux-gnueabihf
 arm-linux-gnueabihf-gcc -v          <span class="t-comment"># 输出里有 Target: arm-linux-gnueabihf 就对了</span>
 
@@ -942,5 +944,27 @@ rootfs 里有几个目录<strong>必须有</strong>，缺一个系统就起不�
 <script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>

@@ -189,7 +189,7 @@
         <div class="tr-extra">
             <b>还有两条常见的行业延伸：</b><br>
             · <b>E · 汽车电子 / 工业控制</b>：不是独立的新路线，而是 A（或 B）打底后进入的行业方向。在 A 的基础上补 <b>CAN / CAN FD、LIN、UDS 诊断、AUTOSAR 概念、功能安全</b>；本站可先看 <a href="protocols.html">通信协议</a> 的 CAN 部分与 <a href="roadmap.html#stage-5">路线图阶段 5</a>。<br>
-            · <b>F · 网卡 / 网络硬件与驱动</b>：偏 D + B 的细分方向，本站有专题：<a href="nic.html">网卡与网络硬件</a> 和 <a href="nic-dev.html">网卡实战（小白版）</a>，适合已经在做网卡、交换机或服务器硬件的同学。
+            · <b>F · 网卡 / 网络硬件与驱动</b>：偏 D + B 的细分方向，本站有专题：<a href="nic.html">网卡与网络硬件</a> 和 <a href="nic-dev.html">网卡实战（进阶 · 拿产品练手）</a>，适合已经在做网卡、交换机或服务器硬件的同学。
         </div>
     </section>
 
@@ -1390,7 +1390,7 @@
                         <li><b>硬件模块与选型</b><span class="tr-w">3–4 周</span><br><a href="hardware.html">硬件模块</a> 的 <a href="hardware.html#p1">主控芯片怎么选</a>、<a href="hardware.html#p2">最小系统</a>、<a href="hardware.html#p3">传感器</a>、<a href="hardware.html#p4">执行器</a>、<a href="hardware.html#p5">电源设计</a>、<a href="hardware.html#p7">采购清单</a>。</li>
                         <li><b>画第一块板</b><span class="tr-w">4–6 周</span><br>用中文工具 <a href="https://lceda.cn/" target="_blank" rel="noopener noreferrer">立创EDA</a> 画 STM32 最小系统板；先看 <a href="hardware.html#p6">PCB 与面包板布线规则</a>。</li>
                         <li><b>打样、焊接与上电测试</b><span class="tr-w">2–3 周</span><br>按“先测电源对地短路 → 再上电测 3.3V → 再测复位与晶振 → 再下载程序”的顺序；记录每一步数据。</li>
-                        <li><b>进阶方向</b><span class="tr-w">2–4 个月</span><br><a href="nic.html">网卡与网络硬件</a> + <a href="nic-dev.html">网卡实战（小白版）</a>（4 周硬件上手路线）；或做下面的传感器扩展板 / 电机驱动板。</li>
+                        <li><b>进阶方向</b><span class="tr-w">2–4 个月</span><br><a href="nic.html">网卡与网络硬件</a> + <a href="nic-dev.html">网卡实战（进阶 · 拿产品练手）</a>（4 周硬件上手路线）；或做下面的传感器扩展板 / 电机驱动板。</li>
                     </ol>
                 </div>
                 <div class="rm-box">
@@ -1457,7 +1457,7 @@
 </details>
 <details class="tr-faq-item">
 <summary>学完要多久？能保证找到工作吗？</summary>
-<p>按每周 10–15 小时估算：A 单片机 5–8 个月、B Linux 7–10 个月、C 物联网 5–8 个月、D 硬件/PCB 6–9 个月。这是「打基础 + 做出 3 个作品集项目」的时间，不是就业承诺——能不能拿到 offer 还取决于学历、城市、岗位数量与面试表现。你能控制的是：作品拿得出手、原理讲得清楚、面试题答得上来。</p>
+<p>按每周 10–15 小时（每天 2–3 小时业余，全天学习约减半）估算：A 单片机 5–8 个月、B Linux 7–10 个月、C 物联网 5–8 个月、D 硬件/PCB 6–9 个月。这是「打基础 + 做出 3 个作品集项目」的时间，不是就业承诺——能不能拿到 offer 还取决于学历、城市、岗位数量与面试表现。你能控制的是：作品拿得出手、原理讲得清楚、面试题答得上来。</p>
 </details>
 <details class="tr-faq-item">
 <summary>英语不好怎么办？</summary>
@@ -1511,7 +1511,7 @@
                     <tr><td><a href="hardware.html">硬件模块</a></td><td>主控选型、最小系统、传感器、执行器、电源、PCB、采购</td><td>阶段 0–3 · 主线 D + A 查漏</td><td>选型、接线、画板、买器件时</td></tr>
                     <tr><td><a href="linux.html">嵌入式 Linux 导览</a></td><td>Linux 与 MCU 的区别、启动流程、选板、交叉编译、字符设备驱动、设备树、根文件系统、调试</td><td>阶段 5 · 主线 B</td><td>选 B 之后，从 01 按顺序读到 08</td></tr>
                     <tr><td><a href="projects.html">实战项目</a></td><td>智能小夜灯、蓝牙小车、LoRa GPS 追踪器、简易示波器、飞控等完整方案</td><td>阶段 5–6 · 全路线</td><td>选主项目、做作品集时</td></tr>
-                    <tr><td><a href="nic.html">网卡与网络硬件</a> / <a href="nic-dev.html">网卡实战</a></td><td>网卡结构、芯片对照、DMA、硬件开发流程、调试手册；小白版 4 周上手路线</td><td>进阶 · D + B 细分方向</td><td>做网卡/网络硬件或想转高速板时</td></tr>
+                    <tr><td><a href="nic.html">网卡与网络硬件</a> / <a href="nic-dev.html">网卡实战</a></td><td>网卡结构、芯片对照、DMA、硬件开发流程、调试手册；4 周硬件上手路线（需 Linux 网络基础）</td><td>进阶 · D + B 细分方向</td><td>做网卡/网络硬件或想转高速板时</td></tr>
                     <tr><td><a href="videos.html">视频课程精选</a></td><td>B 站等中文视频课怎么选、按什么顺序看、配本站哪几天</td><td>全路线辅助</td><td>看书看不进去时；不要替代动手</td></tr>
                     <tr><td><a href="tools.html">计算工具箱</a></td><td>定时器 PWM、波特率误差、ADC 换算、LED 限流、分压、I2C 上拉、进制换算</td><td>全路线工具</td><td>做实验、算参数时随手用</td></tr>
                     <tr><td><a href="resources.html">资源与面试</a></td><td>开源项目、调试技巧、常见 Bug、高频面试题、中文学习资源</td><td>阶段 6 · 全路线</td><td>查漏补缺、准备面试时</td></tr>
