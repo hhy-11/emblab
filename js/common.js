@@ -36,12 +36,14 @@ function initLayout() {
                 subLink('hardware.html', '硬件选型与速查', '主控、传感器、电源与最小系统') +
                 subLink('courses.html', '编程与电路基础', '电路 → 数据手册 → MCU 架构 → RTOS') +
                 subLink('c-language.html', '嵌入式 C 语言', '指针、内存布局、位运算、链接脚本') +
+                subLink('spi-labs.html', 'SPI 外设跟做实验', '6 个逐级实验：Flash、OLED、ADC、看门狗与排查') +
                 subLink('nic.html', '网卡原理与设计', '网卡组成、方案选型与硬件实战') + '</div>' +
                 '<div class="nav-drop-col"><div class="nav-sub-label">协议与系统</div>' +
                 subLink('protocols.html', '通信协议详解', 'UART / SPI / I²C / CAN / MQTT') +
                 subLink('drivers.html', '外设驱动开发', 'GPIO、中断、定时器、ADC、DMA') +
                 subLink('linux.html', '嵌入式 Linux', '交叉编译、设备树到第一个驱动') +
-                subLink('engineering.html', '嵌入式工程化', 'Git、构建、单测、CI 与可复现发布') + '</div>'
+                subLink('engineering.html', '嵌入式工程化', 'Git、构建、单测、CI 与可复现发布') +
+                subLink('rtos.html', 'RTOS 原理深入', '调度器、优先级反转、死锁、栈与中断 6 个实验') + '</div>'
         },
         {
             key: 'practice',
@@ -102,10 +104,11 @@ function initLayout() {
                 <a href="courses.html">编程与架构</a>
                 <a href="c-language.html">嵌入式 C 语言</a>
                 <a href="engineering.html">嵌入式工程化</a>
-                <a href="courses.html#rtos">RTOS</a>
+                <a href="rtos.html">RTOS 原理深入</a>
                 <a href="hardware-start.html">硬件零基础</a>
                 <a href="hardware.html">硬件模块</a>
                 <a href="protocols.html">通信协议</a>
+                <a href="spi-labs.html">SPI 外设跟做实验</a>
             </div>
             <div class="footer-col">
                 <div class="footer-title">进阶</div>
@@ -374,22 +377,25 @@ function buildSeqNav(curFile) {
         { f: 'drivers.html', s: '阶段 2', t: '外设驱动开发', rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
         { f: 'tutorial.html', s: '阶段 2–4', t: '15 天 STM32 跟练课', rel: [['drivers.html', '外设驱动开发'], ['glossary.html', '术语表']] },
         { f: 'protocols.html', s: '阶段 3', t: '通信协议详解', rel: [['tool-guide.html', '工具使用指南'], ['glossary.html', '术语表']] },
+        { f: 'spi-labs.html', s: '阶段 3', t: 'SPI 外设跟做实验', rel: [['protocols.html', '通信协议详解'], ['tool-guide.html', '工具使用指南']] },
         { f: 'engineering.html', s: '阶段 4', t: '嵌入式工程化', rel: [['c-language.html', '嵌入式 C 语言'], ['resources.html', '调试与面试手册']] },
+        { f: 'rtos.html', s: '阶段 4', t: 'RTOS 原理深入', rel: [['courses.html', '编程与电路基础'], ['engineering.html', '嵌入式工程化']] },
         { f: 'projects.html', s: '阶段 5–6', t: '实战项目精选', rel: [['engineering.html', '嵌入式工程化'], ['videos.html', '视频课程']] },
         { f: 'linux.html', s: '方向 B', t: '嵌入式 Linux', rel: [['projects.html', '实战项目精选'], ['tool-guide.html', '工具使用指南']] },
         { f: 'nic.html', s: '方向 A', t: '网卡原理与设计', rel: [['nic-dev.html', '网卡硬件实战'], ['glossary.html', '术语表']] },
         { f: 'nic-dev.html', s: '方向 A', t: '网卡硬件实战', rel: [['nic.html', '网卡原理与设计'], ['projects.html', '实战项目精选']] }
     ];
+    var S = function (f) { return seq.filter(function (x) { return x.f === f; })[0]; };
     var byFile = {};
     seq.forEach(function (x, i) { byFile[x.f] = { prev: i > 0 ? seq[i - 1] : null, next: i < seq.length - 1 ? seq[i + 1] : null, rel: x.rel }; });
     var extras = {
-        'index.html': { prev: null, next: seq[0], rel: [['roadmap.html', '7 阶段路线图'], ['glossary.html', '术语表']] },
-        'roadmap.html': { prev: seq[0], next: seq[1], rel: [['tracks.html', '4 条终点路线'], ['glossary.html', '术语表']] },
-        'glossary.html': { prev: seq[3], next: seq[4], rel: [['roadmap.html', '7 阶段路线图'], ['tool-guide.html', '工具使用指南']] },
-        'tools.html': { prev: seq[2], next: seq[7], rel: [['tool-guide.html', '工具使用指南'], ['glossary.html', '术语表']] },
-        'tool-guide.html': { prev: seq[1], next: seq[2], rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
-        'resources.html': { prev: seq[8], next: seq[9], rel: [['glossary.html', '术语表'], ['tool-guide.html', '工具使用指南']] },
-        'videos.html': { prev: seq[0], next: seq[6], rel: [['tutorial.html', '15 天 STM32 跟练课'], ['tool-guide.html', '工具使用指南']] }
+        'index.html': { prev: null, next: S('tracks.html'), rel: [['roadmap.html', '7 阶段路线图'], ['glossary.html', '术语表']] },
+        'roadmap.html': { prev: S('tracks.html'), next: S('hardware-start.html'), rel: [['tracks.html', '4 条终点路线'], ['glossary.html', '术语表']] },
+        'glossary.html': { prev: S('courses.html'), next: S('c-language.html'), rel: [['roadmap.html', '7 阶段路线图'], ['tool-guide.html', '工具使用指南']] },
+        'tools.html': { prev: S('hardware.html'), next: S('protocols.html'), rel: [['tool-guide.html', '工具使用指南'], ['glossary.html', '术语表']] },
+        'tool-guide.html': { prev: S('hardware-start.html'), next: S('hardware.html'), rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
+        'resources.html': { prev: S('engineering.html'), next: S('projects.html'), rel: [['glossary.html', '术语表'], ['tool-guide.html', '工具使用指南']] },
+        'videos.html': { prev: S('tracks.html'), next: S('tutorial.html'), rel: [['tutorial.html', '15 天 STM32 跟练课'], ['tool-guide.html', '工具使用指南']] }
     };
     var cur = byFile[curFile] || extras[curFile];
     if (!cur || (!cur.prev && !cur.next)) return '';

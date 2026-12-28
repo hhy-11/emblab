@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SPI 外设跟做实验：从 SPI 时序与软件片选开始，逐级完成 W25Q64 Flash、SSD1306 OLED、MCP3008 ADC、独立看门狗与综合实验，共 6 道动手练习和 12 道自测题。">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="SPI 外设跟做实验 · EmbLab">
+<meta property="og:description" content="把 SPI 从时序图做成一个个能验收的实验：Flash、OLED、ADC、看门狗与综合排查，6 道练习 + 12 道自测。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>SPI 外设跟做实验 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.8">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
+<link rel="stylesheet" href="css/polish.css?v=1.5">
+<link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.3">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="spi-labs">
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero page-hero">
+            <div class="tpl-hero-badge">知识手册 · 阶段 3 配套跟做</div>
+            <h1 class="tpl-title">SPI 外设跟做实验</h1>
+            <p class="tpl-desc">看过 <a href="protocols.html">SPI 时序图</a> 仍然不会接线、不会配置模式、一上电就读出 0xFF？这一页把 SPI 拆成 <b>6 个逐级递进、每步都有验收现象的实验</b>：先做环回自测确认总线通，再依次驱动 W25Q64 Flash、SSD1306 OLED、MCP3008 ADC，用独立看门狗兜底，最后做一遍综合排查。配 6 道动手练习与 12 道自测题。</p>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>验收现象</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#why">先搞清 SPI 的四个易错点</a></td><td>能判断模式与片选问题</td></tr>
+                    <tr><td>2</td><td><a href="#bus">实验 0 · 总线底座与环回自测</a></td><td>MOSI 发出 0x5A，MISO 收回 0x5A</td></tr>
+                    <tr><td>3</td><td><a href="#flash">实验 1 · W25Q64 Flash 读 ID 与读写擦</a></td><td>读到 0xEF 0x40 0x17，写入后再读回一致</td></tr>
+                    <tr><td>4</td><td><a href="#oled">实验 2 · SSD1306 OLED 显示字符</a></td><td>屏幕稳定显示「EmbLab」</td></tr>
+                    <tr><td>5</td><td><a href="#adc">实验 3 · MCP3008 采集电位器电压</a></td><td>旋动电位器，串口电压值平滑变化</td></tr>
+                    <tr><td>6</td><td><a href="#iwdg">实验 4 · 独立看门狗守护 SPI 通信</a></td><td>故意拔线后板子自动复位</td></tr>
+                    <tr><td>7</td><td><a href="#debug">实验 5 · 综合项目与排查清单</a></td><td>掉电后开机画面仍在，采样可记录</td></tr>
+                    <tr><td>8</td><td><a href="#quiz">12 道自测题</a></td><td>能独立排查一块新 SPI 外设</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-note">
+            <b>怎么用这一页：</b>对应 <a href="roadmap.html">7 阶段路线图</a> 阶段 3，补上 <a href="protocols.html">通信协议详解</a> 与 <a href="drivers.html">外设驱动开发</a> 之间缺的「照着接线就能验收」环节。建议已跑通 <a href="tutorial.html">15 天 STM32 跟练课</a> 的 GPIO / UART 实验后再来；C 语言里的位运算与指针不熟时先翻 <a href="c-language.html">《嵌入式 C 语言》专栏</a>，名词查 <a href="glossary.html">嵌入式术语表</a>。示例以 STM32F103 + HAL 库为主，换芯片时思路与排查顺序完全通用。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WHY ==================== -->
+<section id="why" class="section">
+    <div class="container">
+        <h2 class="section-title">先搞清 SPI 的四个易错点</h2>
+        <p class="section-subtitle">SPI 没有应答、没有地址帧，出错时几乎都出在这四处</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">UART 有起始位和波特率，I²C 有地址应答，而 SPI 只有时钟与数据线：主机给时钟，从机被动移出数据。它快、协议简单，但也正因为没有「协议层纠错」，接线或模式错一位就只会得到一片 0x00 或 0xFF。动手前先记住四个检查点：</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>易错点</th><th>症状</th><th>正确做法</th></tr></thead>
+            <tbody>
+                <tr><td>片选 CS / NSS</td><td>读到的全是 0xFF 或 0x00，示波器上看不到时钟</td><td>多数外设要求低电平有效；软件管理 CS 时，在收发前后手动拉低 / 拉高，别依赖硬件 NSS 引脚</td></tr>
+                <tr><td>CPOL / CPHA 模式</td><td>数据错位一位、偶发校验失败</td><td>先查从机数据手册的 Mode 0–3；W25Q64 与 SSD1306 常用 Mode 0，MCP3008 也是 Mode 0</td></tr>
+                <tr><td>时钟速率</td><td>低速正常、提速后乱码</td><td>第一次连通一律从 100–200 kHz 起步，确认读写正确后再逐步提速；注意从机上限与 PCB 走线</td></tr>
+                <tr><td>电平与时序等待</td><td>写完立刻读回旧数据</td><td>确认从机是 3.3 V 还是 5 V 逻辑；Flash 写入 / 擦除后必须轮询 BUSY 寄存器，不能马上发下一条命令</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            四根线的职责：<b>SCK</b> 主机输出时钟、<b>MOSI</b> 主机发从机收、<b>MISO</b> 从机发主机收、<b>CS</b> 片选（一主多从时每个从机独占一根）。此外别忘共地 GND；<code>HAL_SPI_Transmit()</code> 只发不收，需要读从机数据时用 <code>HAL_SPI_TransmitReceive()</code> 发 dummy 字节（通常 0x00 / 0xFF）把时钟「凑」出来。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== BUS ==================== -->
+<section id="bus" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 0 · 总线底座与环回自测</h2>
+        <p class="section-subtitle">先证明「MCU 的 SPI 本身是通的」，再接任何外设</p>
+
+        <h3 class="tpl-sub">① 接线与初始化</h3>
+        <table class="tpl-table">
+            <thead><tr><th>STM32F103 引脚</th><th>接到哪里</th><th>配置</th></tr></thead>
+            <tbody>
+                <tr><td>PA5 (SPI1_SCK)</td><td>后续所有从机的 SCK</td><td>复用推挽输出</td></tr>
+                <tr><td>PA7 (SPI1_MOSI)</td><td>后续所有从机的 MOSI</td><td>复用推挽输出</td></tr>
+                <tr><td>PA6 (SPI1_MISO)</td><td>后续所有从机的 MISO</td><td>浮空输入（或上拉输入）</td></tr>
+                <tr><td>PA4 (自定义 CS)</td><td>从机 CS，低有效</td><td>普通推挽输出，初始拉高</td></tr>
+                <tr><td>GND</td><td>从机 GND</td><td>必须共地</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-code">
+            <pre><code>SPI_HandleTypeDef hspi1;
+hspi1.Instance = SPI1;
+hspi1.Init.Mode = SPI_MODE_MASTER;
+hspi1.Init.Direction = SPI_DIRECTION_2LINES;
+hspi1.Init.DataSize = SPI_DATASIZE_8BIT;
+hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;   // CPOL = 0
+hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;      // CPHA = 0 → Mode 0
+hspi1.Init.NSS = SPI_NSS_SOFT;              // 软件管理片选
+hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_256; // 约 140 kHz 起步
+hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
+HAL_SPI_Init(&amp;hspi1);
+
+// 环回自测：先用杜邦线短接 PA6 (MISO) 与 PA7 (MOSI)
+uint8_t tx = 0x5A, rx = 0;
+HAL_SPI_TransmitReceive(&amp;hspi1, &amp;tx, &amp;rx, 1, 100);
+// rx 应等于 0x5A；若不等，先查时钟是否使能、引脚复用是否正确</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 1 · 把总线跑通再拆掉短接线</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">短接 MISO 与 MOSI，依次发送 0x5A、0xA5、0x00、0xFF，确认每次都原样收回；再把预分频改到 64、16，确认高速仍稳定。最后拆掉短接线，进入下面的外设实验。过关标准：四种测试字节全部一致，且切换速率后不出错。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>环回失败优先查三处：RCC 是否使能了 SPI1 与 GPIOA 时钟、PA5/PA6/PA7 是否配置为 AF_PP / 输入、逻辑分析仪或示波器上 SCK 有没有波形。若忘记 <code>__HAL_RCC_SPI1_CLK_ENABLE()</code>，寄存器读写不会有任何反应。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== FLASH ==================== -->
+<section id="flash" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 1 · W25Q64 Flash 读 ID 与读写擦</h2>
+        <p class="section-subtitle">第一个真正的外设：学会「发命令 → 等从机就绪 → 再读写」</p>
+
+        <h3 class="tpl-sub">① 接线与关键命令</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">W25Q64 是 64 Mbit（8 MB）SPI NOR Flash，3.3 V 供电，支持 Mode 0 / Mode 3。CS 接 PA4，WP 与 HOLD 若不用可直接接 3.3 V（低电平时写保护 / 暂停）。常用命令：读 ID <code>0x9F</code>、写使能 <code>0x06</code>、读状态寄存器 <code>0x05</code>（bit0 = BUSY）、页写 <code>0x02</code>、读数据 <code>0x03</code>、扇区擦除 <code>0x20</code>（4 KB）。</p>
+
+        <div class="tpl-code">
+            <pre><code>// 读 JEDEC ID，正常应返回 0xEF 0x40 0x17
+uint8_t cmd = 0x9F, id[3];
+HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_RESET);
+HAL_SPI_Transmit(&amp;hspi1, &amp;cmd, 1, 100);
+HAL_SPI_Receive(&amp;hspi1, id, 3, 100);
+HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_SET);
+
+// 页写之前必须先写使能，且等待上一次 BUSY 结束
+static void flash_wait_busy(void) {
+    uint8_t st;
+    do {
+        uint8_t cmd = 0x05;
+        CS_LOW();
+        HAL_SPI_Transmit(&amp;hspi1, &amp;cmd, 1, 100);
+        HAL_SPI_Receive(&amp;hspi1, &amp;st, 1, 100);
+        CS_HIGH();
+    } while (st &amp; 0x01);
+}</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">② 三条必须记住的硬件约束</h3>
+        <table class="tpl-table">
+            <thead><tr><th>约束</th><th>原因</th></tr></thead>
+            <tbody>
+                <tr><td>页写一次最多 256 字节，且不能跨 256 字节页边界</td><td>地址低 8 位会自动回绕到页首，跨页写会覆盖页开头</td></tr>
+                <tr><td>NOR Flash 只能把 1 写成 0，不能把 0 写成 1</td><td>覆盖旧数据前必须先擦除；擦除最小单位是 4 KB 扇区，不是单字节</td></tr>
+                <tr><td>每次页写 / 擦除前都要重新发送写使能 0x06</td><td>写使能只在当前片选周期内有效，且 BUSY 期间不响应</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">练习 2 · 擦、写、读闭环</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">对地址 0x000000 所在扇区先擦除，再页写 16 字节字符串「EmbLab SPI OK」，读回并逐字节比较；随后断电重启再读一次，确认数据真的掉电不丢。过关标准：两次读回都与写入一致，且擦除后读出全为 0xFF。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>读 ID 全是 0xFF 时，先用万用表确认 CS 在传输期间确实被拉低，再用逻辑分析仪看 SCK 与 MOSI。擦除后读出不是 0xFF，多半是读地址没对齐扇区首地址，或 BUSY 还没结束就发了读命令。写保护脚 WP 被拉低也会导致写入静默失败。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== OLED ==================== -->
+<section id="oled" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 2 · SSD1306 OLED 显示字符</h2>
+        <p class="section-subtitle">理解「命令 / 数据」两根附加线，第一次把 SPI 变成看得见的画面</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">0.96 寸 128×64 的 SSD1306 模块常见 4 线 SPI 接法：除 SCK / MOSI / CS 外，多一根 <b>DC</b>（D/C，数据/命令选择）与 <b>RES</b> 复位；这类模块通常只接 MOSI，不需要 MISO。DC = 0 时发送的字节是控制命令，DC = 1 时是显示数据。显存按「页」组织：64 行分成 8 页，每页 8 行 × 128 列 = 128 字节，合成 8 × 128 = 1024 字节。</p>
+
+        <div class="tpl-code">
+            <pre><code>static void oled_write(uint8_t dc, const uint8_t *buf, uint16_t len) {
+    HAL_GPIO_WritePin(DC_GPIO_Port, DC_Pin, dc ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_RESET);
+    HAL_SPI_Transmit(&amp;hspi1, (uint8_t *)buf, len, 100);
+    HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_SET);
+}
+
+// 典型初始化命令片段（完整序列见 SSD1306 数据手册）
+const uint8_t init[] = { 0xAE, 0xD5, 0x80, 0xA8, 0x3F, 0xD3, 0x00,
+                         0x40, 0x8D, 0x14, 0x20, 0x00, 0xA1, 0xC8, 0xAF };
+oled_write(0, init, sizeof(init));
+// 清屏并写入字模后，整屏 8 页逐页发送即可看到字符</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 3 · 点亮第一行字并做滚动</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">先整屏写 0x00 清屏，再把一个 5×7 或 8×8 字模数组写到第 0 页，显示「EmbLab」；随后用 <code>0x2E</code> 关闭滚动、<code>0x26</code> 设置水平右滚，观察画面连续滚动。过关标准：字符清晰不重影，断电重上电能重新初始化显示。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>屏幕全黑先查 RES 复位与供电，再确认 <code>0xAF</code>（Display ON）已发出；花屏通常是字模字节顺序（LSB 在上还是 MSB 在上）与页地址设置不匹配。与 I²C 版模块不同，4 线 SPI 版没有 0x3C 从机地址，别把 I²C 初始化代码直接搬过来。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== ADC ==================== -->
+<section id="adc" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 3 · MCP3008 采集电位器电压</h2>
+        <p class="section-subtitle">学会用「dummy 字节 + 按位组装」读取从机返回的多字节数据</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">MCP3008 是 8 通道 10 位逐次逼近 ADC，SPI Mode 0，最高时钟受供电电压影响（5 V 时约 2 MHz、3.3 V 时更低，先从 100 kHz 起步）。一次转换固定发 3 个字节：第 1 字节是起始位 <code>0x01</code>（单端输入），第 2 字节是通道号左移 4 位（通道 0 为 <code>0x80</code>），第 3 字节为 <code>0x00</code> 用来把 10 位数据「时钟出来」。应答中第 2 字节低 2 位与第 3 字节 8 位拼成 10 位结果。</p>
+
+        <div class="tpl-code">
+            <pre><code>uint8_t tx[3] = { 0x01, (uint8_t)((channel &amp; 0x07) &lt;&lt; 4), 0x00 };
+uint8_t rx[3];
+CS_LOW();
+HAL_SPI_TransmitReceive(&amp;hspi1, tx, rx, 3, 100);
+CS_HIGH();
+uint16_t raw = ((uint16_t)(rx[1] &amp; 0x03) &lt;&lt; 8) | rx[2]; // 0..1023
+float volt = raw * 3.3f / 1023.0f;   // 若 VREF = 3.3 V</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 4 · 采样、滤波与电压换算</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">通道 0 接 10 kΩ 电位器，两端接 3.3 V 与 GND；每 100 ms 采样一次，连续取 8 次做滑动平均后通过串口打印原始值与电压。旋动电位器，确认值在 0–1023 与 0–3.3 V 之间平滑变化，且旋到两端时接近边界。过关标准：电压与万用表读数误差在合理范围内，数值无跳变毛刺。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>读数恒为 0 或 1023，先确认 VREF / AGND 与电位器共地；读数跳一位属正常量化误差，可加平均滤波或在 ADC 输入脚加小电容。注意 MCP3008 的数字电平随 VDD 变化，3.3 V 供电时不要接 5 V 的 MCU SPI 引脚而不做电平转换。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== IWDG ==================== -->
+<section id="iwdg" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 4 · 独立看门狗守护 SPI 通信</h2>
+        <p class="section-subtitle">外设掉线不能只让屏幕定格，要让系统能自己恢复</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">独立看门狗（IWDG）由内部 LSI 振荡器驱动，独立于主时钟，即使主时钟挂掉也能复位芯片。STM32F103 的 LSI 标称 40 kHz（实际有误差，看门狗只求「大概几秒」，不能当精准定时器）。以预分频 64、重载值 0xFFF 为例，超时约 <code>64 × 4096 / 40000 ≈ 6.55 s</code>。规则很简单：<b>只有确认关键外设通信正常时才喂狗</b>，否则拔线后系统会被自动拉回初始状态。</p>
+
+        <div class="tpl-code">
+            <pre><code>hiwdg.Instance = IWDG;
+hiwdg.Init.Prescaler = IWDG_PRESCALER_64;
+hiwdg.Init.Reload = 0xFFF;
+HAL_IWDG_Init(&amp;hiwdg);
+
+while (1) {
+    if (flash_read_id_ok() &amp;&amp; adc_sample_ok()) {
+        HAL_IWDG_Refresh(&amp;hiwdg);   // 全部关键外设正常才喂狗
+    }
+    HAL_Delay(500);
+}</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 5 · 制造一次可控的掉线复位</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">先确认正常运行时板子持续工作不复位；再在运行中拔掉 W25Q64 的 CS 或 MISO 线，观察约 6–7 秒后板子自动重启、重新初始化并打印启动日志。插回线后系统自行恢复。过关标准：能解释「为什么不是每次 SPI 失败都要立刻复位」，以及 IWDG 与窗口看门狗（WWDG）的区别。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>LSI 实际频率有 ±若干百分比偏差，超时时间按秒级估算即可，不要拿它做毫秒级定时。调试时 IWDG 仍会在断点停留期间继续倒计时，可临时在调试器里冻结外设或用更长重载值；正式代码不要无条件在循环末尾喂狗，那会把掉线故障掩盖掉。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== DEBUG ==================== -->
+<section id="debug" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 5 · 综合项目与排查清单</h2>
+        <p class="section-subtitle">把四个外设放进一个循环，学会按层次定位故障</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">综合目标：上电从 Flash 读取开机次数并显示到 OLED；主循环每 500 ms 采集一次 ADC 电压，滑动平均后显示；每 10 次采样把平均值追加写入 Flash 的一页；IWDG 监控 Flash 与 ADC 的读写成功标志。四个外设共用 SPI1，靠独立 CS 区分，切换从机前务必把上一根 CS 拉高。</p>
+
+        <h3 class="tpl-sub">排查清单（按顺序做，不要凭感觉改代码）</h3>
+        <table class="tpl-table">
+            <thead><tr><th>层级</th><th>怎么查</th><th>典型结论</th></tr></thead>
+            <tbody>
+                <tr><td>① 供电与共地</td><td>万用表量每个从机 VCC 与 GND</td><td>3.3 V / 5 V 电平不匹配，或忘共地</td></tr>
+                <tr><td>② 引脚与片选</td><td>示波器看 CS 是否在收发期间拉低</td><td>NSS 配置成硬件模式却没接对应引脚</td></tr>
+                <tr><td>③ 时钟与模式</td><td>逻辑分析仪看 SCK 极性与采样边沿</td><td>CPOL / CPHA 与从机 Mode 不一致</td></tr>
+                <tr><td>④ 命令与状态</td><td>读器件 ID / 状态寄存器</td><td>命令顺序错、漏写使能、没等 BUSY</td></tr>
+                <tr><td>⑤ 数据与边界</td><td>回读写入内容、检查页与扇区边界</td><td>跨页覆盖、擦除单位搞错、缓冲越界</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="tpl-sub">练习 6 · 给新 SPI 外设写一份「上电 checklist」</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">任选一颗你手上的 SPI 器件（如 ADC、传感器、射频模块），照上面五层写出它的数据手册关键参数：工作电压、支持 Mode、最高时钟、CS 有效电平、读 ID 命令、状态/就绪位、最小擦除或帧间隔，再按实验 0 → 1 的顺序跑通「读 ID」。过关标准：不靠现成例程，能独立让一颗新 SPI 芯片返回正确 ID。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>多个从机共用 SPI1 时，最常见的是切换从机时忘了先拉高上一根 CS，导致两颗芯片同时驱动 MISO 总线。另一个高频坑是 <code>HAL_SPI_TransmitReceive()</code> 的收发缓冲区长度不同：HAL 要求两者等长或明确使用仅发送 API，不等长时应拆成两次调用。</p>
+        </details>
+
+        <div class="tpl-note">
+            做完这一页，回到 <a href="roadmap.html">7 阶段路线图</a> 的对应出关项打勾；想接着把通信协议补齐，看 <a href="protocols.html">通信协议详解</a>；下一步进入 <a href="engineering.html">《嵌入式工程化》专栏</a> 给这套代码补上版本管理与测试，或直接去 <a href="projects.html">实战项目精选</a> 挑一个用 SPI 的项目练手。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== QUIZ ==================== -->
+<section id="quiz" class="section">
+    <div class="container">
+        <h2 class="section-title">12 道自测题</h2>
+        <p class="section-subtitle">先自己写出答案，再点开核对；能答对 10 题以上再进入新 SPI 器件</p>
+
+        <details class="tr-faq-item">
+            <summary>1. SPI 的四种模式由哪两个参数决定？Mode 0 具体是什么？</summary>
+            <p>由时钟极性 CPOL（空闲时 SCK 电平）与时钟相位 CPHA（在第几个边沿采样）组合决定。Mode 0 为 CPOL=0、CPHA=0：SCK 空闲低电平，主机在第一个上升沿采样，数据在下降沿移出。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>2. 为什么软件管理 CS 时通常把 NSS 配置为 SPI_NSS_SOFT？</summary>
+            <p>硬件 NSS 在 STM32 主模式下有特定时序要求且一次只能方便管理一个从机；软件管理可用任意 GPIO 独立控制每个从机，多从机共用 SPI 总线时更清晰，也能精确控制片选拉低到发命令之间的建立时间。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>3. 环回自测时把 MISO 与 MOSI 短接，发送 0x5A 却收到 0x00，优先查什么？</summary>
+            <p>先查 SPI1 与 GPIOA 时钟是否使能、PA5/PA6/PA7 复用配置是否正确、SCK 是否有波形；再用示波器确认 MOSI 上是否真的出现了 0x5A。若 SCK 都没有，基本是时钟或初始化流程问题，不必怀疑片选。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>4. 为什么读 SPI 从机时要用 HAL_SPI_TransmitReceive() 发送 dummy 字节？</summary>
+            <p>SPI 是全双工同步总线，时钟由主机发出，主机不发送就不会产生 SCK，从机也就没有时钟把数据移出。dummy 字节（0x00 或 0xFF）的作用是「换时钟」，发送内容通常被从机忽略。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>5. W25Q64 读取 ID 固定返回 0xFF，最可能有哪些原因？</summary>
+            <p>CS 未在传输期间拉低、供电或共地异常、SCK/MOSI 接错、SPI Mode 与器件不支持的模式冲突、时钟过快、或 WP/HOLD 引脚状态异常。用逻辑分析仪逐项对照命令帧 0x9F 最容易定位。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>6. 为什么 W25Q64 页写前必须先发 0x06 写使能，且不能跨 256 字节边界？</summary>
+            <p>写使能只在当前 CS 低电平周期内有效，且 BUSY 期间不响应；页写地址的低 8 位在芯片内部自增并在页内回绕，跨边界写入会覆盖本页开头而不是顺延到下一页。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>7. 想把 Flash 中已写入的 0x00 改成 0xFF，只发页写命令行不行？为什么？</summary>
+            <p>不行。NOR Flash 只能把 1 编程为 0，不能把 0 写回 1；必须先按最小擦除单位（W25Q64 为 4 KB 扇区，命令 0x20）擦除成全 0xFF，再重新页写，且擦除会清掉该扇区内所有旧数据。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>8. SSD1306 的 DC 引脚起什么作用？为什么 4 线 SPI 版不需要从机地址？</summary>
+            <p>DC=0 表示当前字节是控制命令，DC=1 表示是显示数据，用它区分同一条 SPI 链路上的两类信息。4 线 SPI 靠独立 CS 选中器件，不像 I²C 需要 7 位从机地址来寻址。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>9. MCP3008 一次读取返回的 10 位值为什么要跨两个字节拼接？</summary>
+            <p>第 2 个应答字节只有低 2 位属于本次转换，其余是高 4 位前导零；第 3 个应答字节是低 8 位。因此 <code>((rx[1] &amp; 0x03) &lt;&lt; 8) | rx[2]</code> 才得到完整 10 位结果 0–1023。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>10. 独立看门狗为什么不能当精确毫秒定时器用？</summary>
+            <p>IWDG 由芯片内部 LSI 振荡器驱动，频率有制造偏差且随温度、电压变化，标称 40 kHz 只是参考值；它的职责是「超时复位」，按秒级估算超时窗口即可。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>11. 为什么不建议在 main 循环末尾无条件喂狗？</summary>
+            <p>无条件喂狗会让外设掉线、任务卡死等故障被掩盖，看门狗失去意义。正确做法是把「关键外设通信成功」「关键状态在更新」作为喂狗条件，故障持续超过超时窗口就自动复位恢复。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>12. 多个 SPI 从机共用 SPI1 时，切换从机最容易漏掉哪一步？</summary>
+            <p>在拉低下一颗从机的 CS 之前，必须先把上一颗从机的 CS 拉高并结束其传输周期；否则两颗器件可能同时驱动 MISO 造成总线冲突，或者上一颗器件仍处于命令接收状态误解析后续字节。</p>
+        </details>
+    </div>
+</section>
+
+<script src="js/common.js?v=14.23"></script>
+<script src="js/learn-path.js?v=1.5"></script>
+<script src="js/main.js?v=14.12"></script>
+<script>initLayout();</script>
+</body>
+</html>

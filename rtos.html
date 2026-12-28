@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RTOS 原理深入：从就绪表与 PendSV 上下文切换，到优先级反转与继承、死锁复现、栈水位与中断通信，用 6 个可复现实验 + 12 道自测题看懂 FreeRTOS 调度器。">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="RTOS 原理深入 · EmbLab">
+<meta property="og:description" content="会建任务不等于懂 RTOS：用 6 个可复现实验拆开调度器、优先级反转、死锁、栈与中断，配 12 道自测题。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>RTOS 原理深入 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.8">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
+<link rel="stylesheet" href="css/polish.css?v=1.5">
+<link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.3">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="rtos">
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero page-hero">
+            <div class="tpl-hero-badge">知识手册 · 阶段 4 配套跟做</div>
+            <h1 class="tpl-title">RTOS 原理深入</h1>
+            <p class="tpl-desc">会用 <code>xTaskCreate()</code> 建任务，不代表能解释「高优先级任务为什么没跑」「为什么加了互斥量反而卡住」。这一页以 <b>FreeRTOS + Cortex-M3</b> 为例，用 <b>6 个能复现、能打点验证的实验</b> 拆开就绪表、PendSV 上下文切换、优先级反转与继承、死锁、栈水位与中断通信。配 6 道动手练习与 12 道自测题。</p>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>要弄懂的问题</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#why">什么时候该上 RTOS，什么时候不该</a></td><td>轮询、状态机与 RTOS 的边界</td></tr>
+                    <tr><td>2</td><td><a href="#sched">实验 1 · 就绪表与优先级抢占</a></td><td>谁在决定下一个运行的任务</td></tr>
+                    <tr><td>3</td><td><a href="#switch">实验 2 · PendSV 与上下文切换</a></td><td>寄存器怎么保存、切换花多少开销</td></tr>
+                    <tr><td>4</td><td><a href="#priority">实验 3 · 优先级反转与继承</a></td><td>互斥量与二值信号量的本质区别</td></tr>
+                    <tr><td>5</td><td><a href="#deadlock">实验 4 · 死锁复现与规避</a></td><td>加锁顺序、超时与临界区边界</td></tr>
+                    <tr><td>6</td><td><a href="#stack">实验 5 · 栈水位与溢出检测</a></td><td>任务栈该给多大、怎么验证</td></tr>
+                    <tr><td>7</td><td><a href="#isr">实验 6 · 中断与任务通信</a></td><td>FromISR API 与中断优先级数值陷阱</td></tr>
+                    <tr><td>8</td><td><a href="#plan">2 周训练计划</a></td><td>每天做什么、怎么算过关</td></tr>
+                    <tr><td>9</td><td><a href="#quiz">12 道自测题</a></td><td>能独立定位调度与并发故障</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-note">
+            <b>怎么用这一页：</b>对应 <a href="roadmap.html">7 阶段路线图</a> 阶段 4，补上 <a href="courses.html">编程与电路基础</a> 里 RTOS 概览之后的「原理与实验」缺口。建议先跑通 <a href="tutorial.html">15 天 STM32 跟练课</a> 的中断 / 定时器实验，并熟悉 <a href="c-language.html">《嵌入式 C 语言》专栏</a> 的函数指针与内存布局；配套工程规范看 <a href="engineering.html">《嵌入式工程化》专栏</a>，名词查 <a href="glossary.html">嵌入式术语表</a>。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WHY ==================== -->
+<section id="why" class="section">
+    <div class="container">
+        <h2 class="section-title">什么时候该上 RTOS，什么时候不该</h2>
+        <p class="section-subtitle">RTOS 解决的是「多件事各自的时限」，不是让代码显得高级</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">裸机超循环（while(1) 顺序执行）加中断，在只有一个明确主流程、所有操作都能在几毫秒内跑完时最简单也最可靠。当系统里出现「按键要毫秒级响应 + 屏幕要刷新 + 通信要收包 + 采样要严格按周期 + 还要做日志与 OTA」这类彼此独立的时限，超循环里任何一个阻塞都会拖垮其他功能，RTOS 才开始体现价值。</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>维度</th><th>裸机超循环</th><th>RTOS</th></tr></thead>
+            <tbody>
+                <tr><td>响应性</td><td>最坏情况取决于整个循环长度</td><td>高优先级就绪任务可抢占低优先级，延迟上界更可分析</td></tr>
+                <tr><td>资源开销</td><td>几乎只有全局变量与栈</td><td>每个任务独立栈、调度器与内核对象，占 RAM / ROM 更多</td></tr>
+                <tr><td>复杂度</td><td>顺序执行，易推理</td><td>要处理竞态、优先级反转、死锁与栈溢出，调试难度上升</td></tr>
+                <tr><td>适合场景</td><td>单一主流程、小 MCU、强确定性时序</td><td>多独立时限、协议栈、图形界面、需要模块解耦的产品</td></tr>
+            </tbody>
+        </table>
+        <div class="tpl-note">
+            判断口诀：<b>能用状态机 + 定时中断干净解决的问题，不必上 RTOS</b>；一旦开始手写一个「简易任务调度器」或到处加标志位躲阻塞，就该认真考虑引入成熟 RTOS。本页所有实验都基于 FreeRTOS，概念在 RT-Thread、ThreadX 等 RTOS 中同样成立，只是 API 名称不同。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SCHED ==================== -->
+<section id="sched" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 1 · 就绪表与优先级抢占</h2>
+        <p class="section-subtitle">调度器每一步都在回答：现在该运行哪一个就绪任务</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">FreeRTOS 为每个优先级维护一条就绪列表，并用一个位图变量记录「当前最高非空优先级」。调度时不需要遍历所有任务，直接找到最高优先级就绪列表里的任务运行。任务有运行、就绪、阻塞、挂起四种主要状态：<b>调用 <code>vTaskDelay()</code> 或等信号量会进入阻塞态并主动让出 CPU</b>；纯计算死循环且不阻塞的低优先级任务，则会一直霸占 CPU。</p>
+
+        <div class="tpl-code">
+            <pre><code>void vHighTask(void *arg) {
+    for (;;) {
+        HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
+        vTaskDelay(pdMS_TO_TICKS(200));   // 阻塞 200 ms，让出 CPU
+        HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
+        vTaskDelay(pdMS_TO_TICKS(800));
+    }
+}
+void vLowTask(void *arg) {
+    for (;;) { printf("."); vTaskDelay(pdMS_TO_TICKS(500)); }
+}
+// xTaskCreate(vHighTask, "High", 256, NULL, 3, NULL);
+// xTaskCreate(vLowTask,  "Low",  256, NULL, 1, NULL);</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 1 · 用串口打点观察抢占与时间片</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">建两个同优先级任务，各每 500 ms 打印自己的名字，观察是否交替出现（<code>configUSE_TIME_SLICING=1</code> 时同优先级按时间片轮转）；再把其中一个优先级调高并让它在循环里不调用任何阻塞 API，确认低优先级任务彻底不再打印。过关标准：能用「就绪列表 + 阻塞让出」解释两次现象的差异。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>最常见困惑是「高优先级任务 delay 时低优先级为什么能跑」：因为 delay 把高优先级任务移进了阻塞列表，就绪列表里只剩低优先级任务。若任务栈设得过小，串口 printf 可能直接触发栈溢出，先给 256–512 字再调小验证水位。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== SWITCH ==================== -->
+<section id="switch" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 2 · PendSV 与上下文切换</h2>
+        <p class="section-subtitle">任务切换不是「魔法」，而是一次精心安排的异常</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">在 Cortex-M 上，任务切换靠 <b>PendSV 异常</b> 完成：进入异常时硬件自动把 R0–R3、R12、LR、PC、xPSR 压入当前任务栈，PendSV 服务程序再手动保存 R4–R11，并把当前栈顶指针存进任务控制块（TCB）；随后切到下一个任务的 TCB 恢复其栈指针与 R4–R11，异常返回时硬件自动弹出其余寄存器。PendSV 通常被设为最低优先级，避免在中断处理过程中打断更紧急的 ISR。</p>
+
+        <div class="tpl-code">
+            <pre><code>// 主动请求一次调度（等同触发 PendSV）
+taskYIELD();
+
+// 用 Cortex-M 的 DWT 周期计数器粗测一次切换开销
+CoreDebug-&gt;DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+DWT-&gt;CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+uint32_t t0 = DWT-&gt;CYCCNT;
+taskYIELD();
+uint32_t cycles = DWT-&gt;CYCCNT - t0;  // 数量级约数百个 CPU 周期</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 2 · 测出本板的一次切换开销</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">打开 DWT 周期计数器，在两个不同优先级任务间连续触发 100 次 <code>taskYIELD()</code>（或通知），取平均周期数并换算成微秒（除以内核 MHz 数）。再对比「任务间通知」与「全局数组加临界区」两种方式传输 1000 个整数的耗时。过关标准：能说明为什么切换有成本、以及什么时候直接用队列批量传数据更划算。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>测量时别在循环里夹带 printf，串口输出会完全淹没切换开销。不同芯片主频、编译优化等级与是否开启 FPU（Cortex-M4F 还需保存 S0–S15 等浮点寄存器）都会改变结果，记录数量级与测试条件即可，不要背某个固定周期数。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== PRIORITY ==================== -->
+<section id="priority" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 3 · 优先级反转与优先级继承</h2>
+        <p class="section-subtitle">三件事、一把锁，就能让高优先级任务被最低优先级任务拖住</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">经典现场：低优先级任务 L 拿到互斥锁正在改共享数据；高优先级任务 H 就绪，抢到 CPU 后也要这把锁，于是阻塞；此时中优先级任务 M 就绪，它不需要这把锁，却因为优先级高于 L 而抢占了 L —— 结果 H 必须等 M 跑完、再等 L 释放锁才能继续。高优先级被中优先级间接阻塞，这就叫<b>优先级反转</b>。FreeRTOS 的互斥量（Mutex）在 <code>configUSE_MUTEXES=1</code> 时会自动做<b>优先级继承</b>：H 等锁期间临时把 L 的优先级提升到与 H 相同，让 L 尽快跑完释放锁，M 就无法插队。</p>
+
+        <div class="tpl-code">
+            <pre><code>SemaphoreHandle_t xMutex = xSemaphoreCreateMutex(); // 支持优先级继承
+// SemaphoreHandle_t xBin = xSemaphoreCreateBinary(); // 二值信号量，无继承
+
+void vLow(void *arg) {
+    for (;;) {
+        xSemaphoreTake(xMutex, portMAX_DELAY);
+        // 持锁期间只做最短的共享数据更新，别放 vTaskDelay 或串口打印
+        shared_value++;
+        xSemaphoreGive(xMutex);
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+void vHigh(void *arg) {
+    for (;;) {
+        xSemaphoreTake(xMutex, portMAX_DELAY);
+        shared_value += 10;
+        xSemaphoreGive(xMutex);
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 3 · 亲手复现一次反转，再修掉它</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">建 H(3)、M(2)、L(1) 三个任务与一把锁：L 持锁后先打点「L lock」并延时 200 ms；H 启动后尝试拿锁并打点「H got」；M 在 H 阻塞后打点「M run」。先改用二值信号量复现 H 被 M 拖住的现象，再换成 <code>xSemaphoreCreateMutex()</code> 对比「H got」的到达时间。过关标准：能解释为什么二值信号量不适合保护共享资源。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>优先级继承只能缓解由互斥锁引起的反转，不能消除所有阻塞：若 H 等的是事件标志或队列，或 L 持锁期间被 I/O 长时间阻塞，照样会延迟。因此持锁区必须尽量短，绝对不要在持锁时调用可能阻塞的 API。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== DEADLOCK ==================== -->
+<section id="deadlock" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 4 · 死锁复现与规避</h2>
+        <p class="section-subtitle">两个任务、两把锁、顺序相反，系统就会静静停住</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">任务 A 先拿锁 1 再申请锁 2，任务 B 先拿锁 2 再申请锁 1；当两边各自拿到第一把锁、同时等待第二把锁时，谁也不会释放，形成死锁。FreeRTOS 不会自动检测死锁，只有超时机制能把系统从永久等待里拉出来。三条实用规避原则：<b>全系统固定加锁顺序</b>、<b>所有 <code>xSemaphoreTake()</code> 都给有限超时</b>、<b>缩短临界区并避免在持锁时嵌套调用未知代码</b>。</p>
+
+        <div class="tpl-code">
+            <pre><code>// 固定顺序：任何任务都先拿 xMutexA，再拿 xMutexB
+if (xSemaphoreTake(xMutexA, pdMS_TO_TICKS(100)) == pdTRUE) {
+    if (xSemaphoreTake(xMutexB, pdMS_TO_TICKS(100)) == pdTRUE) {
+        update_both();
+        xSemaphoreGive(xMutexB);
+    }
+    xSemaphoreGive(xMutexA);   // 无论内层是否成功，外层都要释放
+}</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 4 · 制造死锁并用超时脱身</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">建两个任务分别以相反顺序拿两把互斥量，使用 <code>portMAX_DELAY</code> 观察系统卡死（用复位键恢复）；然后把所有申请改为 100 ms 超时，并在失败分支打点、释放已持有的锁，确认系统不再僵死。再分别测试 <code>taskENTER_CRITICAL()</code> 与 <code>vTaskSuspendAll()</code>：前者关中断、开销小但临界区内不能做耗时操作，后者只挂起调度器、中断仍能运行。过关标准：能说清三者各自适用边界，以及为什么临界区内不能调用会阻塞的 API。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>超时不是根治死锁，而是把「永久卡死」退化成「可恢复的失败」，失败分支必须正确回滚状态并释放已占有的锁。优先从设计上消除多锁嵌套：能用一把锁保护一组相关数据，就别拆成两把。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== STACK ==================== -->
+<section id="stack" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 5 · 栈水位与溢出检测</h2>
+        <p class="section-subtitle">任务栈不是越大越好，也不是凭感觉给 128 字</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">每个 FreeRTOS 任务都有独立栈，<code>xTaskCreate()</code> 的栈深度参数单位是<b>字（StackType_t）</b>，不是字节；在 32 位 Cortex-M 上 256 字 = 1024 字节。栈要容纳函数调用帧、局部变量、中断嵌套时压入的寄存器与 printf / 浮点运算的临时数据。栈太小会静默踩内存，表现成随机复位或数据错乱；栈太大则白白吃掉 MCU 宝贵的 RAM。</p>
+
+        <div class="tpl-code">
+            <pre><code>// FreeRTOSConfig.h
+#define configCHECK_FOR_STACK_OVERFLOW   2
+// 需实现钩子：发生溢出时停在这里打点，别直接复位掩盖现场
+void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName) {
+    taskDISABLE_INTERRUPTS();
+    for (;;) { /* 打点或点亮告警灯 */ }
+}
+
+// 运行时查看某任务「历史最小剩余栈」（单位：字）
+uxTaskGetStackHighWaterMark(NULL);   // 查询当前任务</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 5 · 量出每个任务的真实栈水位</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">开启 <code>configCHECK_FOR_STACK_OVERFLOW=2</code> 并实现溢出钩子，给每个任务初始 512 字，跑遍所有功能分支（含串口打印、最深层函数调用），打印每个任务的 <code>uxTaskGetStackHighWaterMark()</code>；将初始栈逐步下调到「最小剩余仍有 20%–30% 余量」为止。过关标准：能解释为什么 <code>printf</code> 与浮点运算会显著增加栈消耗，以及栈溢出为什么常表现为「莫名其妙的异常」。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>高水位是运行至今的历史最小值，必须跑过最坏路径才有意义；只测启动阶段会低估需求。方法 2 会在任务切换时检查栈末端的魔法字，能抓住更多溢出情况，但仍有开销，适合开发与测试阶段开启。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== ISR ==================== -->
+<section id="isr" class="section">
+    <div class="container">
+        <h2 class="section-title">实验 6 · 中断与任务通信</h2>
+        <p class="section-subtitle">中断里只做「记下发生了什么」，把耗时处理交给任务</p>
+
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">中断服务程序（ISR）运行时不属于任何任务，不能调用普通的 <code>xQueueSend()</code>、<code>xSemaphoreGive()</code> 等可能引起阻塞的 API，必须用带 <code>FromISR</code> 后缀的版本，并在需要时通过 <code>portYIELD_FROM_ISR(xHigherPriorityTaskWoken)</code> 让更高优先级任务立刻运行。另一个高频陷阱是 Cortex-M 的<b>中断优先级数值越小、实际优先级越高</b>：只有优先级数值大于或等于 <code>configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY</code>（即实际优先级低于该阈值）的中断，才允许调用 FreeRTOS 的 FromISR API。</p>
+
+        <div class="tpl-code">
+            <pre><code>void EXTI0_IRQHandler(void) {
+    HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_0); // 清中断标志
+}
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    uint32_t evt = GPIO_Pin;
+    xQueueSendFromISR(xEventQueue, &amp;evt, &amp;xHigherPriorityTaskWoken);
+    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+}</code></pre>
+        </div>
+
+        <h3 class="tpl-sub">练习 6 · 按键中断 → 队列 → 任务处理</h3>
+        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">用外部中断捕获按键，ISR 里只调用 <code>xQueueSendFromISR()</code> 把事件入队；单独建一个处理任务从队列取事件，做消抖、打印和 LED 状态切换。快速连续按键 50 次，确认不丢事件；再把中断优先级数值设得比 configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY 阈值更小（实际优先级更高）观察内核行为差异。过关标准：能解释中断优先级「数值与高低相反」的原因，并说明什么时候用任务通知替代队列更省资源。</p>
+        <details class="tr-faq-item">
+            <summary>参考做法与常见坑</summary>
+            <p>在 ISR 里做延时、printf 或复杂解析会长时间阻塞其他中断与任务，是嵌入式实时性最常见的破坏源。若事件只需要唤醒一个任务且不需要缓冲多个消息，二值信号量或任务通知（<code>xTaskNotifyGiveFromISR()</code>）比队列更轻。</p>
+        </details>
+    </div>
+</section>
+
+<!-- ==================== PLAN ==================== -->
+<section id="plan" class="section">
+    <div class="container">
+        <h2 class="section-title">2 周训练计划</h2>
+        <p class="section-subtitle">每一练都留一个「能打点、能解释」的验收结果</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>时间</th><th>做什么</th><th>过关标准</th></tr></thead>
+            <tbody>
+                <tr><td>第 1–2 天</td><td>读 <a href="#why">选型边界</a>，完成<a href="#sched">练习 1</a>：建 2–3 个不同优先级任务并打点</td><td>能解释抢占与阻塞让出的差别</td></tr>
+                <tr><td>第 3–4 天</td><td>完成<a href="#switch">练习 2</a>：DWT 测切换开销，对比队列批量传输</td><td>记录本板平均切换周期与测试条件</td></tr>
+                <tr><td>第 5–7 天</td><td>完成<a href="#priority">练习 3</a>：二值信号量 vs 互斥量复现优先级反转</td><td>能画出 H/M/L 三任务的阻塞时间线</td></tr>
+                <tr><td>第 8–9 天</td><td>完成<a href="#deadlock">练习 4</a>：制造死锁，再用固定顺序与超时修复</td><td>卡死能稳定复现，修复后不再僵死</td></tr>
+                <tr><td>第 10–11 天</td><td>完成<a href="#stack">练习 5</a>：开启溢出钩子，逐任务量栈水位</td><td>每个任务最坏路径仍留 20%–30% 余量</td></tr>
+                <tr><td>第 12–13 天</td><td>完成<a href="#isr">练习 6</a>：中断 → 队列 → 任务，核对中断优先级</td><td>快速连按 50 次不丢事件</td></tr>
+                <tr><td>第 14 天</td><td>做<a href="#quiz">12 道自测题</a>，把实验工程按 <a href="engineering.html">工程化规范</a> 整理并打 tag</td><td>答对 10 题以上，工程可一键重建</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            配合阅读：<a href="courses.html">编程与电路基础</a>（RTOS 概览）· <a href="spi-labs.html">SPI 外设跟做实验</a>（给任务挂真实外设）· <a href="engineering.html">《嵌入式工程化》专栏</a>（构建、单测与 CI）· <a href="projects.html">实战项目精选</a>（把 RTOS 用进完整项目）。回到 <a href="roadmap.html">7 阶段路线图</a> 继续往下走。
+        </div>
+    </div>
+</section>
+
+<!-- ==================== QUIZ ==================== -->
+<section id="quiz" class="section">
+    <div class="container">
+        <h2 class="section-title">12 道自测题</h2>
+        <p class="section-subtitle">先自己写出答案，再点开核对；能答对 10 题以上再进 RTOS 实战项目</p>
+
+        <details class="tr-faq-item">
+            <summary>1. 什么情况下不该上 RTOS？</summary>
+            <p>只有一个清晰主流程、所有操作都能快速完成、MCU 资源紧张且时序主要靠定时中断就能确定性保证时，裸机超循环 + 状态机更简单可靠，没必要引入调度器与并发复杂度。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>2. 高优先级任务调用 vTaskDelay() 后，低优先级任务为什么能运行？</summary>
+            <p>vTaskDelay() 会把当前任务从就绪列表移入阻塞列表并触发调度；就绪列表里剩下的最高优先级任务就是低优先级任务，于是获得 CPU。到期后高优先级任务重新就绪并立刻抢占回来。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>3. 同优先级的两个任务没有调用阻塞 API，靠什么交替运行？</summary>
+            <p>依赖时间片轮转（configUSE_TIME_SLICING=1）与 SysTick 节拍：每个时间片结束触发调度，在同一优先级的就绪列表里切换到下一个任务。若关闭时间片，则只有任务阻塞或主动 taskYIELD() 才会切换。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>4. Cortex-M 上为什么用 PendSV 做上下文切换，而且通常设为最低优先级？</summary>
+            <p>PendSV 是可挂起异常，能在SysTick 或中断返回时按需触发；设为最低优先级可避免切换动作打断正在执行的中断服务程序，等所有高优先级 ISR 处理完后再统一做上下文保存与恢复。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>5. 进入 PendSV 时，哪些寄存器由硬件自动保存，哪些要软件保存？</summary>
+            <p>异常入口由硬件自动压栈 R0–R3、R12、LR、PC、xPSR；PendSV 服务程序手动保存 R4–R11（Cortex-M4F 等带 FPU 的内核还要保存相应浮点寄存器），再把栈顶指针存入 TCB。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>6. 用一句话描述优先级反转，并说明互斥量如何缓解它。</summary>
+            <p>高优先级任务因等待低优先级任务持有的锁而阻塞，中间优先级任务又不需该锁却抢占了低优先级任务，导致高优先级被间接拖延；互斥量的优先级继承会在高优先级等锁期间临时提升持锁者的优先级，使其尽快释放锁。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>7. 二值信号量与互斥量在保护共享资源时有什么关键区别？</summary>
+            <p>互斥量支持优先级继承且要求「谁拿谁还」，适合保护共享数据；二值信号量没有优先级继承，也常用于「事件通知」，谁都可以 Give，因此不适合用来避免优先级反转。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>8. 死锁发生的四个必要条件里，工程上最容易直接控制的是哪一个？</summary>
+            <p>循环等待。全系统固定加锁顺序即可从设计上打破循环等待；配合有限超时与失败回滚，还能把偶发的锁竞争变成可恢复错误而不是永久卡死。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>9. 为什么 taskENTER_CRITICAL() 里不能调用 vTaskDelay() 或等待信号量？</summary>
+            <p>临界区通过关中断（或屏蔽部分中断）保护代码，期间 SysTick 无法触发调度，阻塞 API 会等待一个永远不会发生的调度/事件，导致系统卡死；临界区只应放极短的不可打断操作。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>10. xTaskCreate() 的栈深度参数单位是什么？如何确认给得够不够？</summary>
+            <p>单位是「字」而非字节（32 位 MCU 上 256 字 = 1024 字节）。开启栈溢出检测钩子，跑遍最坏功能路径后用 <code>uxTaskGetStackHighWaterMark()</code> 查历史最小剩余栈，并留出 20%–30% 余量。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>11. 中断服务程序里为什么必须用 FromISR 版本的 API？</summary>
+            <p>ISR 不在任务上下文中，普通 API 可能尝试阻塞或触发不允许的调度；FromISR 版本不会阻塞，并通过 <code>pxHigherPriorityTaskWoken</code> 通知是否需要在中断退出前调用 <code>portYIELD_FROM_ISR()</code> 立即切换任务。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>12. Cortex-M 的 NVIC 中断优先级「数值越小越高」与 FreeRTOS 的 FromISR 限制怎么配合？</summary>
+            <p>只有实际优先级低于 <code>configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY</code> 对应阈值（即优先级数值 ≥ 该宏）的中断才允许调用 FreeRTOS FromISR API；数值更小的更高优先级中断必须完全不碰内核 API，以保证内核临界区不被破坏。</p>
+        </details>
+    </div>
+</section>
+
+<script src="js/common.js?v=14.23"></script>
+<script src="js/learn-path.js?v=1.5"></script>
+<script src="js/main.js?v=14.12"></script>
+<script>initLayout();</script>
+</body>
+</html>

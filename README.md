@@ -10,6 +10,8 @@
 - 15 天 STM32 跟练课：<https://hhy-11.github.io/emblab/tutorial.html>
 - 嵌入式 C 语言专栏（内存布局 / 位运算 / 指针与函数表 / 链接脚本 · 6 练习 + 12 自测）：<https://hhy-11.github.io/emblab/c-language.html>
 - 嵌入式工程化专栏（Git / Makefile 与 CMake / 单测 / CI / 静态分析 / 可复现发布 · 6 练习 + 12 自测）：<https://hhy-11.github.io/emblab/engineering.html>
+- SPI 外设跟做实验专栏（环回自测 / W25Q64 / OLED / ADC / 看门狗 / 综合排查 · 6 练习 + 12 自测）：<https://hhy-11.github.io/emblab/spi-labs.html>
+- RTOS 原理深入专栏（就绪表 / PendSV / 优先级反转 / 死锁 / 栈水位 / FromISR · 6 实验 + 12 自测）：<https://hhy-11.github.io/emblab/rtos.html>
 - 硬件零基础 4 课（第 0–3 课）：<https://hhy-11.github.io/emblab/hardware-start.html>
 
 > 本仓库是站点的**源码**，使用 GitHub Pages 直接发布静态页面，没有后端、没有构建步骤。
@@ -27,6 +29,8 @@
 | `courses.html` / `videos.html` | 课程与视频精选（以中文资源为主） |
 | `c-language.html` | 嵌入式 C 语言专栏：变量在 Flash/SRAM 的布局、位运算与寄存器、指针与函数指针表、volatile/const/static/extern、编译链接与启动、未定义行为，配 6 道动手练习与 12 道自测题 |
 | `engineering.html` | 嵌入式工程化专栏：Git 工作流、Makefile / CMake 交叉编译、主机侧单元测试、GitHub Actions CI、clang-format / cppcheck / clang-tidy、版本与可复现发布，配 6 道动手练习与 12 道自测题 |
+| `spi-labs.html` | SPI 外设跟做实验：Mode 0 与软件片选、环回自测、W25Q64 Flash、SSD1306 OLED、MCP3008 ADC、独立看门狗与综合排查清单，配 6 道动手练习与 12 道自测题 |
+| `rtos.html` | RTOS 原理深入（FreeRTOS + Cortex-M3）：就绪表与抢占、PendSV 上下文切换、优先级反转与继承、死锁、栈水位与 FromISR 中断通信，配 6 个实验与 12 道自测题 |
 | `protocols.html` / `drivers.html` / `nic.html` / `nic-dev.html` | 通信协议、外设驱动、网卡与网卡开发 |
 | `projects.html` / `tools.html` / `resources.html` | 项目清单、在线工具、开源资源与面试资料 |
 | `linux.html` | 嵌入式 Linux 专题 |
@@ -104,5 +108,5 @@ git push origin main
 
 ## 术语表与学习顺序
 - 看不懂数据手册或教程里的缩写？用 [嵌入式术语表](https://hhy-11.github.io/emblab/glossary.html) 按 7 阶段查一句话解释，并直接跳到对应页面；支持中文 / 英文 / 缩写即时筛选。
-- 每个页面底部都有「上一页 / 下一步 / 相关阅读」导航条，按路线图阶段顺序把 20 个页面串起来。
+- 每个页面底部都有「上一页 / 下一步 / 相关阅读」导航条，按路线图阶段顺序把 22 个页面串起来。
 - `glossary.html` | 嵌入式术语表：电路、单片机、C 语言、外设、协议、RTOS、工程化与 Linux 常用名词与缩写（约 100 条），配一句话解释与站内跳转。
