@@ -66,7 +66,7 @@ function initLayout() {
   <div class="nav-inner">
     <div class="nav-brand">
         <a href="index.html" style="text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center;">
-            <span class="logo-icon">⚡</span>
+            <svg class="logo-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
             <span class="logo-text">EmbLab</span>
         </a>
     </div>
@@ -83,7 +83,7 @@ function initLayout() {
     <div class="container">
         <div class="footer-content">
             <div class="footer-brand">
-                <span class="logo-icon">⚡</span>
+                <svg class="logo-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
                 <span class="logo-text">EmbLab</span>
                 <p>让每个人都能系统地学习嵌入式开发</p>
             </div>

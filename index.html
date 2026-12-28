@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="EmbLab 嵌入式学习实验室：先选方向再走路线。4 条终点路线（单片机/固件、嵌入式 Linux、物联网 ESP32、硬件/PCB）、7 阶段学习路线图、15 天 STM32 教程、协议/驱动/项目与中文学习资源。">
-<meta name="theme-color" content="#0a0e17">
+<meta name="theme-color" content="#0e1110">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmbLab">
 <meta property="og:title" content="EmbLab · 先选方向，再走路线学嵌入式">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/tracks.css?v=1.2">
     <link rel="stylesheet" href="css/polish.css?v=1.5">
     <link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/lab.css?v=1.0">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -49,12 +50,12 @@
     <div class="hero-bg"></div>
     <div class="hero-inner">
     <div class="hero-content">
-        <div class="hero-badge">🧭 先选方向，再走路线 · 全中文嵌入式学习站</div>
+        <div class="hero-badge">实验室手记 · 全中文嵌入式学习站</div>
         <h1 class="hero-title">
             先选终点方向<br>
             <span class="highlight">再按路线</span> 学嵌入式
         </h1>
-        <p class="hero-desc">嵌入式不是一条路：单片机固件、嵌入式 Linux、物联网、硬件各有各的终点。先看 <a href="tracks.html" style="color:#7de6ff;text-decoration:underline;">4 条终点路线</a> 选定方向，再用 <a href="roadmap.html" style="color:#7de6ff;text-decoration:underline;">7 阶段路线图</a> 一步步走。</p>
+        <p class="hero-desc">嵌入式不是一条路：单片机固件、嵌入式 Linux、物联网、硬件各有各的终点。先看 <a href="tracks.html">4 条终点路线</a> 选定方向，再用 <a href="roadmap.html">7 阶段路线图</a> 一步步走。</p>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">条终点路线</span></div>
             <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">个学习阶段</span></div>
@@ -62,15 +63,17 @@
             <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">个实战项目</span></div>
         </div>
         <div class="hero-actions">
-            <a href="tracks.html#choose" class="btn btn-primary">🧭 先选方向：4 条终点路线 →</a>
-            <a href="roadmap.html" class="btn btn-outline">🗺️ 7 阶段学习路线图</a>
-            <a href="hardware-start.html" class="hero-link">🔌 硬件零基础第一课</a>
+            <a href="tracks.html#choose" class="btn btn-primary">选方向：4 条终点路线</a>
+            <div class="hero-alt-links">
+                <a href="roadmap.html" class="hero-link">看 7 阶段路线图</a>
+                <a href="hardware-start.html" class="hero-link">硬件零基础第一课</a>
+            </div>
         </div>
     </div>
     <div class="hero-terminal">
         <div class="terminal-header">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="terminal-title">stm32@bluepill ~/blink</span>
+            <span class="term-led" aria-hidden="true"></span>
+            <span class="terminal-title">stm32@bluepill · ~/blink</span>
         </div>
         <div class="terminal-body">
 <pre><code><span class="t-comment">// STM32F103：寄存器版 PA5 LED 闪烁（Blue Pill）</span>
@@ -95,28 +98,28 @@
 <!-- 三步走 -->
 <section class="home-steps" aria-label="三步开始">
     <a class="home-step" href="tracks.html#choose">
-        <span class="hs-n">1</span>
+        <span class="hs-n">01</span>
         <h2>选方向 · 知道终点是什么</h2>
         <p>4 条终点路线：单片机/固件、嵌入式 Linux、物联网 ESP32、硬件/PCB。每条都写清岗位、每天做什么、要学多久。</p>
-        <span class="hs-go">30 秒选方向 →</span>
+        <span class="hs-go">30 秒选方向</span>
     </a>
     <a class="home-step" href="roadmap.html">
-        <span class="hs-n">2</span>
+        <span class="hs-n">02</span>
         <h2>按阶段学 · 知道现在学到哪</h2>
         <p>7 个阶段、28 条出关标准，可勾选进度。阶段 0–4 是所有人的公共主干，阶段 5 再按方向分流。</p>
-        <span class="hs-go">打开路线图 →</span>
+        <span class="hs-go">打开路线图</span>
     </a>
     <a class="home-step" href="projects.html">
-        <span class="hs-n">3</span>
+        <span class="hs-n">03</span>
         <h2>做项目 · 拿出能演示的作品</h2>
         <p>8 个完整实战项目，从智能小夜灯到 LoRa 追踪器、简易示波器。每个方向在路线页里都给了 3 个作品集题目与验收标准。</p>
-        <span class="hs-go">看项目清单 →</span>
+        <span class="hs-go">看项目清单</span>
     </a>
 </section>
 
 <!-- 4 条终点路线 -->
 <section class="home-section" id="home-tracks">
-    <h2 class="home-h2">🎯 4 条终点路线，<span>学完能做什么</span></h2>
+    <h2 class="home-h2">4 条终点路线，学完能做什么</h2>
     <p class="home-lead">这一站版块多，是因为不同终点需要的课不一样。<strong>你不需要全学</strong>——先挑一条终点，只读那条路线的主线。每条路线的完整技能、学习顺序、作品集与常见误区见 <a href="tracks.html">方向路线图</a>。</p>
     <div class="tr-tracks">
         <a class="tr-track-card mcu" href="tracks.html#track-mcu">
@@ -125,7 +128,7 @@
             <div class="tr-role">岗位：嵌入式软件工程师 · 单片机工程师 · 固件工程师</div>
             <p>写固件让硬件动起来：STM32 外设、通信协议、FreeRTOS、Bootloader / 低功耗。反馈最快、中文资料最多，也是转 Linux 或 IoT 的公共地基。</p>
             <div class="tr-tags"><span class="tr-tag a">STM32</span><span class="tr-tag a">FreeRTOS</span><span class="tr-tag a">5–8 个月</span><span class="tr-tag a">零基础可入</span></div>
-            <span class="tr-go">查看 A 路线：技能 · 顺序 · 3 个项目 →</span>
+            <span class="tr-go">查看 A 路线：技能 · 顺序 · 3 个项目</span>
         </a>
         <a class="tr-track-card linux" href="tracks.html#track-linux">
             <span class="tr-k">ROUTE B · 嵌入式 LINUX</span>
@@ -133,7 +136,7 @@
             <div class="tr-role">岗位：嵌入式 Linux 工程师 · 驱动工程师 · BSP 工程师</div>
             <p>从应用、驱动到板级系统：Linux 系统编程、内核模块与设备树、U-Boot、内核裁剪、Buildroot / Yocto 根文件系统。门槛最高，但岗位壁垒也更高。</p>
             <div class="tr-tags"><span class="tr-tag b">Linux 驱动</span><span class="tr-tag b">设备树</span><span class="tr-tag b">7–10 个月</span><span class="tr-tag b">有 MCU 基础 5–7 个月</span></div>
-            <span class="tr-go">查看 B 路线：技能 · 顺序 · 3 个项目 →</span>
+            <span class="tr-go">查看 B 路线：技能 · 顺序 · 3 个项目</span>
         </a>
         <a class="tr-track-card iot" href="tracks.html#track-iot">
             <span class="tr-k">ROUTE C · 物联网 / ESP32</span>
@@ -141,7 +144,7 @@
             <div class="tr-role">岗位：物联网工程师 · IoT 开发工程师</div>
             <p>让设备连上网、能远程控制：ESP32 + ESP-IDF、Wi-Fi / BLE、MQTT / HTTP、OTA、低功耗。最容易做出“手机能看、能远程控制”的完整作品。</p>
             <div class="tr-tags"><span class="tr-tag c">ESP32</span><span class="tr-tag c">MQTT</span><span class="tr-tag c">OTA</span><span class="tr-tag c">5–8 个月</span></div>
-            <span class="tr-go">查看 C 路线：技能 · 顺序 · 3 个项目 →</span>
+            <span class="tr-go">查看 C 路线：技能 · 顺序 · 3 个项目</span>
         </a>
         <a class="tr-track-card hw" href="tracks.html#track-hw">
             <span class="tr-k">ROUTE D · 硬件 / 板级</span>
@@ -149,7 +152,7 @@
             <div class="tr-role">岗位：硬件工程师 · PCB 设计工程师 · 单板测试工程师</div>
             <p>从电路图到一块能上电工作的板子：电路基础、器件选型、原理图、PCB 布局布线、打样、焊接、上电测试。成果摸得着，细节最多。</p>
             <div class="tr-tags"><span class="tr-tag d">原理图 / PCB</span><span class="tr-tag d">立创EDA</span><span class="tr-tag d">6–9 个月</span><span class="tr-tag d">爱动手</span></div>
-            <span class="tr-go">查看 D 路线：技能 · 顺序 · 3 个项目 →</span>
+            <span class="tr-go">查看 D 路线：技能 · 顺序 · 3 个项目</span>
         </a>
     </div>
     <div class="tr-default">
@@ -159,28 +162,28 @@
 </section>
 
 <!-- 学习主线 -->
-<h3 class="home-group-title">🧱 学习主线 <small>按顺序走：先建电子手感 → 补 C → 学 STM32 → 做项目</small></h3>
+<h3 class="home-group-title"><span class="hg-n">01</span>学习主线 <small>按顺序走：先建电子手感 → 补 C → 学 STM32 → 做项目</small></h3>
 <div class="home-cards">
-    <a href="hardware-start.html" class="home-card" style="border-color:rgba(34,197,94,.32);background:rgba(34,197,94,.045);">
-        <div class="hc-icon">🔌</div>
+    <a href="hardware-start.html" class="home-card">
+        <span class="hc-icon" aria-hidden="true">01</span>
         <h3>硬件零基础 · 3 课</h3>
         <p>认元件、面包板点亮 LED、换电阻看亮度、用万用表验证。不用先学模电或编程，第一周从这里建手感。</p>
-        <span class="hc-tag" style="color:#86efac;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.12);">新人第一周 · 阶段 0</span>
+        <span class="hc-tag">新人第一周 · 阶段 0</span>
     </a>
     <a href="tutorial.html" class="home-card">
-        <div class="hc-icon">🎯</div>
+        <span class="hc-icon" aria-hidden="true">02</span>
         <h3>15 天 STM32 速通营</h3>
         <p>Day 0–14：环境、C 速通、GPIO 到 DMA、FreeRTOS、Bootloader、综合项目，每课有完整代码、接线图与常见坑。</p>
         <span class="hc-tag">阶段 2–4 · 建议 4–6 周学完</span>
     </a>
     <a href="courses.html" class="home-card">
-        <div class="hc-icon">⚡</div>
+        <span class="hc-icon" aria-hidden="true">03</span>
         <h3>编程与架构</h3>
         <p>电路基础、数据手册怎么读、Cortex-M 架构、C 语言与 FreeRTOS 对比——补基础和面试前复习来这里。</p>
         <span class="hc-tag">阶段 1 / 4 · 公共基础</span>
     </a>
     <a href="linux.html" class="home-card">
-        <div class="hc-icon">🐧</div>
+        <span class="hc-icon" aria-hidden="true">04</span>
         <h3>嵌入式 Linux 导览</h3>
         <p>Linux 与单片机的区别、启动流程、选板、交叉编译、字符设备驱动、设备树、根文件系统、调试。</p>
         <span class="hc-tag">路线 B 主线 · 阶段 5</span>
@@ -188,34 +191,34 @@
 </div>
 
 <!-- 专题手册 -->
-<h3 class="home-group-title">📚 专题手册 <small>不用从头读：学到哪、卡在哪，再翻对应那页</small></h3>
+<h3 class="home-group-title"><span class="hg-n">02</span>专题手册 <small>不用从头读：学到哪、卡在哪，再翻对应那页</small></h3>
 <div class="home-cards">
     <a href="hardware.html" class="home-card">
-        <div class="hc-icon">🔧</div>
+        <span class="hc-icon" aria-hidden="true">05</span>
         <h3>硬件模块手册</h3>
         <p>主控选型、最小系统、传感器、执行器、电源设计、PCB 与面包板布线规则、采购清单。</p>
         <span class="hc-tag">路线 D 主线 · 随时查</span>
     </a>
     <a href="protocols.html" class="home-card">
-        <div class="hc-icon">📡</div>
+        <span class="hc-icon" aria-hidden="true">06</span>
         <h3>通信协议</h3>
         <p>UART / SPI / I²C / CAN / MQTT / 1-Wire 的波形、时序、速率规格与推荐驱动库。</p>
         <span class="hc-tag">阶段 3 · A/B/C 公共</span>
     </a>
     <a href="drivers.html" class="home-card">
-        <div class="hc-icon">⚙️</div>
+        <span class="hc-icon" aria-hidden="true">07</span>
         <h3>外设驱动</h3>
         <p>ADC + DMA 连续采样、PWM 呼吸灯、EXTI 防抖状态机、Flash 读写、编码器——6 种驱动实例。</p>
         <span class="hc-tag">阶段 2–3 · 写驱动时查</span>
     </a>
     <a href="nic.html" class="home-card">
-        <div class="hc-icon">🌐</div>
+        <span class="hc-icon" aria-hidden="true">08</span>
         <h3>网卡与网络硬件</h3>
         <p>网卡结构、PCIe 带宽、主流控制芯片对照、DMA 与多队列、硬件开发流程、ethtool / iPerf 调试。</p>
         <span class="hc-tag">进阶 · 硬件 + 驱动细分</span>
     </a>
     <a href="nic-dev.html" class="home-card">
-        <div class="hc-icon">🛠️</div>
+        <span class="hc-icon" aria-hidden="true">09</span>
         <h3>网卡实战（小白版）</h3>
         <p>拿公司常见网卡（双口千兆、万兆、25G）当教材：规格书怎么读、板子上的器件在哪、硬件 4 周上手、驱动 6 步。</p>
         <span class="hc-tag">进阶 · 拿产品练手</span>
@@ -223,28 +226,28 @@
 </div>
 
 <!-- 实战与工具 -->
-<h3 class="home-group-title">🧰 实战与工具 <small>做项目时用：项目清单、视频辅助、计算工具、面试查漏</small></h3>
+<h3 class="home-group-title"><span class="hg-n">03</span>实战与工具 <small>做项目时用：项目清单、视频辅助、计算工具、面试查漏</small></h3>
 <div class="home-cards">
     <a href="projects.html" class="home-card">
-        <div class="hc-icon">🧪</div>
+        <span class="hc-icon" aria-hidden="true">10</span>
         <h3>实战项目</h3>
         <p>智能小夜灯、蓝牙遥控小车、LoRa GPS 追踪器、简易示波器、无人机飞控……8 个完整方案，含步骤与验收。</p>
         <span class="hc-tag">阶段 5–6 · 做作品集</span>
     </a>
     <a href="videos.html" class="home-card">
-        <div class="hc-icon">📺</div>
+        <span class="hc-icon" aria-hidden="true">11</span>
         <h3>视频课程精选</h3>
         <p>B 站 / 抖音看哪些课、按什么顺序看、配本站哪几天：江协科技 50 集、正点原子、野火、韦东山 Linux 线。</p>
         <span class="hc-tag">看书看不进去时用</span>
     </a>
     <a href="tools.html" class="home-card">
-        <div class="hc-icon">🧮</div>
+        <span class="hc-icon" aria-hidden="true">12</span>
         <h3>计算工具箱</h3>
         <p>PWM 的 PSC·ARR·CCR、串口波特率误差、ADC 换算、LED 限流、分压、I²C 上拉、进制换算，输入即出结果。</p>
         <span class="hc-tag">做实验时随手用</span>
     </a>
     <a href="resources.html" class="home-card">
-        <div class="hc-icon">📚</div>
+        <span class="hc-icon" aria-hidden="true">13</span>
         <h3>资源与面试</h3>
         <p>开源项目速查、调试技巧、7 大常见 Bug、高频面试题，以及中文学习资源与路线图。</p>
         <span class="hc-tag">阶段 6 · 查漏补缺 / 面试</span>
@@ -253,14 +256,14 @@
 
 <!-- CTA -->
 <div class="home-cta">
-    <h3>🤔 我完全是零基础，第一步做什么？</h3>
-    <p>只做一件事：<strong>先选定一条方向</strong>（选不出来就默认 A 单片机），然后花 30 分钟完成 <a href="hardware-start.html" style="color:#7de6ff;">硬件零基础第一课</a>。之后用 <a href="roadmap.html" style="color:#7de6ff;">7 阶段路线图</a> 按周推进，再进入 <strong>15 天 STM32 速通营</strong>。</p>
-    <a href="tracks.html#choose" class="big-btn">🧭 先选我的方向</a>
-    <a href="roadmap.html" class="big-btn ghost">🗺️ 打开 7 阶段路线图</a>
-    <a href="tutorial.html" class="big-btn ghost">🚀 开始第一天</a>
+    <h3>我完全是零基础，第一步做什么？</h3>
+    <p>只做一件事：<strong>先选定一条方向</strong>（选不出来就默认 A 单片机），然后花 30 分钟完成 <a href="hardware-start.html">硬件零基础第一课</a>。之后用 <a href="roadmap.html">7 阶段路线图</a> 按周推进，再进入 <strong>15 天 STM32 速通营</strong>。</p>
+    <a href="tracks.html#choose" class="big-btn">选方向：先定一条路线</a>
+    <a href="roadmap.html" class="big-btn ghost">打开 7 阶段路线图</a>
+    <a href="tutorial.html" class="big-btn ghost">开始第一天</a>
 </div>
 
-<script src="js/common.js?v=14.15"></script>
+<script src="js/common.js?v=14.16"></script>
 <script src="js/learn-path.js?v=1.4"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
