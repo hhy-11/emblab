@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="EmbLab 嵌入式学习实验室：先选方向再走路线。4 条终点路线（单片机/固件、嵌入式 Linux、物联网 ESP32、硬件/PCB）、7 阶段学习路线图、15 天 STM32 教程、协议/驱动/项目与中文学习资源。">
 <meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmbLab">
 <meta property="og:title" content="EmbLab · 先选方向，再走路线学嵌入式">
@@ -17,7 +18,10 @@
 <link rel="stylesheet" href="css/tracks.css?v=1.2">
     <link rel="stylesheet" href="css/polish.css?v=1.5">
     <link rel="stylesheet" href="css/learn-path.css?v=1.2">
-<link rel="stylesheet" href="css/lab.css?v=1.7">
+<link rel="stylesheet" id="labCss" href="css/lab.css?v=1.7" media="not all">
+<link rel="stylesheet" href="css/theme.css?v=1.1">
+<link rel="stylesheet" href="css/night-home.css?v=1.0">
+<script>if(document.documentElement.getAttribute('data-theme')==='light'){document.getElementById('labCss').media='all';}</script>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -166,13 +170,13 @@
 <div class="home-cards">
     <a href="hardware-start.html" class="home-card">
         <span class="hc-icon" aria-hidden="true">01</span>
-        <h3>硬件零基础 · 3 课</h3>
+        <h3>硬件零基础 · 4 课</h3>
         <p>认元件、面包板点亮 LED、换电阻看亮度、用万用表验证。不用先学模电或编程，第一周从这里建手感。</p>
         <span class="hc-tag">新人第一周 · 阶段 0</span>
     </a>
     <a href="tutorial.html" class="home-card">
         <span class="hc-icon" aria-hidden="true">02</span>
-        <h3>15 天 STM32 速通营</h3>
+        <h3>15 天 STM32 跟练课</h3>
         <p>Day 0–14：环境、C 速通、GPIO 到 DMA、FreeRTOS、Bootloader、综合项目，每课有完整代码、接线图与常见坑。</p>
         <span class="hc-tag">阶段 2–4 · 建议 4–6 周学完</span>
     </a>
@@ -257,14 +261,14 @@
 <!-- CTA -->
 <div class="home-cta">
     <h3>我完全是零基础，第一步做什么？</h3>
-    <p>只做一件事：<strong>先选定一条方向</strong>（选不出来就默认 A 单片机），然后花 30 分钟完成 <a href="hardware-start.html">硬件零基础第一课</a>。之后用 <a href="roadmap.html">7 阶段路线图</a> 按周推进，再进入 <strong>15 天 STM32 速通营</strong>。</p>
+    <p>只做一件事：<strong>先选定一条方向</strong>（选不出来就默认 A 单片机），然后花 30 分钟完成 <a href="hardware-start.html">硬件零基础第一课</a>。之后用 <a href="roadmap.html">7 阶段路线图</a> 按周推进，再进入 <strong>15 天 STM32 跟练课</strong>。</p>
     <a href="tracks.html#choose" class="big-btn">选方向：先定一条路线</a>
     <a href="roadmap.html" class="big-btn ghost">打开 7 阶段路线图</a>
-    <a href="tutorial.html" class="big-btn ghost">开始第一天</a>
+    <a href="hardware-start.html#lesson0" class="big-btn ghost">先做硬件第 0 课</a>
 </div>
 
-<script src="js/common.js?v=14.17"></script>
-<script src="js/learn-path.js?v=1.4"></script>
+<script src="js/common.js?v=14.19"></script>
+<script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>

@@ -4,19 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="15 天从零掌握 STM32：每天一个明确目标，含白话原理、接线表、CubeMX 步骤、逐行注释代码、运行现象、报错排查与动手练习。">
-<meta name="theme-color" content="#0a0e17">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmbLab">
-<meta property="og:title" content="EmbLab · 跟我学 — 15 天从零掌握嵌入式">
+<meta property="og:title" content="EmbLab · 15 天 STM32 跟练课 — 从零掌握嵌入式">
 <meta property="og:description" content="15 天从零掌握 STM32：每天一个明确目标，含白话原理、接线表、CubeMX 步骤、逐行注释代码、运行现象、报错排查与动手练习。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>EmbLab · 跟我学 — 15 天 STM32 速通营（附完整学习路线图）</title>
+<title>EmbLab · 15 天 STM32 跟练课（附完整学习路线图）</title>
 <link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
 <link rel="stylesheet" href="css/roadmap.css?v=1.0">
     <link rel="stylesheet" href="css/polish.css?v=1.5">
     <link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.1">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
@@ -27,8 +30,8 @@
 
 <!-- ========== PAGE HEADER ========== -->
 <div class="tpl-hero page-hero">
-    <div class="tpl-hero-badge">🎯 速通营 · 手把手 · 可验证</div>
-    <h1 class="tpl-title">跟我学 · <span class="highlight">15 天</span> STM32 速通营</h1>
+    <div class="tpl-hero-badge">🎯 跟练课 · 手把手 · 可验证</div>
+    <h1 class="tpl-title">跟我学 · <span class="highlight">15 天</span> STM32 跟练课</h1>
     <p class="tpl-desc">按 <strong>正点原子 / 野火教材</strong> 的章节体例编排：<br>
     每节课 = 本节目标 → 白话原理 → 接线图 → 配置步骤 → 逐行代码 → 运行现象 → 报错排查 → 动手练习。</p>
 
@@ -42,7 +45,7 @@
 
 <!-- ========== 路线定位提示 ========== -->
 <div class="rm-position" style="max-width:1000px;margin:22px auto 18px;">
-    <b>⚠️ 先对一下路线：</b>这 15 天是 <b>STM32 速通营</b>，不是从零到就业的全部。它是 <a href="roadmap.html">学习路线图</a> 里阶段 2–4 的加速带：请先完成阶段 0（电子手感）和阶段 1（C 语言：指针 / 结构体 / 位运算 / <code>volatile</code>），尤其 <b>Day 2 只是 C 语言复习提纲，不能替代 3–4 周训练</b>。建议把 15 节拆成 4–6 周来学，每学 1 天内容配 1 天脱稿复现。<a href="roadmap.html#howto">查看每课对应的阶段与节奏 →</a>
+    <b>⚠️ 先对一下路线：</b>这 15 天是 <b>STM32 跟练课</b>，不是从零到就业的全部。它是 <a href="roadmap.html">学习路线图</a> 里阶段 2–4 的加速带：请先完成阶段 0（电子手感）和阶段 1（C 语言：指针 / 结构体 / 位运算 / <code>volatile</code>），尤其 <b>Day 2 只是 C 语言复习提纲，不能替代 3–4 周训练</b>。建议把 15 节拆成 4–6 周来学，每学 1 天内容配 1 天脱稿复现。<a href="roadmap.html#howto">查看每课对应的阶段与节奏 →</a>
 </div>
 
 <!-- ========== PROGRESS ========== -->
@@ -3705,7 +3708,7 @@ osSemaphoreId_t    semKey;          <span class="t-comment">// 中断 → 按键
     <div class="container">
         <div class="rm-cta" style="max-width:1000px;margin:0 auto;">
             <h3>🎓 学完 15 天，只是走到路线图的一半</h3>
-            <p>15 天速通营覆盖的是路线图的阶段 2–4 主干。接下来请回到 <a href="roadmap.html" style="color:#7de6ff;">学习路线图</a>：补阶段 3 的 SPI / CAN / 逻辑分析仪调试，做阶段 5 的方向深耕（MCU 固件 / 嵌入式 Linux / 硬件 PCB / 物联网 / 汽车电子），并按阶段 6 整理一个能讲透的作品集。别忘了把 Day 14 的小夜灯自己加功能、写 README，升级成简历里的主项目。</p>
+            <p>15 天跟练课覆盖的是路线图的阶段 2–4 主干。接下来请回到 <a href="roadmap.html" style="color:#7de6ff;">学习路线图</a>：补阶段 3 的 SPI / CAN / 逻辑分析仪调试，做阶段 5 的方向深耕（MCU 固件 / 嵌入式 Linux / 硬件 PCB / 物联网 / 汽车电子），并按阶段 6 整理一个能讲透的作品集。别忘了把 Day 14 的小夜灯自己加功能、写 README，升级成简历里的主项目。</p>
             <div class="rm-cta-actions">
                 <a class="rm-primary" href="roadmap.html#stage-3">🗺️ 回到路线图 · 阶段 3</a>
                 <a class="rm-ghost" href="projects.html">🧪 找项目做</a>
@@ -3716,8 +3719,8 @@ osSemaphoreId_t    semKey;          <span class="t-comment">// 中断 → 按键
 </section>
 
 <script src="js/player.js?v=14.5"></script>
-<script src="js/common.js?v=14.17"></script>
-<script src="js/learn-path.js?v=1.4"></script>
+<script src="js/common.js?v=14.19"></script>
+<script src="js/learn-path.js?v=1.5"></script>
 <script src="js/tutorial-init.js?v=14.6"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>

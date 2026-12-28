@@ -75,6 +75,10 @@ function initLayout() {
         <a href="index.html" class="nav-link nav-home${homeActive ? ' active' : ''}"${homeActive ? ' aria-current="page"' : ''}>首页</a>
         ${groupsHTML}
     </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到夜间主题" title="切换到夜间主题">
+        <svg class="theme-ico theme-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="theme-ico theme-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+    </button>
     <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div>
 </nav>`;
@@ -105,12 +109,12 @@ function initLayout() {
                 <a href="videos.html">视频课程</a>
                 <a href="tools.html">计算工具箱</a>
                 <a href="roadmap.html">学习路线图</a>
-                <a href="tutorial.html">跟我学教程</a>
+                <a href="tutorial.html">15 天 STM32 跟练课</a>
             </div>
             <div class="footer-col">
                 <div class="footer-title">实战</div>
                 <a href="projects.html">项目</a>
-                <a href="resources.html">资源工具</a>
+                <a href="resources.html">调试与面试手册</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -145,6 +149,7 @@ function initLayout() {
 
     initSitePolish();
     initNavExtras();
+    initThemeToggle();
 }
 
 /* Nav dropdown / table scroll-hint / anchor-bar / nav-height helpers */
@@ -313,4 +318,39 @@ function initSitePolish() {
         window.addEventListener('storage', syncReset);
         setInterval(syncReset, 2000);
     }
+}
+
+
+/* ---------- Theme: warm paper (light) / midnight lab (dark) ---------- */
+function applyTheme(theme) {
+  var t = theme === 'dark' ? 'dark' : 'light';
+  var root = document.documentElement;
+  root.setAttribute('data-theme', t);
+  root.style.colorScheme = t;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t === 'light' ? '#f5f2e9' : '#0a0e17');
+  var lab = document.getElementById('labCss');
+  if (lab) lab.media = t === 'light' ? 'all' : 'not all';
+  var btn = document.getElementById('themeToggle');
+  if (btn) {
+    var label = t === 'light' ? '切换到夜间主题' : '切换到暖纸主题';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.setAttribute('data-current', t);
+  }
+}
+
+function initThemeToggle() {
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  var current = function () { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; };
+  applyTheme(current());
+  btn.addEventListener('click', function () {
+    var next = current() === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('emblab_theme', next); } catch (e) {}
+    applyTheme(next);
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'emblab_theme' && (e.newValue === 'light' || e.newValue === 'dark')) applyTheme(e.newValue);
+  });
 }

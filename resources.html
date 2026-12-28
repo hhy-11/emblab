@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="嵌入式调试技巧、30 条 Bug 速查、20 道面试真题与答案要点、43 个开源项目、书籍推荐，以及 MISRA C、OTA、EMC、功能安全与岗位地图。">
-<meta name="theme-color" content="#0a0e17">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmbLab">
 <meta property="og:title" content="调试技巧 - 面试真题 - 开源资源 · EmbLab">
@@ -16,6 +17,8 @@
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
     <link rel="stylesheet" href="css/polish.css?v=1.5">
     <link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.1">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -351,10 +354,10 @@ st-flash --reset read dump.bin 0x08000000 0x10000</code></pre>
   <strong>🇨🇳 中文怎么学（按方向找中文资料）：</strong><br>
   · RTOS：<a href="https://www.freertos.org/zh-cn-cmn-s" target="_blank" rel="noopener" style="color:#7de6ff;">FreeRTOS 中文官网</a>、<a href="https://www.rt-thread.org/document/site/" target="_blank" rel="noopener" style="color:#7de6ff;">RT-Thread 中文文档中心</a><br>
   · ESP32 / Wi-Fi：<a href="https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/index.html" target="_blank" rel="noopener" style="color:#7de6ff;">ESP-IDF 中文编程指南</a><br>
-  · STM32 与 FreeRTOS 教程：<a href="https://doc.embedfire.com/" target="_blank" rel="noopener" style="color:#7de6ff;">野火中文文档中心</a>；本站 <a href="tutorial.html" style="color:#7de6ff;">15 天 STM32 速通营</a>（全中文）<br>
+  · STM32 与 FreeRTOS 教程：<a href="https://doc.embedfire.com/" target="_blank" rel="noopener" style="color:#7de6ff;">野火中文文档中心</a>；本站 <a href="tutorial.html" style="color:#7de6ff;">15 天 STM32 跟练课</a>（全中文）<br>
   · 嵌入式 Linux：<a href="linux.html" style="color:#7de6ff;">本站 Linux 专题</a>；入门视频见 <a href="videos.html" style="color:#7de6ff;">视频课程精选</a>（B 站中文）<br>
   · 协议 / 驱动 / 调试：<a href="protocols.html" style="color:#7de6ff;">通信协议</a>、<a href="drivers.html" style="color:#7de6ff;">外设驱动</a>、<a href="hardware.html" style="color:#7de6ff;">硬件速查</a><br>
-  · 电子基础与面包板：<a href="hardware-start.html" style="color:#7de6ff;">硬件零基础 3 课</a>、<a href="hardware-start.html#simulate" style="color:#7de6ff;">中文视频课推荐</a>
+  · 电子基础与面包板：<a href="hardware-start.html" style="color:#7de6ff;">硬件零基础 4 课</a>、<a href="hardware-start.html#simulate" style="color:#7de6ff;">中文视频课推荐</a>
 </div>
 
     <div class="resources-grid">
@@ -861,10 +864,10 @@ void test_mid_rounds(void) { TEST_ASSERT_EQUAL_INT16(1650, raw_to_mv(2047, 3300)
   </div>
 </section>
 
-<!-- 页脚由 js/common.js?v=14.17 统一注入，避免重复与失效锚点 -->
+<!-- 页脚由 js/common.js?v=14.19 统一注入，避免重复与失效锚点 -->
 
-<script src="js/common.js?v=14.17"></script>
-<script src="js/learn-path.js?v=1.4"></script>
+<script src="js/common.js?v=14.19"></script>
+<script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>
 </body>

@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="跟做式硬件入门第一课：先看中文实操视频，再用面包板点亮 LED、认识电源和 GND、换电阻观察亮度、用万用表测电压。提供接线表、现象预测、故障排查、验收清单和后续课程，不需要先学编程或模电理论。">
-<meta name="theme-color" content="#0a0e17">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmbLab">
 <meta property="og:title" content="硬件入门第一课：跟着视频点亮 LED · EmbLab">
@@ -17,6 +18,8 @@
 <link rel="stylesheet" href="css/roadmap.css?v=1.0">
     <link rel="stylesheet" href="css/polish.css?v=1.5">
     <link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.1">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>/* l0-measure */ #lesson0 .l0-p, #lesson0 .l0-plain { max-width: 900px; } #lesson0 .l0-p { line-height: 1.85; }</style>
@@ -31,7 +34,7 @@
         <h1 class="tpl-title">先别学模电，<br><span class="highlight">跟着点亮第一颗 LED</span></h1>
         <p class="tpl-desc">这不是一份“硬件工程师知识大全”。你只需要准备面包板、LED、电阻和低压电源，<br><b>看一段演示 → 照接线表插线 → 观察亮不亮 → 用万用表验证</b>。每个名词都先用大白话讲明白再动手，从第 0 课认识面包板和回路开始。</p>
         <div class="tpl-stats">
-            <div class="ts-item"><strong>3</strong><span>节跟做课</span></div>
+            <div class="ts-item"><strong>4</strong><span>节跟做课（第 0–3 课）</span></div>
             <div class="ts-item"><strong>60–90</strong><span>分钟完成第一轮</span></div>
             <div class="ts-item"><strong>0</strong><span>编程 / 高数要求</span></div>
         </div>
@@ -47,7 +50,7 @@
 
     <div class="tpl-progress">
         <div class="tpl-progress-fill" id="tplProgressFill"></div>
-        <span>我的跟做进度：完成 <b id="tplDone">0</b> / <span id="tplTotal">3</span> 课</span>
+        <span>我的跟做进度：完成 <b id="tplDone">0</b> / <span id="tplTotal">4</span> 课</span>
     </div>
 
     <div class="hs-guide">
@@ -644,7 +647,7 @@ LED 两端电压：______ V
         <div class="hs-sim-grid">
             <div class="hs-resource">
                 <b>推荐：杜洋工作室 · 面包板入门电子制作（中文视频）</b>
-                <p>中文讲解，约 30 集，每集一个小制作，从面包板、电阻、LED 讲到万用表。零基础先看前几集，再回来做本站 3 课。</p>
+                <p>中文讲解，约 30 集，每集一个小制作，从面包板、电阻、LED 讲到万用表。零基础先看前几集，再回来做本站 4 课。</p>
                 <a href="http://doyoung.net/DY/video/class1/index.html" target="_blank" rel="noopener">打开中文视频课 →</a>
             </div>
             <div class="hs-resource">
@@ -663,7 +666,7 @@ LED 两端电压：______ V
             <table>
                 <thead><tr><th>阶段</th><th>看什么 / 做什么</th><th>完成标准</th></tr></thead>
                 <tbody>
-                    <tr><td>第 1 周<br>电子手感</td><td>完成上面 3 课；再用 <a href="hardware.html#p6">面包板布线规则</a> 和 <a href="tutorial.html#lesson-day3">按键控制 LED（Day 3 预览）</a> 对照两次</td><td>不照抄全部步骤，也能独立完成“电源—电阻—LED—GND”，并会量电压</td></tr>
+                    <tr><td>第 1 周<br>电子手感</td><td>完成上面 4 课（第 0–3 课）；再用 <a href="hardware.html#p6">面包板布线规则</a> 和 <a href="tutorial.html#lesson-day3">按键控制 LED（Day 3 预览）</a> 对照两次</td><td>不照抄全部步骤，也能独立完成“电源—电阻—LED—GND”，并会量电压</td></tr>
                     <tr><td>第 2–3 周<br>单片机</td><td>C 语言与硬件并行：每天 1 小时补 <a href="roadmap.html#stage-1">嵌入式 C</a>（指针 / 位运算 / <code>volatile</code>），同时走本站 <a href="tutorial.html#lesson-day0">Day 0–1</a>，让板载 LED 闪烁；再学 <a href="tutorial.html#lesson-day3">按键</a> 和 <a href="tutorial.html#lesson-day5">串口</a>。不要只抄例程</td><td>能烧录程序，用按键控制灯，并让串口打印一行数据；能说清每一行配置在做什么</td></tr>
                     <tr><td>第 4–6 周<br>看懂 / 画出小电路</td><td>结合 <a href="hardware.html#p2">最小系统</a> 看自己开发板的电源、复位、时钟和下载口；再学立创 EDA 或 KiCad，画 LED + 按键 + 排针的简单板</td><td>能解释每个接口的作用；原理图和 PCB 经有经验的人检查后再打样</td></tr>
                     <tr><td>第 7–8 周<br>上电测试</td><td>先断电测短路，再上电测各路电压、复位、下载和串口；记录现象、数据、原因和复测结果</td><td>交出一份带测量数据的测试报告，而不是只写“已测试、正常”</td></tr>
@@ -692,8 +695,8 @@ LED 两端电压：______ V
 </section>
 
 <script src="js/player.js?v=14.5"></script>
-<script src="js/common.js?v=14.17"></script>
-<script src="js/learn-path.js?v=1.4"></script>
+<script src="js/common.js?v=14.19"></script>
+<script src="js/learn-path.js?v=1.5"></script>
 <script src="js/tutorial-init.js?v=14.6"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>initLayout();</script>

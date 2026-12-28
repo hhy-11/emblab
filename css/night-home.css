@@ -1,0 +1,68 @@
+/* EmbLab — night-home.css
+   Restores the neon-dark homepage look when the light lab.css is switched off
+   (html[data-theme="dark"]). Only fills the small gaps left by the lab redesign:
+   the redesigned hero links, the numbered group kickers, and the terminal LED. */
+
+html[data-theme="dark"] .hero-alt-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+html[data-theme="dark"] .hero-alt-links .hero-link {
+  color: #94a3b8;
+  text-decoration: underline;
+  text-decoration-color: rgba(148, 163, 184, .55);
+  text-underline-offset: 4px;
+  transition: color .18s ease-out, text-decoration-color .18s ease-out;
+}
+
+html[data-theme="dark"] .hero-alt-links .hero-link:hover,
+html[data-theme="dark"] .hero-alt-links .hero-link:focus-visible {
+  color: #f1f5f9;
+  text-decoration-color: #67e8f9;
+}
+
+html[data-theme="dark"] .home-group-title .hg-n {
+  display: inline-block;
+  margin-right: 10px;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #67e8f9;
+}
+
+html[data-theme="dark"] .terminal-header .term-led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .18);
+}
+
+html[data-theme="dark"] .hero-badge {
+  border-radius: 999px;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  border-color: rgba(148, 163, 184, .28);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(148, 163, 184, .45);
+  color: #fff;
+}
+
+html[data-theme="dark"] .theme-toggle:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}

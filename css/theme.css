@@ -1,0 +1,73 @@
+/* ---------- EmbLab theme toggle (all pages) ----------
+   Loaded after the page's base skin; works with both themes because it only
+   consumes the active theme's CSS variables (with dark fallbacks). */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--border-color, rgba(148, 163, 184, .25));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary, #e2e8f0);
+  cursor: pointer;
+  transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out;
+}
+.theme-toggle:hover {
+  background: var(--bg-card-hover, rgba(255, 255, 255, .08));
+  border-color: var(--border-hover, rgba(148, 163, 184, .5));
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary, #00d4ff);
+  outline-offset: 2px;
+}
+.theme-ico {
+  display: none;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+html[data-theme="light"] .theme-ico-sun { display: block; }
+html[data-theme="dark"] .theme-ico-moon { display: block; }
+/* before the head bootstrap runs (JS disabled), still show one icon */
+html:not([data-theme]) .theme-ico-sun { display: block; }
+
+@media (max-width: 1100px) {
+  .nav-inner { gap: 10px; }
+  /* the dropdown sheet is position:fixed, so push the toggle to the right edge next to the hamburger */
+  .theme-toggle { width: 38px; height: 38px; margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+}
+
+/* ---------- Dark theme readability (scoped to the night theme only) ----------
+   The original night skin used #64748b muted text (≈4.0:1 on #0a0e17, 3.7:1
+   in the footer) and #ef4444 warnings (≈4.4:1 on dark cards). Lift both just
+   enough to pass WCAG AA without changing the neon accent palette. */
+html[data-theme="dark"] {
+  --text-muted: #8b9bb0;
+  --accent-danger: #f87171;
+}
+/* polish.css `.anchor-bar a` forces cyan text with !important, which made the
+   current route pill in learn-path switch bars cyan-on-cyan (1.23:1). */
+html[data-theme="dark"] .lp-switch.anchor-bar a.is-current {
+  color: #05131d !important;
+  background: #00d4ff !important;
+}
+/* Muted greys hard-coded in the roadmap / tracks / home-group skins. */
+html[data-theme="dark"] .rm-h2 .rm-h2-sub,
+html[data-theme="dark"] .tr-map-note,
+html[data-theme="dark"] .rm-disclaimer,
+html[data-theme="dark"] .rm-route-panel .rm-chain i,
+html[data-theme="dark"] .rm-loop i,
+html[data-theme="dark"] .rm-source em,
+html[data-theme="dark"] .home-group-title small,
+html[data-theme="dark"] .tg-vnote,
+html[data-theme="dark"] .tg-vnone {
+  color: #8b9bb0;
+}

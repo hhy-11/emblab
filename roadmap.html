@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="嵌入式学习路线图（2026）：从电子基础、C 语言、STM32 外设、通信协议与调试、FreeRTOS 到方向分流与求职作品集，含四种起点路线、可勾选的出关标准、15 天教程的定位与节奏、参考来源。">
-<meta name="theme-color" content="#0a0e17">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmbLab">
 <meta property="og:title" content="嵌入式学习路线图 · EmbLab">
@@ -18,6 +19,8 @@
 <link rel="stylesheet" href="css/tracks.css?v=1.2">
     <link rel="stylesheet" href="css/polish.css?v=1.5">
     <link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.1">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
@@ -39,7 +42,7 @@
     </header>
 
     <div class="rm-position">
-        <b>先说清楚：</b>本站的 <a href="tutorial.html">《跟我学 · 15 天 STM32 教程》</a> 是一套<b>速通营 / 索引</b>，不是从零到就业的全部课程。公开的 24 周路线按每周 12–15 小时，也只到"可投递初级岗位"的水平；嵌入式 Linux 方向还要再加数月。如果你连 C 语言指针和数组都还不熟，请先走下面的<b>阶段 0 与阶段 1</b>，再打开 15 天教程，否则 Day 2 之后会越来越吃力。<a href="#howto">15 天教程怎么用 →</a>
+        <b>先说清楚：</b>本站的 <a href="tutorial.html">《15 天 STM32 跟练课》</a> 是一套<b>跟练课 / 索引</b>，不是从零到就业的全部课程。公开的 24 周路线按每周 12–15 小时，也只到"可投递初级岗位"的水平；嵌入式 Linux 方向还要再加数月。如果你连 C 语言指针和数组都还不熟，请先走下面的<b>阶段 0 与阶段 1</b>，再打开 15 天教程，否则 Day 2 之后会越来越吃力。<a href="#howto">15 天教程怎么用 →</a>
     </div>
 
     <!-- ==================== PROGRESS ==================== -->
@@ -62,7 +65,7 @@
   <a href="#sources">中文资料</a>
 </nav>
 <section class="rm-block" id="directions">
-        <h2 class="rm-h2">先选终点：4 条方向路线 <span class="rm-h2-sub">阶段 0–4 是公共主干，阶段 5 按方向分流</span></h2>
+        <h2 class="rm-h2">先选终点：4 条终点路线 <span class="rm-h2-sub">阶段 0–4 是公共主干，阶段 5 按方向分流</span></h2>
         <p class="rm-lead">这一页的 7 个阶段回答“怎么学”；“学完去哪、最后做什么”看下面 4 条终点路线。每条都写清了岗位、每天做什么、学习顺序和 3 个作品集项目。</p>
         <div class="tr-tracks">
             <a class="tr-track-card mcu" href="tracks.html#track-mcu"><span class="tr-k">ROUTE A · 单片机 / 固件</span><h3>单片机 / 固件工程师</h3><div class="tr-role">岗位：嵌入式软件 · 单片机 · 固件工程师</div><p>STM32 外设、协议、FreeRTOS、Bootloader；反馈最快，是转 Linux / IoT 的公共地基。</p><div class="tr-tags"><span class="tr-tag a">5–8 个月</span><span class="tr-tag a">零基础可入</span></div><span class="tr-go">查看 A 路线 →</span></a>
@@ -76,7 +79,7 @@
     <!-- ==================== OVERVIEW ==================== -->
     <section class="rm-block" id="overview">
         <h2 class="rm-h2">路线总览 <span class="rm-h2-sub">点卡片跳到对应阶段</span></h2>
-        <p class="rm-lead">阶段 0–4 是所有人的共同主干，阶段 5 开始按 4 条终点路线分流（见 <a href="#directions">上方方向路线</a>）。时间估算按"每周 10–15 小时、边学边动手"计算，仅供排期参考，不是硬性期限。</p>
+        <p class="rm-lead">阶段 0–4 是所有人的共同主干，阶段 5 开始按 4 条终点路线分流（见 <a href="#directions">上方终点路线</a>）。时间估算按"每周 10–15 小时、边学边动手"计算，仅供排期参考，不是硬性期限。</p>
         <div class="rm-overview">
             <a class="rm-ov" href="#stage-0" data-ov="0"><div class="rm-ov-n">Stage 0</div><div class="rm-ov-t">电子手感与工具</div><div class="rm-ov-w">约 1 周 · 先会测再会写</div></a>
             <a class="rm-ov" href="#stage-1" data-ov="1"><div class="rm-ov-n">Stage 1</div><div class="rm-ov-t">C 语言与嵌入式 C</div><div class="rm-ov-w">约 3–4 周 · 指针与位运算</div></a>
@@ -152,7 +155,7 @@
                     <li>万用表（电压 / 通断 / 电流串测）、面包板孔位与电源轨、最小系统四要素</li>
                 </ul></div>
                 <div class="rm-box rm-links"><h4>🔗 本站怎么学</h4><ul>
-                    <li><a href="hardware-start.html">硬件零基础 3 课</a>：万用表 → 面包板 → 最小系统，配实拍图与检查点</li>
+                    <li><a href="hardware-start.html">硬件零基础 4 课</a>：万用表 → 面包板 → 最小系统，配实拍图与检查点</li>
                     <li><a href="tools.html">工具箱</a>：LED 限流电阻、分压、欧姆定律计算器</li>
                     <li><a href="courses.html">编程与架构</a> 的电路基础小节：上拉下拉、推挽开漏、去耦</li>
                 </ul></div>
@@ -408,7 +411,7 @@
 
     <!-- ==================== HOWTO ==================== -->
     <section class="rm-block" id="howto">
-        <h2 class="rm-h2">本站 15 天教程怎么用 <span class="rm-h2-sub">诚实定位：它是阶段 2–4 的速通营与索引</span></h2>
+        <h2 class="rm-h2">本站 15 天教程怎么用 <span class="rm-h2-sub">诚实定位：它是阶段 2–4 的跟练课与索引</span></h2>
         <p class="rm-lead">15 天教程的内容量足够扎实（15 课、代码与接线图齐全），但"15 天从零掌握嵌入式"是一个营销式说法。正确的用法是把它当作主干上的加速带：前置在阶段 0–1，学完后按阶段 3–6 继续走。</p>
         <div class="rm-table-wrap">
             <table class="rm-table">
@@ -505,7 +508,7 @@
     <!-- ==================== CTA ==================== -->
     <div class="rm-cta">
         <h3>下一步：从你的阶段开始</h3>
-        <p>零基础？先去 <a href="hardware-start.html" style="color:#7de6ff;">硬件零基础 3 课</a> 建手感。有基础？直接打开 <a href="tutorial.html" style="color:#7de6ff;">15 天 STM32 教程</a>。想动手？去 <a href="projects.html" style="color:#7de6ff;">项目</a> 挑一个。</p>
+        <p>零基础？先去 <a href="hardware-start.html" style="color:#7de6ff;">硬件零基础 4 课</a> 建手感。有基础？直接打开 <a href="tutorial.html" style="color:#7de6ff;">15 天 STM32 教程</a>。想动手？去 <a href="projects.html" style="color:#7de6ff;">项目</a> 挑一个。</p>
         <div class="rm-cta-actions">
             <a class="rm-primary" href="tutorial.html">🎯 开始 15 天教程</a>
             <a class="rm-ghost" href="hardware-start.html">🔌 零基础先建手感</a>
@@ -516,8 +519,8 @@
 </div>
 </main>
 
-<script src="js/common.js?v=14.17"></script>
-<script src="js/learn-path.js?v=1.4"></script>
+<script src="js/common.js?v=14.19"></script>
+<script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>
 initLayout();
