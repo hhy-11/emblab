@@ -35,6 +35,7 @@ function initLayout() {
                 '<div class="nav-drop-col"><div class="nav-sub-label">硬件与基础</div>' +
                 subLink('hardware.html', '硬件选型与速查', '主控、传感器、电源与最小系统') +
                 subLink('courses.html', '编程与电路基础', '电路 → 数据手册 → MCU 架构 → RTOS') +
+                subLink('c-language.html', '嵌入式 C 语言', '指针、内存布局、位运算、链接脚本') +
                 subLink('nic.html', '网卡原理与设计', '网卡组成、方案选型与硬件实战') + '</div>' +
                 '<div class="nav-drop-col"><div class="nav-sub-label">协议与系统</div>' +
                 subLink('protocols.html', '通信协议详解', 'UART / SPI / I²C / CAN / MQTT') +
@@ -97,6 +98,7 @@ function initLayout() {
                 <a href="tracks.html">方向路线图（4 条终点）</a>
                 <a href="roadmap.html">7 阶段学习路线</a>
                 <a href="courses.html">编程与架构</a>
+                <a href="c-language.html">嵌入式 C 语言</a>
                 <a href="courses.html#rtos">RTOS</a>
                 <a href="hardware-start.html">硬件零基础</a>
                 <a href="hardware.html">硬件模块</a>
