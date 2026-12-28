@@ -21,10 +21,11 @@ function initLayout() {
             key: 'learn',
             label: '学习路线',
             html:
-                subLink('tracks.html', '选方向 · 4 条终点路线', '不知道学哪条路？先 30 秒对号入座') +
-                subLink('roadmap.html', '7 阶段学习路线图', '从电子与 C 基础到独立做项目的阶段清单') +
-                subLink('tutorial.html', '15 天跟我学（STM32）', '每天一个实验，跟着敲就能跑起来') +
-                subLink('hardware-start.html', '硬件零基础第一课', '不学模电公式，先点亮第一颗 LED')
+                '<div class="nav-sub-label">第一次来先看前两项，准备动手看后两项</div>' +
+                subLink('tracks.html', '4 条路线怎么选', '看每条路线学什么、学完能做什么，再挑一条开始') +
+                subLink('roadmap.html', '7 阶段全程路线图', '从零基础到独立做项目，共 7 个阶段') +
+                subLink('tutorial.html', '15 天 STM32 跟练课', '想直接动手：每天一个实验，照着做就能跑起来') +
+                subLink('hardware-start.html', '硬件零基础入门', '没碰过电路：先认面包板，再点亮第一颗 LED')
         },
         {
             key: 'manual',

@@ -39,6 +39,17 @@ body { background: var(--bg-primary); color: var(--text-primary); }
 .nav-link { border-radius: 6px; }
 .nav-link:hover { color: var(--text-primary); background: var(--bg-card-hover); }
 .nav-link.active { color: var(--accent-primary); background: rgba(200, 240, 143, .14); }
+.nav-group-btn { color: var(--text-secondary); }
+.nav-group-btn:hover { color: var(--text-primary); }
+.nav-group-btn.active { color: var(--accent-primary); background: rgba(200, 240, 143, .14); }
+.nav-dropdown { background: #1e2622 !important; border-color: rgba(240, 244, 235, .16) !important; box-shadow: 0 18px 44px rgba(0, 0, 0, .45) !important; border-radius: 10px !important; }
+.nav-sub-label { color: var(--text-muted); }
+.nav-sub-title { color: var(--text-primary); }
+.nav-sub-desc { color: var(--text-secondary); }
+.nav-sub-link:hover, .nav-sub-link:focus-visible { background: rgba(240, 244, 235, .08); }
+.nav-sub-link.active { background: rgba(200, 240, 143, .14); box-shadow: inset 3px 0 0 var(--accent-primary); }
+.nav-sub-link.active .nav-sub-title { color: var(--accent-primary); }
+.nav-sub-link.active .nav-sub-desc { color: var(--text-secondary); }
 
 /* ---------- hero ---------- */
 #home.hero-section {
