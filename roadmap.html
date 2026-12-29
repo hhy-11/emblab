@@ -131,7 +131,7 @@
             <div class="rm-chain"><span>阶段 0–1（电子 + C，1–1.5 个月）</span><i>→</i><span>阶段 2–3 的 UART / I²C / SPI / 调试（约 2 个月）</span><i>→</i><span>阶段 5B：Linux 系统编程 → 驱动 → BSP</span></div>
             <p><b>入口一 · 零基础直接学 Linux：</b>可以先只学 Linux 应用开发（命令、Shell、Makefile、进程线程、Socket、IPC、交叉编译），驱动可以晚一点；C 语言基础必看，否则连指针和内存都吃不透。多动手做项目，而不是只看视频。</p>
             <p><b>入口二 · 从单片机转 Linux：</b>先把阶段 2–3 的外设与调试打牢（UART、I²C、SPI、看波形），再补 Linux 系统编程与驱动基础；不要跳过应用层直接看内核源码。Linux 部分通常还要 3–6 个月，不属于"15 天"能覆盖的范围。</p>
-            <small>📌 本站对应：<a href="linux.html">嵌入式 Linux 导览</a>（命令、交叉编译、驱动、设备树概念）与 <a href="courses.html#rtos">RTOS 对比</a>；完整实操请配合韦东山等系统课程（见页面底部出处）。</small>
+            <small>📌 本站对应：<a href="linux.html">嵌入式 Linux 导览</a>（命令、交叉编译、驱动、设备树概念）与 <a href="courses.html#rtos">RTOS 对比</a>；动手命令链走 <a href="linux-labs.html">《Linux 实操链》</a>（Shell → 交叉编译 → 启动链 → 设备树 → 驱动 → 排查，配 6 道练习）；完整实操请配合韦东山等系统课程（见页面底部出处）。</small>
         </div>
     </section>
 
@@ -153,6 +153,7 @@
                     <li>串联 / 并联、上拉 / 下拉电阻、推挽 / 开漏输出</li>
                     <li>3.3V 与 5V 电平、共地、去耦电容、三极管 / MOS 驱动</li>
                     <li>万用表（电压 / 通断 / 电流串测）、面包板孔位与电源轨、最小系统四要素</li>
+                                    <li><a href="analog-digital.html">《模电数电最小够用》手册</a>：限流与分压、RC 消抖与去耦、二极管续流、MOS 开关、逻辑电平与万用表/示波器实操，配 6 道练习与 12 道自测（阶段 0 电路补强）</li>
                 </ul></div>
                 <div class="rm-box rm-links"><h4>🔗 本站怎么学</h4><ul>
                     <li><a href="hardware-start.html">硬件零基础 4 课</a>：万用表 → 面包板 → 最小系统，配实拍图与检查点</li>
@@ -523,7 +524,7 @@
 </div>
 </main>
 
-<script src="js/common.js?v=14.25"></script>
+<script src="js/common.js?v=14.26"></script>
 <script src="js/learn-path.js?v=1.5"></script>
 <script src="js/main.js?v=14.12"></script>
 <script>

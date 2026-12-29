@@ -34,6 +34,7 @@ function initLayout() {
             html:
                 '<div class="nav-drop-col"><div class="nav-sub-label">硬件与基础</div>' +
                 subLink('hardware.html', '硬件选型与速查', '主控、传感器、电源与最小系统') +
+                subLink('analog-digital.html', '模电数电最小够用', '限流、分压、RC、二极管、MOS 开关与逻辑电平，6 道练习') +
                 subLink('courses.html', '编程与电路基础', '电路 → 数据手册 → MCU 架构 → RTOS') +
                 subLink('c-language.html', '嵌入式 C 语言', '指针、内存布局、位运算、链接脚本') +
                 subLink('spi-labs.html', 'SPI 外设跟做实验', '6 个逐级实验：Flash、OLED、ADC、看门狗与排查') +
@@ -42,6 +43,7 @@ function initLayout() {
                 subLink('protocols.html', '通信协议详解', 'UART / SPI / I²C / CAN / MQTT') +
                 subLink('drivers.html', '外设驱动开发', 'GPIO、中断、定时器、ADC、DMA') +
                 subLink('linux.html', '嵌入式 Linux', '交叉编译、设备树到第一个驱动') +
+                subLink('linux-labs.html', 'Linux 实操链', 'Shell → 交叉编译 → 启动链 → 设备树 → 驱动 → 排查，6 道练习') +
                 subLink('engineering.html', '嵌入式工程化', 'Git、构建、单测、CI 与可复现发布') +
                 subLink('rtos.html', 'RTOS 原理深入', '调度器、优先级反转、死锁、栈与中断 6 个实验') + '</div>'
         },
@@ -109,6 +111,7 @@ function initLayout() {
                 <a href="rtos.html">RTOS 原理深入</a>
                 <a href="hardware-start.html">硬件零基础</a>
                 <a href="hardware.html">硬件模块</a>
+                <a href="analog-digital.html">模电数电最小够用</a>
                 <a href="protocols.html">通信协议</a>
                 <a href="spi-labs.html">SPI 外设跟做实验</a>
             </div>
@@ -116,6 +119,7 @@ function initLayout() {
                 <div class="footer-title">进阶</div>
                 <a href="drivers.html">外设驱动</a>
                 <a href="linux.html">嵌入式Linux</a>
+                <a href="linux-labs.html">Linux 实操链</a>
                 <a href="videos.html">视频课程</a>
                 <a href="tools.html">计算工具箱</a>
                 <a href="roadmap.html">学习路线图</a>
@@ -379,6 +383,7 @@ function buildSeqNav(curFile) {
         { f: 'tracks.html', s: '起点', t: '4 条终点路线', rel: [['roadmap.html', '7 阶段路线图'], ['glossary.html', '术语表']] },
         { f: 'hardware-start.html', s: '阶段 0', t: '硬件零基础入门（第 0–3 课）', rel: [['tool-guide.html', '工具使用指南'], ['glossary.html', '术语表']] },
         { f: 'hardware.html', s: '阶段 0', t: '硬件选型与速查', rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
+        { f: 'analog-digital.html', s: '阶段 0', t: '模电数电最小够用', rel: [['hardware.html', '硬件选型与速查'], ['glossary.html', '术语表']] },
         { f: 'courses.html', s: '阶段 1', t: '编程与电路基础', rel: [['hardware-start.html', '硬件零基础'], ['glossary.html', '术语表']] },
         { f: 'c-language.html', s: '阶段 1', t: '嵌入式 C 语言', rel: [['courses.html', '编程与电路基础'], ['glossary.html', '术语表']] },
         { f: 'drivers.html', s: '阶段 2', t: '外设驱动开发', rel: [['tools.html', '计算工具箱'], ['glossary.html', '术语表']] },
@@ -389,6 +394,7 @@ function buildSeqNav(curFile) {
         { f: 'rtos.html', s: '阶段 4', t: 'RTOS 原理深入', rel: [['courses.html', '编程与电路基础'], ['engineering.html', '嵌入式工程化']] },
         { f: 'projects.html', s: '阶段 5–6', t: '实战项目精选', rel: [['engineering.html', '嵌入式工程化'], ['videos.html', '视频课程']] },
         { f: 'linux.html', s: '方向 B', t: '嵌入式 Linux', rel: [['projects.html', '实战项目精选'], ['tool-guide.html', '工具使用指南']] },
+        { f: 'linux-labs.html', s: '方向 B', t: 'Linux 实操链', rel: [['linux.html', '嵌入式 Linux'], ['engineering.html', '嵌入式工程化']] },
         { f: 'nic.html', s: '方向 A', t: '网卡原理与设计', rel: [['nic-dev.html', '网卡硬件实战'], ['glossary.html', '术语表']] },
         { f: 'nic-dev.html', s: '方向 A', t: '网卡硬件实战', rel: [['nic.html', '网卡原理与设计'], ['projects.html', '实战项目精选']] }
     ];

@@ -103,8 +103,13 @@ git push origin main
 
 ## 术语表与学习顺序
 - 看不懂数据手册或教程里的缩写？用 [嵌入式术语表](https://hhy-11.github.io/emblab/glossary.html) 按 7 阶段查一句话解释，并直接跳到对应页面；支持中文 / 英文 / 缩写即时筛选。
-- 主要内容页底部都有「上一页 / 下一步 / 相关阅读」导航条，按路线图阶段顺序把 24 个页面串起来。
+- 主要内容页底部都有「上一页 / 下一步 / 相关阅读」导航条，按路线图阶段顺序把 26 个页面串起来。
 - `glossary.html` | 嵌入式术语表：电路、单片机、C 语言、外设、协议、RTOS、工程化与 Linux 常用名词与缩写（144 条），配一句话解释与站内跳转。
+
+## 电路补强与 Linux 实操链
+
+- `analog-digital.html` | 模电数电最小够用：限流分压、RC、二极管与续流、MOS 开关、逻辑电平、万用表与示波器，配 6 道练习与 12 道自测：<https://hhy-11.github.io/emblab/analog-digital.html>
+- `linux-labs.html` | Linux 实操链：Shell、交叉编译、启动链、设备树、字符设备驱动、strace/dmesg 排查，配 6 道练习与 12 道自测：<https://hhy-11.github.io/emblab/linux-labs.html>
 
 ## 出关自测与起点器材
 

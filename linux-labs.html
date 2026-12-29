@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式 Linux 六环实操手册：Shell 现场快照、交叉编译与 sysroot、启动链与串口、设备树与 sysfs、第一个字符设备驱动、strace/dmesg 现场排查，配 6 道练习与 12 道自测题。">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="Linux 实操链 · EmbLab">
+<meta property="og:description" content="嵌入式 Linux 六环实操手册：Shell 现场快照、交叉编译与 sysroot、启动链与串口、设备树与 sysfs、第一个字符设备驱动、strace/dmesg 现场排查，配 6 道练习与 12 道自测题。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Linux 实操链 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.8">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
+<link rel="stylesheet" href="css/polish.css?v=1.6">
+<link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.3">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="linux-labs">
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero page-hero">
+            <div class="tpl-hero-badge">实操手册 · 方向 B 配套补强</div>
+            <h1 class="tpl-title">Linux 实操链</h1>
+            <p class="tpl-desc">从装好 Ubuntu 到跑通第一个字符设备驱动，把 <b>Shell、交叉编译、启动链、设备树、驱动模块、现场排查</b> 串成一条可复制、可验收的 6 环命令链。每环都给测试环境与过关标准，配 6 道动手练习与 12 道自测题。</p>
+            <div class="tpl-prereq" style="margin:18px 0 0;padding:14px 18px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-left:3px solid var(--accent-primary,#1f6f43);border-radius:10px;background:var(--bg-card,rgba(255,255,255,.03));font-size:13.5px;line-height:1.85;color:var(--text-secondary,#94a3b8);"><b style="color:var(--text-primary,#e2e8f0);">开始之前 · 前置条件：</b>会基本 C 语法和命令行文件操作；准备 Ubuntu 22.04 虚拟机 / WSL2（至少 4 GB 内存、40 GB 磁盘）或一块 ARM Linux 开发板（STM32MP157 / RK3568 / 树莓派等）。建议先读 <a href="linux.html">嵌入式 Linux 导览</a>，并按 <a href="engineering.html">《嵌入式工程化》专栏</a> 用 Git 记录每一步改动。</div>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📎 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>要弄懂的问题</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#why">这条链解决什么</a></td><td>六环命令链与每环验收标准</td></tr>
+                    <tr><td>2</td><td><a href="#shell">环 1 · Shell 与现场信息收集</a></td><td>几分钟摸清一台陌生机器的架构、进程与日志</td></tr>
+                    <tr><td>3</td><td><a href="#build">环 2 · 交叉编译与 sysroot</a></td><td>主机编译、目标板运行，怎么验证架构与依赖</td></tr>
+                    <tr><td>4</td><td><a href="#boot">环 3 · 启动链与串口</a></td><td>ROM → U-Boot → 内核 → 根文件系统哪些环节会卡</td></tr>
+                    <tr><td>5</td><td><a href="#dt">环 4 · 设备树与 sysfs</a></td><td>compatible 匹配与用节点启用一个外设</td></tr>
+                    <tr><td>6</td><td><a href="#drv">环 5 · 第一个字符设备驱动</a></td><td>模块编译、insmod、/dev 节点与用户态读写</td></tr>
+                    <tr><td>7</td><td><a href="#debug">环 6 · 现场排查工具链</a></td><td>strace、dmesg、journalctl 与分层定位法</td></tr>
+                    <tr><td>8</td><td><a href="#plan">3 周训练计划</a></td><td>每天做什么、怎么算过关</td></tr>
+                    <tr><td>9</td><td><a href="#quiz">12 道自测题</a></td><td>能独立搭建并定位一条完整 Linux 链</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-note">对应 <a href="roadmap.html">7 阶段路线图</a> 阶段 5B 与 <a href="tracks.html">路线 B（嵌入式 Linux）</a>，补上「看完概念却不知道命令怎么敲」的缺口。工具安装与配置细节查 <a href="tool-guide.html">工具使用指南</a>，名词查 <a href="glossary.html">嵌入式术语表</a>；完成本链后再进入 <a href="nic.html">网卡原理与设计</a> 或 <a href="projects.html">实战项目精选</a>。</div>
+    </div>
+</section>
+<!-- ==================== WHY ==================== -->
+<section id="why" class="section">
+    <div class="container">
+        <h2 class="section-title">这条链解决什么</h2>
+        <p class="section-subtitle">不要一上来就啃《深入理解 Linux 内核》</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">嵌入式 Linux 的入门难点往往不是某一行 C 代码，而是<b>环节太多、每个环节都可能静默失败</b>：主机和目标板架构不同、编译通过了却跑不起来、串口没输出、设备树改了没生效、模块加载了却找不到设备节点。这条链把常见工作拆成 6 个可独立验收的环节，每一环都给出可直接复制的命令、测试环境和过关标准，先把系统跑通再逐步深入内核。</p><table class="tpl-table"><thead><tr><th>环节</th><th>可交付产出</th><th>最常见卡点</th></tr></thead><tbody>
+      <tr><td>1 Shell</td><td>一份现场信息快照</td><td>不知道该看哪个日志、权限与路径混乱</td></tr>
+      <tr><td>2 交叉编译</td><td>能在目标板跑的 hello</td><td>混用本机 gcc 与交叉编译器、动态库缺失</td></tr>
+      <tr><td>3 启动链</td><td>带阶段标注的串口日志</td><td>串口无输出、rootfs 挂载失败</td></tr>
+      <tr><td>4 设备树</td><td>新增或修改的设备节点</td><td>dtb 没更新、compatible 不匹配</td></tr>
+      <tr><td>5 驱动模块</td><td>可加载/卸载的字符设备</td><td>内核头文件版本不匹配、用户指针直接用</td></tr>
+      <tr><td>6 排查</td><td>一次故障的定位复盘</td><td>只看应用报错，不看内核与系统调用</td></tr>
+    </tbody></table><div class="tpl-note">无论用 Ubuntu 虚拟机、WSL2 还是真实 ARM 开发板，命令链一致；<b>只有涉及内核模块与设备树时必须落在目标板或同版本内核环境</b>。</div>
+    </div>
+</section>
+<!-- ==================== SHELL ==================== -->
+<section id="shell" class="section">
+    <div class="container">
+        <h2 class="section-title">环 1 · Shell 与现场信息收集</h2>
+        <p class="section-subtitle">先学会问机器「你是谁、现在在干什么」</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">拿到一块陌生板子或一台新环境，先别急着改配置，用一条信息快照把架构、内核、内存、磁盘、监听端口和最近的内核错误收齐。<code>grep -R</code> 搜关键字、<code>find</code> 找文件、<code>sed/awk</code> 做简单文本处理、<code>chmod/chown</code> 管权限、<code>ps/top</code> 看进程、<code>journalctl</code> 看服务日志、<code>dmesg</code> 看内核日志，这些组合能覆盖 80% 的现场排查。</p><div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：Ubuntu 22.04 LTS · bash 5.1 · 主机 x86_64；目标板 ARM32/ARM64 Linux（可选 QEMU 用户态模拟）</div><div class="tpl-code"><pre><code># 现场快照：把结果同时存到文件，方便贴给同事
+{ uname -a; cat /etc/os-release; free -h; df -h;
+  ip -br addr; ss -tlnp; ps -eo pid,ppid,comm,%cpu,%mem --sort=-%cpu | head -20;
+  dmesg -T | tail -30; } | tee ~/board-snapshot.txt
+
+# 常用定位三连
+grep -R "console=" /boot /proc/cmdline 2&gt;/dev/null | head
+journalctl -b -p err --no-pager | tail -20
+find /dev -maxdepth 1 -name 'tty*' -o -name 'hello*'</code></pre></div><h3 class="tpl-sub">练习 1 · 写一份机器快照</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">在自己的 Ubuntu 或板子上执行上面的快照命令，只凭输出回答三个问题：这台机器是什么 CPU 架构与内核版本？哪个进程 CPU 占用最高？最近一次内核报错是什么？</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 普通用户跑 dmesg 被限制（可加 sudo 或设置 kernel.dmesg_restrict）；② journalctl -b 只看本次启动，重启前的日志要加 -b -1；③ 容器/WSL2 里的 uname 看到的是宿主或 WSL 内核，不等于目标板内核；④ 直接改系统文件前先备份原值。</p></details>
+    </div>
+</section>
+<!-- ==================== BUILD ==================== -->
+<section id="build" class="section">
+    <div class="container">
+        <h2 class="section-title">环 2 · 交叉编译与 sysroot</h2>
+        <p class="section-subtitle">在 x86 主机上编译出 ARM 能跑的程序</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">先分清三套工具：<b><code>gcc</code></b> 编本机 x86 程序，<b><code>arm-linux-gnueabihf-gcc</code></b>（或 aarch64 对应工具链）编带 Linux 系统调用的 ARM 程序，<b><code>arm-none-eabi-gcc</code></b> 编裸机 MCU 固件（没有 Linux 内核与 libc）。交叉编译要匹配<b>目标架构、ABI（硬浮点/软浮点）、libc 版本与 sysroot</b>。编译完用 <code>file</code>、<code>readelf -h</code>、<code>ldd</code>（或 <code>readelf -d</code>）验证架构和动态库依赖，别只看到"编译成功"就传到板子上。</p><div class="tpl-code"><pre><code># 1) 安装交叉编译器（Ubuntu 22.04，32 位 ARM 硬浮点示例）
+sudo apt install gcc-arm-linux-gnueabihf qemu-user-static
+arm-linux-gnueabihf-gcc -O2 -o hello_arm hello.c
+file hello_arm            # 应显示 ARM, EABI5, dynamically linked
+readelf -h hello_arm | grep -E 'Class|Machine|Flags'
+arm-linux-gnueabihf-readelf -d hello_arm | grep NEEDED
+
+# 2) 主机上先跑一遍（用户态模拟），再拷到目标板
+qemu-arm -L /usr/arm-linux-gnueabihf ./hello_arm
+
+# 3) CMake 工具链文件 arm-toolchain.cmake
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+set(CMAKE_C_COMPILER arm-linux-gnueabihf-gcc)
+set(CMAKE_CXX_COMPILER arm-linux-gnueabihf-g++)
+set(CMAKE_FIND_ROOT_PATH /usr/arm-linux-gnueabihf)
+set(CMAKE_SYSROOT /usr/arm-linux-gnueabihf)
+cmake -DCMAKE_TOOLCHAIN_FILE=arm-toolchain.cmake -S . -B build</code></pre></div><h3 class="tpl-sub">练习 2 · 交叉编译并验证架构</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">写一个打印 uname 信息的 hello.c，分别用本机 gcc 与交叉编译器编译，用 file/readelf 对比两个可执行文件的 Machine 字段；用 qemu-arm 在主机试跑，再拷到目标板执行（或用 qemu-arm-static 在板外模拟 sysroot）。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 把 arm-none-eabi-gcc 编出的裸机 ELF 直接丢到 Linux 上跑，缺少系统调用与动态链接器；② 硬浮点与软浮点 ABI 混用导致 "No such file or directory" 或浮点异常；③ 目标板 libc 版本比工具链旧，报 GLIBC_2.xx not found；④ 用本机 ldd 检查 ARM 二进制会报 "not a dynamic executable"，要用对应工具链的 readelf -d。</p></details>
+    </div>
+</section>
+<!-- ==================== BOOT ==================== -->
+<section id="boot" class="section">
+    <div class="container">
+        <h2 class="section-title">环 3 · 启动链与串口</h2>
+        <p class="section-subtitle">串口日志是嵌入式 Linux 的第一现场</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">典型启动顺序是 <b>ROM Boot → 第一阶段引导（TF-A / SPL）→ U-Boot → 内核镜像（zImage/Image）＋ 设备树（dtb）→ 挂载 rootfs → init/systemd 启动用户进程</b>。串口常用 115200 8N1，先确认 TX/RX 交叉、共地、电平 3.3 V 与供电正常；U-Boot 里的 <code>bootargs</code> 决定控制台、root 分区与 init 程序，<code>bootcmd</code> 决定加载哪些镜像。内核启动后可用 <code>dmesg -T</code> 和 <code>cat /proc/cmdline</code> 核对实际参数。</p><div class="tpl-code"><pre><code># U-Boot 下查看环境与最小 bootargs 示例（按板子实际分区调整）
+=&gt; printenv bootargs bootcmd
+setenv bootargs 'console=ttyS0,115200 root=/dev/mmcblk0p2 rootwait rw init=/sbin/init'
+saveenv; boot
+
+# 进入系统后核对启动参数与各阶段耗时
+cat /proc/cmdline
+dmesg -T | grep -E 'Booting Linux|NET:|root|Mounted|Freeing init' | head -20
+systemctl --failed --no-pager</code></pre></div><h3 class="tpl-sub">练习 3 · 标注一次完整开机日志</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">把从上电到出现登录提示符的串口日志完整保存，在其中标出 5 个阶段（ROM/SPL、U-Boot、内核解压与驱动初始化、挂载 rootfs、用户空间 init）的时间点，并写出首个警告或错误。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 串口完全无输出先查 TX/RX 是否接反与波特率，而不是先刷机；② 出现 "Waiting for root device" 多半是 root= 分区号不对、存储驱动未编译进内核或文件系统类型不支持；③ "Kernel panic - not syncing: No working init found" 要查 init= 路径与 rootfs 是否完整；④ 串口工具没关干净会占用端口导致乱码。</p></details>
+    </div>
+</section>
+<!-- ==================== DT ==================== -->
+<section id="dt" class="section">
+    <div class="container">
+        <h2 class="section-title">环 4 · 设备树与 sysfs</h2>
+        <p class="section-subtitle">用一份 .dts 告诉内核板子上接了什么</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">设备树（Device Tree）用文本描述硬件拓扑：SoC 有哪些控制器、外设挂在哪个总线、用了哪组引脚与中断。<b>驱动与设备靠 <code>compatible</code> 字符串匹配</b>；编译后的 dtb 由引导程序传给内核。运行时可在 <code>/proc/device-tree/</code> 或 <code>/sys/firmware/devicetree/base/</code> 查看实际生效的节点，在 <code>/sys/class/</code> 下用 sysfs 读写已注册的设备。改设备树后必须<b>重新编译 dtb 并让启动链加载新文件</b>，只改源码不会生效。</p><div class="tpl-code"><pre><code>// 在设备树里追加一个 GPIO LED 节点（示意，引脚按板子修改）
+/ {
+    leds {
+        compatible = "gpio-leds";
+        user-led {
+            label = "user-led";
+            gpios = &lt;&amp;gpio4 22 GPIO_ACTIVE_HIGH&gt;;
+            linux,default-trigger = "none";
+            default-state = "off";
+        };
+    };
+};
+
+# 编译与检查
+dtc -I dts -O dtb -o myboard.dtb myboard.dts    # 观察警告，别忽略 ERROR
+# 重启并从 /sys/class/leds 验证（取决于驱动是否编进内核）
+cat /sys/firmware/devicetree/base/leds/user-led/label
+echo 1 | sudo tee /sys/class/leds/user-led/brightness</code></pre></div><h3 class="tpl-sub">练习 4 · 改一个设备树节点并验证</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">在自己的板子上添加一个 gpio-leds 节点，或把某个已有节点的 status 从 "disabled" 改为 "okay"。重新编译 dtb、替换启动分区里的 dtb、重启，确认 /proc/device-tree 中出现新节点，且 /sys/class 下能看到对应设备。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 只改 .dts 没重新生成/替换 .dtb；② 多个 .dtsi 包含顺序导致节点属性被后写覆盖；③ compatible 字符串与驱动 of_match_table 不一致，节点在但驱动没绑定；④ GPIO 编号与开发板原理图的 Bank/Pin 对应关系搞错；⑤ 忘记检查 dtc 的 Warning（如节点名缺 unit address）。</p></details>
+    </div>
+</section>
+<!-- ==================== DRV ==================== -->
+<section id="drv" class="section">
+    <div class="container">
+        <h2 class="section-title">环 5 · 第一个字符设备驱动</h2>
+        <p class="section-subtitle">从用户态 open/read/write 到内核模块</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">字符设备是最适合入门的驱动类型：内核模块用 <code>module_init/module_exit</code> 注册与卸载，通过 <code>alloc_chrdev_region</code> + <code>cdev_init/cdev_add</code> 和 <code>device_create</code> 生成 <code>/dev/hello_chr</code> 节点，用 <code>file_operations</code> 提供 open/read/write/release。<b>内核态与用户态之间必须用 <code>copy_from_user()/copy_to_user()</code> 拷贝数据，不能直接解引用用户指针</b>；日志用 <code>printk</code> 分级并通过 <code>dmesg</code> 查看。写模块前先确认内核源码/头文件版本与运行内核一致，并备份原系统。</p><div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：目标板 Linux 5.10/5.15/6.x · 与内核匹配的内核头文件 · gcc · make · 目标板 root 权限</div><div class="tpl-code"><pre><code>// hello_chr.c —— 最小字符设备骨架（缓冲 128 字节）
+#include &lt;linux/module.h&gt;
+#include &lt;linux/fs.h&gt;
+#include &lt;linux/cdev.h&gt;
+#include &lt;linux/device.h&gt;
+#include &lt;linux/uaccess.h&gt;
+
+#define BUF_LEN 128
+static char buf[BUF_LEN];
+static dev_t devno;
+static struct cdev cdev;
+static struct class *cls;
+
+static ssize_t dev_read(struct file *f, char __user *u, size_t n, loff_t *off) {
+    size_t len = n &gt; BUF_LEN ? BUF_LEN : n;
+    if (copy_to_user(u, buf, len)) return -EFAULT;
+    return len;
+}
+static ssize_t dev_write(struct file *f, const char __user *u, size_t n, loff_t *off) {
+    size_t len = n &gt; BUF_LEN ? BUF_LEN : n;
+    if (copy_from_user(buf, u, len)) return -EFAULT;
+    return len;
+}
+static int dev_open(struct inode *i, struct file *f) { return 0; }
+static int dev_release(struct inode *i, struct file *f) { return 0; }
+static const struct file_operations fops = {
+    .owner = THIS_MODULE, .open = dev_open, .release = dev_release,
+    .read = dev_read, .write = dev_write,
+};
+static int __init mod_init(void) {
+    if (alloc_chrdev_region(&amp;devno, 0, 1, "hello_chr")) return -1;
+    cdev_init(&amp;cdev, &amp;fops);
+    if (cdev_add(&amp;cdev, devno, 1)) goto err;
+    cls = class_create(THIS_MODULE, "hello_chr");
+    device_create(cls, NULL, devno, NULL, "hello_chr");
+    pr_info("hello_chr loaded: major=%d minor=%d\n", MAJOR(devno), MINOR(devno));
+    return 0;
+err:
+    unregister_chrdev_region(devno, 1); return -1;
+}
+static void __exit mod_exit(void) {
+    device_destroy(cls, devno); class_destroy(cls);
+    cdev_del(&amp;cdev); unregister_chrdev_region(devno, 1);
+    pr_info("hello_chr unloaded\n");
+}
+module_init(mod_init); module_exit(mod_exit);
+MODULE_LICENSE("GPL");
+
+# Makefile（在目标板或匹配版本的交叉编译环境）
+obj-m += hello_chr.o
+KDIR ?= /lib/modules/$(shell uname -r)/build
+all:
+    make -C $(KDIR) M=$(PWD) modules
+clean:
+    make -C $(KDIR) M=$(PWD) clean
+
+# 加载与用户态读写
+make; sudo insmod hello_chr.ko; dmesg -T | tail -5
+echo "hello emblab" | sudo tee /dev/hello_chr
+sudo cat /dev/hello_chr
+sudo rmmod hello_chr; dmesg -T | tail -2</code></pre></div><h3 class="tpl-sub">练习 5 · 编译、加载并卸载自己的字符设备</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">在目标板（或同版本内核环境）编译上面的模块，insmod 后核对 /dev/hello_chr 与 dmesg；用 echo/cat 完成一次写入与读回；最后 rmmod 并确认设备节点与 dmesg 中的卸载信息。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 内核头文件版本与 uname -r 不一致导致 MODVERSIONS / 符号未定义；② 忘记 MODULE_LICENSE("GPL") 引发内核污染警告；③ 用户态直接传指针 dereference 造成 oops；④ 权限不足时先查 /dev 节点属主或 udev 规则，别盲目 chmod 777；⑤ 在关键产品板上调试模块前先备份 rootfs，避免死循环或错误内存访问导致反复重启。</p></details>
+    </div>
+</section>
+<!-- ==================== DEBUG ==================== -->
+<section id="debug" class="section">
+    <div class="container">
+        <h2 class="section-title">环 6 · 现场排查工具链</h2>
+        <p class="section-subtitle">从现象到假设，再到可复现的证据</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">应用报"打不开设备"未必是应用的问题：<code>strace</code> 能看到它到底在哪个 <code>openat/ioctl</code> 上返回了 <code>EACCES</code> 或 <code>ENOENT</code>；<code>dmesg -T</code> 与 <code>journalctl -b -p err</code> 看内核与服务错误；<code>lsof</code>/<code>fuser</code> 查端口与文件占用；用户态程序可用 <code>gdb</code> + <code>gdbserver</code> 远程调试，性能问题可先用 <code>perf top</code> 找热点。排查顺序建议固定为<b>硬件/供电 → 启动与内核 → 设备树/驱动 → 动态库与权限 → 应用逻辑</b>，每步记录「现象 / 复现 / 日志 / 假设 / 验证 / 结论」。</p><div class="tpl-code"><pre><code># 1) 看应用卡在哪一个系统调用
+strace -f -e trace=openat,ioctl,read,write ./your_app 2&gt;&amp;1 | tail -40
+
+# 2) 内核与服务错误按时间对照
+dmesg -T | tail -40
+journalctl -b -p err --no-pager | tail -30
+
+# 3) 端口/文件占用、库依赖
+sudo ss -tlnp | grep ':8080'
+ldd ./your_app      # 目标板上运行，确认无 "not found"
+sudo lsof /dev/hello_chr</code></pre></div><h3 class="tpl-sub">练习 6 · 制造一个故障并写复盘</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">故意制造一次「设备节点权限不足」或「动态库缺失」故障（例如把 /dev/hello_chr 权限改成 000，或临时移走某个 .so），只靠 strace + dmesg + ldd 定位到具体错误码与文件，修复后按六段模板写一页复盘。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 只盯着应用 stdout，不看返回码与 errno；② strace 输出太多不按 -e 过滤，淹没关键信息；③ dmesg 时间戳与系统时间不一致（用 -T 对齐）；④ 未先确认复现步骤就改多个变量，导致无法归因；⑤ 线上/production 板上随意 rmmod 正在被使用的模块，引发重启或数据丢失。</p></details>
+    </div>
+</section>
+<!-- ==================== PLAN ==================== -->
+<section id="plan" class="section">
+    <div class="container">
+        <h2 class="section-title">3 周训练计划</h2>
+        <p class="section-subtitle">按每天 2–3 小时业余安排；全天学习约减半</p>
+<table class="tpl-table"><thead><tr><th>时间</th><th>做什么</th><th>过关判定</th></tr></thead><tbody>
+      <tr><td>Week 1 Day 1–2</td><td>环 1 Shell 快照 + 环 2 交叉编译</td><td>能编译 ARM 程序并用 file/readelf 验证，在板子或 qemu 跑通</td></tr>
+      <tr><td>Week 1 Day 3–5</td><td>环 3 启动链与串口日志</td><td>完整保存开机日志，能标出 5 个阶段与 bootargs 来源</td></tr>
+      <tr><td>Week 2 Day 1–3</td><td>环 4 设备树与 sysfs</td><td>改一个节点并让 /proc/device-tree 与 /sys 生效</td></tr>
+      <tr><td>Week 2 Day 4–7</td><td>环 5 字符设备驱动</td><td>独立完成编译、insmod、读写与 rmmod，解释每行关键代码</td></tr>
+      <tr><td>Week 3 Day 1–3</td><td>环 6 排查工具与故障复盘</td><td>用 strace + dmesg 定位一个人为故障并写复盘</td></tr>
+      <tr><td>Week 3 Day 4–7</td><td>综合演示 + 12 道自测</td><td>从零复现「编译 → 启动 → 设备树 → 驱动 → 排错」一条链</td></tr>
+    </tbody></table><div class="tpl-note">环境搭建可能卡住一两周，这很正常：优先把每一环的命令与输出存成可复现清单，再往下走；配合 <a href="linux.html">嵌入式 Linux 导览</a> 与 <a href="engineering.html">《嵌入式工程化》专栏</a> 的构建与版本管理一起学效果更好。</div>
+    </div>
+</section>
+<!-- ==================== QUIZ ==================== -->
+<section id="quiz" class="section">
+    <div class="container">
+        <h2 class="section-title">12 道自测题</h2>
+        <p class="section-subtitle">先自己答，再展开核对；能讲清「为什么」才算过关</p>
+        <details class="tr-faq-item">
+            <summary>1. <code>gcc</code>、<code>arm-linux-gnueabihf-gcc</code> 与 <code>arm-none-eabi-gcc</code> 分别适合什么场景？</summary>
+            <p>gcc 编主机本机程序；arm-linux-gnueabihf-gcc 编运行于 Linux 的 ARM 用户态程序或内核模块（带 Linux ABI 与 libc/sysroot）；arm-none-eabi-gcc 编无操作系统裸机 MCU 固件，无 Linux 系统调用与标准 Linux libc。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>2. 交叉编译成功后，为什么还要用 file / readelf / ldd 检查？</summary>
+            <p>编译成功只说明语法与链接通过，不保证目标架构、ABI、动态库版本与板子一致；file/readelf 看架构与 NEEDED 依赖，可提前发现 "Exec format error" 或 GLIBC 版本不匹配。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>3. 在 x86 主机上用本机 ldd 检查 ARM 可执行文件为什么报 "not a dynamic executable"？</summary>
+            <p>本机 ldd 只识别主机格式，应使用目标工具链的 readelf -d，或在目标板/QEMU 环境里用对应的 ldd。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>4. 典型嵌入式 Linux 启动链顺序是什么？bootargs 里的 console= 与 root= 各起什么作用？</summary>
+            <p>ROM Boot → SPL/TF-A → U-Boot → 内核 + dtb → rootfs → init。console= 指定内核与用户空间日志/终端输出设备与波特率；root= 指定根文件系统所在设备，rootwait 等待设备就绪。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>5. 串口完全没有任何输出时，优先检查哪几件事？</summary>
+            <p>供电、TX/RX 是否交叉、双方 GND 是否共地、波特率/数据位校验是否一致、UART 电平是否为 3.3 V、串口工具是否占用端口；再考虑引导固件损坏。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>6. 内核报 "Waiting for root device /dev/mmcblk0p2" 最可能的原因有哪些？</summary>
+            <p>root= 分区号写错、存储控制器驱动未编进内核、设备树未正确描述该控制器、文件系统类型未启用或卡未插好/损坏。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>7. 设备树里 compatible 字符串的作用是什么？改了 .dts 后重启为什么可能没变化？</summary>
+            <p>驱动通过 of_match_table 中的 compatible 与设备节点匹配；改 .dts 后必须重新用 dtc 生成 .dtb 并替换启动链实际加载的那份 dtb，同时确认没有后续 .dtsi 覆盖该属性。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>8. 运行时的 /proc/device-tree 与 /sys/class 分别能看到什么？</summary>
+            <p>/proc/device-tree（或 /sys/firmware/devicetree/base）展示内核实际解析到的设备树节点与属性；/sys/class 展示已由驱动注册的设备及其可控属性，前者有节点不代表后者一定有设备。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>9. 内核模块里为什么必须用 copy_from_user()/copy_to_user()，不能直接访问用户传入的指针？</summary>
+            <p>用户态地址在内核态未必有效，且可能随进程切换失效或触发缺页；专用函数会做地址校验与缺页处理，失败时返回 -EFAULT，避免内核 oops 与安全漏洞。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>10. insmod 后 /dev/hello_chr 没出现，按什么顺序排查？</summary>
+            <p>先看 dmesg 是否有加载错误与 major/minor 号；确认 alloc_chrdev_region/cdev_add/device_create 都成功；再查 devtmpfs 或 udev 是否启用、节点权限（可临时用 mknod 验证）；最后确认模块版本与内核匹配。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>11. 应用打开设备返回 EACCES 与 ENOENT 分别通常意味着什么？用哪个工具确认？</summary>
+            <p>EACCES 多为权限不足（节点属主/模式或 SELinux 等），ENOENT 多为路径或设备节点不存在；用 strace -e trace=openat 看具体失败的系统调用与 errno，配合 ls -l /dev 与 dmesg 核对。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>12. 为什么要按「硬件 → 启动 → 驱动 → 库与权限 → 应用」分层排查，而不是一上来改应用代码？</summary>
+            <p>嵌入式系统下层失败会向上表现为应用报错，直接改应用会掩盖根因；分层排查能用最小代价逐步排除不确定性，并留下可复现的证据链。</p>
+        </details>
+    </div>
+</section>
+<script src="js/common.js?v=14.26"></script>
+<script src="js/learn-path.js?v=1.5"></script>
+<script src="js/main.js?v=14.12"></script>
+<script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>

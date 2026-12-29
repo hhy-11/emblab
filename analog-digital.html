@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="嵌入式硬件最小电路手册：限流与分压、RC 与上拉、二极管与续流、MOS 开关、逻辑电平与开漏、万用表与示波器实操，配 6 道动手练习与 12 道自测题。">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="模电数电最小够用 · EmbLab">
+<meta property="og:description" content="嵌入式硬件最小电路手册：限流与分压、RC 与上拉、二极管与续流、MOS 开关、逻辑电平与开漏、万用表与示波器实操，配 6 道动手练习与 12 道自测题。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>模电数电最小够用 · EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.8">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
+<link rel="stylesheet" href="css/polish.css?v=1.6">
+<link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.3">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="analog-digital">
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero page-hero">
+            <div class="tpl-hero-badge">知识手册 · 阶段 0–2 配套补强</div>
+            <h1 class="tpl-title">模电数电最小够用</h1>
+            <p class="tpl-desc">不啃完整教材，只把嵌入式里每天会碰到的 <b>电阻、分压、RC、二极管、MOS 管、逻辑电平</b> 讲透。用 <b>6 个能拿万用表与示波器验证的最小电路</b> 建立电流路径直觉，配 6 道动手练习与 12 道自测题。</p>
+            <div class="tpl-prereq" style="margin:18px 0 0;padding:14px 18px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-left:3px solid var(--accent-primary,#1f6f43);border-radius:10px;background:var(--bg-card,rgba(255,255,255,.03));font-size:13.5px;line-height:1.85;color:var(--text-secondary,#94a3b8);"><b style="color:var(--text-primary,#e2e8f0);">开始之前 · 前置条件：</b>会用电烙铁或面包板点亮一颗 LED，手边有万用表；不需要先学高数或三极管放大区推导。建议先做 <a href="hardware-start.html">硬件零基础入门</a> 第 0–2 课，再按本页顺序补电路原理。</div>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📎 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>要弄懂的问题</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#why">只学最小够用：哪些必懂、哪些先跳过</a></td><td>把有限时间花在真正会碰到的电路上</td></tr>
+                    <tr><td>2</td><td><a href="#ohm">练习 1 · 限流电阻与分压</a></td><td>LED 限流怎么算，分压为什么不能当电源</td></tr>
+                    <tr><td>3</td><td><a href="#rc">练习 2 · 上拉下拉、RC 与去耦</a></td><td>按键抖动、时间常数与电源纹波</td></tr>
+                    <tr><td>4</td><td><a href="#diode">练习 3 · 二极管与续流保护</a></td><td>单向导电、压降与继电器尖峰怎么吸收</td></tr>
+                    <tr><td>5</td><td><a href="#mos">练习 4 · 三极管与 MOS 管当开关</a></td><td>低边/高边驱动、Vgs(th) 与栅极保护</td></tr>
+                    <tr><td>6</td><td><a href="#logic">练习 5 · 数字电平与开漏总线</a></td><td>3.3V/5V 互连、上拉阻值与悬空脚</td></tr>
+                    <tr><td>7</td><td><a href="#measure">练习 6 · 万用表与示波器最小实操</a></td><td>电压/通断/波形测量与人身设备安全</td></tr>
+                    <tr><td>8</td><td><a href="#plan">2 周训练计划</a></td><td>每天做什么、怎么算过关</td></tr>
+                    <tr><td>9</td><td><a href="#quiz">12 道自测题</a></td><td>能独立看懂并搭起常用接口电路</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-note">对应 <a href="roadmap.html">7 阶段路线图</a> 阶段 0–2，补上从「照着接线」到「自己算、自己排错」之间的一层。选器件查 <a href="hardware.html">硬件选型与速查</a>，算参数用 <a href="tools.html">计算工具箱</a>，名词查 <a href="glossary.html">嵌入式术语表</a>；之后再用 <a href="spi-labs.html">《SPI 外设跟做实验》专栏</a> 把电平与时序知识用到真实总线上。</div>
+    </div>
+</section>
+<!-- ==================== WHY ==================== -->
+<section id="why" class="section">
+    <div class="container">
+        <h2 class="section-title">只学最小够用：哪些必懂、哪些先跳过</h2>
+        <p class="section-subtitle">嵌入式硬件不需要先啃完两本教材再动手</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">做 STM32 / ESP32 这类板级开发时，真正每天用到的模拟与数字知识其实很集中：<b>算电阻、看懂分压、知道电容在干什么、选对二极管与 MOS 管、分清逻辑电平</b>。放大器的小信号模型、运放频率补偿、开关电源的环路设计属于另一条专业路线，第一遍完全可以跳过，等做音频、精密测量或电源产品时再回来看。</p><table class="tpl-table"><thead><tr><th>现在必须懂（本页覆盖）</th><th>什么时候会用到</th><th>第一遍先跳过</th></tr></thead><tbody>
+      <tr><td>欧姆定律、功率与电阻功率余量</td><td>限流、上拉、采样电阻、保险丝</td><td>电阻噪声模型与精密温漂</td></tr>
+      <tr><td>分压、RC 时间常数、去耦电容</td><td>ADC 量程匹配、按键消抖、电源滤波</td><td>传输线阻抗与信号完整性</td></tr>
+      <tr><td>二极管压降、续流、稳压与防反接</td><td>继电器、电机、USB 防倒灌、TVS</td><td>开关电源拓扑与整流计算</td></tr>
+      <tr><td>NMOS / PMOS 作开关、电平阈值</td><td>驱动 LED、继电器、MOS 电平转换</td><td>放大区静态工作点与米勒平台推导</td></tr>
+      <tr><td>TTL/CMOS 电平、开漏与上拉</td><td>I²C、UART、3.3V 与 5V 模块互连</td><td>高速串行总线眼图与均衡</td></tr>
+    </tbody></table><div class="tpl-note">判断标准：<b>能拿万用表量出结果、能说清电流从哪来去哪，就算过关</b>；讲不出电流路径的电路，先别急着画 PCB。</div>
+    </div>
+</section>
+<!-- ==================== OHM ==================== -->
+<section id="ohm" class="section">
+    <div class="container">
+        <h2 class="section-title">练习 1 · 限流电阻与分压</h2>
+        <p class="section-subtitle">两个公式覆盖一半以上的入门电路</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">欧姆定律 <code>I = V / R</code> 与功率 <code>P = V × I = I² × R</code> 是全部计算的起点。选电阻时除了阻值，还要算功耗并留 2 倍以上余量（常见 1/4 W 贴片或直插电阻），同时确认耐压。分压公式 <code>Vout = Vin × R2 / (R1 + R2)</code> 只在<b>后级输入电流远小于分压电流</b>时成立，因此分压适合给 ADC 参考或信号采样，<b>不能拿来给 MCU / 模块供电</b>。</p><div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：3.3 V MCU 板 · 红色 LED（Vf≈2.0 V）· 万用表 · 1/4 W 电阻包 · 鳄鱼夹线</div><div class="tpl-code"><pre><code>// 1) LED 限流：目标电流 1 mA（指示用，别直接取 20 mA）
+R = (3.3V - 2.0V) / 0.001A = 1300 Ω  -&gt; 取标准值 1.5 kΩ
+I = 1.3V / 1500Ω ≈ 0.87 mA；P_R = 1.3V × 0.87mA ≈ 1.1 mW &lt;&lt; 250 mW
+
+// 2) 12 V adc 分压到 3.3 V：分压电流取约 0.1 mA
+R1 + R2 = 12V / 0.1mA = 120 kΩ；R2/(R1+R2) = 3.3/12 = 0.275
+选 R2 = 33 kΩ，R1 = 82 kΩ -&gt; Vout = 12 × 33/(82+33) ≈ 3.45 V（超 3.3V！）
+改为 R1 = 91 kΩ，R2 = 33 kΩ -&gt; Vout ≈ 3.20 V，留 0.1 V 余量</code></pre></div><h3 class="tpl-sub">练习 1 · 实测限流与分压</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">按上面两式各搭一组电路：LED 串 1.5 kΩ 接 3.3 V；12 V（可用 9 V 电池代替，按比例重算）经 91 kΩ / 33 kΩ 分压。用万用表分别量 LED 两端电压、电阻两端电压、分压输出，填入一张记录表。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 限流忘减 LED 正向压降，直接用 3.3V/I 算；② 分压电阻取 1 kΩ 级，白白耗电；③ 分压接上 ADC 后电压被拉低——MCU ADC 输入阻抗与采样电容会分流，可减小分压阻值或加电压跟随器，并延长采样时间；④ 5 V 容忍脚与 3.3 V 分压混用前先查数据手册的绝对最大额定值。</p></details>
+    </div>
+</section>
+<!-- ==================== RC ==================== -->
+<section id="rc" class="section">
+    <div class="container">
+        <h2 class="section-title">练习 2 · 上拉下拉、RC 与去耦</h2>
+        <p class="section-subtitle">电容不是"滤波万能药"，要看时间常数与摆放位置</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">按键输入通常用 <b>10 kΩ 上拉（或下拉）</b>保证悬空时有确定电平；机械按键按下/松开会有几毫秒抖动，可在按键两端并 100 nF 做硬件消抖，或在 MCU 里做 20 ms 软件消抖，两者取其一或配合。RC 充放电的时间常数 <code>τ = R × C</code>：经过约 1τ 到 63%、5τ 到 99% 以上。电源去耦则是另一回事：<b>每颗 IC 的 VDD 与 GND 之间就近放 100 nF 陶瓷电容</b>，板级入口再放 10 µF 以上储能电容，目的是给瞬间电流提供本地回路，而不是靠它"滤掉所有噪声"。</p><div class="tpl-code"><pre><code>// 按键消抖：RC 低通 R=10kΩ, C=100nF -&gt; τ = 1 ms
+// 按键松开后约 5τ = 5 ms 才稳定到高电平，配合软件 20 ms 确认更稳
+// 软件消抖（按下有效，低电平触发）
+uint8_t key_stable = 1, key_last = 1;
+uint32_t t_ms = 0;
+void key_poll(uint8_t raw, uint32_t now) {
+    if (raw != key_last) { key_last = raw; t_ms = now; }
+    if ((now - t_ms) &gt;= 20 &amp;&amp; raw != key_stable) key_stable = raw;
+}</code></pre></div><h3 class="tpl-sub">练习 2 · 消抖与去耦对比</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">先在面包板上接 10 kΩ 上拉按键，不加电容，用串口打印计次，连按 10 次看是否出现多次触发；再并 100 nF 重复。然后在 MCU 供电脚旁加/不加 100 nF 去耦，观察继电器吸合瞬间 MCU 是否复位。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 100 nF 直接并在按键两端而不是信号与地之间，或忘记上拉导致两端都悬空；② 去耦电容离 VDD 引脚太远、回流路径绕一大圈，等于没加；③ 电解电容/钽电容极性接反或耐压不足（12 V 系统至少选 25 V）；④ 大电容并在高速信号上把边沿拖慢，导致 I²C/SPI 通信失败。</p></details>
+    </div>
+</section>
+<!-- ==================== DIODE ==================== -->
+<section id="diode" class="section">
+    <div class="container">
+        <h2 class="section-title">练习 3 · 二极管与续流保护</h2>
+        <p class="section-subtitle">线圈断电那一瞬间，电压会自己"抬头"</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">二极管单向导电，硅管正向压降约 0.7 V，肖特基约 0.2–0.4 V（大电流时损耗更小，但反向漏电更大）。常用选型：<b>1N4148</b> 信号与逻辑、<b>1N4007</b> 工频整流、<b>SS14/SB540</b> 低压大电流、<b>TVS</b> 吸收浪涌、<b>齐纳二极管</b>配合限流电阻做简单稳压。继电器、电机等感性负载断电时电流不能突变，会在开关管两端产生高压尖峰；<b>在线圈两端反向并联续流二极管（阴极接 V+，阳极接开关管一侧）</b>，给电流提供环流回路，保护三极管/MOS 管。</p><div class="tpl-code"><pre><code>// 低边开关 + 继电器续流（文字示意）
+// +12V ──┬── 继电器线圈 ──┬── NMOS 漏极(D)
+//        │                │
+//        └──|&lt;|───────────┘   续流二极管：阴极(K)接 +12V，阳极(A)接 NMOS 漏极
+// NMOS 源极(S) ── GND；栅极(G) ── 100Ω ── MCU GPIO，并 100kΩ 下拉到 GND
+//
+// 注意：续流会让继电器释放变慢（数毫秒到数十毫秒）。
+// 需要快速释放可用 TVS 或「齐纳 + 二极管」钳位，但耐压要按开关管 Vds 额定值留余量。</code></pre></div><h3 class="tpl-sub">练习 3 · 压降测量与续流对比</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">用万用表二极管档量 1N4148 与 SS14 的正反向读数，再串 1 kΩ 接 5 V 量实际正向压降；搭一个 5 V 继电器 + NMOS 驱动，分别在不加与加 1N4148 的情况下断电，用示波器单次触发抓开关管漏极的最大尖峰。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 续流二极管方向接反，一通电就短路烧保险；② 误把二极管当"稳压"直接并到电源上；③ 齐纳稳压忘记串联限流电阻；④ 用 1N4148 给大电流电机续流，应按线圈电流选 1N4007 或肖特基；⑤ 测市电/高压线圈时示波器地夹接错会造成短路和触电，务必先断电再由有经验者操作。</p></details>
+    </div>
+</section>
+<!-- ==================== MOS ==================== -->
+<section id="mos" class="section">
+    <div class="container">
+        <h2 class="section-title">练习 4 · 三极管与 MOS 管当开关</h2>
+        <p class="section-subtitle">把"导通"和"完全导通"分开看</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">入门阶段把三极管与 MOS 管主要当<b>电子开关</b>用即可，不必先推放大区。NPN 三极管作低边开关时，基极串限流电阻，工程上常按 <code>Ib ≈ Ic / 10</code> 强迫饱和（例如驱动 100 mA 负载给 10 mA 基极电流，3.3 V 下 R ≈ (3.3−0.7)/0.01 ≈ 260 Ω，取 270 Ω）。NMOS 作低边开关时源极接地、漏极接负载，栅极要看两个参数：<b>Vgs(th) 只是"刚开始导通"的阈值，真正要查的是 Rds(on) 在你实际 Vgs（3.3 V 还是 5 V）下的数值</b>；栅极串 10–100 Ω 抑制振铃，并加 100 kΩ 下拉防止 MCU 复位时栅极悬空，驱动感性/高能量负载时再考虑 G-S 齐纳保护。高边开关常用 PMOS（栅极拉低导通）或专用高边驱动。</p><div class="tpl-env" style="margin:0 0 10px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：STM32F103 / ESP32 3.3 V GPIO · AO3400（小电流）或 IRLB8721（大电流）· 5 V/12 V 负载 · 万用表</div><h3 class="tpl-sub">练习 4 · 用 NMOS 驱动 12 V 负载</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">搭建 3.3 V MCU → 100 Ω → NMOS 栅极、100 kΩ 栅源下拉的电路，低边驱动 12 V 风扇或继电器。用万用表测：关断时 Vgs≈0、Vds≈12 V；导通时 Vgs≈3.3 V、Vds 应接近 0（按负载电流 × Rds(on) 估算）；连续运行 10 分钟摸器件温升。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 只看到 Vgs(th)=1–3 V 就以为 3.3 V 能带 5 A，实际 Rds(on) 可能还很大而发热；② 栅极悬空导致上电瞬间误导通；③ 用 NMOS 做高边开关却没给栅极高于源极的驱动电压；④ 3.3 V MCU 直接驱动 5 V 逻辑电平不兼容的 MOS；⑤ MOSFET 栅极氧化层怕静电，焊接前洗手/接地腕带。</p></details>
+    </div>
+</section>
+<!-- ==================== LOGIC ==================== -->
+<section id="logic" class="section">
+    <div class="container">
+        <h2 class="section-title">练习 5 · 数字电平与开漏总线</h2>
+        <p class="section-subtitle">3.3 V 和 5 V 不是"都是高电平"就能直连</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">数字输入识别高/低电平看的是<b>阈值</b>而不是标称电压：传统 5 V TTL 约 Vil ≤ 0.8 V、Vih ≥ 2.0 V；CMOS 大致是 Vil ≈ 0.3 × VDD、Vih ≈ 0.7 × VDD。所以 3.3 V CMOS 输出接 5 V TTL 输入通常可以，反过来 5 V 输出接 3.3 V 输入<b>可能超限损坏</b>，需要电平转换（专用芯片如 TXS0108E、MOS 管双向转换，或限流电阻 + 钳位）。<b>开漏（OD/OC）</b>输出只能主动拉低、不能主动拉高，必须外接上拉电阻；I²C 就是靠开漏实现"线与"和多主仲裁，上拉阻值要根据总线电容与通信速率选（常见 4.7 kΩ，快速模式常常需要更小）。未使用的输入引脚绝对不能悬空，应配置为上拉/下拉或输出。</p><div class="tpl-code"><pre><code>// I²C 上拉粗算（上升时间 tr ≈ 0.847 × Rp × Cb）
+// 100 kHz 模式要求 tr ≤ 1000 ns，总线电容 Cb ≈ 100 pF：
+Rp ≤ 1000ns / (0.847 × 100pF) ≈ 11.8 kΩ  -&gt; 常用 4.7 kΩ
+// 400 kHz 模式要求 tr ≤ 300 ns，同样 Cb：
+Rp ≤ 300ns / (0.847 × 100pF) ≈ 3.5 kΩ   -&gt; 常用 2.2 kΩ
+// 同时校验拉低电流：I = 3.3V / Rp，需小于引脚 VOL 规范下的灌电流上限</code></pre></div><h3 class="tpl-sub">练习 5 · 电平互连与上拉实测</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">用 3.3 V MCU 的 GPIO 驱动一个 5 V 供电模块的输入脚，量高电平实际值并查模块数据手册的 Vih；再搭一条 I²C 总线，先接 10 kΩ 上拉、再换 4.7 kΩ / 2.2 kΩ，用示波器看 SCL 上升沿与通信是否稳定。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 以为"5 V 高电平"一定能被 3.3 V 脚容忍，忽略不少引脚并无 5 V 容忍；② I²C 上拉过大导致高速模式上升沿拖太长、过小导致灌电流超标；③ 多个设备各自带上拉并联后等效阻值过小；④ 开漏输出忘接上拉，波形永远为低；⑤ 慢边沿输入没开施密特触发，出现多次翻转。</p></details>
+    </div>
+</section>
+<!-- ==================== MEASURE ==================== -->
+<section id="measure" class="section">
+    <div class="container">
+        <h2 class="section-title">练习 6 · 万用表与示波器最小实操</h2>
+        <p class="section-subtitle">先保住人和设备，再谈读数</p>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">万用表三件事够用：<b>通断/二极管档</b>查连线与极性，<b>直流电压档并联</b>测各点对 GND 的电压，<b>电流档串联</b>进回路（务必先确认插孔与量程，测大电流用钳形表或采样电阻更安全）。示波器入门先掌握：探头 10× 衰减与 compensation 校准、<b>地夹只能接被测板的系统地</b>、边沿触发与单次触发抓偶发毛刺、DC/AC 耦合、测量电源纹波时用短地弹簧而不是长接地线。</p><div class="tpl-note">安全底线：<b>示波器地夹与保护地相连，绝不能夹市电火线或非隔离高压侧</b>；锂电池/电源输出不要短路；焊接与手摸 MOS 管前先释放静电；涉及 220 V 市电请先断电并找有经验的人带做。</div><h3 class="tpl-sub">练习 6 · 一块板子的 5 点测量记录</h3><p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">挑一块自己搭的板子，在通电状态下依次测量并记录：① 电源输入与稳压输出；② MCU VDD 纹波（示波器 20 MHz 带宽限制 + 短地弹簧）；③ 复位脚电平；④ 晶振或时钟脚是否有波形；⑤ NMOS 栅极在开关瞬间的波形。给每个点写一句"正常/异常及依据"。</p><details class="tr-faq-item"><summary>参考做法与常见坑</summary><p>常见坑：① 电压档打到电流档并并联在电源上，直接烧保险或表；② 示波器探头忘设 10×，读数差 10 倍；③ 用长地夹测高频信号，地线电感把振铃/毛刺"测出来"；④ 只看平均值忽视启动瞬间的掉电；⑤ 未确认共地就把两块独立供电的板子串口直连。</p></details>
+    </div>
+</section>
+<!-- ==================== PLAN ==================== -->
+<section id="plan" class="section">
+    <div class="container">
+        <h2 class="section-title">2 周训练计划</h2>
+        <p class="section-subtitle">按每天 2–3 小时业余安排；全天学习约减半</p>
+<table class="tpl-table"><thead><tr><th>时间</th><th>做什么</th><th>过关判定</th></tr></thead><tbody>
+      <tr><td>Day 1–2</td><td>欧姆定律、功率、LED 限流与电阻包识别</td><td>能独立算出 3.3 V / 5 V / 12 V 下的限流并选对功率</td></tr>
+      <tr><td>Day 3</td><td>分压、ADC 量程匹配与电位器</td><td>实测分压误差并能解释后级负载影响</td></tr>
+      <tr><td>Day 4–5</td><td>上拉下拉、RC 消抖、去耦电容</td><td>按键连按 20 次无误触发，知道去耦电容放哪</td></tr>
+      <tr><td>Day 6–7</td><td>二极管压降、续流、防反接与 TVS</td><td>续流二极管方向一次接对，能解释尖峰来源</td></tr>
+      <tr><td>Day 8–10</td><td>NPN / NMOS 低边开关与栅极保护</td><td>能驱动 12 V 负载且温升正常，会查 Rds(on)@Vgs</td></tr>
+      <tr><td>Day 11–12</td><td>TTL/CMOS 阈值、开漏、I²C 上拉</td><td>能说清 3.3 V/5 V 互连边界并选出上拉阻值</td></tr>
+      <tr><td>Day 13</td><td>万用表 + 示波器 5 点测量</td><td>完成一页带数值与结论的测量记录</td></tr>
+      <tr><td>Day 14</td><td>整理实验记录 + 12 道自测</td><td>不看笔记能画出低边驱动与 I²C 上拉的完整电流路径</td></tr>
+    </tbody></table><div class="tpl-note">卡住一两周很正常：先回到电路图用手指沿着电流路径走一遍，再上万用表逐点量，比反复换元件更快。</div>
+    </div>
+</section>
+<!-- ==================== QUIZ ==================== -->
+<section id="quiz" class="section">
+    <div class="container">
+        <h2 class="section-title">12 道自测题</h2>
+        <p class="section-subtitle">先自己答，再展开核对；能讲清「为什么」才算过关</p>
+        <details class="tr-faq-item">
+            <summary>1. 3.3 V 供电、红色 LED 正向压降 2.0 V，想限流到 1 mA，串联电阻应取多少？为什么不能直接取 1.3 kΩ 还选 1/16 W？</summary>
+            <p>R = (3.3 − 2.0) / 0.001 = 1.3 kΩ，标准值取 1.5 kΩ（约 0.87 mA）。1.3 kΩ 是计算值而非 E 系列常用值；电阻功耗约 1.1 mW，1/16 W（62.5 mW）其实够用，但工程上常统一 1/4 W 以简化备料与提高脉冲余量，关键是要算功耗而不是只看阻值。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>2. 为什么分压电阻网络不能给 MCU 供电？</summary>
+            <p>分压输出随负载电流变化（戴南等效电阻为 R1∥R2），负载一接电压就掉，且分压电阻持续耗电；MCU 电流波动大，应由 LDO/DC-DC 供电，分压只作采样或基准信号。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>3. RC 中时间常数 τ = RC 的物理意义是什么？10 kΩ 与 100 nF 的 τ 是多少？</summary>
+            <p>τ 是一阶 RC 响应达到最终变化量约 63.2% 所需时间，约 5τ 后基本稳定。10 kΩ × 100 nF = 1 ms，5τ ≈ 5 ms。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>4. 按键用了 10 kΩ 上拉并在信号与地之间并 100 nF，为什么能消抖？</summary>
+            <p>RC 构成低通，τ=1 ms 把毫秒级机械抖动边沿平滑；再配合软件 20 ms 稳态确认，避免一次按下被计成多次。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>5. 100 nF 去耦电容应该放在哪里？它和板级 10 µF 电容分工有何不同？</summary>
+            <p>100 nF 紧贴每颗 IC 的 VDD/GND 引脚，负责芯片开关瞬间的本地高频电流；10 µF 放在电源入口，负责板级储能与低频波动。位置（回流路径短）比容量更关键。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>6. 续流二极管应该怎样并到继电器线圈上？方向接反会发生什么？</summary>
+            <p>阴极接线圈的 V+ 端、阳极接开关管一侧，正常通电时反偏不导通；开关管关断时为线圈电流提供环流回路。方向接反会在通电瞬间近似短路电源，可能烧保险或器件。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>7. 肖特基二极管相比普通硅二极管的主要优缺点是什么？</summary>
+            <p>正向压降更低（约 0.2–0.4 V）、开关更快，适合大电流低压降与高频；缺点是反向漏电流更大、反向耐压通常较低，高温下漏电更明显。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>8. 数据手册写 NMOS 的 Vgs(th) = 1–3 V，能不能据此认为 3.3 V GPIO 能驱动 10 A 负载？</summary>
+            <p>不能。Vgs(th) 只是微安级电流下刚开始导通的阈值，必须查 Rds(on) 在 Vgs=3.3 V 下的数值与封装散热能力，并确认 Vgs 绝对最大额定值；必要时用专用栅极驱动。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>9. NMOS 栅极为什么要串小电阻并加 100 kΩ 下拉？</summary>
+            <p>串联 10–100 Ω 抑制栅极振铃与过冲、限制瞬态驱动电流；100 kΩ 下拉保证 MCU 复位或 GPIO 悬空时 Vgs=0，防止 MOS 误导通。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>10. 5 V TTL 输出直连 3.3 V MCU 输入为什么有风险？怎么解决？</summary>
+            <p>5 V 高于多数 3.3 V 引脚的绝对最大额定值，可能通过保护二极管注入电流损坏芯片；应查引脚是否 5 V 容忍，否则用电阻分压、钳位或专用电平转换器。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>11. I²C 上拉电阻取太大或太小分别会有什么问题？</summary>
+            <p>太大：总线电容导致上升沿过缓，高速模式时序不满足；太小：拉低时灌电流过大，超出引脚驱动能力并增加功耗。按总线电容与目标速率的上升时间上限估算。</p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>12. 示波器地夹为什么不能夹市电火线或隔离电源的初级侧？</summary>
+            <p>示波器探头地夹通常与保护地直接相连，夹到火线会形成短路并引发触电/烧毁；测非隔离高压必须使用差分探头或隔离示波器，并先断电接线。</p>
+        </details>
+    </div>
+</section>
+<script src="js/common.js?v=14.26"></script>
+<script src="js/learn-path.js?v=1.5"></script>
+<script src="js/main.js?v=14.12"></script>
+<script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}.hero-terminal .code-copy{position:static;margin-left:12px;color:#cbd5e1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}.hero-terminal .code-copy:hover,.hero-terminal .code-copy:focus-visible{color:#7de6ff;border-color:#7de6ff}.tpl-env{background:#f5f2e9;color:#3d4a42;border:1px solid rgba(28,36,31,.16)}html[data-theme="dark"] .tpl-env{background:#111827;color:#cbd5e1;border-color:rgba(148,163,184,.25)}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code, .hero-terminal'));
+  document.querySelectorAll('pre').forEach(function(p){ if(!p.closest('.tpl-code') && !p.closest('.hero-terminal')) boxes.push(p); });
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var host=box.classList.contains('hero-terminal') ? box.querySelector('.terminal-header') : box;
+    if(!host) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    host.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
