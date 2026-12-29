@@ -249,6 +249,7 @@ function initSitePolish() {
     var mainTarget = document.querySelector('main') || document.querySelector('.tutorial-page') || document.querySelector('section.section');
     if (mainTarget) {
         if (!mainTarget.id) mainTarget.id = 'main-content';
+        if (mainTarget.tagName !== 'MAIN' && !mainTarget.getAttribute('role')) mainTarget.setAttribute('role', 'main');
         mainTarget.setAttribute('tabindex', '-1');
         var skip = document.createElement('a');
         skip.className = 'skip-link';
@@ -330,6 +331,8 @@ function initSitePolish() {
         });
         resetBtn.addEventListener('click', function () { setTimeout(syncReset, 60); });
         window.addEventListener('storage', syncReset);
+        window.addEventListener('pageshow', syncReset);
+        document.addEventListener('emblab:roadmap-state', syncReset);
         setInterval(syncReset, 2000);
     }
 }

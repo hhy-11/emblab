@@ -925,9 +925,11 @@ h3.inst-h3 { font-size: 18px; font-weight: 700; color: #f8fafc; margin: 28px 0 1
     border-bottom: 1px solid rgba(0, 212, 255, 0.22) !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     flex-direction: column !important;
+    justify-content: flex-start !important;
     align-items: stretch !important;
     gap: 4px !important;
   }
+  .nav-links > * { flex-shrink: 0 !important; }
   .nav-links.open { display: flex !important; }
   .nav-link.nav-home { padding: 12px 14px; font-size: 15px; border-radius: 10px; }
   .nav-group { position: static !important; width: 100%; }

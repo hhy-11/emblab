@@ -152,6 +152,11 @@
         wrap.setAttribute('aria-label', '搜索教程');
         wrap.style.cssText = 'width:100%;margin:-16px 0 24px;padding:11px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(0,0,0,0.3);color:var(--text-primary);font-size:13px;outline:none;';
         bar.insertAdjacentElement('afterend', wrap);
+        const live = document.createElement('p');
+        live.setAttribute('aria-live', 'polite');
+        live.setAttribute('data-role', '搜索结果播报');
+        live.style.cssText = 'margin:-14px 0 20px;font-size:12.5px;color:var(--text-muted, #8b9bb0);';
+        wrap.insertAdjacentElement('afterend', live);
         wrap.addEventListener('focus', () => wrap.style.borderColor = 'rgba(0,212,255,0.5)');
         wrap.addEventListener('blur', () => wrap.style.borderColor = 'rgba(255,255,255,0.1)');
         wrap.addEventListener('input', () => {
@@ -164,7 +169,10 @@
                 const lesson = lessons[i];
                 item.style.opacity = (!q || lesson.style.display !== 'none') ? '1' : '0.3';
             });
+            const shown = lessons.filter(l => l.style.display !== 'none').length;
+            live.textContent = q ? ('匹配 ' + shown + ' / ' + lessons.length + ' 课') : ('共 ' + lessons.length + ' 课');
         });
+        live.textContent = '共 ' + lessons.length + ' 课';
     }
     // 8. 视频映射只属于单片机 15 天教程，其他使用勾选进度的页面不要套用。
     if (document.body.dataset.page !== 'tutorial') return;
