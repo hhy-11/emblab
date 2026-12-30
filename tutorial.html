@@ -64,7 +64,7 @@
         <tr><td>阶段一<br>环境</td><td>Day 0–1</td><td>工具链、烧录、GPIO 输出</td><td>点亮 LED，能独立新建工程</td></tr>
         <tr><td>阶段二<br>基础外设</td><td>Day 2–5</td><td>C 语言要点、按键、定时器 PWM、串口</td><td>用按键控制灯，让灯呼吸，和电脑互发数据</td></tr>
         <tr><td>阶段三<br>数据采集</td><td>Day 6–7</td><td>I²C OLED、ADC 采样</td><td>在屏幕上显示电压，做简易电压表</td></tr>
-        <tr><td>阶段四<br>系统能力</td><td>Day 8–10</td><td>中断状态机、DMA、FreeRTOS</td><td>多任务并行，不丢数据地连续采集</td></tr>
+        <tr><td>阶段四<br>系统能力</td><td>Day 8–10</td><td>中断状态机、<a href="#lesson-day9">DMA</a>（Direct Memory Access 直接存储器访问：外设与内存之间由硬件自己搬数据，CPU 不用逐字节搬，<a href="#lesson-day9">Day 9</a> 细讲）、FreeRTOS</td><td>多任务并行，不丢数据地连续采集</td></tr>
         <tr><td>阶段五<br>产品化</td><td>Day 11–14</td><td>任务通信、低功耗、Bootloader、综合项目</td><td>做出可远程升级、能电池供电的小产品</td></tr>
         </tbody>
     </table>
@@ -346,7 +346,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="tpl-note">💡 PC13 属于芯片的低功耗/备份域引脚，驱动能力比普通 IO 弱，点一颗板载 LED 刚好够；不要拿它直接驱动电机、继电器或大功率灯珠。以后要做 RTC 低功耗时，也要留意这个脚的特殊性。</div>
+        <div class="tpl-note">💡 PC13 属于芯片的低功耗/备份域引脚，驱动能力比普通 IO 弱，点一颗板载 LED 刚好够；不要拿它直接驱动电机、继电器或大功率灯珠。以后要做 RTC 低功耗时，也要留意这个脚的特殊性。（<b>RTC</b> = Real-Time Clock 实时时钟：单片机内专门计年月日时分秒的独立硬件外设，配 VBAT 纽扣电池和 32.768kHz 晶振后主电源断了也照常走时；后面 <a href="#lesson-day12">Day 12「Stop 模式 + RTC 定时唤醒」</a> 会用它把睡眠中的芯片定时叫醒。）</div>
 
         <h3 class="tpl-sub">2. 硬件接线</h3>
         <p>Day 1 用板子上自带的 LED，<strong>不需要接任何线</strong>。板载 LED 就在 PC13 旁边，丝印通常写着 LED 或 D2。</p>
@@ -766,7 +766,7 @@ GPIOA_ODR |= BIT(<span class="t-num">5</span>);                                 
                     <li>一次配置 PA0~PA7 八个输出脚</li>
                     <li>用位运算让任意一个 LED 单独亮</li>
                     <li>用上拉输入读按键，并做 20ms 消抖</li>
-                    <li>说出轮询和 EXTI 中断的区别</li>
+                    <li>说出轮询和 EXTI 中断的区别（EXTI = External Interrupt 外部中断线：引脚电平一变就触发中断通知 CPU，不用 CPU 一直循环盯着引脚看；<a href="#lesson-day8">Day 8</a> 专门细讲）</li>
                 </ul>
             </div>
             <div class="meta-card time">

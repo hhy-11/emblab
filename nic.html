@@ -61,6 +61,9 @@
         <div class="tpl-note">
             <b>如果你刚入职网卡公司：</b>建议先看第 1、2、7 章（能看懂手上的板子和测试报告），再回头补第 4、5 章（理解设计为什么这么做）。第 3 章的芯片对照可以在选型或对标时反复查。
         </div>
+        <div class="tpl-note"><b>开读前先分清两组最容易混的词：</b><br>① <b>MAC 层 ≠ MAC 地址</b>：MAC 层（Media Access Control，介质访问控制层）是网卡芯片里<b>负责组帧、去帧头、算 FCS 帧校验、按规则收发数据帧的硬件逻辑模块</b>；MAC 地址是出厂分配并烧进这张卡（或存进 EEPROM）的 <b>48bit（6 字节）硬件编号</b>（形如 <code>3C:52:82:11:22:33</code>），同一局域网里不能有两块卡用同一个 MAC。后面目录里的“MAC 层收发”说的是前者，“MAC 地址存储”说的是后者。<br>② <b>本页首字母缩写速查</b>：DMA（Direct Memory Access 直接内存访问，网卡自己往内存搬包不用 CPU 逐字节搬）· IOMMU（IO Memory Management Unit 输入输出内存管理单元，给 DMA 做地址翻译与权限隔离，防止外设越界写坏内存）· EEPROM（电可擦可编程只读存储器，断电不丢数据的小芯片，存出厂 MAC 与配置）· iNVM（integrated Non-Volatile Memory，集成在芯片内部的非易失存储，可省掉外置 EEPROM）· ESD（Electrostatic Discharge 静电放电，插拔网线瞬间的几千伏静电冲击）· EMC（Electromagnetic Compatibility 电磁兼容：设备既不向外乱发干扰也不容易被别人干扰，是认证必过项）· 更多词可查 <a href="glossary.html">全站嵌入式术语表</a>。
+        </div><!-- 批次B术语补丁 -->
+        </div>
     </div>
 </section>
 

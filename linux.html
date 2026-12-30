@@ -34,7 +34,7 @@
 
 <p>
 这一页不讲操作系统原理，只按"一个单片机工程师第一次碰 Linux 板子"的真实顺序走一遍：
-先判断该不该上 Linux，再看它到底怎么启动，然后选板、搭交叉编译环境、写驱动、改设备树、做根文件系统，最后是板子不听话时怎么查。
+先判断该不该上 Linux，再看它到底怎么启动，然后选板、搭<a href="#l4">交叉编译环境</a>（在 x86 电脑上编出 ARM 开发板能运行的程序）、写驱动、改设备树、做<a href="#l7">根文件系统</a>（Rootfs，内核启动后挂载的第一个文件系统，提供 <code>init</code>、shell 命令和库，没有它内核启动了也进不了命令行），最后是板子不听话时怎么查。
 文中命令默认你有三样东西：<strong>一台 Ubuntu 22.04 的 x86 主机</strong>、<strong>一块 ARM 开发板</strong>、<strong>一根 USB 转 TTL 串口线</strong>。
 没有串口，你在这个领域等于闭着眼睛修车。
 </p>
@@ -83,7 +83,7 @@
 <div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;background:rgba(255,255,255,0.02);">
 <div>启动方式</div>
 <div>上电从 Flash 取中断向量，几毫秒进 main</div>
-<div>BootROM → SPL → U-Boot → 内核 → 根文件系统，2–20 秒才看到 shell</div>
+<div><a href="#l2">BootROM</a>（芯片出厂固化在硅片里、刷不掉的第一段引导代码）→ <a href="#l2">SPL</a>（Secondary Program Loader 次级引导器，专门负责点亮 DDR 内存）→ <a href="#l2">U-Boot</a>（完整开源引导程序，下面第 02 节逐层详解）→ 内核 → <a href="#l7">根文件系统</a>（/ 目录下的命令与库），2–20 秒才看到 shell</div>
 </div>
 <div class="kn-tr" style="grid-template-columns:128px 1fr 1fr;min-width:780px;">
 <div>开发方式</div>
@@ -289,7 +289,7 @@ OpenCV 的人脸检测、SQLite 存数据、FFmpeg 转码、TensorFlow Lite 推�
 <h2 class="section-title" id="l3">03 · 选一块能真正学的板子</h2>
 <p>
 "能学"的标准不是性能，而是：<strong>出问题时你能找到答案</strong>。
-一块 8 核 4GB 的板子，如果只有厂商一个几 GB 的 SDK 压缩包、没有原理图、DTS 里全是魔法数字，你连第一行串口日志都解释不了。
+一块 8 核 4GB 的板子，如果只有厂商一个几 GB 的 SDK 压缩包、没有原理图、DTS 里全是魔法数字，你连第一行串口日志都解释不了。这里的 <b>DTS</b>（Device Tree Source，设备树源文件，扩展名 <code>.dts</code>）是用文本描述“哪颗芯片挂在哪个地址、用哪个中断号、引脚复用成什么功能”的文件，经编译器生成二进制 <code>.dtb</code>（Device Tree Blob）后由 U-Boot 交给内核；所谓“魔法数字”，就是没写注释的寄存器地址和中断号，规范写法都应能对照芯片手册查到出处（详见<a href="#l6">第 06 节</a>）。
 下表的价格是 2026 年国内电商散买参考价，二手和国产兼容板会便宜不少。
 </p>
 
@@ -583,7 +583,7 @@ clean:
 
 <p>
 交叉编译时多两个参数：<code>make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -C $(KDIR) M=$(PWD) modules</code>。
-注意 Makefile 里命令行必须用 <strong>Tab</strong> 缩进，空格会报 "missing separator"，这是新手第一个跟头。
+注意 Makefile 里命令行必须用 <strong>Tab</strong> 缩进，空格会报 "missing separator"，这是新手第一个跟头。<code>KDIR</code> 是 Kernel Directory（内核构建目录）的缩写，<code>-C $(KDIR)</code> 让 make 切进内核构建目录借用它的编译规则，再靠 <code>M=$(PWD)</code> 回来编译当前目录的模块源码；KDIR 里的内核版本必须和板子上 <code>uname -r</code> 跑着的内核严格一致。
 </p>
 
 <div class="code-block">

@@ -51,7 +51,7 @@
         <div class="tpl-note" style="margin-bottom:18px;">
             <label for="glossarySearch" style="display:block;font-weight:700;margin-bottom:8px;">🔎 搜一个词（中文 / 英文 / 缩写都行）</label>
             <input id="glossarySearch" type="search" autocomplete="off" placeholder="例如：volatile、上拉、波特率、BOOT0、DMA、ACK" style="width:100%;box-sizing:border-box;padding:11px 14px;border-radius:8px;border:1px solid var(--border-color, rgba(148,163,184,.3));background:var(--bg-card, rgba(255,255,255,.04));color:var(--text-primary, #e2e8f0);font-size:14px;">
-            <p id="glossaryCount" style="font-size:12.5px;color:var(--text-muted, #8b9bb0);margin:8px 0 0;" aria-live="polite">共 144 条术语，输入关键词可即时筛选。</p>
+            <p id="glossaryCount" style="font-size:12.5px;color:var(--text-muted, #8b9bb0);margin:8px 0 0;" aria-live="polite">共 175 条术语，输入关键词可即时筛选。<!-- 批次B术语补丁 --></p>
             <p id="glossaryEmpty" hidden style="margin:18px 0 0;padding:14px 16px;border-radius:8px;border:1px solid var(--border-color, rgba(148,163,184,.3));background:var(--bg-card, rgba(255,255,255,.04));color:var(--text-primary, #e2e8f0);font-size:14px;">没有匹配的术语，试试减少关键词或换一个说法。</p>
         </div>
     </div>
@@ -84,7 +84,11 @@
                 <tr data-k="限流保护 current limit 电源"><td>限流保护</td><td>Current Limit</td><td>直流电源设一个最大电流，一旦短路就把电流压住，保住芯片和走线。</td><td><a href="tool-guide.html#tool-bench-power">直流电源</a></td></tr>
                 <tr data-k="rc 时间常数 rc 充放电 延时"><td>RC 时间常数</td><td>RC Time Constant</td><td>电阻 × 电容（τ = R·C），决定电容充放电快慢，常用于延时、滤波与按键消抖。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
                 <tr data-k="逻辑电平 高电平 低电平 ttl cmos 阈值"><td>逻辑电平</td><td>Logic Level</td><td>用电压范围表示 0 和 1；STM32 是 3.3 V 逻辑，1 不是必须正好 3.3 V。</td><td><a href="hardware-start.html#lesson1">硬件第 1 课</a></td></tr>
-            </tbody>
+                            <tr data-k="网络变压器 隔离变压器 transformer 共模 中心抽头 网口"><td>网络变压器</td><td>Ethernet Transformer</td><td>串在 PHY 和 RJ45 之间的磁性器件，隔直流电位、抗雷击静电、抑制共模噪声，典型隔离耐压 1.5kV。</td><td><a href="nic.html#nic-design">网卡硬件设计要点</a></td></tr>
+                <tr data-k="esd 静电放电 tvs 静电防护 静电枪"><td>ESD</td><td>Electrostatic Discharge</td><td>静电放电，插拔网线或人体触碰瞬间的几千伏静电冲击，靠 TVS 管等器件泄放保护芯片。</td><td><a href="nic.html#nic-design">隔离与 ESD 防护</a></td></tr>
+                <tr data-k="emc 电磁兼容 辐射 干扰 认证"><td>EMC</td><td>Electromagnetic Compatibility</td><td>电磁兼容：设备既不向外乱发干扰也不容易被别人干扰，认证必测项。</td><td><a href="nic.html#nic-design">网卡 EMC 设计</a></td></tr>
+                <tr data-k="tvs 瞬态抑制二极管 浪涌 钳位 esd"><td>TVS</td><td>Transient Voltage Suppression Diode</td><td>瞬态电压抑制二极管，遇到瞬间高压浪涌迅速导通把电压钳在安全值，保护后级芯片。</td><td><a href="nic.html#nic-design">ESD 保护电路</a></td></tr>
+</tbody>
         </table>
     </div>
 </section>
@@ -181,7 +185,19 @@
                 <tr data-k="看门狗 iwdg wwdg 喂狗 死机复位"><td>看门狗</td><td>Watchdog / IWDG / WWDG</td><td>程序跑飞后没人「喂狗」就自动复位芯片，是无人值守设备的保命机制。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
                 <tr data-k="rtc 实时时钟 时间 日历"><td>RTC</td><td>Real-Time Clock</td><td>靠电池维持走时的实时时钟，掉电也能记住年月日时分秒。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
                 <tr data-k="低功耗 sleep stop standby 休眠"><td>低功耗模式</td><td>Sleep / Stop / Standby</td><td>关掉暂时不用的时钟和模块省电，靠外部中断或 RTC 唤醒。</td><td><a href="tutorial.html">15 天 STM32 跟练课</a></td></tr>
-            </tbody>
+                            <tr data-k="exti 外部中断 边沿触发 gpio 中断线"><td>EXTI</td><td>External Interrupt</td><td>外部中断线，把引脚电平变化变成中断信号通知 CPU，不用一直循环轮询引脚。</td><td><a href="drivers.html#exti">外部中断 EXTI</a></td></tr>
+                <tr data-k="ccr capture compare register 比较寄存器 pwm 占空比"><td>CCR</td><td>Capture/Compare Register</td><td>定时器捕获/比较寄存器，PWM 里存放比较阈值，决定高电平占空比。</td><td><a href="drivers.html#pwm">PWM 参数精讲</a></td></tr>
+                <tr data-k="vdda 模拟电源 adc 参考电压 基准"><td>VDDA</td><td>Analog Supply Voltage</td><td>芯片模拟电路供电电压引脚，常作 ADC 默认满量程参考电压，VDDA 不稳 ADC 读数就飘。</td><td><a href="drivers.html#adc">ADC 精讲</a></td></tr>
+                <tr data-k="lse low speed external 外部低速晶振 32.768k"><td>LSE</td><td>Low-Speed External Oscillator</td><td>外接 32.768kHz 低速晶振时钟源，32768 分频正好 1Hz，专门给 RTC 精准走时。</td><td><a href="drivers.html#rtc">RTC 精讲</a></td></tr>
+                <tr data-k="lsi low speed internal 内部低速 40khz 看门狗"><td>LSI</td><td>Low-Speed Internal Oscillator</td><td>芯片内部低速 RC 振荡器（F103 约 40kHz），免外部晶振但有温漂，常给看门狗 IWDG 用。</td><td><a href="drivers.html#iwdg">独立看门狗</a></td></tr>
+                <tr data-k="eeprom 电可擦 非易失存储 mac 地址存储"><td>EEPROM</td><td>Electrically Erasable Programmable ROM</td><td>电可擦可编程只读存储器，断电不丢数据的小芯片，常存网卡出厂 MAC 和配置。</td><td><a href="nic.html#nic-design">MAC 地址存储</a></td></tr>
+                <tr data-k="spp serial port profile 蓝牙串口 透传 hc-05"><td>SPP</td><td>Serial Port Profile</td><td>经典蓝牙串口协议，HC-05 等模块靠它模拟无线串口透传数据（iOS 原生不支持经典 SPP）。</td><td><a href="projects.html#p-car">蓝牙遥控小车</a></td></tr>
+                <tr data-k="crc 循环冗余校验 crc8 crc15 校验和"><td>CRC</td><td>Cyclic Redundancy Check</td><td>循环冗余校验，按多项式求余数生成校验码附在帧尾，抓传输中的多位翻转错误。</td><td><a href="protocols.html#onewire">1-Wire 与 CRC</a></td></tr>
+                <tr data-k="bmp280 气压计 气压传感器 海拔"><td>BMP280</td><td>Bosch Barometric Pressure Sensor</td><td>博世数字气压+温度传感器，I²C/SPI 接口，测气压变化推算海拔。</td><td><a href="projects.html#p-weather">桌面天气预报站</a></td></tr>
+                <tr data-k="bh1750 光照传感器 照度 lux lx"><td>BH1750</td><td>BH1750 Ambient Light Sensor</td><td>数字光照强度传感器（I²C 接口），直接输出照度值，单位勒克斯（lx）。</td><td><a href="projects.html#p-nightlight">小夜灯项目</a></td></tr>
+                <tr data-k="ws2812b 灯带 幻彩灯 rgb 可寻址"><td>WS2812B</td><td>WS2812B Addressable RGB LED</td><td>内置驱动芯片的单线可寻址 RGB 灯珠，一根数据线让每颗灯独立变色。</td><td><a href="projects.html#p-nightlight">小夜灯灯环</a></td></tr>
+                <tr data-k="am312 pir 人体红外 热释电 感应"><td>AM312</td><td>AM312 PIR Motion Sensor</td><td>微型人体热释电红外传感器模块，检测人体活动输出高低电平，常用于人来灯亮。</td><td><a href="projects.html#p-nightlight">AM312 感应</a></td></tr>
+</tbody>
         </table>
     </div>
 </section>
@@ -280,7 +296,22 @@
                 <tr data-k="smd tht 贴片 直插 封装"><td>SMD / THT</td><td>Surface Mount / Through-Hole</td><td>贴片元件焊在板子表面，直插元件引脚穿过板孔；新手常从直插练起。</td><td><a href="hardware.html">硬件选型与速查</a></td></tr>
                 <tr data-k="网卡 nic 以太网  phy mac"><td>网卡 / NIC</td><td>Network Interface Card</td><td>让设备接入以太网的硬件，通常由 MAC 控制器加 PHY 芯片组成。</td><td><a href="nic.html">网卡原理与设计</a></td></tr>
                 <tr data-k="mac phy 以太网 mdio"><td>MAC / PHY</td><td>Media Access Control / Physical Layer</td><td>MAC 负责数据链路帧，PHY 负责把信号变成网线上的电平，两者常经 MDIO 配置。</td><td><a href="nic.html">网卡原理与设计</a></td></tr>
-            </tbody>
+                            <tr data-k="bootrom 固化 启动 引导 第一段 rom"><td>BootROM</td><td>Boot Read-Only Memory</td><td>芯片出厂时固化在硅片里的第一段启动代码，刷不掉，负责把下一级引导程序读进片内 SRAM。</td><td><a href="linux.html#l2">Linux 启动链</a></td></tr>
+                <tr data-k="spl secondary program loader mlo boot0"><td>SPL</td><td>Secondary Program Loader</td><td>跑在片内 SRAM 里的精简引导器，专门初始化 DDR 内存并把完整 U-Boot 搬进内存。</td><td><a href="linux.html#l2">Linux 启动链</a></td></tr>
+                <tr data-k="uboot u-boot bootloader 引导 环境变量 tftp"><td>U-Boot</td><td>Das U-Boot (Universal Boot Loader)</td><td>嵌入式最常用的开源引导程序，提供串口命令行，负责把内核和设备树加载进内存并启动。</td><td><a href="linux.html#l2">Linux 启动链</a></td></tr>
+                <tr data-k="kdir kernel directory 内核编译目录 makefile"><td>KDIR</td><td>Kernel Directory</td><td>Makefile 里指向内核源码/构建目录的变量，编外部驱动模块时要借它的头文件和编译规则。</td><td><a href="linux.html#l5">内核模块编译</a></td></tr>
+                <tr data-k="bar base address register 基地址寄存器 pcie"><td>BAR</td><td>Base Address Register</td><td>PCIe 设备的地址映射窗口，把设备寄存器映射成内存地址，CPU 像访问内存一样读写设备。</td><td><a href="nic-dev.html#p2">网卡驱动 BAR 访问</a></td></tr>
+                <tr data-k="probe 探测 驱动回调 设备匹配 remove"><td>probe()</td><td>Probe Callback</td><td>内核发现匹配硬件后自动调用的驱动初始化函数，负责申请资源、初始化芯片、注册设备。</td><td><a href="nic-dev.html#p2">网卡驱动 probe</a></td></tr>
+                <tr data-k="iomem __iomem ioread32 iowrite32 寄存器映射"><td>__iomem</td><td>Kernel IO Memory Marker</td><td>Linux 内核给指针加的 IO 内存地址空间标记，配 ioread32/iowrite32 访问而不能直接 *p 解引用。</td><td><a href="nic-dev.html#p2">寄存器读写</a></td></tr>
+                <tr data-k="msix msi-x msi 中断 多队列"><td>MSI-X</td><td>Message Signaled Interrupts eXtended</td><td>消息信号中断扩展版，网卡写特定内存消息触发 CPU 中断，支持多队列各分一个向量。</td><td><a href="nic-dev.html#p2">网卡中断申请</a></td></tr>
+                <tr data-k="ethtool 网卡工具 链路状态 速率 双工"><td>ethtool</td><td>Ethernet Tool</td><td>Linux 查看和配置网卡速率、双工、链路状态、驱动信息的命令行工具。</td><td><a href="nic.html#nic-debug">网卡调试工具</a></td></tr>
+                <tr data-k="sfp sfp+ sfp28 光模块 光口 封装"><td>SFP / SFP+ / SFP28</td><td>Small Form-factor Pluggable</td><td>光模块标准封装：SFP 常指千兆、SFP+ 万兆（10G）、SFP28 25G，外观相近但速率规范不同。</td><td><a href="nic.html#nic-form">光口形态</a></td></tr>
+                <tr data-k="sriov sr-iov 虚拟化 网卡直通 vf"><td>SR-IOV</td><td>Single Root I/O Virtualization</td><td>单根 I/O 虚拟化，把一张物理网卡虚拟出多个 VF 直接分给虚拟机，绕开宿主机软件转发。</td><td><a href="nic.html#nic-datapath">SR-IOV 与 RDMA</a></td></tr>
+                <tr data-k="vf pf virtual function physical function 虚拟功能"><td>VF / PF</td><td>Virtual Function / Physical Function</td><td>SR-IOV 中的虚拟功能（分给各虚拟机的轻量通道）与物理功能（完整的物理网卡管理入口）。</td><td><a href="nic.html#nic-datapath">VF 与 PF</a></td></tr>
+                <tr data-k="iommu dma 重映射 地址翻译 内存保护 虚拟化"><td>IOMMU</td><td>I/O Memory Management Unit</td><td>I/O 内存管理单元，给外设 DMA 做地址翻译和权限隔离，防设备越界读写内存。</td><td><a href="nic.html#nic-arch">网卡架构与 DMA</a></td></tr>
+                <tr data-k="nmea nmea0183 gpgga gnrmc gngga gps 语句"><td>NMEA 0183</td><td>NMEA 0183 Standard</td><td>GPS/北斗模块串口输出的标准文本协议，如 $GNGGA、$GNRMC，逗号分隔经纬度时间。</td><td><a href="projects.html#p-lora">GPS 数据解析</a></td></tr>
+                <tr data-k="冷启动 cold start 热启动 gps 星历"><td>冷启动 / 热启动</td><td>Cold Start / Hot Start</td><td>GPS 完全断电无星历缓存的首次定位（约 30 秒收星历），对比有星历记忆的热启动（1–3 秒）。</td><td><a href="projects.html#p-lora">GPS 冷启动</a></td></tr>
+</tbody>
         </table>
 
         <div class="tpl-note">

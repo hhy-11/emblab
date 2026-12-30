@@ -63,6 +63,12 @@
                 <div><strong>RTC</strong></div><div>掉电走时</div><div>LSE 32.768kHz、VBAT</div><div>没接电池 / 每次复位重设</div>
             </div>
         </div>
+        <div class="tpl-note"><b>上面这张速览表里的 4 组缩写先扫盲（字母对应的中文名后面公式直接用）：</b><br>
+  ① <b>PSC / ARR / CCR</b>（<a href="#pwm">PWM 章节</a>细讲）：<b>PSC</b> = Prescaler 预分频寄存器，把定时器输入时钟先降频（72MHz ÷ (PSC+1)），决定计数器每跳一格花多久；<b>ARR</b> = Auto-Reload Register 自动重装寄存器，计数器从 0 数到 ARR 就溢出归零重来，决定一轮的总格数（即 PWM 周期）；<b>CCR</b> = Capture/Compare Register 捕获/比较寄存器，PWM 里用比较功能：计数值小于 CCR 输出高电平、到达 CCR 翻成低电平，所以 CCR 决定高电平占比（占空比）。公式里的 +1 是因为寄存器写 0 也代表 1 格、写 999 代表 1000 格；CubeMX 界面里的 <code>Prescaler</code> 就是 PSC，<code>Counter Period</code> 就是 ARR。<br>
+  ② <b>VDDA</b>（<a href="#adc">ADC 章节</a>细讲）：Analog Supply Voltage 模拟电源电压引脚（区别于数字电源 VDD），给片内 ADC 等模拟电路供电；F103 上它同时充当 ADC 默认的满量程参考电压，所以 VDDA 抖动或混进数字噪声，ADC 转换结果就会跟着跳。<br>
+  ③ <b>NVIC</b>（<a href="#exti">EXTI 章节</a>细讲）：Nested Vectored Interrupt Controller 嵌套向量中断控制器，Cortex-M 内核里统一管理所有中断开关、抢占优先级和“打断别人/被别人打断”关系的硬件总调度。<br>
+  ④ <b>LSE / VBAT</b>（<a href="#rtc">RTC 章节</a>细讲）：<b>LSE</b> = Low-Speed External 外部低速晶振时钟源，外接 32.768kHz 晶振（32768 分频正好 1Hz，走时准）；对应还有片内免晶振的 <b>LSI</b>（Low-Speed Internal 内部低速 RC，约 40kHz，省元件但有温漂，<a href="#iwdg">看门狗</a>常用它）。<b>VBAT</b> = Battery 备用电池供电引脚，主电源断开时由纽扣电池给 RTC 和备份寄存器续命。
+        </div><!-- 批次B术语补丁 -->
         <div class="kn-tip" style="margin-bottom:32px">
             下面每个外设都按同样的六段讲：<strong>白话原理 → 关键参数 → CubeMX 配置 → 完整代码 → 实测现象 → 5 条踩坑</strong>。
             建议边看边在 CubeMX 里点一遍，代码直接粘进 <code>main.c</code> 的用户代码区就能编译。

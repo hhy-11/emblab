@@ -46,6 +46,8 @@
         <div class="tech-stack">
           <span>STM32F103C8T6</span><span>AM312</span><span>BH1750</span><span>WS2812B</span><span>状态机</span>
         </div>
+        <div class="tpl-note"><b>器件型号看不懂？一句话点破：</b><b>AM312</b> 是微型人体热释电红外（PIR）感应模块，探测到人体活动引起的红外变化就输出高电平（只能判断“附近有没有人动”，分不清是谁）；<b>BH1750</b> 是 I²C 接口的数字光照强度传感器，芯片内部直接把光信号换算成照度值输出，单位是 lx（勒克斯，光照强度单位），不用自己标定光敏电阻曲线；<b>WS2812B</b> 是内置控制芯片的可寻址 RGB 灯珠，一根数据线串很多颗，每颗都能独立显示不同颜色（靠精确的微秒级单线时序把每颗灯的 24bit 颜色一位位送进去）。更多名词可查 <a href="glossary.html">嵌入式术语表</a>。
+        </div><!-- 批次B术语补丁 -->
 
         <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>照度 &lt; 30 lx 且检测到人 → 800 ms 渐亮到 40%；无人 30 s → 3 s 渐灭；待机 &lt; 1 mA。<br>
