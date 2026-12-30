@@ -13,6 +13,7 @@
 - SPI 外设跟做实验专栏（环回自测 / W25Q64 / OLED / ADC / 看门狗 / 综合排查 · 6 练习 + 12 自测）：<https://hhy-11.github.io/emblab/spi-labs.html>
 - RTOS 原理深入专栏（就绪表 / PendSV / 优先级反转 / 死锁 / 栈水位 / FromISR · 6 实验 + 12 自测）：<https://hhy-11.github.io/emblab/rtos.html>
 - 硬件零基础 4 课（第 0–3 课）：<https://hhy-11.github.io/emblab/hardware-start.html>
+- AI 智算网络进阶路线（网卡功能测试转型 · RDMA / RoCE / PFC/ECN + HCIP 与 NVIDIA 认证 · 12 条出关自测 + 面试 10 问）：<https://hhy-11.github.io/emblab/ai-nic-roadmap.html>
 
 > 本仓库是站点的**源码**，使用 GitHub Pages 直接发布静态页面，没有后端、没有构建步骤。
 
@@ -34,6 +35,7 @@
 | `protocols.html` / `drivers.html` / `nic.html` / `nic-dev.html` | 通信协议、外设驱动、网卡与网卡开发 |
 | `projects.html` / `tools.html` / `tool-guide.html` / `resources.html` | 项目清单、在线工具、33 张工具使用指南卡、开源资源与面试资料 |
 | `linux.html` | 嵌入式 Linux 专题 |
+| `ai-nic-roadmap.html` | 从网卡功能测试转向 AI 智算网络：两条 AI 路对比、起点差距、4 阶段 3–6 个月路线、软 RoCE / 真实网卡实验环境、8 个常见坑排错、HCIP-Datacom 与 NVIDIA 认证组合、12 条可勾选出关标准（本地进度与清空）、实测记录模板与面试 10 问 |
 
 ## 目录结构
 

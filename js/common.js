@@ -58,6 +58,7 @@ function initLayout() {
                 subLink('glossary.html', '嵌入式术语表', '按阶段查缩写与名词，一句话解释＋站内跳转') +
                 subLink('stage-checks.html', '每阶段出关自测', '7 阶段 28 项出关标准 + 现场演示，与路线图进度同步') +
                 subLink('starter-kit.html', '最小器材与选路', '8 题选路小测验 + 三档最小器材清单') +
+                subLink('ai-nic-roadmap.html', 'AI 智算网络进阶路线', '网卡测试转型：RDMA / RoCE / PFC/ECN + 考证 4 阶段') +
                 subLink('resources.html', '调试与面试手册', 'Bug 速查、面试题与开源资源')
         }
     ];
@@ -120,6 +121,7 @@ function initLayout() {
                 <a href="drivers.html">外设驱动</a>
                 <a href="linux.html">嵌入式Linux</a>
                 <a href="linux-labs.html">Linux 实操链</a>
+                <a href="ai-nic-roadmap.html">AI 智算网络进阶路线</a>
                 <a href="videos.html">视频课程</a>
                 <a href="tools.html">计算工具箱</a>
                 <a href="roadmap.html">学习路线图</a>
@@ -410,7 +412,8 @@ function buildSeqNav(curFile) {
         'resources.html': { prev: S('engineering.html'), next: S('projects.html'), rel: [['glossary.html', '术语表'], ['tool-guide.html', '工具使用指南']] },
         'videos.html': { prev: S('tracks.html'), next: S('tutorial.html'), rel: [['tutorial.html', '15 天 STM32 跟练课'], ['tool-guide.html', '工具使用指南']] },
         'starter-kit.html': { prev: S('tracks.html'), next: S('hardware-start.html'), rel: [['roadmap.html', '7 阶段路线图'], ['stage-checks.html', '每阶段出关自测']] },
-        'stage-checks.html': { prev: S('tracks.html'), next: S('hardware-start.html'), rel: [['roadmap.html', '7 阶段路线图'], ['starter-kit.html', '最小器材与选路']] }
+        'stage-checks.html': { prev: S('tracks.html'), next: S('hardware-start.html'), rel: [['roadmap.html', '7 阶段路线图'], ['starter-kit.html', '最小器材与选路']] },
+        'ai-nic-roadmap.html': { prev: S('nic-dev.html'), next: null, rel: [['nic.html', '网卡原理与设计'], ['starter-kit.html', '最小器材与选路']] }
     };
     var cur = byFile[curFile] || extras[curFile];
     if (!cur || (!cur.prev && !cur.next)) return '';

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="从网卡功能测试转向 AI 智算网络 / AI 基础设施测试的 3–6 个月实战路线：网卡数据通路进阶、HCIP-Datacom 考证重点、RDMA 与 RoCE 入门、PFC/ECN 无损网络、NCCL 与集群通信认知、NVIDIA NCA-AIIO / NCP-AIN 认证选择、出关自测与面试题库。">
+<meta name="theme-color" content="#f5f2e9">
+<script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmbLab">
+<meta property="og:title" content="AI 智算网络进阶路线（网卡测试转型）· EmbLab">
+<meta property="og:description" content="不写模型代码也能进 AI 行业：从网卡功能测试切入 AI 基础设施 / 智算网络测试的考证 + 实操路线。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>AI 智算网络进阶路线（网卡测试转型）· EmbLab</title>
+<link rel="stylesheet" href="css/style.css?v=14.8">
+<link rel="stylesheet" href="css/content.css?v=14.5">
+<link rel="stylesheet" href="css/tutorial.css?v=14.5">
+<link rel="stylesheet" href="css/tracks.css?v=1.2">
+<link rel="stylesheet" href="css/roadmap.css?v=1.0">
+    <link rel="stylesheet" href="css/polish.css?v=1.6">
+    <link rel="stylesheet" href="css/learn-path.css?v=1.2">
+<link rel="stylesheet" href="css/theme.css?v=1.3">
+<link rel="stylesheet" href="css/paper.css?v=1.0">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body data-page="ai-nic-roadmap">
+
+<section class="section">
+    <div class="container">
+        <div class="tpl-hero page-hero">
+            <div class="tpl-hero-badge">网卡进阶 · AI 基础设施方向</div>
+            <h1 class="tpl-title">从网卡功能测试到 AI 智算网络</h1>
+            <p class="tpl-desc">不写模型、不搞算法，也能进入 AI 行业。<b>大模型训练靠成千上万张 GPU 协同，而 GPU 之间靠高速网卡与 RDMA 网络传数据。</b>这条路线面向已经在做网卡基础功能测试（链路、驱动加载、管理面查询、吞吐打流）的人，用 <b>3–6 个月</b>补齐数据通路、数通协议、RDMA 与无损网络能力，考取对口证书，转向智算网络测试 / RDMA 测试 / 云网络性能测试岗位。</p>
+        </div>
+
+        <div class="tpl-roadmap">
+            <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
+            <table>
+                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><a href="#ai-net-choose">先分清两条“AI 路”</a></td><td>为什么选智算网络（基础设施），不硬转算法岗</td></tr>
+                    <tr><td>2</td><td><a href="#ai-net-gap">起点与终点差距</a></td><td>功能测试 vs AI 网络测试，到底差在哪几项</td></tr>
+                    <tr><td>3</td><td><a href="#ai-net-plan">4 阶段 3–6 个月路线</a></td><td>每个阶段学什么、敲什么命令、怎么验收</td></tr>
+                    <tr><td>4</td><td><a href="#ai-net-env">实验环境与器材清单</a></td><td>0 元软 RoCE 到真实 25G 网卡，每一档能练什么</td></tr>
+                    <tr><td>5</td><td><a href="#ai-net-pitfalls">常见坑与排错对照</a></td><td>8 个高频故障现象、原因与定位命令</td></tr>
+                    <tr><td>6</td><td><a href="#ai-net-cert">考证组合与费用</a></td><td>HCIP-Datacom、NVIDIA NCP-AIN / NCA-AIIO 怎么排</td></tr>
+                    <tr><td>7</td><td><a href="#ai-net-check">出关自测清单</a></td><td>12 条可勾选验收标准，确认自己真学会了</td></tr>
+                    <tr><td>8</td><td><a href="#ai-net-job">求职关键词与面试 10 问</a></td><td>简历怎么写、搜什么岗位、必背面试题</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-prereq" style="margin:0 0 14px;padding:14px 18px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-left:3px solid var(--accent-primary,#1f6f43);border-radius:10px;background:var(--bg-card,rgba(255,255,255,.03));font-size:13.5px;line-height:1.85;color:var(--text-secondary,#94a3b8);">
+            <b style="color:var(--text-primary,#e2e8f0);">开始之前 · 前置条件：</b>正在做网卡基础功能测试（链路、驱动加载、管理面查询、吞吐打流），熟悉 Linux 命令行与基础网络概念。网卡硬件结构、DMA 描述符环与基础命令见 <a href="nic.html">网卡与网络硬件</a>，真实板卡驱动与上电调试见 <a href="nic-dev.html">网卡硬件实战</a>；本页不重复硬件原理，直接接它们的进阶部分。
+        </div>
+        <div class="tpl-env" style="margin:0 0 14px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：Ubuntu 22.04 / RHEL 8+ · Linux 5.15+ · rdma-core 40+ · perftest 4.x · iperf3 3.x · 华为 eNSP 1.3+；命令以 eth0 / mlx5_0 为例，按实际网卡名替换</div>
+        <div class="tpl-note">
+            <b>工期估算说明：</b>按每天业余 2–3 小时（外加部分工作时间实操）估算，全职学习约可压缩到 2.5–4 个月。考证可按自己节奏约考，不必等全部学完再报名——建议先定考试日期倒逼进度。
+        </div>
+    </div>
+</section>
+
+<section id="ai-net-choose" class="section">
+    <div class="container">
+        <h2 class="section-title">先分清两条“AI 路”</h2>
+        <p class="section-subtitle">很多人一说转 AI 就去背神经网络，结果浪费了半年时间</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>对比项</th><th>路线 A：AI 基础设施 / 智算网络（推荐你走）</th><th>路线 B：AI 算法 / 大模型开发（不建议硬转）</th></tr></thead>
+            <tbody>
+                <tr><td><b>干什么</b></td><td>搭 GPU 集群网络、调 RDMA/RoCE、测高速网卡吞吐与时延、定位拥塞与丢包、保障万卡训练不掉速</td><td>写 Python/PyTorch 训模型、微调、做 RAG 应用、调网络结构与超参</td></tr>
+                <tr><td><b>日常语言/工具</b></td><td>Linux、ethtool、perftest、交换机配置（PFC/ECN/BGP）、Python/Shell 写自动化测试脚本</td><td>Python、PyTorch、Transformers、CUDA、数学推导</td></tr>
+                <tr><td><b>你的现有经验算数吗</b></td><td><b>高度算数：</b>每天摸的就是网卡、驱动、固件和测试环境</td><td><b>几乎清零：</b>网卡测试经验帮不上算法面试</td></tr>
+                <tr><td><b>证书参考</b></td><td><b>HCIP-Datacom</b>（打数通底子）→ <b>NVIDIA NCP-AIN</b>（智算网络专业认证，入门可先看 NCA-AIIO）</td><td>HCIA-AI / HCIP-AI（注意：单靠这张证很难进算法岗）</td></tr>
+                <tr><td><b>典型目标岗位</b></td><td>智算网络测试工程师、RDMA 测试工程师、高速网卡/智能网卡(DPU)测试工程师、云网络测试（性能方向）、智算中心网络运维</td><td>算法工程师、大模型应用开发工程师</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>核心判断：</b>在 AI 基础设施这条线上，你的竞争力公式是 <b>“懂网卡硬件/固件 + 懂网络协议 + 能压出性能瓶颈并定位原因”</b>，而不是去和计算机硕士卷深度学习数学。AI 训练的瓶颈常常在通信而不在算力，懂网络的人在这里非常稀缺。
+        </div>
+    </div>
+</section>
+
+<section id="ai-net-gap" class="section">
+    <div class="container">
+        <h2 class="section-title">起点与终点差距</h2>
+        <p class="section-subtitle">你现在做的功能性测试并不低级，它只是这条链条的第一层</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>维度</th><th>现在：基础功能 / 管理面测试</th><th>目标：AI 网络 / 性能测试</th><th>需要补的动作</th></tr></thead>
+            <tbody>
+                <tr><td><b>测试对象</b></td><td>网卡能不能识别、灯亮不亮、IP 能不能配、LLDP/热插拔/带外管理是否正常</td><td>网卡在极限并发、拥塞、多流干扰下还能跑多少 Gbps、多少微秒时延</td><td>从“用例通过/不通过”转向“指标测量与瓶颈归因”</td></tr>
+                <tr><td><b>协议栈位置</b></td><td>以太网二层链路、ICMP ping、常规 TCP 打流</td><td>TCP/IP 拥塞控制、UDP 可靠传输（RoCE v2 基于 UDP）、RDMA Verbs</td><td>补数通核心协议（随 HCIP-Datacom 一起学）</td></tr>
+                <tr><td><b>关键指标</b></td><td>Link Up/Down、协商速率、功能状态位</td><td>吞吐量（Gbps / Message Rate）、端到端时延、抖动、丢包率、PCIe 带宽占用</td><td>学会用 <code>ethtool -S</code>、<code>perf</code>、<code>perftest</code> 定位瓶颈层</td></tr>
+                <tr><td><b>网络环境</b></td><td>单机单卡、直连对端、普通以太网交换机</td><td>多台服务器 + Leaf-Spine 架构 + 无损队列配置（PFC/ECN）</td><td>理解二层/三层组网、MTU（含 RoCE MTU 与以太网 MTU）、QoS</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            <b>关于补硬件知识：</b>硬件知识继续补是对的，但请优先补 <b>PCIe 链路（LTSSM、LnkCap vs LnkSta、TLP 开销、Relaxed Ordering）、DMA 与描述符环、中断机制（MSI-X / RSS）</b>，暂时别把大量时间投到模拟电路、运放或复杂 PCB 画板上——AI 网络测试岗不考你画原理图。
+        </div>
+    </div>
+</section>
+
+<section id="ai-net-plan" class="section">
+    <div class="container">
+        <h2 class="section-title">4 阶段 3–6 个月路线</h2>
+        <p class="section-subtitle">证书（HCIP）与硬技能（RDMA/性能测试）两条腿一起走</p>
+
+        <h3>阶段 1 · 第 1–2 周：把网卡数据通路从“会用”变成“会算、会查”</h3>
+        <p>目标：不再只是照着脚本跑用例，而是看到吞吐不达标时能立刻说出去查哪一层。</p>
+        <ul>
+            <li><b>重读并吃透</b> <a href="nic.html#nic-form">nic.html 第 2 章（PCIe 带宽计算）</a> 与 <a href="nic.html#nic-datapath">第 4 章（数据通路）</a>，做到不看资料算出“双口 25G 插在 PCIe 3.0 x8 上满载够不够”。</li>
+            <li><b>吃透 5 组排查命令</b>（在实验室任意 Linux 网卡上练到盲敲）：</li>
+        </ul>
+        <div class="tpl-code">
+            <pre><code># 1. 看 PCIe 实际协商速率和通道宽度（对比 LnkCap 最大能力与 LnkSta 当前状态）
+sudo lspci -vvv -s &lt;BDF&gt; | grep -E "LnkCap|LnkSta"
+
+# 2. 看网卡支持几个队列、当前开了几个、收发包怎么绑核
+ethtool -l eth0
+grep eth0 /proc/interrupts
+
+# 3. 看收发环形缓冲区（Ring Buffer）当前值与最大值
+ethtool -g eth0
+
+# 4. 看硬件统计：定位是 CRC 错、没缓冲区（no_buf / miss）还是丢包
+ethtool -S eth0 | grep -Ei "drop|err|miss|no_buf|discard"
+
+# 5. 多线程、多流并发打流（单流打不满 10G/25G 是常态，必须加 -P）
+iperf3 -c &lt;对端IP&gt; -t 60 -P 8 -J &gt; result.json</code></pre>
+        </div>
+        <div class="tpl-success">
+            <b>阶段 1 出关标准：</b>给你一台“25G 网卡只能跑出 6 Gbps”的机器，你能按顺序说出至少 5 个排查点（PCIe 降速/降宽 → 单队列单核打满 → MTU 不一致 → Ring 太小丢包 → 中断合并/Offload 设置），并用命令逐一验证。
+        </div>
+
+        <h3>阶段 2 · 第 1–3 个月：拿下 HCIP-Datacom，把数通地基打牢</h3>
+        <p>目标：考取 <b>HCIP-Datacom</b> 证书作为敲门砖，同时把智算网络真正用到的数通知识学会。HCIP-Datacom 需要通过 <b>2 门笔试</b>（无实验机试）：</p>
+        <table class="tpl-table">
+            <thead><tr><th>科目代码</th><th>科目名称</th><th>考试费参考</th><th>对你的重要程度与学法</th></tr></thead>
+            <tbody>
+                <tr><td><b>H12-821</b></td><td>HCIP-Datacom-Core Technology（核心技术，必考）</td><td>300 USD</td><td>OSPF、IS-IS、BGP、路由引入与策略、组播、QoS、VLAN 进阶——智算网底层 BGP 和 QoS 就在这里</td></tr>
+                <tr><td><b>H12-831</b></td><td>HCIP-Datacom-Advanced Routing &amp; Switching Technology（选考中最通用）</td><td>180 USD</td><td>高级路由交换、<b>VXLAN / EVPN</b>、MPLS 等——数据中心 Spine-Leaf 网络核心，优先学透 VXLAN/EVPN</td></tr>
+            </tbody>
+        </table>
+        <ul>
+            <li><b>学习侧重点：</b>把精力多分给 <b>BGP、OSPF、组播、QoS（分类标记、队列调度 SP/WRR、拥塞避免 RED/WRED）、VXLAN/EVPN</b>。运营商专线/传统广域网细枝末节（如复杂的 LDP/MPLS 细节）考试前突击即可，别陷进去。</li>
+            <li><b>为什么 AI 网络岗要看数通：</b>当 RoCE 规模变大，很多智算集群用 <b>RoCE over BGP / EVPN</b> 组网，网络工程师面你时照样问 OSPF/BGP 邻居起不来怎么查。</li>
+            <li><b>练手环境：</b>本地电脑装华为 eNSP（或用 HCL/在线实验平台）拉两台交换机两台路由器，把 BGP 邻居、VLAN、QoS 策略敲一遍，面试问配置才有底气。</li>
+        </ul>
+
+        <h3>阶段 3 · 第 2–4 个月（与考证后半程重叠）：RDMA、RoCE 与无损网络实战</h3>
+        <p>这是从普通网卡测试跳到 AI 网络岗的<b>决定性一步</b>。前面两个月是在打地基，从这里开始才是 AI 数据中心真正的核心技术。</p>
+
+        <h4>① 先搞懂 5 个核心概念（建议做成自己的笔记）</h4>
+        <table class="tpl-table">
+            <thead><tr><th>概念</th><th>一句话人话解释</th><th>面试常怎么问</th></tr></thead>
+            <tbody>
+                <tr><td><b>Kernel Bypass（内核旁路）</b></td><td>应用程序直接读写网卡队列，数据收发不再经过 Linux 内核协议栈拷贝，省 CPU、降延迟</td><td>RDMA 为什么比 TCP Socket 延迟低、CPU 占用低？</td></tr>
+                <tr><td><b>Zero Copy（零拷贝）与 DMA</b></td><td>网卡用 DMA 直接读写应用预注册的内存（Pinned Memory），不做内存间来回拷贝</td><td>为什么 RDMA 要 pin memory？和你在 nic.html 学的 DMA 什么关系？</td></tr>
+                <tr><td><b>QP（Queue Pair，队列对）</b></td><td>RDMA 通信的基本端点：一个 Send Queue + 一个 Receive Queue，上层用 ibverbs API 提交 WR（Work Request）</td><td>QP 有哪几种类型（RC / UD / UC）？RC（可靠连接）和 UD（不可靠数据报）区别？</td></tr>
+                <tr><td><b>InfiniBand vs RoCE v2</b></td><td>IB 是专用高性能网络（独立二层协议，配 IB 交换机）；RoCE v2 把 RDMA 报文封装进 UDP/IP（目的 UDP 端口 <b>4791</b>），跑在普通以太网交换机上</td><td>为什么智算中心既有人用 IB 也有人用 RoCE？RoCE v2 为什么要套 UDP？（答：为了跨三层 IP 路由；目的端口 4791 固定，靠 UDP 源端口携带 QP 熵值参与 ECMP 哈希分流）</td></tr>
+                <tr><td><b>无损以太网：PFC + ECN</b></td><td>RDMA 对丢包极度敏感（传统 go-back-N 重传或连接卡死）。<b>PFC</b>（802.1Qbb，按优先级暂停上游发送）防丢包；<b>ECN</b>（显式拥塞通知，给拥塞包打 CE 标记让发送端主动降速）防拥塞排队</td><td>PFC 和 ECN 有什么区别？PFC 配不好会有什么副作用？（答：队头阻塞 Head-of-Line Blocking，极端配置下引发 PFC 死锁 / PFC 风暴）</td></tr>
+            </tbody>
+        </table>
+
+        <h4>② 动手实验：怎么测 RDMA（有卡怎么做，没卡怎么学）</h4>
+        <div class="tpl-code">
+            <pre><code># 【状态检查】查看 RDMA 设备与端口状态（需要安装 rdma-core / libibverbs-utils）
+rdma link show
+ibv_devinfo -v | head -50
+
+# 【perftest 带宽与时延测试】两台机器（Server 端先启动，Client 端后连）
+# 服务端（假设网卡名对应 mlx5_0）：
+ib_write_bw -d mlx5_0 --ib-port 1 -s 1048576 -D 30 --report_gbits
+# 客户端（打 1MB 消息块，跑 30 秒，以 Gbit/s 显示）：
+ib_write_bw -d mlx5_0 --ib-port 1 -s 1048576 -D 30 --report_gbits &lt;服务端IP&gt;
+
+# 测小消息时延（2 字节消息，测双边时延 bidirectional）：
+ib_write_lat -d mlx5_0 -s 2 -n 10000 -b &lt;服务端IP&gt;
+
+# 读操作带宽（注意对比 write 和 read 的差异）：
+ib_read_bw -d mlx5_0 -s 65536 -D 30 --report_gbits &lt;服务端IP&gt;
+
+# 【如果没有 RDMA 网卡】用内核自带 Soft-RoCE（rxe）在普通以太网卡上体验 Verbs 流程
+# 两台普通 Linux 机器（或两台虚拟机互通）都能做：
+sudo modprobe rdma_rxe
+sudo rdma link add rxe0 type rxe netdev eth0    # 老版本内核命令是 rxe_cfg add eth0
+# 之后照样能跑 ib_write_bw -d rxe0 ...（注意：rxe 是软件模拟，测不出真硬件微秒级时延，只用于熟悉流程）</code></pre>
+        </div>
+
+        <div class="tpl-note">
+            <b>关于买/借实验卡：</b>如果公司实验室有闲置的 <b>Mellanox ConnectX-4 Lx（25G，支持 RoCE）或 ConnectX-5</b>，主动申请借来搭实验环境是性价比最高的练手机会；想自己买二手学习，注意搭配对应速率的光模块或 DAC 线，并确认交换机端口能开 PFC/ECN（初期直连背对背测试不需要交换机也能跑通带宽测试）。
+        </div>
+
+        <div class="tpl-success">
+            <b>阶段 3 出关标准：</b>不看笔记画出 TCP 收发 vs RDMA 收发的数据路径对比图；能独立在双机跑通 <code>ib_write_bw</code> / <code>ib_write_lat</code>；能讲清 PFC 与 ECN 各自解决什么问题、为什么不能只开 PFC 不开 ECN。
+        </div>
+
+        <h3>阶段 4 · 第 4–6 个月：AI 集群网络认知 + NVIDIA 认证 + 作品集包装</h3>
+        <ul>
+            <li><b>理解 GPU 集群通信在测什么：</b>
+                <ul>
+                    <li><b>NCCL（NVIDIA Collective Communications Library）</b>：多 GPU 之间做集合通信的库。AI 训练里大量操作是 <b>AllReduce</b>（把多台机器的梯度求和再发回每台机器）。</li>
+                    <li><b>为什么网络一抖训练就慢：</b>分布式训练是“木桶效应”——一个 Step 必须等最慢的那张卡通信完才能进入下一步（同步屏障）。一张网卡丢包或 PFC 队头阻塞，拖慢的是整个 GPU 集群。</li>
+                    <li><b>了解 nccl-tests：</b>知道官方有 <code>nccl-tests</code> 性能测试工具（如 <code>all_reduce_perf</code>），输出里的 <code>busbw</code>（总线带宽）就是衡量集群互联好不好的关键指标。单机单卡可先验证编译与工具链（1 个 rank 的 AllReduce 只在本地内存跑，测不到网络）；真正衡量集群互联需单机多卡或多机多卡，通常由集群团队搭好，你作为测试/运维负责看指标和定位瓶颈。</li>
+                </ul>
+            </li>
+            <li><b>考 NVIDIA 认证（二选一或递进）：</b>
+                <ul>
+                    <li><b>想稳妥过渡 → NCA-AIIO</b>（NVIDIA-Certified Associate: AI Infrastructure and Operations，助理级）：考 AI 基础设施组成（GPU 服务器、网络、存储、散热供电基础）与日常运维概念。适合作为第一张 AI 基础设施证书。</li>
+                    <li><b>想直接冲高含金量 → NCP-AIN</b>（NVIDIA AI Networking，专业级）：专注 AI 网络（InfiniBand、NVIDIA Spectrum-X 以太网、网络规划与故障排查）。对英文技术阅读有要求，建议学完阶段 3 的 RDMA 与无损网络后再准备。</li>
+                    <li>报名与最新考纲以 <a href="https://www.nvidia.com/en-us/learn/certification/" target="_blank" rel="noopener">NVIDIA 官方认证页</a> 为准。</li>
+                </ul>
+            </li>
+            <li><b>做一份放进简历的作品（比多背 100 道题有用）：</b>
+                <ul>
+                    <li>在 GitHub 建一个仓库（比如叫 <code>nic-perf-toolkit</code>），写一个 <b>Shell 或 Python 自动化压测脚本</b>：自动跑多组 <code>iperf3 -P</code> 并发、采集压测前后的 <code>ethtool -S</code> 错误计数与 CPU 软中断分布、生成一张吞吐/丢包对比表格或 Markdown 报告。</li>
+                    <li>把你排查过的 1–2 个真实问题写成复盘文章放进仓库 README（例如“25G 网卡单流跑不满，定位到中断绑定或 MTU 的过程”）。面试时直接打开给面试官看，胜过简历上写“熟悉网络测试”四个字。</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h4>③ 实测记录模板（写进作品集仓库，别只贴命令）</h4>
+        <p>每做一轮实验，把「环境 + 数字 + 结论」记成一张固定表；面试时这就是你能拿得出手的证据。</p>
+        <table class="tpl-table">
+            <thead><tr><th>记录项</th><th>填什么</th><th>例子</th></tr></thead>
+            <tbody>
+                <tr><td>硬件与环境</td><td>网卡型号、固件、槽位、内核与工具版本</td><td>ConnectX-4 Lx 25G · fw 28.39.1002 · PCIe 3.0 x8 · Ubuntu 22.04 / rdma-core 46</td></tr>
+                <tr><td>链路与队列</td><td><code>LnkCap</code> / <code>LnkSta</code>、队列数、Ring 大小</td><td>LnkCap x8 8GT/s，LnkSta x8 8GT/s；combined 8，ring 1024</td></tr>
+                <tr><td>TCP 基线</td><td><code>iperf3 -P</code> 并发数、吞吐均值与抖动、软中断 CPU</td><td>-P 8：23.4 Gbps，抖动 ±0.6 Gbps，irq 单核峰值 82%</td></tr>
+                <tr><td>RDMA 对比</td><td><code>ib_write_bw</code> / <code>ib_write_lat</code> 的消息大小、带宽与时延</td><td>1 MB：24.1 Gbps；2 B：1.9 μs（真卡数据，rxe 不可混写）</td></tr>
+                <tr><td>拥塞与错误</td><td><code>ethtool -S</code> 丢包/PFC PAUSE 计数、ECN CE 标记</td><td>压测 30 min：drop 0，PAUSE 12 次，CE 0</td></tr>
+                <tr><td>结论与下一步</td><td>瓶颈在哪一层、改了什么、改善多少</td><td>单流受限于单核软中断，-P 8 后吞吐 6.2 → 23.4 Gbps；下一步测 PFC 阈值</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-success">
+            <b>阶段 4 出关标准：</b>能解释 NCCL AllReduce 为什么会因一张网卡变慢而拖慢整个集群；能说清 NCA-AIIO 与 NCP-AIN 的定位差别；GitHub 或简历里有一份含环境、真实数字、结论与复现步骤的压测/排障报告，面试时可以直接打开讲。
+        </div>
+    </div>
+</section>
+
+
+<section id="ai-net-env" class="section">
+    <div class="container">
+        <h2 class="section-title">实验环境与器材清单</h2>
+        <p class="section-subtitle">按预算和实验室条件挑一档，别因为没买卡就停在第 3 阶段门口</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>档位</th><th>需要什么</th><th>能练到哪一步</th><th>练不到什么</th></tr></thead>
+            <tbody>
+                <tr><td><b>0 元 · 软件模拟</b></td><td>两台 Linux 虚拟机（同网段互通），安装 <code>rdma-core</code> / <code>perftest</code> / <code>iperf3</code>，用 <code>rdma_rxe</code> 建 Soft-RoCE</td><td>熟悉 <code>rdma link</code>、<code>ibv_devinfo</code>、<code>ib_write_bw</code> / <code>ib_write_lat</code> 的参数与输出，把 Verbs 流程跑通</td><td>软件模拟走 CPU，测不出真实微秒级时延、PCIe 瓶颈与 PFC/ECN 硬件行为</td></tr>
+                <tr><td><b>入门 · 单卡直连</b></td><td>一台带空余 PCIe x8 以上槽位的主机 + 二手 Mellanox ConnectX-4 Lx（25G，支持 RoCE v2）+ DAC 线直连另一台机器</td><td>真实 <code>ib_write_bw</code> 带宽/时延测试、PCIe 降速排查、队列与中断绑核、多流吞吐</td><td>没有交换机，复现不了 PFC 暂停帧、ECN 标记与多跳拥塞</td></tr>
+                <tr><td><b>进阶 · 无损网络</b></td><td>支持 PFC/ECN/DCQCN 的 25G/100G 交换机 + 两台以上服务器（公司实验室借用优先）</td><td>复现 ECN 拥塞标记、PFC 队头阻塞、RoCE over BGP/EVPN 与 Leaf-Spine 组网</td><td>万卡级 NCCL 调优需要集群环境，认知到指标层面即可</td></tr>
+                <tr><td><b>数通 · 仿真</b></td><td>华为 eNSP（或 HCL）拉 2–4 台交换机/路由器</td><td>OSPF、BGP 邻居、VLAN、QoS 分类标记与队列调度、VXLAN/EVPN 配置</td><td>仿真跑不出真实高速网卡吞吐，别拿它代替性能测试</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-note">
+            <b>虚拟化提醒：</b>rxe 软件模拟在虚拟机里跑没问题，但真 RDMA 卡要测性能，尽量用物理机直通（SR-IOV VF 或 PCI Passthrough），避免虚拟交换机引入额外抖动；进 BIOS 确认已开启 SR-IOV 与 IOMMU，启动参数按发行版要求配 <code>intel_iommu=on</code> 或 <code>amd_iommu=on</code>。
+        </div>
+    </div>
+</section>
+
+<section id="ai-net-pitfalls" class="section">
+    <div class="container">
+        <h2 class="section-title">常见坑与排错对照</h2>
+        <p class="section-subtitle">从「命令报错不知道查什么」到「按表逐层定位」，这张表比多背十道题更实用</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>现象</th><th>常见原因</th><th>先敲这几条命令</th></tr></thead>
+            <tbody>
+                <tr><td><code>ibv_devinfo</code> 看不到设备 / 找不到 <code>mlx5_0</code></td><td>驱动未加载、固件不兼容或内核模块被黑名单拦截</td><td><code>lspci -nn | grep -i mellanox</code> · <code>dmesg | grep -i mlx5</code> · <code>modinfo mlx5_core</code></td></tr>
+                <tr><td>两台机器 RoCE 直连打不通</td><td>IP 不同网段、VLAN 不一致、防火墙拦 UDP 4791、两端 RoCE MTU 不匹配</td><td><code>ip addr</code> · <code>sudo firewall-cmd --list-ports</code> · <code>ibv_devinfo -v | grep -i mtu</code></td></tr>
+                <tr><td><code>ib_write_bw</code> 能通但只有理论带宽的三分之一</td><td>PCIe 降速/降宽、单 QP 单核瓶颈、队列数或中断绑核不合理</td><td><code>lspci -vvv -s &lt;BDF&gt; | grep -E "LnkCap|LnkSta"</code> · <code>ib_write_bw -q 4 ...</code> · <code>grep mlx5 /proc/interrupts</code></td></tr>
+                <tr><td>大流跑一会儿吞吐断崖下跌、时延飙高</td><td>PFC PAUSE 帧风暴、ECN 阈值不合理或队列拥塞</td><td>交换机看 PFC/ECN 计数 · <code>ethtool -S eth0 | grep -i pause</code> · <code>perfquery</code></td></tr>
+                <tr><td><code>iperf3 -P 8</code> 仍上不去，软中断单核 100%</td><td>RSS 多队列没开、中断集中在一个 CPU 核</td><td><code>ethtool -l eth0</code> · <code>grep eth0 /proc/interrupts</code> · 检查 <code>irqbalance</code> 状态</td></tr>
+                <tr><td>抓包看到超过 1500 字节的「巨包」</td><td>TSO/GSO/GRO offload 在协议栈或网卡侧合并分段，不是链路异常</td><td><code>ethtool -k eth0 | grep -E "tso|gso|gro"</code>，临时关掉复测对比</td></tr>
+                <tr><td>eNSP 里 BGP 邻居起不来</td><td>未指定 Loopback 源地址、ACL 拦 TCP 179、AS 号或对端地址写错</td><td><code>display bgp peer</code> · <code>display current-configuration | section bgp</code></td></tr>
+                <tr><td>虚拟机看不到 SR-IOV VF</td><td>BIOS 未开 SR-IOV/IOMMU、驱动不支持或硬件 VF 上限为 0</td><td><code>dmesg | grep -i iommu</code> · <code>cat /sys/class/net/eth0/device/sriov_totalvfs</code></td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>安全提醒：</b>PFC/ECN 阈值与 DCQCN 参数会影响整台交换机上所有业务流。练习时只在隔离的实验交换机上改，不要在在线训练集群直接试「故意配坏 PFC」；改配置前先导出原配置并确认回退步骤。
+        </div>
+    </div>
+</section>
+
+<section id="ai-net-cert" class="section">
+    <div class="container">
+        <h2 class="section-title">考证组合与费用对照</h2>
+        <p class="section-subtitle">不要一口气报五六张证：下面按优先级排好了（费用为常见参考，以官网实时价格为准）</p>
+
+        <table class="tpl-table">
+            <thead><tr><th>优先级</th><th>认证</th><th>考试代码与科目数</th><th>费用参考</th><th>什么时候考 / 值不值得</th></tr></thead>
+            <tbody>
+                <tr><td><b>首选（前 3 个月）</b></td><td>华为 HCIP-Datacom</td><td>H12-821（必考）+ H12-831（选考）共 2 门笔试</td><td>合计 480 USD（约 ¥3400–3600，按汇率波动）</td><td>国内数通/网络岗通用敲门砖，资料与模拟题多。注意有 3 年有效期，且两门建议间隔不要拖太久</td></tr>
+                <tr><td><b>进阶（第 4–6 月+）</b></td><td>NVIDIA NCP-AIN</td><td>NCP-AIN 单科专业考试</td><td>以官网为准</td><td>对口智算网络 / AI 集群网络，配合 RDMA 实操效果显著</td></tr>
+                <tr><td><b>备选过渡</b></td><td>NVIDIA NCA-AIIO</td><td>NCA-AIIO 单科助理级考试</td><td>以官网为准</td><td>预算和精力有限时，作为 AI 基础设施入门认证</td></tr>
+                <tr><td><b>特定分支</b></td><td>HCIP-Cloud Computing / 公有云架构</td><td>H13-527（私有云）或 H13-821（公有云架构）单科</td><td>约 300 USD</td><td><b>只有</b>你想转云平台底层网络/云运维，而不是智算网络时才选。注意 H13-821 与数通 H12-821 极易混淆</td></tr>
+                <tr><td><b>国企/职称向</b></td><td>软考中级「网络工程师」</td><td>基础 + 应用技术两科（机考，需一次全过）</td><td>各省报名约 ¥150–300</td><td>如果想跳槽去国企/研究所或需要职称落户，这个性价比最高；但一年通常只有固定考期（关注软考官网 ruankao.org.cn）</td></tr>
+            </tbody>
+        </table>
+
+        <div class="tpl-warn">
+            <b>认证常识提醒：</b>HCIP 笔试通常在 Pearson VUE 预约，考后当场或很快出成绩；华为证书有效期为 <b>3 年</b>，到期需重认证。任何证书都只是简历筛选环节的加分项，真正决定能不能从功能测试岗跳到 AI 网络岗的，是第 3 阶段你能否把 RDMA 和性能调优讲透。
+        </div>
+    </div>
+</section>
+
+<section id="ai-net-check" class="section">
+    <div class="container">
+        <h2 class="section-title">出关自测清单</h2>
+        <p class="section-subtitle">学没学会，看这 12 条能不能不靠搜索独立完成</p>
+
+        <div class="rm-progress-card" id="aiProgressCard">
+            <div class="rm-pg-label">本页自测进度</div>
+            <div class="rm-progress-track" id="aiProgressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rm-progress-fill" id="aiProgressFill"></div></div>
+            <div class="rm-progress-num" id="aiProgressNum" aria-live="polite">已完成 0 / 12 项</div>
+            <button type="button" class="rm-reset" id="aiReset">清空勾选</button>
+        </div>
+        <div class="tpl-table">
+            <table style="width:100%;margin:0;">
+                <thead><tr><th style="width:70px;">勾选</th><th>验收标准（对应阶段）</th></tr></thead>
+                <tbody>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-1" aria-label="自测1"></td><td>能手算 PCIe 4.0 x16 与 PCIe 3.0 x8 的可用带宽上限，并判断一块双口 100G 网卡插进去会不会有瓶颈（阶段 1）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-2" aria-label="自测2"></td><td>能在 10 分钟内用 <code>lspci</code>、<code>ethtool</code>、<code>/proc/interrupts</code> 对一台吞吐异常的服务器做完链路、队列、Ring、错误计数检查（阶段 1）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-3" aria-label="自测3"></td><td>能解释 MTU 设为 1500 和 9000（Jumbo Frame）对 25G/100G 吞吐和 CPU 占用的影响，并说出 RDMA MTU（如 4096）与 IP MTU 不是一回事（阶段 1/2）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-4" aria-label="自测4"></td><td>能通过 H12-821 模拟题自测稳定在 80% 以上，讲清 BGP 邻居建立不起来的 5 个常见原因（阶段 2）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-5" aria-label="自测5"></td><td>能解释 QoS 里队列调度（SP/WRR）和拥塞避免（RED/ECN 标记）分别干什么，并说出 PFC 属于哪一层机制（阶段 2/3）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-6" aria-label="自测6"></td><td>不看书说出 Kernel Bypass、DMA 零拷贝、Pinned Memory 三者的关系（阶段 3）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-7" aria-label="自测7"></td><td>能在两台机器（真 RDMA 卡或 rxe 软件模拟）上跑通 <code>ib_write_bw</code> 与 <code>ib_write_lat</code>，并解释为什么 1MB 大块测带宽而 2 字节小块测时延（阶段 3）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-8" aria-label="自测8"></td><td>能用大白话向外行解释清楚 RoCE v2 为什么要用 UDP 封装，以及端口 4791 是谁（阶段 3）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-9" aria-label="自测9"></td><td>能完整对比 PFC 与 ECN：触发时机、动作对象（暂停 vs 降速标记）、常见风险（PFC 死锁 / 队头阻塞）（阶段 3）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-10" aria-label="自测10"></td><td>能解释“为什么大模型分布式训练时，一张网卡吞吐下降会拖慢所有 GPU”（木桶效应 / AllReduce 同步）（阶段 4）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-11" aria-label="自测11"></td><td>GitHub 或简历里有一份可展示的压测/排障脚本或测试报告，且里面有具体数字与结论，而不只是命令罗列（阶段 4）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-12" aria-label="自测12"></td><td>把招聘软件里 5 个「智算网络测试 / RDMA 测试」JD 里的要求逐条对照自己的技能，命中率超过 60%（阶段 4）</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="section-subtitle" style="margin-top:8px;">注：本页勾选状态保存在当前浏览器本地（键 emblab_ai_nic_checks_v1），仅作自评参考，可随时点「清空勾选」重来。</p>
+    </div>
+</section>
+
+<section id="ai-net-job" class="section">
+    <div class="container">
+        <h2 class="section-title">求职关键词与面试 10 问</h2>
+        <p class="section-subtitle">最后一步：让面试官找到你、让你答得上</p>
+
+        <h3>招聘软件直接搜这些岗位名</h3>
+        <div class="tpl-code">
+            <pre><code>智算网络测试 / AI 网络测试 / RDMA 测试工程师 / RoCE 测试
+高速网卡测试（选要求 25G/100G+ 或 RDMA 的，避开纯点灯/插拔功能岗）
+DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工程师
+智算中心网络运维 / AI Infra 运维（基础设施运维方向）</code></pre>
+        </div>
+
+        <h3>简历里“现在的工作”怎么改写更有竞争力</h3>
+        <table class="tpl-table">
+            <thead><tr><th>平淡写法</th><th>有含金量的改写思路（务必基于你真实做过的事改，别编造）</th></tr></thead>
+            <tbody>
+                <tr><td>负责网卡功能测试，执行测试用例</td><td>负责服务器网卡（X Gbps）功能与协议特性验证，覆盖链路协商、LLDP、热插拔、带外管理（Redfish/IPMI）等场景，定位并推动闭环 X 个软硬件缺陷</td></tr>
+                <tr><td>会用 iperf 打流</td><td>使用 iPerf3 搭建多流并发吞吐测试环境，结合 ethtool 队列统计与 Linux 中断分布（/proc/interrupts）分析吞吐瓶颈，通过调整队列数/Ring Buffer/MTU 将吞吐从 X 提升至 Y</td></tr>
+                <tr><td>会 Linux 基本命令</td><td>熟练使用 lspci / ethtool / ip / ss / tcpdump / dmesg 进行网络故障分层定位，能结合 lspci -vvv 确认 PCIe 链路宽度与速率协商状态</td></tr>
+            </tbody>
+        </table>
+
+        <h3>面试高频 10 问（自测能不能答到点子上）</h3>
+        <div class="tpl-table">
+            <table style="width:100%;margin:0;">
+                <thead><tr><th style="width:40px;">#</th><th>问题</th><th>回答要点提示</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>RDMA 相比传统 TCP/IP 快在哪里？</td><td>内核旁路省上下文切换与系统调用、零拷贝省内存搬运、协议卸载到网卡硬件省 CPU、QP 队列由用户态直接下发</td></tr>
+                    <tr><td>2</td><td>RoCE v1 和 RoCE v2 有什么区别？</td><td>v1 基于以太网二层（Ethertype 0x8915），不能跨三层路由；v2 封装在 UDP/IP 上（目的端口 4791），可路由、支持三层 Clos/Leaf-Spine 组网和 ECMP</td></tr>
+                    <tr><td>3</td><td>为什么跑 RDMA 需要“无损网络”？普通以太网为什么不行？</td><td>RDMA 设计初期假设底层不丢包（如 IB），一旦丢包会触发全局重传甚至影响整个 QP 吞吐，丢包率稍涨有效带宽就断崖下跌</td></tr>
+                    <tr><td>4</td><td>PFC 和 ECN 分别怎么工作？为什么不能只开 PFC？</td><td>PFC 是接收端检测到队列阈值就给上游发 PAUSE 帧按优先级停流（被动防丢包）；ECN 是中间交换机检测拥塞给 IP 头打 CE 位，接收端回 CNP 通知发送端降速（主动消拥塞）。只开 PFC 容易造成队头阻塞，甚至多跳环路配置不当引发 PFC 死锁</td></tr>
+                    <tr><td>5</td><td>万兆网卡 iperf3 只能跑 3Gbps，你怎么查？</td><td>分层：lspci 看是否降到 x1 或 Gen1 → ethtool 确认协商速率 → 看单核 CPU 是否 100%（软中断）/ 队列与 RSS 绑定 → ethtool -g/-S 看丢包 → 检查 MTU 与 TCP 窗口参数（iperf3 -w）→ 加 -P 多并发试</td></tr>
+                    <tr><td>6</td><td>iperf3 测试时 MTU 为什么要两端一致？</td><td>MTU 不一致会导致包被丢弃或分片重组，轻则吞吐下降，重则 RDMA 直接协商失败或打不通（RDMA 对 MTU 匹配更敏感）</td></tr>
+                    <tr><td>7</td><td>抓包看到超过 1500 字节的“巨包”，网线质量出问题了吗？</td><td>大概率是网卡 TSO/GRO offload 在收包前合并或延后分片了，tcpdump 在协议栈上方抓所以看到大包；可用 <code>ethtool -K eth0 tso off gso off gro off</code> 验证</td></tr>
+                    <tr><td>8</td><td>SR-IOV 的 PF 和 VF 是什么？VF 数量能随便开吗？</td><td>PF 是完整功能的物理功能口（可配管理），VF 是轻量直通给虚拟机的功能口；VF 上限受网卡硬件规格、驱动限制以及主板 IOMMU/ACS 支持约束</td></tr>
+                    <tr><td>9</td><td>NCCL 是干什么的？它和网卡什么关系？</td><td>多 GPU 集合通信库（AllReduce 等）。训练时梯度同步走 NCCL，NCCL 底层通过 GPUDirect RDMA / Socket 调用网卡把数据发出去；网络带宽不足或拥塞会直接拉长每次迭代时间</td></tr>
+                    <tr><td>10</td><td>InfiniBand 和 RoCE 你会怎么帮公司选？</td><td>IB 生态封闭、性能和开箱即用无损性极佳但贵且绑定单一厂商；RoCE 基于开放以太网生态、成本相对可控、可复用现有网络团队技能，但需要精细调优 PFC/ECN 才能发挥性能</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tpl-success" style="margin-top:20px;">
+            <b>最后一句实话：</b>不要等“全部学完”才敢投简历。当你拿到 HCIP-Datacom（或者模拟分稳定达标）、能独立跑通 perftest 并讲清 PFC/ECN 时，就可以开始投「高速网卡测试 / 智算网络测试」岗位试水了——面试中被问倒的问题，就是你下一轮学习最精确的清单。
+        </div>
+    </div>
+</section>
+
+<script src="js/common.js?v=14.26"></script>
+<script src="js/learn-path.js?v=1.5"></script>
+<script src="js/main.js?v=14.12"></script>
+<script>initLayout();</script>
+<script id="codeCopyScript">
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.code-copy{position:absolute;top:6px;right:8px;z-index:2;padding:4px 10px;border:1px solid var(--border-color,rgba(148,163,184,.25));border-radius:6px;background:var(--bg-card-hover,rgba(255,255,255,.05));color:var(--text-secondary,#94a3b8);font:12px/1.5 "JetBrains Mono",Consolas,monospace;cursor:pointer}.code-copy:hover,.code-copy:focus-visible{color:var(--accent-primary,#1f6f43);border-color:var(--accent-primary,#1f6f43)}.tpl-code,pre:not(.tpl-code pre){position:relative}.tpl-code{padding-top:30px}pre:not(.tpl-code pre){padding-top:28px}';
+  document.head.appendChild(st);
+  var boxes=[].slice.call(document.querySelectorAll('.tpl-code'));
+  boxes.forEach(function(box){
+    var code=box.querySelector('code'); if(!code) return;
+    var b=document.createElement('button'); b.type='button'; b.className='code-copy'; b.textContent='复制代码'; b.setAttribute('aria-label','复制这段代码');
+    b.addEventListener('click',function(){
+      var t=code.innerText;
+      function done(ok){b.textContent=ok?'已复制':'复制失败';setTimeout(function(){b.textContent='复制代码';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done(true);}catch(e){done(false);}ta.remove();}
+    });
+    box.appendChild(b);
+  });
+  (function(){
+    var KEY='emblab_ai_nic_checks_v1';
+    var checks=[].slice.call(document.querySelectorAll('#ai-net-check input[type="checkbox"][data-ai-check]'));
+    var fill=document.getElementById('aiProgressFill');
+    var num=document.getElementById('aiProgressNum');
+    var track=document.getElementById('aiProgressTrack');
+    var reset=document.getElementById('aiReset');
+    function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+    function save(list){try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){}}
+    function apply(list){
+      checks.forEach(function(c){c.checked=list.indexOf(c.getAttribute('data-ai-check'))!==-1;});
+      var done=checks.filter(function(c){return c.checked;}).length;
+      var pct=checks.length?Math.round(done*100/checks.length):0;
+      if(fill)fill.style.width=pct+'%';
+      if(num)num.textContent='已完成 '+done+' / '+checks.length+' 项';
+      if(track)track.setAttribute('aria-valuenow',String(pct));
+    }
+    apply(load());
+    checks.forEach(function(c){
+      c.addEventListener('change',function(){
+        var list=checks.filter(function(x){return x.checked;}).map(function(x){return x.getAttribute('data-ai-check');});
+        save(list);apply(list);
+      });
+    });
+    if(reset)reset.addEventListener('click',function(){save([]);apply([]);});
+    window.addEventListener('storage',function(e){if(e.key===KEY)apply(load());});
+  })();
+})();
+</script>
+</body>
+</html>
