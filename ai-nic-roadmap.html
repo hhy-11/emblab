@@ -58,8 +58,129 @@
         </div>
         <div class="tpl-env" style="margin:0 0 14px;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.6;">测试环境：Ubuntu 22.04 LTS / RHEL 9+ · Linux 5.15+ · rdma-core 40+ · perftest 4.x · iperf3 3.x · 华为 eNSP 1.3+；命令以 eth0 / mlx5_0 为例，按实际网卡名替换</div>
         <div class="tpl-note">
+            <b>先解开新手第一个疑惑：为什么同一块网卡，一会儿叫 <code>eth0</code>，一会儿又叫 <code>mlx5_0</code>？</b><br>
+            它们不是两块设备，而是<b>同一块物理网卡在 Linux 里的两个不同“角色名”</b>：<br>
+            · <b><code>eth0</code>（或 <code>enp3s0f0</code> 这类名字）</b>：它的“以太网接口名”。配置 IP、看链路速率、查收发包统计时用这套名字，对应工具是 <code>ip</code>、<code>ethtool</code>、<code>tcpdump</code>、<code>iperf3</code>（虚拟机里可能叫 <code>ens33</code>/<code>enp0s3</code>，软模拟 RDMA 设备名则是 <code>rxe0</code>）。<br>
+            · <b><code>mlx5_0</code></b>：它的“RDMA verbs 设备名”（Mellanox 第五代驱动 mlx5 的第 0 块 RDMA 设备）。只有走 RDMA 通道的工具才认它，比如 <code>ibv_devinfo -d mlx5_0</code>、<code>ib_write_bw -d mlx5_0</code>。<br>
+            想亲眼确认两者的对应关系，敲 <code>rdma link show</code>：输出形如 <code>link mlx5_0/1 state ACTIVE ... netdev enp3s0f0</code>——<code>netdev</code> 后面就是它对应的以太网口名，<code>mlx5_0</code> 后面的 <code>/1</code> 表示这块 RDMA 卡的第 1 号物理端口（Port 1）。<br>
+            上面环境条里另外两个词：<b>rdma-core</b> 是 Linux RDMA 的核心用户态驱动库与配套命令包（提供 <code>rdma</code> 管理命令等）；<b>perftest</b> 是 RDMA 官方压测工具集（英文 Per-test 直译“性能测试”，里面的工具全以 <code>ib_</code> 开头，如 <code>ib_write_bw</code>）。<br>
+            <b>📖 全页还有英文缩写看不懂？</b>本页所有“黑话”已按 6 大主题整理成一本字典：<a href="#ai-net-dict">点这里直接跳到「全页术语与“黑话”速查词典」</a>（也可按 Ctrl+F 搜缩写）。
+        </div>
+        <div class="tpl-note">
             <b>工期估算说明：</b>按每天业余 2–3 小时、每周 10–15 小时（外加部分工作时间实操）估算，全职学习约可压缩到 1.5–3 个月。考证可按自己节奏约考，不必等全部学完再报名——建议先定考试日期倒逼进度。
         </div>
+    </div>
+</section>
+
+<section id="ai-net-dict" class="section">
+    <div class="container">
+        <h2 class="tpl-title">全页术语与“黑话”速查词典（卡壳了就回来查）</h2>
+        <div class="tpl-note">
+            <b>怎么用这本字典？</b>本页涉及操作系统、PCIe 硬件、RDMA、交换机数通、AI 集群五个领域，很多术语第一次出现时来不及展开。下面按<b>阅读时会遇到的场景</b>分成 6 张小表，每条都用一句大白话讲清“它是什么 + 在测试里管什么用”。正文关键难点处另有图解细讲，字典负责随查随忘随看。
+        </div>
+
+        <h4>① 网卡、驱动与硬件管理</h4>
+        <table class="tpl-table">
+            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <tbody>
+                <tr><td><code>NIC</code> / <code>HCA</code></td><td><b>NIC</b>（Network Interface Card）就是普通网卡（如 Intel E810、Mellanox 普通以太网模式）；<b>HCA</b>（Host Channel Adapter）是支持 InfiniBand/RDMA 的主机通道适配卡——同一张 ConnectX 物理卡插上去既能当 NIC 也能当 HCA，所以 Linux 里两种叫法都指它。</td></tr>
+                <tr><td><code>DPU</code>（数据处理单元）</td><td>“带独立大脑的智能网卡”：在普通网卡基础上多塞了一颗 ARM/x86 CPU、内存和自己的操作系统（如 NVIDIA BlueField），可以把防火墙、存储、虚拟化交换卸载到网卡上自己算，不占服务器 CPU。测试岗面试常问它和普通网卡的区别。</td></tr>
+                <tr><td><code>固件（fw）</code>与 <code>驱动</code></td><td>固件是烧在网卡自己芯片里的小操作系统，<code>ethtool -i eth0</code> 看到的 <code>firmware-version</code> 就是它；驱动是装在服务器 Linux 里负责指挥这块固件的软件。两者版本必须配套，否则会出现“驱动认不到卡”或 offloads 异常。</td></tr>
+                <tr><td><code>inbox 驱动</code> vs <code>MLNX_OFED</code></td><td>Ubuntu/RHEL 系统安装镜像自带的开源驱动叫 inbox 驱动（开箱即用但版本旧）；<code>MLNX_OFED</code>（Mellanox OFED）是 NVIDIA/Mellanox 官方单独发布的高性能驱动与 RDMA 软件包，版本新、特性全，生产环境跑 RoCE/IB 常用它。</td></tr>
+                <tr><td><code>BDF</code></td><td>PCIe 设备的“门牌号”（Bus:Device.Function，总线:设备:功能号），格式如 <code>0000:3b:00.0</code>：<code>0000</code> 是 PCI 域号（多路 CPU 平台才有多个域），<code>3b</code> 是总线号（十六进制），<code>00</code> 是设备号，最后的 <code>.0</code> 是功能号（双口网卡常有 <code>.0</code> 和 <code>.1</code> 两个功能号）。</td></tr>
+                <tr><td><code>LLDP</code></td><td>链路层发现协议。交换机端口每隔几秒用 LLDP“自报家门”，网卡收到后就知道“我的网线另一头插的是哪台交换机、哪个端口号”。排查“线插错口”最快的方法就是看 LLDP 邻居。</td></tr>
+                <tr><td><code>带外管理</code>、<code>BMC</code>、<code>IPMI</code>、<code>Redfish</code></td><td>服务器主板上有一颗独立小电脑芯片叫 <b>BMC</b>（基板管理控制器），连着一个独立的<b>带外管理网口</b>（不走业务数据网口）。就算服务器蓝屏、死机、没开机，你也能通过它远程开关机、看温度功耗、装系统。管理它用的协议：老标准叫 <b>IPMI</b>，新标准（走 HTTPS 网页 API）叫 <b>Redfish</b>。测试网卡热插拔或固件升级失败后救砖常用。</td></tr>
+                <tr><td>热插拔（Hot Plug）</td><td>服务器不断电运行中直接拔插 PCIe 卡或网线/光模块。测试要验证系统不会死机、拔了再插驱动能自动重新识别恢复。</td></tr>
+            </tbody>
+        </table>
+
+        <h4>② PCIe 与内存/中断硬件机制</h4>
+        <table class="tpl-table">
+            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <tbody>
+                <tr><td><code>LTSSM</code></td><td>PCIe 链路训练状态机（Link Training and Status State Machine）。开机那几毫秒里，CPU 和网卡“你支持多快、几条 lane？”的自动谈判过程就叫链路训练，<code>LnkSta</code> 显示的就是谈判结果。</td></tr>
+                <tr><td><code>Relaxed Ordering</code>（宽松排序）</td><td>PCIe 默认规定“先来的数据包必须先送达”，有时会堵在路上。开启宽松排序后，允许没有先后依赖的读数据/写完成包“插队超车”，提高 PCIe 带宽利用率。前提是驱动和固件正确处理内存一致性。</td></tr>
+                <tr><td><code>ASPM</code></td><td>PCIe 主动省电机制（链路空闲时进入 L0s/L1 低功耗状态）。省电的代价是唤醒有微秒级额外延迟，对极限低时延测试有影响；若省电策略兼容性差还可能引发 PCIe 掉速或链路异常，测试时可在 BIOS 关闭对比。</td></tr>
+                <tr><td><code>MSI-X</code> / <code>edge</code></td><td><b>MSI-X</b>（消息信号中断扩展）：现代网卡“叫 CPU 收包”的方式——不拉物理中断引脚，而是往指定内存地址写一个消息。它能提供几十上百个独立中断号，每个队列绑一个号分给不同 CPU 核。老式 <code>INTx</code> 只有 4 根共享引脚，多个设备抢一根。<code>/proc/interrupts</code> 里的 <code>edge</code> 指边沿触发（只在电平跳变瞬间触发一次，干净高效）。</td></tr>
+                <tr><td><code>IOMMU</code></td><td>输入输出内存管理单元：相当于“专门给网卡 DMA 用的页表”。普通 CPU 有 MMU 把虚拟地址翻译成物理地址；IOMMU 把网卡看到的 DMA 地址（IOVA）再翻译成真正的物理内存地址，并做权限隔离，防止恶意或有 bug 的 DMA 把操作系统内核内存改乱。</td></tr>
+                <tr><td><code>SR-IOV</code>、<code>PF</code>、<code>VF</code></td><td>单根 I/O 虚拟化：一块物理网卡在硬件层面“变出”1 个<b>PF</b>（Physical Function 物理功能，由宿主机完整控制、负责创建/配置 VF）和多个 <b>VF</b>（Virtual Function 虚拟功能，轻量实例，可直接分配给虚拟机）。</td></tr>
+                <tr><td><code>PCI Passthrough</code>（直通）与 <code>ACS</code></td><td>PCI 直通：绕过宿主机虚拟交换机，把整块物理 PCIe 网卡（或一个 VF）直接划给某台虚拟机独占，虚拟机里装原生驱动，性能几乎等同物理机。<b>ACS</b>（访问控制服务）是 PCIe 交换机/芯片上的隔离检查开关，Linux 内核常依据 ACS 判断 VF 直通给虚拟机时是否能把 IOMMU 分组安全隔开（排查直通报错时会在 dmesg 看到 ACS 提示）。</td></tr>
+                <tr><td><code>NUMA</code></td><td>非统一内存访问（多路 CPU 服务器的内存架构）：CPU0 直连自己插槽下的内存条，读写延迟最低；访问 CPU1 插槽下的内存要跨两颗 CPU 之间的互联总线（UPI/Infinity Fabric），延迟和带宽都会变差。所以网卡插在哪颗 CPU 的 PCIe 槽上，中断和内存缓冲就尽量绑在哪颗 CPU 上。</td></tr>
+            </tbody>
+        </table>
+
+        <h4>③ RDMA 与 Verbs 编程</h4>
+        <table class="tpl-table">
+            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <tbody>
+                <tr><td><code>RDMA</code> 与 <code>Verbs</code></td><td><b>RDMA</b>（远程直接内存访问）：一台机器的网卡直接读写另一台机器内存里指定的一块区域，两边 CPU 都不用来回搬数据。<b>Verbs</b> 英文直译“动词/动作”，指操作系统暴露给应用程序的那套 RDMA 操作指令集（如 <code>ibv_post_send</code>、<code>ibv_reg_mr</code>）。</td></tr>
+                <tr><td><code>QP</code>、<code>SQ</code>、<code>RQ</code>、<code>CQ</code></td><td><b>QP</b>（队列对）是 RDMA 通信的端点，成对包含：发送队列 <b>SQ</b>（存“我要发/写”的任务）+ 接收队列 <b>RQ</b>（存“收到数据放哪”的空位/任务）。<b>CQ</b>（完成队列）则专门放“哪件事已经做完了”的完成回执。</td></tr>
+                <tr><td><code>CQE</code> 与 <code>轮询 CQ</code></td><td><b>CQE</b>（Completion Queue Element）就是一张完成回执单，写着任务成功还是报错、传了多少字节。CPU 主动去 CQ 里一遍遍查看有没有新回执叫<b>轮询（Polling）</b>——像不停刷外卖进度页面，虽然费一点点 CPU 忙等，但响应最快、没有中断打扰。</td></tr>
+                <tr><td><code>WR</code> 与 <code>WQE</code> 的区别</td><td>软件程序员调用接口提交的请求叫 <b>WR</b>（Work Request 工作请求）；这个请求被驱动写进 QP 环形队列里、硬件能读懂的数据结构叫 <b>WQE</b>（Work Queue Element 工作队列元素）。一个是“你填的申请单”，一个是“柜台上流转的单据格式”，多数场合指同一件事。</td></tr>
+                <tr><td><code>RC</code> / <code>UC</code> / <code>UD</code></td><td>三种 QP 连接类型：<b>RC</b>（Reliable Connection 可靠连接）：像 TCP 一样保证不丢、不重、按序到达，一对一专属连接，智算训练和存储最常用；<b>UC</b>（Unreliable Connection 不可靠连接）：一对一但丢了不重传；<b>UD</b>（Unreliable Datagram 不可靠数据报）：像 UDP 一样支持一对多发广播/组播，但不保证送达且单包大小受限。</td></tr>
+                <tr><td><code>MR</code>、<code>PD</code> 与内存注册</td><td><b>MR</b>（Memory Region 内存区域）：向网卡登记过的一块内存。<b>PD</b>（Protection Domain 保护域）：一个权限隔离笼子，把属于同一个应用的一组 QP 和 MR 圈在一起，防止 A 应用手里的钥匙去碰 B 应用的 QP 或内存。注册 MR 时必须提供 PD。</td></tr>
+                <tr><td><code>lkey</code> 与 <code>rkey</code></td><td><b>lkey</b>（Local Key 本地钥匙）：本端网卡执行本地 DMA 或发送时校验这块 MR 用的凭证；<b>rkey</b>（Remote Key 远端钥匙）：发给对端的“临时门禁卡”——对端想直接 WRITE 或 READ 你的内存，必须同时报对你的内存起始地址、偏移范围和这把 rkey，你的网卡硬件核对无误才放行。</td></tr>
+                <tr><td><code>ulimit -l</code></td><td>Linux 允许一个用户进程“锁在物理内存里不换出”（即 Pin 住）的最大内存额度（单位 KB）。系统默认常设得很小（如 64KB 或几 MB），是为了防某个程序把全机内存锁死导致系统卡死。注册大块 MR 时报内存权限错误，第一反应就是调大 <code>ulimit -l</code>。</td></tr>
+                <tr><td><code>SRQ</code> 与 <code>TX depth</code></td><td><b>SRQ</b>（Shared Receive Queue 共享接收队列）：让几十上百个 QP 共用一个大接收队列（省内存、少管理），输出里 <code>Using SRQ: OFF</code> 表示本次测试每个 QP 用自己的独立 RQ。<b>TX depth</b>（发送队列深度，如 128）：发送 SQ 里最多允许同时挂着多少个“已提交但还没完成”的 WQE，即流水线深度——太浅（如 4）可能喂不饱网卡。</td></tr>
+                <tr><td><code>QPN</code> 与 <code>PSN</code></td><td><b>QPN</b>（QP Number）：每个 QP 在网卡上的唯一编号（<code>ib_write_bw</code> 输出里 <code>QPN 0x001a</code> 就是十六进制编号）。<b>PSN</b>（Packet Sequence Number 包序号）：RDMA 给每个报文编的流水号，收端靠检查 PSN 连不连续来判断有没有丢包、乱序，起点编号就叫初始 PSN（如 <code>PSN 0x3f21ab</code>）。</td></tr>
+                <tr><td><code>LID</code>、<code>GID</code>、<code>SM</code></td><td><b>LID</b>（Local ID）：InfiniBand 二层网络里的本地短地址（由 SM 分配，类似局域网 IP）；<b>GID</b>（Global ID）：128 位全球唯一 RDMA 地址，IPv6 格式（RoCE 里 IPv4 地址会映射成特定的 ::ffff: x.x.x.x 形式 GID），<code>ib_write_bw -x</code> 参数选的就是 GID 表序号；<b>SM</b>（Subnet Manager 子网管理器）：InfiniBand 网络里的“交通总指挥”（如 opensm 进程），负责给全网 IB 端口分配 LID、计算转发表——RoCE 没有 SM，这也是 IB 开箱配置更严格的原因。</td></tr>
+                <tr><td><code>GRH</code>、<code>BTH</code>、<code>ICRC</code>、<code>P_Key</code></td><td>第 6 课报文图里的三个 IB 头：<b>BTH</b>（Base Transport Header 基础传输头，12B）：装操作类型（WRITE/READ/SEND）、PSN、目标 QPN，所有 RDMA 包都有；<b>GRH</b>（Global Route Header 全局路由头，40B）：装源/目的 GID，用于三层寻址；<b>ICRC</b>（Invariant CRC 不变量 CRC）：只校验“端到端传输中绝不应该改变”的字节（屏蔽 TTL 等会变字段）；<b>P_Key</b>（Partition Key 分区键）：IB 里的逻辑隔离标签（类似 VLAN 隔离，防止不同租户互相通信）。</td></tr>
+                <tr><td>立即数（Immediate Data）</td><td>最多 4 字节、可以直接“贴在”RDMA WRITE 或 SEND 报文里一起带过去的小数据。最大用途是当“送货单备注”：对端收到这个 WRITE 时，内存里除了写入的数据，CQ 完成单上还会带着这 4 字节（比如写上块编号 7），让对端应用知道该处理哪一块。</td></tr>
+                <tr><td><code>ib_write_bw</code> / <code>ib_read_bw</code> / <code>ib_write_lat</code></td><td>perftest 三兄弟：<code>ib_write_bw</code> 用<b>单边写</b>（本端主动把数据推进对端内存，对端 CPU 零参与）测吞吐带宽；<code>ib_read_bw</code> 用<b>单边读</b>（本端主动从对端内存把数据拉回来，更考验网卡主动发起读请求的能力）测带宽；<code>ib_write_lat</code> 默认玩“乒乓球”——A 发小包给 B，B 收到立刻回发给 A，掐表算一个来回的时间，测小包时延。</td></tr>
+                <tr><td>perftest 的 <code>-D</code> 与 <code>-n</code></td><td>两种控制跑多久的方式（二选一，别同时混用指望它俩叠加）：<code>-D 30</code>（duration）是<b>按时间跑</b> 30 秒，看这段时间共传多少轮、折算平均带宽；<code>-n 10000</code>（num of iterations）是<b>按次数跑</b> 10000 次，跑够次数就停（时延测试常按固定次数算百分位延迟）。</td></tr>
+                <tr><td><code>ib_write_lat</code> 的 <code>-b</code></td><td><code>-b</code>（bidirectional）指<b>双向同时打流</b>：两端同时给对方发再回，模拟双向满载时的时延。不加 <code>-b</code> 是单向一发一回乒乓测法；如果要估算单向时延，单向空载下可粗略用往返时间 ÷ 2（但要注意实验 3 节假设的是链路完全对称）。</td></tr>
+            </tbody>
+        </table>
+
+        <h4>④ 以太网、TCP 与无损网络</h4>
+        <table class="tpl-table">
+            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <tbody>
+                <tr><td>二层 / 三层与 MAC</td><td><b>二层</b>指数据链路层（以太网层），用 MAC 地址（网卡物理地址，如 <code>00:1a:2b:3c:4d:5e</code>）在同一个广播域内送货，典型设备是二层交换机；<b>三层</b>指网络层，用 IP 地址跨网段路由转发，典型设备是路由器和三层交换机（Leaf-Spine 的 Spine 层常跑三层 BGP 路由）。</td></tr>
+                <tr><td><code>MTU</code> 与分片、<code>DF</code></td><td><b>MTU</b>（最大传输单元）：一层网络一次最多允许装进一个帧里的最大 IP 包字节数（不含以太网头尾）。标准以太网是 1500 字节，Jumbo Frame（巨帧）常设 9000。如果包比 MTU 大且 IP 头里 <b>DF</b>（Don't Fragment 禁止分片）位是 1（Linux TCP 默认置 1），包会被直接丢弃并回 ICMP 报错——这就是“ping 小包通、传大包卡死”的经典原因。</td></tr>
+                <tr><td><code>VLAN</code> 与 <code>PCP (802.1p)</code></td><td><b>VLAN</b>（虚拟局域网，802.1Q）：在以太网头里插一个 4 字节标签（含 12 bit VLAN ID，1–4094），把一台物理交换机逻辑上隔成多个互不串话的独立局域网。<b>PCP</b>（优先级代码点，也叫 802.1p）：就在这个 VLAN 标签里的 3 个比特，取值 0–7（数字越大通常优先级越高），不开启 VLAN 时通常没有 PCP 标签。</td></tr>
+                <tr><td><code>DSCP</code></td><td>区分服务码点：在 IP 头里占 <b>6 个比特</b>（十进制 0–63）的优先级标签，不依赖 VLAN 也能用，跨三层路由器也能保留。常见记法：把 DSCP 值除以 8 取整数商，常对应类别号（如 <code>DSCP 24</code> 即 <code>CS3</code>，24÷8=3 → 映射到优先级 3 队列；<code>DSCP 26</code> 是 AF31，也属第 3 类）。RoCE 无损网络必须把 DSCP/PCP、交换机队列、PFC/ECN 作用队列三处对齐！</td></tr>
+                <tr><td><code>QoS</code>、<code>SP</code> / <code>WRR</code>、<code>RED</code> / <code>WRED</code></td><td><b>QoS</b>（服务质量）：网络堵车时决定“先让谁过、让谁多过”的一整套规则。<b>SP</b>（Strict Priority 严格优先级调度）：先把最高优先级队列发空才看下一位（低优先级可能永远轮不到→饿死）；<b>WRR</b>（加权轮询）：按权重比例轮流给每个队列发几个包，大家都有饭吃。<b>RED/WRED</b>（随机早期检测）：队列还没塞满时就按概率提前随机丢一点包，逼 TCP 早点降速，避免所有 TCP 同时猛冲同时撞墙（注意：RED 是丢包，ECN 是不丢包只打标，两者别混）。</td></tr>
+                <tr><td><code>ACK</code>、<code>Retr</code>、<code>RTT</code></td><td><b>ACK</b>（确认）：TCP 收端回给发端的“前几号字节我收到了”回执。<b>Retr</b>（Retransmission 重传）：发端迟迟等不到 ACK（或收到重复 ACK）只好把旧包再发一遍的次数，iperf3 输出里 Retr 高 = 链路在丢包。<b>RTT</b>（Round-Trip Time 往返时延）：一个包/请求从 A 出发到 A 收到 B 回应所花的总时间。</td></tr>
+                <tr><td><code>Offload</code> 与 <code>TSO</code> / <code>GSO</code> / <code>GRO</code></td><td><b>Offload</b>（卸载）就是把原本 CPU 干的苦力活交给网卡硬件干。<b>TSO</b>（TCP Segmentation Offload）：TCP 把很大的数据块（如 64KB）直接丢给网卡，让网卡硬件自己切成一个个 MSS 小包再发出去，省 CPU。<b>GSO</b>（Generic Segmentation Offload）是 TSO 的软件版通用实现，TSO 没开时内核软件延后到快出网卡前再切。<b>GRO</b>（Generic Receive Offload）反过来：收包侧在交给上层协议栈之前先把同一条流的多个小包合并成一个大包，减少上层处理次数——所以抓包看到 6 万字节“巨包”多半是 GRO/TSO 正常现象，不是链路故障。</td></tr>
+                <tr><td><code>RSS</code>、<code>NAPI</code>、软中断</td><td><b>RSS</b>（接收端缩放）：网卡硬件用哈希把不同来源的流分散投递到多个接收队列，每个队列对应不同 CPU 核处理——多核收包的前提。<b>NAPI</b>（New API，Linux 网络收包框架）：中断来的时候先不急着每包打断 CPU，而是让驱动进入软中断循环“一口气批量收一批包”，既减少中断次数又限制单核占用时间。<b>软中断（softirq）</b>：内核把收发包的耗时处理放到优先级很高的延迟任务里执行，<code>mpstat -P ALL</code> 里的 <code>%soft</code> 列就是它吃掉的 CPU。</td></tr>
+                <tr><td><code>micro-burst</code> 与 <code>bufferbloat</code></td><td><b>微突发</b>：毫秒甚至微秒级别的瞬时流量尖峰——监控图上看 1 秒平均带宽才 2 Gbps，但那 0.2 毫秒里可能冲进来 25 Gbps 的流量，瞬间把交换机缓存塞爆丢包。<b>bufferbloat</b>（缓冲膨胀）：交换机/路由器缓存太大，堵车时队列排长队不丢包，但包在队列里干等，导致时延飙到几百毫秒。</td></tr>
+                <tr><td><code>XOFF</code> / <code>XON</code> 与量子</td><td>PFC 的“关闸”和“开闸”信号。名字源自早期终端流控字符（Ctrl+S 停、Ctrl+Q 走），在以太网 PFC 里你可以直接理解成 <code>STOP</code> / <code>GO</code>。XOFF 阈值（如 64KB）高于 XON 阈值（如 32KB），中间这段差距叫<b>滞回区间</b>——专门防止队列恰好在临界值上下轻微晃动时疯狂发开关帧。PAUSE 帧里的 <code>pause_time</code> 字段单位不是微秒，而是 <b>512 比特时间量子</b>：1 量子 = 在线路上传 512 bit 所需时间（25G 下约 20.48 纳秒），字段里填的是量子个数。</td></tr>
+                <tr><td><code>BE</code>（Best-Effort）</td><td>尽力而为队列/流量：普通默认优先级队列（通常是 Priority 0），不配任何 PFC 保护、拥塞就正常丢包。在 DCQCN 算法里，不被 PFC 卡住的普通背景流量走 BE 队列，因此把 BE 当对照组最能看出 PFC 保护的效果。</td></tr>
+            </tbody>
+        </table>
+
+        <h4>⑤ 数通路由与数据中心组网</h4>
+        <table class="tpl-table">
+            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <tbody>
+                <tr><td><code>OSPF</code> / <code>IS-IS</code> / <code>BGP</code></td><td>三种动态路由协议（让路由器自动学会“去某个网段该往哪个口走”）：<b>OSPF</b>（开放最短路径优先）和 <b>IS-IS</b>（中间系统到中间系统）都是 IGP（域内路由协议），在单个组织内部用链路状态算法算最短路径，配置直观，中小园区/机房常用；<b>BGP</b>（边界网关协议）原本是运营商之间交换互联网路由的协议，特点是极其灵活、稳定、支持海量路由与策略控制——现代智算 Leaf-Spine 架构最爱用 BGP 做 Underlay（底层直连路由）。</td></tr>
+                <tr><td><code>AS 号</code> 与 <code>TCP 179</code></td><td><b>AS</b>（自治系统）是一个统一路由管理区域（比如一个数据中心或运营商），用唯一数字编号 <b>AS 号</b> 标识。两台直连 BGP 邻居若属于不同 AS 就是 EBGP（跨域邻居，互联口直连，AS 号不能相同，否则设备认为收到自己的路由环路而拒绝）。<b>TCP 179</b> 是 BGP 的专用端口号——BGP 邻居必须先建立 TCP 179 三次握手连接，之后才能交换路由，所以防火墙放行 BGP 就是放行 TCP 179。</td></tr>
+                <tr><td><code>Loopback</code>（环回口）</td><td>路由器/交换机上配置的一个虚拟逻辑接口，配一个 /32 掩码的 IP 地址。它不像物理网口那样“拔了网线就 DOWN”，只要设备开机它永远 UP。BGP 邻居用双方的 Loopback 地址互指建邻居，两台机器之间哪怕有 4 条物理链路，断掉 3 条还剩 1 条邻居就不会断——稳定性远高于用物理口 IP。</td></tr>
+                <tr><td><code>ACL</code></td><td>访问控制列表：网络设备上的“包过滤门禁规则表”，按源/目的 IP、协议号、端口号写 permit（放行）或 deny（拒绝）。BGP 邻居建不起来、业务打不通时，常查是不是 ACL 把 UDP 4791 或 TCP 179 给 deny 了。</td></tr>
+                <tr><td><code>Leaf-Spine</code> 与 <code>Clos</code> / <code>Fat-Tree</code></td><td><b>Leaf（叶交换机）</b>是直接下接服务器的接入交换机；<b>Spine（脊交换机）</b>是核心骨干，所有 Leaf 都分别拉线连到所有 Spine，但 Leaf 和 Leaf 不直连、Spine 和 Spine 不直连——形成规则的网格。<b>Clos</b> 是这种多级交换结构的数学模型名称，<b>Fat-Tree</b>（胖树）是具体拓扑形态（越靠近根部链路带宽越宽/越多），数据中心常说的“两层 Clos / Fat-Tree 网络”在工程画出来就是 Leaf-Spine 架构。</td></tr>
+                <tr><td><code>VXLAN</code> / <code>EVPN</code> 与 <code>MPLS</code></td><td>都在解决“跨三层 IP 网络，怎么让二层虚拟机/租户感觉还在同一个局域网”：<b>VXLAN</b> 把原始二层以太网帧外面再套一层 UDP（默认端口 4789）和 IP 头发出去，称为 Overlay 隧道；<b>EVPN</b> 是给 VXLAN 配的智能“通讯录分发协议”——用 BGP 自动告诉全网“MAC 地址 X 在哪台设备后面”，不用像老式二层那样全网瞎广播找人；<b>MPLS</b>（多协议标签交换）是传统运营商广域网用短标签代替复杂 IP 查表转发的技术，了解概念即可。</td></tr>
+                <tr><td><code>ECMP</code>、五元组与熵值</td><td><b>ECMP</b>（等价多路径）：去同一个目的地有 4 条成本一样的路时，交换机不能只会用一条，得把流量分摊到 4 条上。<b>五元组</b>是交换机用来区分“流”的 5 个字段（源 IP、目的 IP、源端口、目的端口、协议号），相同五元组的包哈希后走同一条链路（防止乱序）。<b>熵值（Entropy）</b>这里不是物理学热力学概念，而是哈希算法的“变化输入源”——源端口变化多一点（熵大），哈希结果才散得开，不容易哈希碰撞（哈希极化）。</td></tr>
+                <tr><td>大象流与 <code>Incast</code>（多打一）</td><td><b>大象流</b>：单条持续时间很长、吞吐极大的连接（如一条 AllReduce 流），一旦多条大象流哈希撞到同一条链路上，那条链路瞬间堵死。<b>Incast</b>（多打一 / many-to-one）：几十上百台发送机在同一瞬间同时向一台接收机猛发数据，在接收机入口端口交换机上形成瞬时大拥塞——智算训练梯度同步时典型场景，也是检验无损网络 PFC/ECN 配得好不好的终极压测场景。</td></tr>
+            </tbody>
+        </table>
+
+        <h4>⑥ AI 集群、Linux 工具与求职认证</h4>
+        <table class="tpl-table">
+            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <tbody>
+                <tr><td>梯度、<code>NCCL</code> 与 <code>rank</code></td><td>大模型训练时，每张 GPU 算完自己那批数据会得到一组“参数该怎么改”的修正量，叫<b>梯度</b>。多卡训练必须把这些梯度跨卡求平均/求和，大家用一样的梯度更新参数。<b>NCCL</b>（NVIDIA Collective Communications Library，英伟达集合通信库）就是专门干这个跨 GPU 通信的底层软件库。<b>rank</b>（进程/设备序号）：参加通信的队伍里每个成员的编号，8 卡单机通常 8 个 rank（0–7），128 台 8 卡服务器共 1024 个 rank。</td></tr>
+                <tr><td><code>GPUDirect RDMA</code></td><td>让网卡 DMA 直接读写 GPU 显存的技术——数据从一台机器的显卡显存直接飞到另一台机器的显卡显存，不经过两边 CPU 内存倒手，也不消耗 CPU 去拷贝。如果关掉 GPUDirect，数据得先从显存拷到系统内存再走网卡，多一跳延迟、多占内存带宽。测试 GPU 集群网络性能时必查这项是否启用（<code>nvidia-smi topo -m</code> 辅助看拓扑）。</td></tr>
+                <tr><td><code>DPDK</code> 与 <code>XDP</code></td><td>两个“让网络少麻烦 CPU”但不同于 RDMA 的方案：<b>DPDK</b>（数据平面开发套件）把网卡从 Linux 内核手里“接管”到应用程序用户态，应用线程死循环直接轮询网卡收发包，完全绕开内核协议栈（传统电信云/网关测试常考）；<b>XDP</b>（eXpress Data Path 快速数据路径）则是在 Linux 内核网卡驱动最底层挂一段 eBPF 程序，数据包刚收进来、还没花钱分配内核 skb 包裹时就能决定丢弃或转发，适合高性能防火墙/负载均衡。RoCE 则是硬件卸载内核旁路，编程接口完全不同。</td></tr>
+                <tr><td><code>SSH</code> 与 <code>ip -br link</code></td><td><code>SSH</code>（安全外壳协议）：远程登录 Linux 服务器敲命令的标准加密方式。<code>ip -br link</code> 里 <code>-br</code> 是 <code>brief</code>（简洁模式）缩写，只显示网口名字、UP/DOWN 状态和 MAC，不刷一大堆 IP 地址——扫一眼所有网口通断最方便。</td></tr>
+                <tr><td><code>NAT</code> / <code>Bridged</code> / <code>Host-Only</code></td><td>虚拟机软件的三种联网方式：<b>NAT</b>（网络地址转换）让虚拟机借宿主机的 IP 上网，虚拟机向外访问很方便，但外部别的物理机很难直接连进虚拟机做服务端测试；<b>Bridged</b>（桥接）把虚拟机直接接进宿主机所在的物理局域网，像一台独立真电脑一样从路由器拿同网段 IP，最适合两台机器直连打流实验；<b>Host-Only</b>（仅主机）是在电脑内部拉一根封闭的虚拟网线，只允许虚拟机和宿主机互相通信（也可以两台虚拟机同时设为同一 Host-Only 网络互通），完全不受外部物理网络干扰。</td></tr>
+                <tr><td><code>dmesg</code>、<code>modinfo</code>、模块黑名单</td><td><b>dmesg</b> 打印内核环形缓冲区日志（开机自检、驱动加载、固件报错、PCIe AER 硬件错误、IOMMU 报错全记在这里，重启后早期日志可能被刷掉，建议加 <code>-T</code> 显示人类可读时间）；<b>modinfo mlx5_core</b> 查看某个内核驱动模块的版本、参数和编译信息；“加入黑名单（blacklist）”是在系统配置文件里写明禁止开机自动加载某个驱动（比如某些机器装了 nouveau 显卡驱动会跟 RDMA/GPU 驱动冲突，运维会把它拉黑）。</td></tr>
+                <tr><td><code>perfquery</code></td><td>InfiniBand 官方端口计数器查询命令（查端口误码 SymbolError、链路断开次数 LinkDowned 等）。注意它主要针对原生 IB 端口设计，在纯以太网模式 RoCE 网卡上部分计数器支持有限或显示 0——日常查 RoCE 丢包/错包，以 <code>ethtool -S</code> 和 <code>rdma statistic</code> 为准。</td></tr>
+                <tr><td><code>irqbalance</code> 与超线程兄弟</td><td><code>irqbalance</code> 是 Linux 系统自动分配中断到各 CPU 核的后台守护服务。你做实验想手工固定中断绑核时必须先把 <code>irqbalance</code> 停掉，否则它每 10 秒巡检一次，会把你刚写进 <code>smp_affinity_list</code> 的绑定值改回去！<b>超线程兄弟</b>：Intel 超线程技术把一个物理 CPU 核模拟成 2 个逻辑核编号（如 CPU0 和 CPU16），它俩共享同一个物理核的运算单元和缓存——把网卡中断绑到一对超线程兄弟上不会翻倍算力，反而互相抢。</td></tr>
+                <tr><td>简历/学习里的非数通词</td><td><code>JD</code>（Job Description）就是招聘软件上的职位描述/岗位要求；<code>PyTorch</code> 是 AI 训练框架，测试岗不用会训练模型，知道训练跑在上面即可；<code>RAG</code>（检索增强生成）是给大模型外挂知识库查资料回答的算法应用；<code>超参</code>（超参数）是训练前人工设定的参数（如学习率、批次大小）；<code>RAG/超参</code> 出现在路线 A 只是为了提醒“别偏离目标去学算法”。</td></tr>
+                <tr><td>认证缩写</td><td><code>HCIP-Datacom</code>：华为认证 ICT 高级工程师-数通方向（Datacom = Data Communication 数据通信，对应笔试 H12-821；HCIA 是初级）；<code>软考</code>：国内计算机技术与软件专业技术资格（水平）考试；<code>Pearson VUE</code>：华为与 NVIDIA 官方合作的国际机考平台（在官网约考场或线上远程监考）；<code>NCA-AIIO</code> / <code>NCP-AIN</code>：NVIDIA 认证的 AI 基础设施与运营助理级 / AI 网络专业级认证。</td></tr>
+            </tbody>
+        </table>
     </div>
 </section>
 
@@ -103,6 +224,13 @@
         <div class="tpl-note">
             <b>关于补硬件知识：</b>硬件知识继续补是对的，但请优先补 <b>PCIe 链路（LTSSM、LnkCap vs LnkSta、TLP 开销、Relaxed Ordering）、DMA 与描述符环、中断机制（MSI-X / RSS）</b>，暂时别把大量时间投到模拟电路、运放或复杂 PCB 画板上——AI 网络测试岗不考你画原理图。
         </div>
+        <div class="tpl-note">
+            <b>上面括号里 4 个硬件词先翻译成人话（后文还会细讲）：</b><br>
+            · <b>LTSSM</b>：PCIe 开机“链路训练状态机”——网卡刚上电时，跟主板自动谈判“我们能跑 PCIe 4.0 还是只跑 3.0？能凑够 x16 条 lane 还是只连上了 x8？”的过程。降速降宽故障就是谈判结果低于预期。<br>
+            · <b>Relaxed Ordering（宽松排序）</b>：PCIe 允许部分数据包“插队”以跑满带宽的传输规则，卡太严会影响吞吐。<br>
+            · <b>MSI-X</b>：网卡向 CPU 发“我收到包了/我发完了”通知的现代中断机制，支持几十上百个独立中断号，不像老式中断那样多个设备抢一根线。<br>
+            · <b>RSS</b>（接收端缩放）：网卡把不同的网络流自动分散到多个队列、交给不同 CPU 核处理的技术。没有 RSS，8 个核的服务器收包也只有一个核在干活。
+        </div>
     </div>
 </section>
 
@@ -134,6 +262,16 @@ ethtool -S eth0 | grep -Ei "drop|err|miss|no_buf|discard"
 # 5. 多线程、多流并发打流（单流打不满 10G/25G 是常态，必须加 -P）
 iperf3 -c &lt;对端IP&gt; -t 60 -P 8 -J &gt; result.json</code></pre>
         </div>
+        <div class="tpl-note">
+            <b>上面这几行命令，每个符号都在干什么？（第一次见命令行的同学看这里）</b>
+            <ul>
+                <li><b><code>lspci -vvv -s &lt;BDF&gt;</code>：</b><code>lspci</code> 是列出所有 PCI/PCIe 设备的工具（需要先装 <code>pciutils</code> 包）。<code>-vvv</code> 表示“非常详细地显示寄存器能力信息”（v 越多越详细）；<code>-s</code> 是 <code>slot</code>（槽位/地址），后面跟 BDF 门牌号（如 <code>0000:3b:00.0</code>，用 <code>lspci | grep -i mellanox</code> 能先查到本机网卡的 BDF，替换掉占位符 <code>&lt;BDF&gt;</code>）。把 BDF 里的域名 <code>0000:</code> 写全更保险，因为部分服务器有多个 PCI 域。</li>
+                <li><b>竖线 <code>|</code> 和 <code>grep</code>：</b>竖线叫“管道”，作用是把左边命令打印出来的满屏字，原封不动当作输入交给右边程序处理。<code>grep</code> 是文字筛子：只保留包含引号里关键词的行。<code>-E</code> 支持用竖线 <code>|</code> 写“或”条件（如 <code>LnkCap|LnkSta</code> = 包含 LnkCap <b>或者</b> LnkSta 的行都要）；<code>-i</code> 表示忽略大小写（所以 <code>-Ei "drop|err"</code> 也能筛出大写的 <code>Drop</code>、<code>ERR</code>）。</li>
+                <li><b><code>ethtool</code>：</b>Linux 下给以太网卡“做体检和调参”的专用工具（查速率、查队列、查收包环形缓冲区大小、查硬件计数器都靠它）。不同参数分工：<code>-l</code> 查队列数，<code>-L</code>（大写）改队列数，<code>-g</code> 查 Ring Buffer 深度，<code>-S</code> 查底层硬件统计项。</li>
+                <li><b><code>iperf3 -c &lt;对端IP&gt; -t 60 -P 8 -J &gt; result.json</code> 的四个参数：</b><code>-c</code>（client）表示本机当客户端，后面填<b>服务端机器的 IP</b>（服务端机器先运行 <code>iperf3 -s</code> 待命，<code>-s</code> 即 server）；<code>-t 60</code>（time）打流持续 60 秒；<code>-P 8</code>（parallel）同时开 8 条 TCP 并发流（单条流容易被单核 CPU 或单队列卡住，多流才能压满 25G）；<code>-J</code> 把输出存成 JSON 格式（一种程序容易读取的结构化文本），最后的 <code>&gt; result.json</code> 是 shell 重定向，意思是不打印到屏幕上，而是写进当前目录的 <code>result.json</code> 文件里保存证据。</li>
+            </ul>
+        </div>
+
         <div class="tpl-success">
             <b>阶段 1 出关标准：</b>给你一台“25G 网卡只能跑出 6 Gbps”的机器，你能按顺序说出至少 5 个排查点（PCIe 降速/降宽 → 单队列单核打满 → MTU 不一致 → Ring 太小丢包 → 中断合并/Offload 设置），并用命令逐一验证。
         </div>
@@ -180,7 +318,7 @@ ib_write_bw -d mlx5_0 --ib-port 1 -s 1048576 -D 30 --report_gbits
 # 客户端（打 1MB 消息块，跑 30 秒，以 Gbit/s 显示）：
 ib_write_bw -d mlx5_0 --ib-port 1 -s 1048576 -D 30 --report_gbits &lt;服务端IP&gt;
 
-# 测小消息时延（2 字节消息，测双边时延 bidirectional）：
+# 测小消息时延（2 字节消息，-b 为双向同时收发 bidirectional；不加 -b 则是一发一收往返乒乓计时）：
 ib_write_lat -d mlx5_0 -s 2 -n 10000 -b &lt;服务端IP&gt;
 
 # 读操作带宽（注意对比 write 和 read 的差异）：
@@ -367,6 +505,16 @@ MAC 加帧头/算 FCS ── ⑤ PHY / SerDes 编码 ── 网线/光纤发出
 内核 TCP/IP 协议栈 → Socket 接收队列 → 应用 read()/recv() 拷贝走数据</code></pre>
         </div>
 
+        <div class="tpl-note">
+            <b>图里那几个没展开的词，配合上面的流水图一次看懂：</b>
+            <ul>
+                <li><b><code>skb</code>（socket buffer，套接字缓冲区）：</b>Linux 内核里装网络包的“标准快递包装盒”。数据本体放在里面，盒子外面贴着收发接口、协议头指针、包长等标签。内核协议栈转发数据靠来回传递和复制 skb——这也是传统 TCP 吃内存带宽的原因之一。</li>
+                <li><b><code>MMIO</code>（内存映射输入输出）与 <code>Doorbell</code>（门铃）：</b>CPU 跟网卡芯片说话靠什么？靠 <b>MMIO</b>：操作系统把网卡内部的一组控制寄存器“映射”到一段特殊的内存地址上，CPU 执行普通的写内存指令（往那个地址写一个数字），网卡硬件立刻就知道被写了。往网卡一个特定寄存器地址写一次数据、通知网卡“队列里有新包裹快来拿”，这个动作就叫按<b>门铃（Doorbell）</b>——一按铃就走，CPU 自己接着干别的，不用守在旁边等。</li>
+                <li><b><code>FCS</code> 与 <code>CRC</code>：</b>每个以太网帧末尾有 4 个字节的 <b>FCS</b>（帧校验序列）。发端用一种叫 <b>CRC</b>（循环冗余校验）的数学算法，把整帧数据算出一个 32 位“防伪指纹”附在尾巴上；收端网卡用同样算法再算一遍，对不上就说明这根网线/光模块在传输途中把某些 bit 传错了，直接记一次 <code>crc_errors</code> 并丢弃。这就是 CRC 错误计数一涨就要查物理链路（换线、清洁光模块、查光功率）的原因。</li>
+                <li><b><code>NAPI</code> 与软中断为什么能扛住高 pps：</b>如果每收到一个小包就让网卡打断一次 CPU，100 万 pps 就是每秒打断 CPU 100 万次，光切换现场 CPU 就累瘫了。NAPI 的做法是：第一个包来时触发一次中断，内核把中断先关掉/屏蔽，进入一个软中断循环“一口气收完队列里这一批包”，收完再重新打开中断——把“包数级中断”变成“批次级中断”。</li>
+            </ul>
+        </div>
+
         <h4>先把 3 个最容易混的名词掰清楚</h4>
         <table class="tpl-table">
             <thead><tr><th>名词</th><th>到底是什么</th><th>为什么测试岗要懂它</th></tr></thead>
@@ -482,6 +630,8 @@ Combined:       8</code></pre>
             <tbody>
                 <tr><td><code>Speed</code> / <code>Duplex</code> / <code>Link detected</code></td><td>协商速率是否等于预期（插 25G DAC 线只协商出 10000Mb/s，先查对端端口配置、光模块规格与固件）；Half 半双工在现代数据中心网卡上几乎不该出现</td></tr>
                 <tr><td><code>Pre-set maximums: Combined: 32</code> vs <code>Current: Combined: 8</code></td><td>硬件最多支持 32 个收发组合队列，当前只开了 8 个。多流吞吐上不去时可用 <code>sudo ethtool -L eth0 combined 16</code> 增加队列数（不能超过 Max 值）</td></tr>
+                <tr><td><code>TX: 0</code>、<code>RX: 0</code>、<code>Other: 1</code>、<code>Combined: 8</code> 都是啥？</td><td><b>看到 TX 和 RX 是 0 千万别以为队列坏了！</b>队列分四种模式：只发（TX）、只收（RX）、收发共用一个队列（Combined），以及专门处理链路状态变化等杂事的 <b>Other（事件/控制队列）</b>。Mellanox 网卡默认用 Combined 模式——8 个 Combined 队列各自同时负责收和发，独立的纯 TX 和纯 RX 队列自然就是 0 个；Other 永远是 1 个处理链路事件，不参与跑业务流量</td></tr>
+                <tr><td><code>Supported link modes</code> 里的 <code>baseT</code> / <code>baseCR</code> / <code>baseSR</code> / <code>baseLR</code></td><td>这是以太网物理介质的“型号后缀”：<code>base</code> 表示基带传输，前面的数字是速率（1000=1G、10000=10G、25000=25G），<code>Full</code> 是全双工。<b>字母后缀代表用什么线</b>：<code>T</code> = 双绞铜网线（RJ45 电口，如 Cat6 网线）；<code>CR</code> = 高速直连铜缆（Backplane/DAC 铜缆，机柜内 1–5 米常用）；<code>SR</code> = 短距多模光纤（Short Reach，波长 850nm，多模 OM3/OM4 跳线配 SR 光模块）；<code>LR</code> = 长距单模光纤（Long Reach，波长 1310nm，黄色单模 OS2 跳线配 LR 光模块，可达 10 公里）。买错模块/跳线（比如拿 LR 单模块插 SR 多模线）光链路会异常</td></tr>
             </tbody>
         </table>
 
@@ -574,7 +724,7 @@ hca_id: mlx5_0
             </tbody>
         </table>
         <div class="tpl-note">
-            <b>IP MTU、以太网 MTU 与 RDMA MTU 到底是什么关系？</b>拿 9000 字节巨帧举例：底层以太网帧能装的最大 IP 包是 9000B，而网口 <code>ip link</code> 设的 MTU 通常就指这个 IP 层 MTU。RDMA MTU（如 4096）是 <b>RoCE 封装里 BTH 之后那一坨 RDMA 载荷</b>的最大尺寸。发一个 4096B 的 RDMA 载荷，外面还得套 UDP(8B) + IP(20B) + BTH(12B) + 以太网头/FCS(18B) 等约 58–62B 的壳，链路上总帧长约 4158B——如果底层链路 MTU 只开 1500，自然装不下完整 4096 载荷，只能靠驱动按 active_mtu 分片或把 QP MTU 协商小。<b>经验法则：跑高性能 RoCE 测试，底层以太网/接口 MTU 统一开 9000（两端网口和沿途交换机都要开），RDMA MTU 保持默认 4096 协商即可。</b>
+            <b>IP MTU、以太网 MTU 与 RDMA MTU 到底是什么关系？</b>拿 9000 字节巨帧举例：底层以太网帧能装的最大 IP 包是 9000B，而网口 <code>ip link</code> 设的 MTU 通常就指这个 IP 层 MTU。RDMA MTU（如 4096）是 <b>RoCE 封装里 BTH 之后那一坨 RDMA 载荷</b>的最大尺寸。发一个 4096B 的 RDMA 载荷，外面还得套 UDP(8B) + IP(20B) + BTH(12B) + 以太网头/FCS(18B) 等约 58–62B 的壳，链路上总帧长约 4158B——如果底层链路 MTU 只开 1500，自然装不下完整 4096 载荷。注意 RDMA 不像 IP 那样“路上遇到小 MTU 还能随便分片再重组”：网卡发送端是按 QP 协商好的 RDMA MTU（比如把 QP MTU 降到 1024）在<b>本端发送前</b>就把一条大消息切成多个小 RoCE 包发出去，<b>切好后的每一个 RoCE 包连壳总长度依然不能超过路径以太网 MTU</b>；要是两端 QP 协商的 RDMA MTU 跟链路 MTU 对不上，包发到路上就会被直接丢弃导致测试卡死。<b>经验法则：跑高性能 RoCE 测试，底层以太网/接口 MTU 统一开 9000（两端网口和沿途交换机都要开），RDMA MTU 保持默认 4096 协商即可。</b>
         </div>
 
         <h4>⑥ <code>ib_write_bw</code> 输出怎么看？每个字段是什么意思</h4>
@@ -601,6 +751,8 @@ hca_id: mlx5_0
             <li><b>Connection type : RC / Number of qps : 1：</b>默认只开了 1 个 RC（可靠连接）QP。单 QP 打不满高速网卡时，加 <code>-q 4</code> 或 <code>-q 8</code> 开多个 QP 并发测试。</li>
             <li><b>BW peak vs BW average：</b>写报告、做验收一律看 <code>BW average</code>（整段平均带宽），peak 只是跑得最好的那一小段时间瞬时值。</li>
             <li><b>MsgRate[Mpps] 为什么只有 0.0029？</b>0.0029 Mpps = 2900 个包/秒！因为每包是 1 MB（1,048,576 字节）：2900 × 1 MB × 8 ≈ 24.3 Gbps。<b>公式：带宽 = 包大小 × 每秒包数（MsgRate）。</b>反过来，如果用 <code>-s 64</code>（64 字节小包）测，你会发现带宽只有零点几个 Gbps，但 MsgRate 飙到十几甚至几十 Mpps——网卡每秒能处理多少个包（包转发率/pps）和每秒能搬多少字节（带宽）是两个不同维度的性能指标！所以行业惯例是：<b>大包（1MB/64KB）测带宽上限，小包（2B/64B）测时延和包处理速率上限</b>。</li>
+            <li><b>表头几行参数别跳过：</b><code>Using SRQ : OFF</code> 表示没有启用“多个 QP 共享同一个接收队列”（SRQ 全名 Shared Receive Queue，用 SRQ 省内存、独立 RQ 隔离性好）；<code>TX depth : 128</code> 是发送队列一次最多挂 128 个未完成的工作请求（流水线深度），默认 128 能很好地把管道喂满；<code>PCIe relax order: ON</code> 就是前面说的 PCIe 宽松排序已开启，有助带宽跑高。</li>
+            <li><b><code>-D 30</code> 和 <code>-n 10000</code> 怎么选？</b><code>-D</code>（Duration）按秒数跑——上面命令跑满 30 秒停，<code>--report_gbits</code> 让结果以 Gbit/s 显示；<code>-n</code>（iterations）按消息次数跑——跑够指定次数就停，更适合小包时延统计。<code>-s</code>（size）指定每次消息字节数。</li>
         </ul>
 
 <h3 class="tpl-sub">第 4 课 · TCP Socket vs RDMA：为什么一个费 CPU，一个能“绕过”内核</h3>
@@ -619,6 +771,32 @@ CPU 执行 memcpy：把数据从内核缓冲区拷贝到【用户态】应用自
    ▼
 应用终于拿到数据。若应用程序忙于别的事没及时 read()，内核 buffer 一满就通知对端降速</code></pre></div>
         <p>把整个过程里的“额外成本”数出来：包在内核和 Socket 缓冲之间周转、CPU 执行内存拷贝、每次收发包都要陷入内核态再返回、协议栈软件逻辑占用大量 CPU 核。网卡越快（100G/200G），纯 CPU 跑协议栈越容易撞墙——这就是为什么 DPDK、XDP、RDMA 这些“想办法少麻烦 CPU”的技术会出现。</p>
+        <div class="tpl-note">
+            <b>顺手解释上面反复出现的 4 个词：</b><br>
+            · <b>系统调用与上下文切换：</b>应用运行在 CPU 的“用户态”（Ring 3，不能直接碰硬件），要收发网络包就得发起 read/write <b>系统调用</b>请操作系统内核帮忙。切到“内核态”（Ring 0）再切回来，CPU 要保存当前寄存器现场、切换栈、可能还伴随缓存局部性失效——每来回一次就要花几百到上千纳秒，包小包密时全是这种纯开销。<br>
+            · <b>DPDK</b>（数据平面开发套件）：让应用程序在用户态直接接管网卡、循环轮询收发包，彻底不走 Linux 内核协议栈（适合传统网关/转发面，但网卡被独占，普通 socket 程序就不能用了）。<br>
+            · <b>XDP</b>（快速数据路径）：不接管整块网卡，而是在 Linux 网卡驱动最底层挂一段小程序，数据包刚收进来、还没包装成昂贵的 skb 结构体之前就直接处理或丢弃（适合高性能抗 DDoS 防火墙）。<br>
+            · <b>RDMA</b>：把协议栈本身从 CPU 软件里搬进了网卡硬件，配合上面的内核旁路和零拷贝，连 CPU 核都解放出来专心算 AI 训练。
+        </div>
+
+        <h4>先补一堂 3 分钟物理课：虚拟地址、swap 与 Pin Memory（不然后面 Pin 这个词永远似懂非懂）</h4>
+        <div class="tpl-note">
+            <b>问题 1：程序 malloc 出来的地址，网卡为什么不能直接拿来用？</b><br>
+            你在 C/Python 程序里申请一块内存 <code>bufA = malloc(1MB)</code>，拿到的指针（比如 <code>0x7f3a00...</code>）是<b>虚拟地址</b>——是操作系统编给程序看的“假门牌号”。CPU 自己访问它时，由硬件 MMU（内存管理单元）查“页表”翻译成真正的<b>物理内存条地址</b>；但网卡 DMA 引擎搬数据是直接跟物理内存条打交道，不认这套虚拟地址（所以注册 MR 时驱动必须先把虚拟地址对应的物理页地址收集好，写进网卡的地址翻译表里）。<br><br>
+            <b>问题 2：操作系统明明有页表，为什么还非得 Pin Memory（锁页/钉住内存）？</b><br>
+            因为 Linux 内存不够用时，会把“最近没被 CPU 碰”的内存页偷偷<b>换出（swap out）</b>到硬盘上的交换分区（swap 分区）里腾地方！一旦某页物理内存被换出到硬盘，原来那个物理地址可能已经被分给别的进程用了。<br>
+            想象一下：网卡 DMA 正按 10 毫秒前查到的物理地址往里面写 1 MB 数据，结果这页内存早被系统挪去了硬盘——轻则读到垃圾数据，重则把另一个无辜进程的内存冲烂！<br>
+            所以 <b>Pin</b>（英文直译“用图钉钉住”）就是调用 <code>ibv_reg_mr</code> 时，内核把这块内存对应的物理页<b>钉死在 RAM 里：绝不换出到 swap、绝不挪窝</b>。这就是表格里写的“Pinned Memory（钉住的内存）”的字面由来。<br><br>
+            <b>问题 3：<code>ibv_reg_mr(pd, bufA, 1MB, 权限)</code> 这一行函数到底干成了哪几件事？</b>
+            <ul>
+                <li><b>① 锁物理页（Pin）：</b>把虚拟地址 bufA 背后的物理页锁住不换出。注意锁内存本身会改内核页表、遍历物理页，耗时是<b>毫秒级</b>，所以生产程序都提前注册一个大内存池反复用，绝不每发一个包注册一次（那样比 TCP 还慢）。</li>
+                <li><b>② 发两把钥匙 <code>lkey</code> 和 <code>rkey</code>：</b><code>lkey</code>（Local Key）是本端网卡自己干活时核对用的“内部工牌”；<code>rkey</code>（Remote Key）是准备发给对端机器的<b>“临时门禁卡”</b>。</li>
+                <li><b>③ 设权限边界：</b>参数里的“本地写+远端写权限”规定这块 MR 允许谁读、谁写、能不能被远端直接 READ（光给远端写权限而不给远端读权限，对端做 RDMA READ 就会被网卡拒绝）。这些登记信息都归在外层参数 <code>pd</code>（Protection Domain 保护域）这个权限笼子里统一管理。</li>
+            </ul>
+            <b>问题 4：为什么 B 的 CPU 完全不参与，B 却不怕 A 乱写内存？</b><br>
+            因为 B 的网卡芯片自己会当保安！A 每次发起 RDMA WRITE，报文里都必须带着 B 事先交给它的 <b>(起始地址 addrB, rkey)</b>。B 的网卡硬件收到包后，在芯片内部直接核对：<i>rkey 是不是我这把钥匙？写的偏移范围有没有超出我当初注册的那 1 MB 边界？</i>——只要有一项对不上，网卡硬件直接拒写并回错误包。<b>安全检查由网卡硬件完成，所以既不需要 B 的 CPU 出面，又能保证 A 碰不到 B 的其他内存。</b><br><br>
+            <b>顺带把实验 2 里的 <code>ulimit -l</code> 串起来：</b>系统怕某个流氓程序把 64 GB 内存全 Pin 住导致操作系统连换页内存都没有而卡死，所以默认限制普通用户最多只能锁几 MB 内存（单位 KB）。你在虚拟机里跑 RDMA 测试申请大缓冲区时报 <i>Failed to allocate MR / Cannot lock memory</i>，执行 <code>ulimit -l unlimited</code> 或调大 <code>/etc/security/limits.conf</code> 里的 memlock 上限就好了——限制的正是这里的 Pin 内存额度！
+        </div>
 
         <h4>② RDMA（以 RDMA WRITE 为例）：网卡直接把数据“隔空写进”对端内存</h4>
         <div class="tpl-code"><pre class="ascii"><code>准备阶段（只做一次，需要内核/驱动参与）：
@@ -658,10 +836,19 @@ CPU 执行 memcpy：把数据从内核缓冲区拷贝到【用户态】应用自
 1. 网络里指定 RoCE 流量映射到 Priority 3（比如 DSCP 24/26 映射到 priority 3，交换机对该队列开启 PFC）
 2. 上游发得太猛 → 交换机出口队列里 Priority 3 的缓存占用涨到了 XOFF 阈值（例如 64 KB）
 3. 交换机立刻向上游网卡/上游交换机发一个 PFC PAUSE 帧：
-      内容相当于：“只针对 Priority 3！请暂停发送 T 微秒（pause_time）！”
+      内容相当于：“只针对 Priority 3！请暂停发送 N 个时间单位（pause_time 字段，单位是 512bit 量子，不是直接微秒）！”
 4. 上游收到后：Priority 3 的发送立刻冻结，其他 Priority 照常发，互不耽误
 5. 交换机出口队列慢慢消化，降到 XON 阈值（例如 32 KB）以下
 6. 交换机补发一个 pause_time = 0 的帧：“解除暂停，接着发吧！”</code></pre></div>
+
+        <div class="tpl-note">
+            <b>这段数字推演里藏着 3 个面试常追问的细节：</b>
+            <ul>
+                <li><b>DSCP 24/26 凭什么映射到 Priority 3？（重点搞懂标记怎么传）</b><b>DSCP</b>（区分服务码点）是写在 IP 头里、占 6 bit（十进制 0–63）的优先级标签，IP 路由器也能看到它。换算口诀是 <b>DSCP 值 ÷ 8 取整数商 ≈ 类别号</b>：DSCP 24 叫 <code>CS3</code>（24÷8=3，所以进类别 3），DSCP 26 叫 <code>AF31</code>（26÷8=3.25 取整也是 3，同属第 3 类，只是类内丢弃优先级档不同）。另外如果报文带 VLAN 头，VLAN 头里还有 3 bit 的 <b>PCP（802.1p）</b> 字段（0–7 整数）也能直接表示优先级 3。<b>铁律：网卡发包时打的 DSCP/PCP 标记、交换机入方向把 DSCP/PCP 映射到内部队列的 trust 配置、PFC 开启的队列号，这三处必须对齐</b>——任何一处没对上（比如网卡打 DSCP 26，交换机却只给队列 3 开了 PFC 而 DSCP 26 被映射到了队列 0），PFC 就会形同虚设！</li>
+                <li><b>为什么要有 XOFF（64KB）和 XON（32KB）两个不同门槛？</b>如果只设一个 64KB 门槛（涨到 64KB 暂停、一降到 63.9KB 就恢复），队列会在 64KB 这条线上反复上下横穿，一秒钟发几万次暂停/恢复帧把网卡刷爆。设成 64KB 关闸、降到 32KB 才开闸，中间这 32KB 差值（专业上叫<b>滞回区间 Hysteresis</b>）给了足够的缓冲消化空间。另外 <code>pause_time</code> 字段的单位是“512 bit 在线路上传输的时间”（叫 1 个量子 quantum）：25G 速率下 1 量子约 20.48 纳秒，所以 pause_time 字段里填的是一个整数倍数量子值，pause_time = 0 表示立即取消暂停。</li>
+                <li><b>RTT 和 Clos/Fat-Tree：</b>下文出现的 <b>RTT</b> 是往返时延（Round-Trip Time，发出去到收到回应的总时间），ECN 降速要经过一个 RTT 的反馈回路，PFC 则是交换机本地硬件微秒级直接拉闸。下一节说的 <b>Clos / Fat-Tree</b> 就是前面数据中心两层 <b>Leaf-Spine 架构</b>在拓扑理论上的学名——上层 Spine 带宽和数量充足（胖树根部粗）能保证任意两台服务器间带宽充足；<b>PFC Watchdog（看门狗）</b>则是死锁时的“强拆保险”：发现某队列被 PAUSE 连续冻结几十毫秒还不通，就超时强制丢包或临时关闭该优先级 PFC，打破循环等待。</li>
+            </ul>
+        </div>
 
         <h4>② PFC 的三个副作用（面试超高频）</h4>
         <ul>
@@ -696,6 +883,14 @@ CPU 执行 memcpy：把数据从内核缓冲区拷贝到【用户态】应用自
 
         <h3 class="tpl-sub">第 6 课 · RoCE v2 报文解剖：为什么能跨三层，又为什么靠 UDP 源端口分流</h3>
 
+        <div class="tpl-note" style="margin-bottom:12px;">
+            <b>看下面的报文拆解图之前，先认 5 个零件名（后文抓包分析全靠它们）：</b><br>
+            · <b>Ethertype（以太网类型字段，头 14B 里的最后 2 字节）：</b>它像快递纸箱外贴的“内装品类标签”，告诉收端“我肚子里这层装的是什么”——<code>0x0800</code> 表示里面装的是 IPv4 包（解包程序接着去拆 IP 头），<code>0x8915</code> 表示里面直接装的是 RoCE v1（跳过 IP/UDP 直接拆 GRH/BTH）。<br>
+            · <b>TTL（Time To Live 生存时间）：</b>IP 头里的一个 1 字节计数器（初始常见 64 或 255），包每经过一台三层路由器转发一次就减 1，减到 0 路由器就把它扔掉——作用是防止路由环路让一个包在网上永远转到天荒地老。<b>因为每过一台路由器 TTL 都会变，所以算 ICRC 时不能把它算进去。</b><br>
+            · <b>NAK（Negative Acknowledgment 否定确认）：</b>正常收齐包回的是 ACK（确认“第 N 号收到了”）；一旦发现 PSN 序号跳号（比如收到 100 后直接来了 102，少了 101），收端网卡立刻回一个 NAK 告诉发端“101 没收到，快点重发！”。<br>
+            · <b>ICRC 和 0xFF 掩码的巧妙之处：</b>既然 TTL、IP 头校验和（TTL 变了它也跟着变）这些字段每跳都会变，如果直接拿原始报文算 CRC，下一跳路由器转发完就算不对了。RoCE 的做法是：发送端在算 ICRC 前，先在内存副本里把这些“每跳必变”的字节全部统一替换成固定值 <code>0xFF</code> 再算 CRC；收端收到后同样把这些字节先替换成 <code>0xFF</code> 再算一遍比对——两边基准完全一致，中间路由器怎么改 TTL 都不影响端到端校验！
+        </div>
+
         <h4>① 把 RoCE v1 和 RoCE v2 的“外壳”拆开看</h4>
         <div class="tpl-code"><pre class="ascii"><code>传统以太网（普通 TCP 包）：
   [ 以太网头 14B (Type=0x0800) ] [ IP头 20B ] [ TCP头 20B+ ] [ 数据载荷 ] [ FCS 4B ]
@@ -729,18 +924,31 @@ RoCE v2（UDP/IP 封装，目前绝对主流）：
         <p>智算中心 Leaf-Spine（叶脊）架构里，两台 Leaf 之间通常有 4 条或 8 条完全等价的上联链路（去 Spine1~Spine4）。交换机用 <b>ECMP（等价多路径路由）</b> 按报文的“五元组”（源 IP、目的 IP、协议号、源端口、目的端口）做哈希，决定每个包走哪一条上联线。</p>
         <ul>
             <li><b>问题来了：</b>目的 UDP 端口固定是 4791，源/目的 IP 也固定。如果 UDP <b>源端口</b>也是固定不变的，那么从 A 到 B 的整条流量无论开多少个包，哈希值永远一模一样——<b>全部挤死在通往 Spine1 的那一根网线上，通往 Spine2/3/4 的三根网线完全闲置！</b>这叫 ECMP 哈希极化。</li>
-            <li><b>解决办法：</b>Mellanox/NVIDIA 网卡驱动会根据 QP 号等“熵值（Entropy）”为 RoCE v2 报文生成不同的 UDP 源端口（所以多开几个 QP，<code>ib_write_bw -q 4</code>，往往就能自然散到多条 Spine 链路上；单机单 QP 的多个报文若走不同链路会导致乱序，因此很多方案按 QP 粒度做哈希，配合动态负载均衡如 NVIDIA Spectrum-X 的逐包动态路由/重排进一步消除大象流碰撞）。</li>
-            <li><b>排查应用：</b>如果你在 <code>ib_write_bw</code> 里发现单 QP 能跑满，4 台机器同时打向 1 台接收机时总带宽卡在单条 Spine 链路带宽附近（例如 8 台机器打 1 台，总入带宽只有约 25G 而不是 200G），第一怀疑对象就是 <b>ECMP 哈希不均（多打一 Incast 碰撞到同一条链路）</b>——这就是为什么验收脚本常要求测“多对多同时通信（如 all_reduce_perf / 多客户端并发）”，单对单测试根本测不出网络拥塞。</li>
+            <li><b>解决办法：</b>Mellanox/NVIDIA 网卡驱动会根据 QP 号等“熵值（Entropy）”为 RoCE v2 报文生成不同的 UDP 源端口（所以多开几个 QP，<code>ib_write_bw -q 4</code>，往往就能自然散到多条 Spine 链路上；单机单 QP 的多个报文若走不同链路会导致乱序，因此很多方案按 QP 粒度做哈希，配合动态负载均衡如 NVIDIA Spectrum-X 的逐包动态路由/重排进一步消除大象流碰撞）。<b>这里的“熵值”不是热力学概念，就是“哈希函数输入里能变化的素材”</b>：素材变化越多，算出来的源端口越分散；“大象流”则指一条带宽巨大、持续很久的单流，它一条就能把一根链路占满。</li>
+            <li><b>排查应用：</b>如果你在 <code>ib_write_bw</code> 里发现单 QP 能跑满，4 台机器同时打向 1 台接收机时总带宽卡在单条 Spine 链路带宽附近（例如 8 台机器打 1 台，总入带宽只有约 25G 而不是 200G），第一怀疑对象就是 <b>ECMP 哈希不均（多打一 Incast 碰撞到同一条链路）</b>（<b>Incast</b> 中文叫“多打一”：很多台机器在同一瞬间同时向同一台接收机发数据，接收机入口前最后一跳链路/队列瞬间被打爆；即便 8 台机器扇出路径不同，只要哈希都选中了通往 Spine 的同一根上联线，就会出现总带宽卡在单链路 25G 附近的现象）——这就是为什么验收脚本常要求测“多对多同时通信（如 all_reduce_perf / 多客户端并发）”，单对单测试根本测不出网络拥塞。</li>
         </ul>
 
         <div class="tpl-success">
             <b>加餐 · NCCL AllReduce 与 NCCL 测试里的 algbw / busbw 怎么看？</b><br>
             GPU 训练大模型时，每张卡算完梯度要把所有卡的结果求和（AllReduce）。NCCL 最经典的是 Ring AllReduce（环 AllReduce）：把 N 张卡排成一个圈，分成两个阶段跑：<br>
-            ① <b>Reduce-Scatter（N-1 步）：</b>每张卡把梯度切成 N 份，沿着环传 N-1 轮。以 4 张卡、梯度总量 1 GB 为例：第 1 轮卡 0 把第 0 块发给卡 1、卡 1 把第 1 块发给卡 2……收到后和对方对应块相加；N-1 轮之后，每张卡手里握着“全局所有卡在这一块上的完整求和结果”（比如卡 0 拿到块 3 的总和）。这一步每张卡累计发送了 <code>3/4 × 1 GB = 0.75 GB</code>。<br>
+            ① <b>Reduce-Scatter（N-1 步）：</b>每张卡把梯度切成 N 份，沿着环传 N-1 轮。以 4 张卡、梯度总量 1 GB 为例（记梯度总量为 S，N = 4）：每张卡把自己的 1 GB 梯度按顺序切成 4 块，编号块 0、块 1、块 2、块 3（每块 0.25 GB）。环方向规定 <b>GPU i 发给 (i+1) 号卡，从 (i-1) 号卡收</b>。第 1 轮各卡先把自己的块 i 发给下家、同时收上家的块 (i-1)；从第 2 轮起，每卡把“上一轮刚收到并加完自己那份的新块”继续往下家传（传出去的累加和里就自动带上了沿途所有卡的数据）。跑完 N-1 = 3 轮后，每张卡手里恰好握着“某一个块的、包含全部 4 张卡贡献的完整总和”（按这套发块 i 规则推完：卡 0 拿块 1 总和、卡 1 拿块 2 总和、卡 2 拿块 3 总和、卡 3 拿块 0 总和——下面表格已逐轮列出，可亲手核对）。这一步每张卡累计发送了 3 次 × 0.25 GB = <code>3/4 × 1 GB = 0.75 GB</code>。<br>
             ② <b>AllGather（N-1 步）：</b>继续沿环传 N-1 轮，把手里那份“算好的总和”传给下一张卡，最后每张卡都凑齐了全部 4 块总和。这一步每张卡又发送了 <code>3/4 × 1 GB = 0.75 GB</code>。<br>
             所以 Ring AllReduce 每张卡合计发送字节数 = <code>2 × (N-1)/N × S</code>（N 越大越趋近于 2S，跟环上卡数变多几乎无关，这是它优雅的地方）。但因为是同步接力，<b>任何一跳变慢或乱序都会拖慢整个环</b>——这就是智算网络对“尾时延”和“负载均衡”极度敏感的原因。<br>
             跑 <code>nccl-tests</code> 里的 <code>all_reduce_perf</code> 时输出里有两个带宽：<b>algbw</b>（算法带宽 = 数据量 S ÷ 耗时）和 <b>busbw</b>（总线带宽 = algbw × 2(N-1)/N，反映网线上真实跑的字节吞吐）。评估网络有没有跑满硬件上限时<b>看 busbw</b>：例如 25GbE（约 3.125 GB/s 原始单向带宽）网络，busbw 理想健康范围大约在 2.7–2.95 GB/s 左右（受协议开销和 PCIe 影响）；只盯着 algbw 会因 N 不同而误判。想直接复现可用 GitHub 开源仓库 NVIDIA/nccl-tests 编译后加 <code>-b 8 -e 1G -f 2 -g 4</code> 参数测试（需要真 GPU + 多卡环境）。
         </div>
+<p><b>把上面 NCCL 的 4 卡环形接力一步步画出来（下面写“块 c 含 [0+1]”，意思是这块数值已经累加了卡 0 和卡 1 各自的原始第 c 块梯度）：</b></p>
+        <table class="tpl-table">
+            <thead><tr><th>轮次</th><th>卡 0</th><th>卡 1</th><th>卡 2</th><th>卡 3</th></tr></thead>
+            <tbody>
+                <tr><td><b>Reduce-Scatter 第 1 轮</b><br>（先发各自原始块）</td><td>发块0给卡1<br>收卡3的块3，加进自己块3 → 块3含[0+3]</td><td>发块1给卡2<br>收卡0的块0，加进自己块0 → 块0含[0+1]</td><td>发块2给卡3<br>收卡1的块1，加进自己块1 → 块1含[1+2]</td><td>发块3给卡0<br>收卡2的块2，加进自己块2 → 块2含[2+3]</td></tr>
+                <tr><td><b>Reduce-Scatter 第 2 轮</b><br>（转发上轮刚加过的块）</td><td>发块3给卡1<br>收卡3的块2，加进自己块2 → 块2含[0+2+3]</td><td>发块0给卡2<br>收卡0的块3，加进自己块3 → 块3含[0+1+3]</td><td>发块1给卡3<br>收卡1的块0，加进自己块0 → 块0含[0+1+2]</td><td>发块2给卡0<br>收卡2的块1，加进自己块1 → 块1含[1+2+3]</td></tr>
+                <tr><td><b>Reduce-Scatter 第 3 轮</b><br>（转发上轮刚加过的块）</td><td>发块2给卡1<br>收卡3的块1，加进自己块1 → 块1含[0+1+2+3]</td><td>发块3给卡2<br>收卡0的块2，加进自己块2 → 块2含[0+1+2+3]</td><td>发块0给卡3<br>收卡1的块3，加进自己块3 → 块3含[0+1+2+3]</td><td>发块1给卡0<br>收卡2的块0，加进自己块0 → 块0含[0+1+2+3]</td></tr>
+                <tr><td><b>3 轮后各自手里的完整总和块</b></td><td>只有 <b>块 1</b> 的全局和</td><td>只有 <b>块 2</b> 的全局和</td><td>只有 <b>块 3</b> 的全局和</td><td>只有 <b>块 0</b> 的全局和</td></tr>
+                <tr><td><b>AllGather 第 1 轮</b><br>（发自己刚算完的总和块）</td><td>发块1总和给卡1<br>收卡3的块0总和 → 手里有 [0, 1]</td><td>发块2总和给卡2<br>收卡0的块1总和 → 手里有 [1, 2]</td><td>发块3总和给卡3<br>收卡1的块2总和 → 手里有 [2, 3]</td><td>发块0总和给卡0<br>收卡2的块3总和 → 手里有 [0, 3]</td></tr>
+                <tr><td><b>AllGather 第 2 轮</b><br>（转发刚收到的总和块）</td><td>发块0总和给卡1<br>收卡3的块3总和 → 手里有 [0, 1, 3]</td><td>发块1总和给卡2<br>收卡0的块0总和 → 手里有 [0, 1, 2]</td><td>发块2总和给卡3<br>收卡1的块1总和 → 手里有 [1, 2, 3]</td><td>发块3总和给卡0<br>收卡2的块2总和 → 手里有 [0, 2, 3]</td></tr>
+                <tr><td><b>AllGather 第 3 轮</b><br>（转发刚收到的总和块）</td><td>发块3总和给卡1<br>收卡3的块2总和 → 手里有 [0, 1, 2, 3]</td><td>发块0总和给卡2<br>收卡0的块3总和 → 手里有 [0, 1, 2, 3]</td><td>发块1总和给卡3<br>收卡1的块0总和 → 手里有 [0, 1, 2, 3]</td><td>发块2总和给卡0<br>收卡2的块1总和 → 手里有 [0, 1, 2, 3]</td></tr>
+            </tbody>
+        </table>
     </div>
 </section>
 
@@ -800,6 +1008,13 @@ sudo ip link set dev enp3s0f0 mtu 1500
 # 互相 ping 一下验证链路通：在机器 B 执行
 ping -c 4 192.168.100.1</code></pre></div>
         <p>如果 ping 不通，按顺序查：网口灯亮没亮（<code>sudo ethtool enp3s0f0</code> 看 Link detected）→ 两端是否接对了口 → 有没有经过禁止跨网段的交换机端口。若是虚拟机 NAT 网络，直连互通请改用 Bridged（桥接）或 Host-Only（仅主机）网卡模式。</p>
+        <div class="tpl-note">
+            <b>这三种虚拟机网络模式一句话分清（选错模式是实验 1 最常见的“两台虚拟机 ping 不通”原因）：</b><br>
+            · <b>NAT</b>（网络地址转换）：虚拟机躲在宿主机身后，借宿主机公网/局域网 IP 翻出去上网。虚拟机之间默认不在同一可见二层，外面别的电脑也很难主动连进来。<br>
+            · <b>Bridged（桥接）</b>：虚拟机网卡直接“接”到家里/公司的物理交换机上，相当于局域网里多了一台独立真电脑，会自动向路由器申请一个跟宿主机同网段的 IP。两台物理机或跨物理机的虚拟机互测选它最直观。<br>
+            · <b>Host-Only（仅主机）</b>：用电脑内部软件虚拟出来的一根封闭网线，不连外部物理网络（没有外网！）。把宿主机和两台测试虚拟机都挂到同一个 Host-Only 网络上，它们三方能互相 ping 通且不受公司网络变动影响，非常适合在自己笔记本上做纯实验。<br>
+            · 顺带解释网口名 <code>enp3s0f0</code>（替换文中的 <code>eth0</code>）：Linux 现在默认用“可预测命名规则”，<code>en</code> = Ethernet 以太网，<code>p3</code> = 插在 PCI 总线第 3 号位置，<code>s0</code> = 插槽 0 号，<code>f0</code> = 第 0 个功能口（f 即 function）——虽然比 eth0 长，但好处是不管开机顺序怎么变名字都固定，不会这次叫 eth0 下次变 eth1。
+        </div>
 
         <h4>② 跑对照组：固定 MTU 1500，改变并发流数量</h4>
         <div class="tpl-code"><pre><code># 【机器 A】开服务端：每次测一组重新执行（-1 表示服务完一轮自动退出，方便换参数）
@@ -822,7 +1037,8 @@ iperf3 -c 192.168.100.1 -t 30 -P 8</code></pre></div>
             <tbody>
                 <tr><td><code>Bitrate</code></td><td>每秒比特率。对比理论线速：25GbE 扣除以太网帧间隙、前导码、IP/TCP 头等开销后，纯 TCP 载荷理论极限大约是 <b>23.8–24.5 Gbps</b>（不是整数 25.0，所以测到 23.9 已经很顶了！）</td></tr>
                 <tr><td><code>Retr</code>（TCP 重传段数）</td><td>整个压测过程中发送方因为没收到 ACK 或收到重复 ACK 而重发的次数。<b>如果 Retr 几千上万地跳</b>，说明链路上有明显丢包（查 <code>ethtool -S</code> 增量或中间链路拥塞）；同机房直连健康值通常是 0 或极少的个位数/十几</td></tr>
-                <tr><td><code>Cwnd</code>（拥塞窗口）</td><td>发送端最多允许“在途未确认”的字节数。结合公式 <code>吞吐 ≈ 窗口大小 ÷ 往返时延 RTT</code>：跨机房 RTT 如果是 30 ms，窗口只有 4 MB，那单流上限就只有 4MB×8 / 0.03s ≈ 1.07 Gbps！这就是高延迟链路必须调大 TCP 缓冲区（<code>sysctl net.ipv4.tcp_rmem</code>/<code>tcp_wmem</code> 或 iperf3 的 <code>-w</code> 参数）的原因</td></tr>
+                <tr><td><code>Cwnd</code>（拥塞窗口）</td><td>发送端最多允许“在途未确认”的字节数。结合公式 <code>吞吐 ≈ 窗口大小 ÷ 往返时延 RTT</code>：跨机房 RTT 如果是 30 ms，窗口只有 4 MB，那单流上限就只有 4MB×8 / 0.03s ≈ 1.07 Gbps！这就是高延迟链路必须调大 TCP 缓冲区（<code>sysctl net.ipv4.tcp_rmem</code>/<code>tcp_wmem</code> 或 iperf3 的 <code>-w</code> 参数）的原因。这里的 <code>tcp_rmem</code>（收缓冲）和 <code>tcp_wmem</code>（发缓冲）在 <code>sysctl</code> 里查到的值是三个数字，如 <code>4096 131072 6291456</code>——分别代表<b>最小值、默认值、最大值（单位都是字节）</b>，内核平时会在这范围内自动帮你调大缓冲区；而 iperf3 手动加 <code>-w 8M</code> 会把缓冲区强行固定成 8 MB（同时也关闭了自动调节）</td></tr>
+                <tr><td>表头 <code>Interval</code> / <code>Transfer</code> 两列</td><td><b>Interval</b> 是统计的时间段（如 0.00–1.00 秒，每 1 秒打一行）；<b>Transfer</b> 是这一秒内实际传了多少字节的数据（如 165 MBytes）；同行的 <b>Bitrate</b> 就是用 Transfer × 8 ÷ 时间长度算出来的速率（165 MB × 8 ÷ 1 s ≈ 1.32 Gbps，加协议头后四舍五入为 1.38 Gbits/sec）。日常看最后的 <code>sender</code>（发端汇总）和 <code>receiver</code>（收端汇总）两行汇总值即可</td></tr>
                 <tr><td><code>receiver</code> 行的 Interval 变长了（如 30.04s）</td><td>说明最后有少量数据在 30 秒截止后才慢悠悠送达对端，receiver 统计的带宽是按它实际收完最后字节的时间算的，一般跟 sender 相差不大</td></tr>
             </tbody>
         </table>
@@ -844,7 +1060,7 @@ ping -M do -s 8972 -c 4 192.168.100.1
 sudo iperf3 -s -p 5201 -1                # 机器 A
 iperf3 -c 192.168.100.1 -t 30 -P 1        # 机器 B</code></pre></div>
         <div class="tpl-note">
-            <b>把原理算给你看（讲透 MTU 为什么省 CPU）：</b>发送 MTU 1500 的包时，加上以太网头 14B + FCS 4B + 帧前导码 8B + 帧间隙 12B，线上每包实际占 1538 字节，25G 线速需要每秒处理约 <b>203 万个包</b>；而 MTU 9000 时每包线上占 9038 字节，每秒只需约 <b>34.6 万个包</b>——<b>每秒包数直接降到原来的 1/5.8！</b>同样跑满 25G 带宽，CPU 需要处理的中断、协议栈 skb 结构体、内存分配次数都少了近 6 倍。虽然纯载荷占比从 97.5% 只提升到 99.6%（只多了约 2% 空间利用率），但 CPU 压力成数倍下降，单流吞吐自然更容易冲上去。
+            <b>把原理算给你看（讲透 MTU 为什么省 CPU）：</b>发送 MTU 1500 的包时，加上以太网头 14B + FCS 4B + 帧前导码 8B + 帧间隙 12B，线上每包实际占 1538 字节，25G 线速需要每秒处理约 <b>203 万个包</b>；而 MTU 9000 时每包线上占 9038 字节，每秒只需约 <b>34.6 万个包</b>——<b>每秒包数直接降到原来的 1/5.8！</b>同样跑满 25G 带宽，CPU 需要处理的中断、协议栈 skb 结构体、内存分配次数都少了近 6 倍。先算<b>以太网链路层成帧效率</b>（还没扣里面装的 TCP/IP 头）：1500/1538 ≈ <b>97.5%</b>，9000/9038 ≈ <b>99.6%</b>，只差约 2%——<b>所以 MTU 9000 最大的收益不是多挤出那 2% 带宽，而是每秒包数砍到 1/5.8、CPU 压力骤降</b>！<br>如果再把 TCP 头 20B + IP 头 20B（共 40B，暂不计 TCP 时间戳选项）也扣掉，算<b>真正装应用数据的比例</b>：MTU 1500 时只有 (1500−40)/1538 ≈ <b>94.9%</b>，MTU 9000 时则是 (9000−40)/9038 ≈ <b>99.1%</b>——这正好解释了实验 1 前面为什么写“25G 下 TCP 单流极限约 23.8–24.5 Gbps”：25 Gbps × 94.9% ≈ <b>23.7 Gbps</b>！理论账跟实测完全对得上。
         </div>
 
         <h4>④ 顺手做一次 Ring Buffer 调优</h4>
@@ -954,7 +1170,7 @@ done
 # ⑦ 实验结束恢复默认
 sudo systemctl restart irqbalance</code></pre></div>
         <div class="tpl-note">
-            <b>进阶细节（面试加分）：</b>手工绑核时尽量挑不同的<b>物理核</b>，而不是同一物理核的两个超线程兄弟。用 <code>lscpu -e</code> 可以看到 CPU（逻辑核）与 CORE（物理核）编号的对应关系。Mellanox mlx5 网卡建议通过 <code>cat /proc/irq/&lt;IRQ&gt;/affinity_hint</code> 查看驱动建议的 NUMA 亲和核，或参考 MLNX_OFED 文档配合 irqbalance 的 BanIRQ / 掩码规则做基于 NUMA 节点的自动绑核。
+            <b>进阶细节（面试加分）：</b>手工绑核时尽量挑不同的<b>物理核</b>，而不是同一物理核的两个超线程兄弟（超线程是在 1 个物理核里模拟出的 2 个逻辑 CPU 编号，它俩共享同一套运算电路，绑到“兄弟”身上不但不加速反而互相抢资源）。<b>为什么绑核前必须 <code>sudo systemctl stop irqbalance</code>？</b>因为 <code>irqbalance</code> 是 Linux 系统自带的“中断自动分配员”后台服务，它会定期扫描并把中断重新分派到它认为空闲的 CPU 上——你不把它停掉，刚用脚本写进 <code>smp_affinity_list</code> 的手工绑定过一会儿就被它改回去了！做完实验用 <code>sudo systemctl restart irqbalance</code> 把它重新启动，系统就恢复自动均衡。另外上面提到的 <code>i40e</code> / <code>igb</code> / <code>virtio-net</code> 是不同厂商网卡在 Linux 里的<b>驱动模块名字</b>（i40e 是 Intel X710/E810 等 10G/25G/40G 网卡驱动，igb 是 Intel 老牌千兆网卡驱动，virtio-net 是 KVM/QEMU 虚拟机里的半虚拟化网卡驱动），所以 grep 中断名时要带上网卡自己的关键字，别照抄 Mellanox 的 <code>mlx5</code>。用 <code>lscpu -e</code> 可以看到 CPU（逻辑核）与 CORE（物理核）编号的对应关系。Mellanox mlx5 网卡建议通过 <code>cat /proc/irq/&lt;IRQ&gt;/affinity_hint</code> 查看驱动建议的 NUMA 亲和核，或参考 <code>MLNX_OFED</code>（NVIDIA/Mellanox 官方驱动与 RDMA 软件包，比系统自带开源驱动新，提供了配套的 <code>mlx5</code> 中断亲和配置脚本）文档，配合 irqbalance 的 BanIRQ（禁止 irqbalance 碰指定中断号）/ 掩码规则做基于 NUMA 节点的自动绑核。
         </div>
 
         <h3 class="tpl-sub">实验 4 · Python 自动压测与报告生成脚本（完整代码 + 逐段讲解）</h3>
@@ -1080,6 +1296,14 @@ def main():
 
 if __name__ == "__main__":
     main()</code></pre></div>
+        <div class="tpl-note">
+            <b>非 Python 背景的测试同学，这段脚本最容易卡住的 3 处写法：</b>
+            <ul>
+                <li><b><code>subprocess.run(cmd, ...)</code> 是什么：</b>让 Python 程序替你打开一个子终端去执行命令（比如 <code>iperf3</code> 或 <code>ethtool</code>）并拿回结果。第一个参数 <code>cmd</code> 是一个字符串列表（如 <code>["ethtool", "-S", iface]</code>），把命令和参数分开写、不拼成一整串 shell 字符串，是为了防止 IP/网卡名里混入特殊字符时发生命令注入风险；<code>capture_output=True</code> 表示把命令输出的文字抓回来交给 Python 处理（而不是直接打印到屏幕不管）；<code>text=True</code> 表示抓回来的内容直接按文字字符串给（默认是原始字节）；<code>timeout=duration + 20</code> 是超时兜底——万一 iperf3 卡死了，多等 20 秒就强制终止它，不让脚本无限挂起。</li>
+                <li><b><code>FileNotFoundError</code> 那段 try/except 在防什么：</b>如果测试机器压根没装 iperf3（或者不在 PATH 路径里），一调用 <code>subprocess.run(["iperf3", ...])</code> 就会抛“找不到文件”异常让脚本崩溃。用 <code>try ... except FileNotFoundError</code> 包起来就能捕获这个错误，友好提示用户先安装工具而不是甩一脸报错堆栈。</li>
+                <li><b>最后一行 <code>if __name__ == "__main__":</code> 是干嘛的：</b>Python 给每个脚本文件都塞了一个内置变量 <code>__name__</code>：当你直接敲 <code>python3 nic_bench.py</code> 运行它时，<code>__name__</code> 的值恰好等于字符串 <code>"__main__"</code>，于是执行 <code>main()</code> 开始压测；如果以后别人写另一个汇总脚本用 <code>import nic_bench</code> 把你的文件当成工具库引入（只想调用里面的函数、不想一引入就自动跑压测），这时 <code>__name__</code> 是模块名 <code>"nic_bench"</code>，不等于 <code>"__main__"</code>，就不会自动触发 main。这是 Python 标准模板写法，直接背下来套在所有脚本末尾即可。</li>
+            </ul>
+        </div>
 
         <h4>② 怎么跑起来</h4>
         <div class="tpl-code"><pre><code># 机器 A（对端）启动常驻服务端（不带 -1 就会一直循环监听多轮测试）：
@@ -1128,6 +1352,16 @@ python3 nic_bench.py --server 192.168.100.1 --iface enp3s0f0 --parallels 1 4 8 -
                 <tr><td>虚拟机看不到 SR-IOV VF</td><td>BIOS 未开 SR-IOV/IOMMU、驱动不支持或硬件 VF 上限为 0</td><td><code>dmesg | grep -i iommu</code> · <code>cat /sys/class/net/eth0/device/sriov_totalvfs</code></td></tr>
             </tbody>
         </table>
+
+        <div class="tpl-note">
+            <b>上表命令和原因列里没单独展开的几个名词，扫一眼就不会卡住：</b>
+            <ul>
+                <li><b><code>dmesg</code> / <code>modinfo</code> / 模块黑名单：</b><code>dmesg</code> 看 Linux 内核日志（驱动加载失败、固件不兼容、IOMMU/PCIe 报错都会写在里面；加 <code>-T</code> 能把时间戳变成正常日期时间）。<code>modinfo mlx5_core</code> 查看驱动模块详细信息。而“内核模块被黑名单拦截”指运维或某个软件曾在 <code>/etc/modprobe.d/*.conf</code> 里写了 <code>blacklist mlx5_core</code> 禁止系统加载该驱动——去 grep 一下这个目录就能查出来。</li>
+                <li><b><code>perfquery</code>：</b>InfiniBand 官方端口性能计数器工具（查 SymbolError 物理误码、LinkDowned 掉线次数）。注意它在纯 RoCE 以太网模式下能查到的计数器有限，日常排 RoCE 丢包优先看 <code>ethtool -S</code> 和交换机侧计数。</li>
+                <li><b>BGP 那行的 <code>Loopback</code> / <code>ACL</code> / <code>TCP 179</code> / <code>AS 号</code>：</b>BGP 邻居握手用的是 <b>TCP 179 号端口</b>（不是 UDP 4791，4791 是后面传 RoCE 数据用的）。ACL（访问控制列表）就是路由器/交换机上“放行/拦截指定 IP 或端口”的防火墙规则表，把 TCP 179 拦了邻居肯定起不来。AS 号（自治系统号）是 BGP 给网络域编的号，直连 EBGP 两台设备的 AS 号必须配成不同。<code>Loopback</code> 环回口是交换机上永远在线的虚拟接口 IP：两台设备间有多条物理链路时，指定用双方的 Loopback 地址建立 BGP 邻居（命令里常叫“指定源地址更新源/peer connect-interface”），断任意一根物理线邻居都不会断；不指定源地址或指定错物理口，就会出现 BGP 状态卡在 Idle/Active 起不来。</li>
+                <li><b>SR-IOV 那行的 VF 与直通（SR-IOV / PCI Passthrough）：</b>SR-IOV 把一块物理网卡切出 1 个主控口 PF（Physical Function 物理功能，宿主机用）和多个可分给虚拟机的轻量子口 VF（Virtual Function 虚拟功能）。在虚拟机里看不到 VF，先去宿主机 BIOS 确认开了 SR-IOV 和 Intel VT-d / AMD-Vi（这两个就是开启 IOMMU 硬件能力的开关），再用 <code>sriov_totalvfs</code> 确认硬件最大支持切几个 VF。</li>
+            </ul>
+        </div>
 
         <div class="tpl-warn">
             <b>安全提醒：</b>PFC/ECN 阈值与 DCQCN 参数会影响整台交换机上所有业务流。练习时只在隔离的实验交换机上改，不要在在线训练集群直接试「故意配坏 PFC」；改配置前先导出原配置并确认回退步骤。
@@ -1183,7 +1417,7 @@ python3 nic_bench.py --server 192.168.100.1 --iface enp3s0f0 --parallels 1 4 8 -
                     <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-9" aria-label="自测9"></td><td>能完整对比 PFC 与 ECN：触发时机、动作对象（暂停 vs 降速标记）、常见风险（PFC 死锁 / 队头阻塞）（阶段 3）</td></tr>
                     <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-10" aria-label="自测10"></td><td>能解释“为什么大模型分布式训练时，一张网卡吞吐下降会拖慢所有 GPU”（木桶效应 / AllReduce 同步）（阶段 4）</td></tr>
                     <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-11" aria-label="自测11"></td><td>GitHub 或简历里有一份可展示的压测/排障脚本或测试报告，且里面有具体数字与结论，而不只是命令罗列（阶段 4）</td></tr>
-                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-12" aria-label="自测12"></td><td>把招聘软件里 5 个「智算网络测试 / RDMA 测试」JD 里的要求逐条对照自己的技能，命中率超过 60%（阶段 4）</td></tr>
+                    <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-12" aria-label="自测12"></td><td>把招聘软件里 5 个「智算网络测试 / RDMA 测试」JD（Job Description，职位描述/招聘启事）里的要求逐条对照自己的技能，命中率超过 60%（阶段 4）</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1208,7 +1442,7 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
         <table class="tpl-table">
             <thead><tr><th>平淡写法</th><th>有含金量的改写思路（务必基于你真实做过的事改，别编造）</th></tr></thead>
             <tbody>
-                <tr><td>负责网卡功能测试，执行测试用例</td><td>负责服务器网卡（X Gbps）功能与协议特性验证，覆盖链路协商、LLDP、热插拔、带外管理（Redfish/IPMI）等场景，定位并推动闭环 X 个软硬件缺陷</td></tr>
+                <tr><td>负责网卡功能测试，执行测试用例</td><td>负责服务器网卡（X Gbps）功能与协议特性验证，覆盖链路协商、LLDP、热插拔、带外管理（通过主板 BMC 管理芯片远程运维：Redfish 是新式 HTTPS 接口协议，IPMI 是老牌带外管理协议）等场景，定位并推动闭环 X 个软硬件缺陷</td></tr>
                 <tr><td>会用 iperf 打流</td><td>使用 iPerf3 搭建多流并发吞吐测试环境，结合 ethtool 队列统计与 Linux 中断分布（/proc/interrupts）分析吞吐瓶颈，通过调整队列数/Ring Buffer/MTU 将吞吐从 X 提升至 Y</td></tr>
                 <tr><td>会 Linux 基本命令</td><td>熟练使用 lspci / ethtool / ip / ss / tcpdump / dmesg 进行网络故障分层定位，能结合 lspci -vvv 确认 PCIe 链路宽度与速率协商状态</td></tr>
             </tbody>
