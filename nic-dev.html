@@ -325,6 +325,8 @@ bar0 = pci_iomap(pdev, <span class="t-num">0</span>, <span class="t-num">0</span
 dev_info(&amp;pdev-&gt;dev, <span class="t-str">"reg0 = 0x%08x\n"</span>, ioread32(bar0));
 pci_iounmap(pdev, bar0);   <span class="t-comment">// remove 时释放</span></code></pre>
         </div>
+        <div class="tpl-note"><b>第 2、3 步里最容易卡人的 4 个术语：</b><br>① <b>probe</b>（英文原意“探测”）：Linux 内核发现一个 PCI 设备的厂商 ID / 设备 ID 与某驱动声明匹配时，自动调用的那个驱动初始化函数。一块设备只调一次，负责申请资源、初始化硬件、注册网卡；对应卸载时的 <code>remove</code>。<br>② <b>BAR</b>（Base Address Register 基地址寄存器）：PCIe 设备向主板申报的“内存映射窗口”，把设备内部寄存器映射到一段物理地址上，CPU 访问这段地址就等于在读写网卡寄存器。PCI 最多有 BAR0~BAR5 六个槽位，代码 <code>pci_iomap(pdev, 0, 0)</code> 第 2 个参数 <code>0</code> 指 0 号 BAR（即 BAR0），第 3 个参数 <code>0</code> 表示映射整个 BAR 长度；<code>pci_iomap</code> 把这段设备物理地址映射成内核可直接使用的虚拟地址指针。<br>③ <code>void __iomem *bar0</code> 里的 <b><code>__iomem</code></b>：内核专用的指针标记，提醒编译器和程序员“这指针指向设备 IO 内存，不是普通内存”。所以<b>不能写 <code>*bar0</code> 直接解引用</b>，必须用 <code>ioread32(bar0)</code>（读 32 位）/ <code>iowrite32(val, bar0)</code>（写 32 位）专用函数保证总线访问顺序与宽度；不用时调 <code>pci_iounmap</code> 解除映射。<br>④ <code>return -ENOMEM</code>：Linux 内核返回负错误码的惯例，<code>-ENOMEM</code> 对应 <code>Cannot allocate memory</code>（申请映射/内存资源失败）。
+        </div><!-- 批次B术语补丁 -->
 
         <div class="tpl-warn">
             <b>寄存器地址必须查手册，不能猜。</b>随便读一个未定义偏移，轻则读到垃圾值，重则触发异常行为。新手阶段建议只读不写，写寄存器前一定先看参考手册的位定义。
@@ -344,7 +346,7 @@ request_irq(pci_irq_vector(pdev, <span class="t-num">0</span>), my_isr, <span cl
         </div>
 
         <div class="tpl-note">
-            真实网卡基本都用 <b>MSI-X</b>：每个收发队列一个中断向量，所以 8 队列就有 8 个以上向量。这就是为什么多队列能把吞吐拉起来——中断分散到不同 CPU 核。
+            真实网卡基本都用 <b>MSI-X</b>（Message Signaled Interrupts eXtended，扩展消息信号中断：不走传统物理中断引脚，而是设备直接向内存写一条特定消息触发 CPU 中断）：每个收发队列一个中断向量，所以 8 队列就有 8 个以上向量。这就是为什么多队列能把吞吐拉起来——中断分散到不同 CPU 核。
         </div>
 
         <h3 class="tpl-sub">第 5 步：注册网卡（net_device）</h3>

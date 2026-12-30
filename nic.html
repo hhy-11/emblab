@@ -88,7 +88,7 @@
             <tbody>
                 <tr><td>网卡控制器</td><td>做 MAC 层收发、DMA 搬数据、算校验和、跑多队列；一颗芯片里集成 PCIe 端点和以太网 MAC</td><td>设备能识别但收发全挂、吞吐只有预期一成</td></tr>
                 <tr><td>PHY / SerDes</td><td>把数字信号变成适合线缆传输的模拟信号；电口用 PHY，光口用 SerDes 驱动光模块</td><td>链路不 up、速率协商不到、误码率高</td></tr>
-                <tr><td>网络变压器</td><td>电气隔离（典型耐压 1.5kV）、共模抑制、阻抗匹配</td><td>能通但一碰就断、雷击/静电后损坏</td></tr>
+                <tr><td>网络变压器</td><td>电气隔离（典型耐压 1.5kV）、共模抑制、阻抗匹配（通俗说：隔开网线两侧直流电位，防两端设备地电位差把 PHY 打坏；滤掉两根线上同方向一起冒出来的共模噪声；线圈中间的“中心抽头”引脚用来给 PHY 提供直流偏置或接地参考）</td><td>能通但一碰就断、雷击/静电后损坏</td></tr>
                 <tr><td>RJ45 / SFP 笼子</td><td>物理接口。RJ45 走双绞线，SFP 插光模块或 DAC 线</td><td>接触不良、插拔几次才识别</td></tr>
                 <tr><td>EEPROM / Flash</td><td>存 MAC 地址、厂商 ID、PCIe 配置；有的芯片用内部 iNVM</td><td>MAC 显示全 0 或全 F、地址冲突</td></tr>
                 <tr><td>参考时钟</td><td>PCIe 需要 100MHz，以太网 MAC 常需 25MHz</td><td>设备枚举不到、链路随机掉</td></tr>
@@ -169,7 +169,7 @@
                 <tr><td>Bypass（旁路）</td><td>掉电或系统宕机时，用继电器把两个口直通，业务不断</td><td>防火墙、IDS、网关</td></tr>
                 <tr><td>PoE</td><td>网口同时供电（802.3af 15.4W / at 30W / bt 90W）</td><td>接摄像头、AP</td></tr>
                 <tr><td>OCP 网卡</td><td>OCP NIC 3.0 规范，插在服务器主板的 OCP 槽位</td><td>整机厂、云服务器</td></tr>
-                <tr><td>SR-IOV</td><td>一张物理网卡虚拟出多个 VF 直通给虚拟机</td><td>虚拟化、云主机</td></tr>
+                <tr><td>SR-IOV</td><td>一张物理网卡虚拟出多个 VF（Virtual Function 虚拟功能；对应的完整物理入口叫 PF = Physical Function 物理功能）直通给虚拟机</td><td>虚拟化、云主机</td></tr>
                 <tr><td>RDMA / RoCE</td><td>绕过 CPU 直接读写对端内存，微秒级延迟</td><td>分布式存储、AI 训练集群</td></tr>
             </tbody>
         </table>

@@ -181,8 +181,8 @@ void nightlight_task(void)
 
         <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
         <div class="tpl-note"><strong>目标：</strong>蓝牙遥控四向运动，0–100% 调速；800 ms 收不到合法帧自动停车；低电限速。<br>
-        <strong>最小可用（85 元）：</strong>两轮底盘 + L298N + HC-05 + 2S 电池，串口助手发单字符就能动。<br>
-        <strong>进阶（150 元）：</strong>加 SG90 云台、HC-SR04 避障、二进制帧 + CRC8、OLED 显示电压与速度。</div>
+        <strong>最小可用（85 元）：</strong>两轮底盘 + L298N + HC-05 + 2S 电池，串口助手发单字符就能动。（<b>L298N</b> 是双 H 桥直流电机驱动芯片，把单片机的小信号放大成推马达的大电流；<b>HC-05</b> 是经典蓝牙串口模块，走 SPP = Serial Port Profile 蓝牙串口协议，“SPP 透传”指蓝牙收到的字节原封不动转发到串口 TX，不解析内容——注意它支持安卓和电脑蓝牙串口，但 iPhone/iOS 原生不支持经典 SPP 直连；<b>2S</b> 指 2 节锂电池串联，满电约 8.4V）<br>
+        <strong>进阶（150 元）：</strong>加 SG90 云台、HC-SR04 避障、二进制帧 + CRC8、OLED 显示电压与速度。（<b>SG90</b> 是常见微型舵机，靠 20ms 周期 PWM 脉宽控制 0–180° 转角；<b>HC-SR04</b> 是超声波测距模块，TRIG 发触发脉冲、ECHO 返回高电平，按声速乘时间算距离；<b>CRC8</b> 是 8 位循环冗余校验（Cyclic Redundancy Check）：发送方按多项式对一帧数据算出 1 字节校验码附在帧尾，接收方重算比对、不一致就丢弃，比简单相加求和更能抓出多位同时翻转的干扰错误）</div>
 
         <h3 class="tpl-sub">② 系统框图</h3>
                 <div class="tpl-code"><pre>
@@ -303,6 +303,8 @@ void proto_feed(uint8_t b)
         </div>
         <h2 class="card-h2">🛰️ LoRa GPS 追踪器</h2>
         <p>GPS 定位 + LoRa 远距离回传，待机按周算。难点不在写代码，而在低功耗预算与射频常识：GPS 冷启动一次 30 s、LoRa 发射峰值 120 mA，电池容量必须倒推。</p>
+        <div class="tpl-note"><b>为什么冷启动要 30 秒？</b>GPS/北斗接收机算出位置前，必须先收齐卫星广播的“星历”（描述卫星轨道位置的参数表）。<b>冷启动</b>（Cold Start）指模块彻底断电后重开，内存里没有上次的位置和星历，只能干等天上卫星把整套星历慢慢播完（30 秒左右）；而保持 RTC/备份供电或保留星历缓存的“热启动”只要 1–3 秒。这正是追踪器不能频繁彻底断电重启的原因。<b>NMEA</b>（NMEA 0183 协议）是模块从串口吐定位结果的文本格式：每条以 <code>$GNGGA</code> / <code>$GNRMC</code> 等开头（<code>GN</code> 表示北斗+GPS 等多星座联合定位，单 GPS 常是 <code>GP</code>），逗号分隔经纬度和时间，星号 <code>*</code> 后两位是异或校验码。<b>LoRa</b> 是一种牺牲速率换距离与低功耗的扩频无线技术（速率仅几 kbps 到几十 kbps，空旷处能传几公里）。
+        </div>
         <div class="tech-stack">
           <span>STM32L431</span><span>ATGM336H</span><span>SX1278</span><span>RTC 唤醒</span><span>STOP 模式</span><span>CRC</span>
         </div>
@@ -560,6 +562,8 @@ void scope_task(void *arg)
         <p>ESP32 联网拉取天气 API，1.3" 彩屏显示温度、湿度、天气图标与未来 3 天预报，同时用 BMP280 测室内气压。这是"第一个联网项目"的标准答案，也是练 JSON 解析与配网的最佳场景。</p>
         <div class="tech-stack">
           <span>ESP32-WROOM</span><span>ST7789</span><span>BMP280</span><span>HTTP</span><span>cJSON</span><span>NTP</span>
+        </div>
+        <div class="tpl-note"><b>器件型号一句话点破：</b><b>ESP32-WROOM</b> 是乐鑫带 Wi-Fi+蓝牙的 ESP32 模组（WROOM 指带板载 PCB 天线的标准封装版本，买回来不用自己画射频天线）；<b>ST7789</b> 是 1.3~2.4 寸 TFT 彩屏最常用的显示驱动芯片型号，看到“ST7789 屏”就知道该配哪个驱动库；<b>BMP280</b> 是博世数字气压+温度传感器（I²C/SPI 接口），靠测大气压变化反推高度——气压每变约 1hPa 对应约 8 米海拔，所以开窗/刮风时“海拔读数”跳几米是正常物理现象，不是程序坏了。
         </div>
 
         <h3 class="tpl-sub">① 项目目标 / 难度 / 耗时 / 成本</h3>
