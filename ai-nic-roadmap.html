@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="从网卡功能测试转向 AI 智算网络 / AI 基础设施测试的 3–6 个月实战路线：网卡数据通路进阶、HCIP-Datacom 考证重点、RDMA 与 RoCE 入门、PFC/ECN 无损网络、NCCL 与集群通信认知、NVIDIA NCA-AIIO / NCP-AIN 认证选择、出关自测与面试题库。">
+<meta name="description" content="从网卡功能测试转向 AI 智算网络 / AI 基础设施测试的 3–6 个月实战路线：网卡数据通路进阶、HCIP-Datacom 考证重点、RDMA 与 RoCE 入门、PFC/ECN 无损网络、NCCL 与集群通信认知、NVIDIA NCA-AIIO / NCP-AIN 认证选择、出关自测清单与面试题库，附 HCIP-Datacom 认证刷题库（50 道原题含答案解析）。">
 <meta name="theme-color" content="#f5f2e9">
 <script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
@@ -48,6 +48,7 @@
                     <tr><td>7</td><td><a href="#ai-net-pitfalls">常见坑与排错对照</a></td><td>8 个高频故障现象、原因与定位命令</td></tr>
                     <tr><td>8</td><td><a href="#ai-net-cert">考证组合与费用</a></td><td>HCIP-Datacom、NVIDIA NCP-AIN / NCA-AIIO 怎么排</td></tr>
                     <tr><td>9</td><td><a href="#ai-net-check">出关自测清单</a></td><td>12 条可勾选验收标准，确认自己真学会了</td></tr>
+                    <tr><td>10</td><td><a href="#ai-hcip-quiz">HCIP-Datacom 刷题库</a></td><td>50 道认证原题，先选后核对，阶段 2 冲刺用</td></tr>
                     <tr><td>10</td><td><a href="#ai-net-job">求职关键词与面试 10 问</a></td><td>简历怎么写、搜什么岗位、必背面试题</td></tr>
                 </tbody>
             </table>
@@ -1470,6 +1471,268 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
         <div class="tpl-success" style="margin-top:20px;">
             <b>最后一句实话：</b>不要等“全部学完”才敢投简历。当你拿到 HCIP-Datacom（或者模拟分稳定达标）、能独立跑通 perftest 并讲清 PFC/ECN 时，就可以开始投「高速网卡测试 / 智算网络测试」岗位试水了——面试中被问倒的问题，就是你下一轮学习最精确的清单。
         </div>
+    </div>
+</section>
+
+
+<!-- ==================== HCIP 题库 ==================== -->
+<section id="ai-hcip-quiz" class="section">
+    <div class="container">
+        <h2 class="section-title">HCIP-Datacom 刷题库 · 50 道原题</h2>
+        <p class="section-subtitle">对应阶段 2 考证冲刺（H12-821 / H12-831）：先自己选答案，再点开核对；错题记进错题本，第二天重做</p>
+        <div class="tpl-note" style="margin-bottom:16px"><b>用法：</b>每题先在心里选 A/B/C/D，再点开核对答案。稳定正确率 ≥ 80% 再进下一个学习阶段；连续错的考点回 <a href="roadmap.html#stage-2">阶段 2</a> 对应小节复习。</div>
+        <h3>一、HCIA-Datacom 基础（25 题）（25 题）</h3>
+        <details class="tr-faq-item">
+            <summary>1. 路由器某接口开启DHCP服务器功能，DHCP客户端可能获取到以下哪个IP地址？</summary>
+            <p>A. 11.0.1.1<br>B. 11.0.1.100<br>C. 11.0.1.254<br>D. 11.0.1.255</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>2. 在交换机上，哪些VLAN可以通过使用undo命令来对其进行删除？</summary>
+            <p>A. vlan 4094<br>B. vlan 1<br>C. vlan 2<br>D. vlan 1024</p>
+        <p><b>答案：ACD。</b>　<span style="color:var(--text-secondary,#94a3b8)">系统默认 VLAN 1 不可删除，其余自建 VLAN 均可删除。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>3. AAA不包含下列哪一项？</summary>
+            <p>A. Accounting（计费）<br>B. Authorization（授权）<br>C. Audit（审计）<br>D. Authentication（认证）</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">AAA 为 Authentication 认证、Authorization 授权、Accounting 计费三要素。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>4. IPv6地址总长度是IPv4地址长度的多少倍？</summary>
+            <p>A. 4<br>B. 3<br>C. 5<br>D. 2</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">IPv6 为 128bit，IPv4 为 32bit，128/32=4。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>5. DHCPv6服务器用哪个报文回复Solicit报文？</summary>
+            <p>A. Request<br>B. Advertise<br>C. Offer<br>D. Reply</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>6. 包含以太网首部的Ethernet_II帧的长度为？</summary>
+            <p>A. 64-1518B<br>B. 60-1560B<br>C. 64-1500B<br>D. 46-1500B</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">最小 6+6+2+46+4=64B，最大 6+6+2+1500+4=1518B。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>7. 子网192.168.1.0/25的广播地址为192.168.1.128。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">/25 子网 192.168.1.0-127 的广播地址是 192.168.1.127，192.168.1.128 是下一子网的网络地址。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>8. TCP/IP模型不包括哪些层？</summary>
+            <p>A. 传输层<br>B. 应用层<br>C. 网络层<br>D. 表示层<br>E. 会话层</p>
+        <p><b>答案：DE。</b>　<span style="color:var(--text-secondary,#94a3b8)">TCP/IP 模型为网络接口层、网络层、传输层、应用层四层，没有表示层与会话层。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>9. 下列关于RSTP协议中Alternate端口说法正确的是？</summary>
+            <p>A. Alternate端口作为指定端口的备份，提供了另一条从根桥到相应网段的备份通路<br>B. Alternate端口既转发用户流量又学习MAC地址<br>C. Alternate端口不发用户流量但是学习MAC地址<br>D. Alternate端口提供了从指定桥到根的另一条可切换路径，作为根端口的备份端口</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>10. RSTP协议不包含以下哪个端口状态？</summary>
+            <p>A. Discarding<br>B. Blocking<br>C. Learning<br>D. Forwarding</p>
+        <p><b>答案：B。</b>　<span style="color:var(--text-secondary,#94a3b8)">RSTP 端口状态只有 Discarding、Learning、Forwarding 三种，Blocking 是 STP 的状态。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>11. 在RSTP标准中，为了提高收敛速度，可以将交换机直接与终端相连的端口定义为（）。</summary>
+            <p>A. 快速端口<br>B. 根端口<br>C. 边缘端口<br>D. 备份端口</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>12. 路由器工作OSI参考模型的哪一层？</summary>
+            <p>A. 数据链路层<br>B. 网络层<br>C. 应用层<br>D. 传输层</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>13. 下面关于静态与动态路由描述错误的是（）。</summary>
+            <p>A. 动态路由协议比静态路由要占用更多的系统资源<br>B. 静态路由在企业中应用时配置简单，管理方便<br>C. 链路产生故障后，静态路由能够自动完成网络收敛<br>D. 管理员在企业网络中部署动态路由协议后，后期维护和扩展能够更加方便</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">静态路由不能自动感知拓扑变化，故障后不会自动收敛。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>14. OSPF协议存在以下哪种特点？</summary>
+            <p>A. 易产生路由环路<br>B. 以跳数计算最短路径<br>C. 支持区域的划分<br>D. 可扩展性差</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>15. FTP协议控制平面使用的端口号为？</summary>
+            <p>A. 22<br>B. 21<br>C. 24<br>D. 23</p>
+        <p><b>答案：B。</b>　<span style="color:var(--text-secondary,#94a3b8)">FTP 控制连接端口 21，数据连接端口 20。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>16. 在OSI参考模型中，能够完成端到端差错检测和流量控制的是（）。</summary>
+            <p>A. 物理层<br>B. 数据链路层<br>C. 网络层<br>D. 传输层</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>17. 运行OSPF协议的路由器先达到FULL状态，然后进行LSDB同步。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">邻居先经过 ExStart/Exchange/Loading 完成 LSDB 同步，最后才进入 FULL。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>18. 在串行接口上，可以通过指定下一跳地址或出接口来配置静态路由。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>19. TFTP基于TCP协议。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">TFTP 基于 UDP 69 端口。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>20. 以下哪个IPv6地址是组播地址？</summary>
+            <p>A. FF02::2E0:FCFF:FEEF:FEC<br>B. FE80::2E0:FCFF:FEEF:FEC<br>C. 2000::2E0:FCFF:FEEF:FEC<br>D. FC00::2E0:FCFF:FEEF:FEC</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">FF 开头为 IPv6 组播地址，FE80 开头为链路本地地址。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>21. 路由器在查找路由表时存在最长匹配原则，这里的长度指的是以下哪个参数？</summary>
+            <p>A. NextHopIP地址的大小<br>B. 路由协议的优先级<br>C. Cost<br>D. 掩码的长度</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>22. OSPF协议用哪种报文来描述自己的LSDB？</summary>
+            <p>A. LSR<br>B. HELLO<br>C. DD<br>D. LSU</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">DD 报文携带 LSA 头部用于描述本端 LSDB 摘要。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>23. 在VRP平台上，直连路由、静态路由、RIP、OSPF的默认协议优先级从高到低的排序是（）。</summary>
+            <p>A. 直连路由、OSPF、静态路由、RIP<br>B. 直连路由、OSPF、RIP、静态路由<br>C. 直连路由、RIP、静态路由、OSPF<br>D. 直连路由、静态路由、RIP、OSPF</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">华为默认协议优先级：直连 0、OSPF 10、静态 60、RIP 100，数值越小越优。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>24. 如果一个网络的网络地址为10.1.1.0/30，那么它的广播地址是（）？</summary>
+            <p>A. 10.1.1.4<br>B. 10.1.1.2<br>C. 10.1.1.3<br>D. 10.1.1.1</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>25. 在路由表中不包含以下哪项内容？</summary>
+            <p>A. MAC<br>B. Destination/Mask<br>C. Cost<br>D. NextHop</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <h3>二、HCIP-Datacom 进阶（25 题）（25 题）</h3>
+        <details class="tr-faq-item">
+            <summary>26. 在采用LDP建立LSP的MPLS网络中，若Transit节点无需收到上游Ingress节点的标签请求消息，并且只有收到下游Egress节点的标签映射消息，才会向上游Ingress分发标签，那么此时采用的标签发布方式和标签分配控制方式的组合是以下哪一项？</summary>
+            <p>A. DU + Ordered<br>B. DU + Independent<br>C. DoD + Independent<br>D. DoD + Ordered</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">无需请求即分发标签为 DU（下游自主）；收到下游映射后才向上游分发为 Ordered（有序）控制。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>27. 在BGP/MPLS IP VPN网络中，VPNv4的路由传递会携带Export RT值，那么MP-BGP是通过以下哪一个路径属性携带的Export RT？</summary>
+            <p>A. MP_REACH_NLRI<br>B. Local_Preference<br>C. AS_Path<br>D. Extended_Community</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">RT 通过 Extended Community 属性携带；RD 则封装在 MP_REACH_NLRI 的 VPNv4 前缀中。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>28. 相比于OSPFv2的Hello报文，以下哪一字段是OSPFv3的Hello报文独有的字段？</summary>
+            <p>A. Designated Router ID<br>B. Hello Interval<br>C. Interface ID<br>D. Network Mask</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>29. 在MPLS网络中，当Transit设备收到MPLS报文准备进行标签交换时，发现交换后的标签值为3，那么此时它会执行以下哪一项操作？</summary>
+            <p>A. 将标签3与MPLS报文中的原始标签交换，并将该报文转发给下一跳<br>B. 将标签3压入MPLS报文的外层标签，并将携带两层标签的MPLS报文转发给下一跳<br>C. 将MPLS报文中的标签弹出，并将报文转发给下一跳<br>D. 不对标签做任何处理，直接将报文转发给下一跳</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">标签 3 为隐式空标签（implicit-null），触发 PHP，倒数第二跳弹出标签后按 IP 转发。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>30. 缺省情况下，IS-IS LSP刷新时间间隔为以下哪一项？</summary>
+            <p>A. 3600s<br>B. 10s<br>C. 900s<br>D. 1200s</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>31. 随着业务流量的增加，某企业需要扩充骨干网传输带宽，以下哪种方式最能满足该需求？</summary>
+            <p>A. 增加骨干网设备间的隧道数量，并且为这些隧道开启HSB保护<br>B. 增加骨干网设备间互联的链路，骨干网设备之间部署链路聚合<br>C. 修改网络层相关的路由协议，将路由协议负载分担的路径数量修改为最大值<br>D. 增加高性能转发交换机，将骨干网原来直接相连的端口，分别连接到同一台交换机</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>32. 缺省情况下，IS-IS路由的开销类型为narrow模式，该模式下路由开销值的最大值为以下哪一项？</summary>
+            <p>A. 16777215<br>B. 1023<br>C. 63<br>D. 65535</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">narrow 模式接口开销最大 63，wide 模式最大 16777215。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>33. 如果某一台OSPF路由器被设置为Stub路由器，则该路由器发出的LSA中链路度量值为以下哪一项？</summary>
+            <p>A. 1<br>B. 100<br>C. 65535<br>D. 10</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>34. 交换机上的MAC地址表项有多种类型，其中以下哪一类型的表项可以通过匹配收到的报文的源目MAC地址来进行报文丢弃，从而达到过滤非法用户的目的？</summary>
+            <p>A. 静态MAC地址表<br>B. 业务MAC地址表<br>C. 动态MAC地址表<br>D. 黑洞MAC地址表</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>35. 在BGP/MPLS IP VPN网络中，当CE和PE之间运行以下哪一项路由协议时，PE设备可以不在BGP中执行路由重分发操作？</summary>
+            <p>A. OSPF<br>B. 静态路由<br>C. BGP<br>D. IS-IS</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">PE-CE 运行 BGP 时路由直接在 BGP 地址族间传递，无需重分发。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>36. 在BGP/MPLS IP VPN网络中，VPNv4的路由传递会携带RD值，那么MP-BGP是通过以下哪一个路径属性携带的RD值？</summary>
+            <p>A. Local_Preference<br>B. Extended_Community<br>C. MP_REACH_NLRI<br>D. AS_Path</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>37. 当设备出现异常或故障时，设备将会产生多种信息，根据信息的严重等级或紧急程度，信息分为8个等级，以下哪一种严重等级最高？</summary>
+            <p>A. Debugging<br>B. Informational<br>C. Notification<br>D. Warning</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">等级序号越小越严重，四个选项中 Warning 的严重等级最高。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>38. 如果对网络执行的技术迁移动作会影响现网运行业务，则在技术迁移项目实施时需严格地遵循预先设定的操作流程和风险控制措施，一般将此类项目定义为割接项目。在现网中执行以下哪一操作属于非割接项目？</summary>
+            <p>A. 批量修改路由器接口的描述信息<br>B. 批量将路由引入BGP的方式由network修改为import<br>C. 批量将IS-IS Level-1-2路由器的等级修改为Level-1<br>D. 批量将某些OSPF路由器的区域类型修改为Stub区域</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">修改接口描述不影响业务转发；其余三项都会改变路由行为、影响现网业务。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>39. MPLS的体系结构分为控制平面和转发平面，里面包含了多个协议和表项，请问以下哪一个表项负责带MPLS标签报文的转发？</summary>
+            <p>A. 转发信息表FIB<br>B. 路由信息表RIB<br>C. 标签信息表LIB<br>D. 标签转发信息表LFIB</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>40. 为了支持多拓扑功能，IS-IS新增加了以下哪一种TLV？</summary>
+            <p>A. 236号TLV<br>B. 232号TLV<br>C. 129号TLV<br>D. 229号TLV</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>41. 在IS-IS Level-1-2设备上配置以下哪一条命令可以使Level-1设备不生成缺省路由？</summary>
+            <p>A. attached-bit advertise never<br>B. import-route isis level-2 into level-1<br>C. attached-bit avoid-learning<br>D. attached-bit advertise always</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">该命令使 L1/L2 路由器发出的 LSP 不再置位 ATT 位，Level-1 设备因此不生成缺省路由。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>42. 管理员在使能设备的MPLS LDP功能时，必须先配置以下哪一条命令？</summary>
+            <p>A. [Huawei] mpls ldp<br>B. [Huawei] mpls lsr-id 1.1.1.1<br>C. [Huawei-GigabitEthernet0/0/1] mpls<br>D. [Huawei-GigabitEthernet0/0/1] mpls ldp</p>
+        <p><b>答案：B。</b>　<span style="color:var(--text-secondary,#94a3b8)">全局使能 MPLS/LDP 前必须先配置 LSR-ID。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>43. BFD的检测机制是两个系统建立BFD会话，并沿它们之间的路径周期性发送BFD控制报文，如果一方在既定的时间内没有收到BFD控制报文，则认为路径上发生了故障。以下哪一原因不会导致BFD会话Down？</summary>
+            <p>A. BFD会话的session-name不一致<br>B. 单跳BFD会话绑定的出接口物理故障<br>C. UDP端口号为4784的报文被拒绝接收<br>D. BFD会话的远端标识符和本地标识符不匹配</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>44. OSPF Hello报文中不包括以下哪一项？</summary>
+            <p>A. Router ID<br>B. Area ID<br>C. Network Mask<br>D. Process ID</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">Hello 报文携带 Router ID、Area ID、网络掩码、定时器与 DR/BDR 信息，不含进程号。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>45. OSPFv3报文封装在IPv6报文内，IPv6报文头部中的Next Header字段的取值为以下哪一项？</summary>
+            <p>A. 89<br>B. 17<br>C. 189<br>D. 6</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">OSPFv3 协议号与 OSPFv2 相同，仍为 89。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>46. 如图场景中，网络工程师在R1和R2上配置VRRP虚拟IP地址为10.0.12.254，配置完成后两台设备均为Master状态，以下哪一项不会导致出现该现象？</summary>
+            <p>A. R1和R2在VRRP备份组中的优先级不一致<br>B. SW1 GE0/0/1和GE0/0/2接口属于不同的VLAN<br>C. R1和R2配置的虚拟IP地址不一致<br>D. R1和R2配置的VRID不一致</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">优先级不一致会正常选举出唯一 Master；两侧报文相互隔离（不同 VLAN）或 VRID/虚拟 IP 不一致才会各自认为自己是 Master。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>47. 为了支持IPv6路由的处理和计算，IS-IS在129号TLV中新增了一个NLPID。NLPID是标识网络层协议报文的一个8比特字段，IPv6的NLPID值为以下哪一项？</summary>
+            <p>A. 142<br>B. 236<br>C. 204<br>D. 232</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>48. 运行OSPFv3的路由器一定会产生哪些类型的LSA？</summary>
+            <p>A. Network-LSA<br>B. Link-LSA<br>C. Intra-Area-Prefix-LSA<br>D. Router-LSA</p>
+        <p><b>答案：BD。</b>　<span style="color:var(--text-secondary,#94a3b8)">只有 DR 才产生 Network-LSA；每台 OSPFv3 路由器都会产生 Router-LSA 与 Link-LSA。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>49. 如果割接准备不足，可能会出现以下哪些问题？</summary>
+            <p>A. 单板突发硬件故障，但没有备用单板<br>B. 不能在割接预定时间到达割接现场<br>C. 未携带网线测试仪，端口无法UP时，无法判断是端口硬件故障，还是线缆故障<br>D. 割接失败，未备份配置文件，导致业务回退失败</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>50. 以下关于OSPFv3的描述，正确的有哪些项？</summary>
+            <p>A. OSPFv3的Router LSA和Network LSA里不包含IP地址<br>B. OSPFv3的LSA报文里添加了LSA的泛洪范围<br>C. 广播、NBMA及P2MP网络中，邻居不再由IP地址标识，只由Router ID标识<br>D. OSPFv3支持一个链路上多个进程</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
     </div>
 </section>
 
