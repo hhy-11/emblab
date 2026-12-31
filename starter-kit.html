@@ -39,7 +39,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>解决什么问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">解决什么问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#why">先选路，再买器材</a></td><td>四条路线决定器材上限</td></tr>
                     <tr><td>2</td><td><a href="#route-quiz">8 题选路小测验</a></td><td>按背景给出路线建议</td></tr>
@@ -59,7 +59,7 @@
             <h2 class="tpl-sub">先选路，再买器材</h2>
             <p class="tpl-p">嵌入式不是「买齐一套再开始」，而是按终点倒推最小集合。阶段 0–4 是四条路线的公共主干，因此<b>入门只需要一套 STM32 最小系统 + 烧录/串口工具 + 基础阻容</b>；只有走到阶段 5 分流后，才需要为 Linux 换板、为硬件 / 板级方向加测量与焊接仪器。</p>
             <table class="tpl-table">
-                <thead><tr><th>终点路线</th><th>阶段 0–4 公共器材</th><th>分流后才追加</th></tr></thead>
+                <thead><tr><th scope="col">终点路线</th><th scope="col">阶段 0–4 公共器材</th><th scope="col">分流后才追加</th></tr></thead>
                 <tbody>
                     <tr><td><a href="tracks.html#choose">路线 A · 单片机 / 固件</a></td><td>STM32F103 蓝板 + ST-Link + USB-TTL + 面包板</td><td>万用表、逻辑分析仪、示波器（按项目加）</td></tr>
                     <tr><td><a href="tracks.html#choose">路线 B · 嵌入式 Linux</a></td><td>先用 STM32 走完阶段 0–3 建立硬件手感</td><td>ARM Linux 开发板（带网口/串口）、USB-TTL</td></tr>
@@ -120,7 +120,7 @@
             <h3 class="tpl-sub3">档位 0 · 零成本验证（约 0 元）</h3>
             <p class="tpl-p">适合先确认自己是否真想学，或暂时没有硬件环境。</p>
             <table class="tpl-table">
-                <thead><tr><th>项目</th><th>规格 / 做法</th><th>用途</th></tr></thead>
+                <thead><tr><th scope="col">项目</th><th scope="col">规格 / 做法</th><th scope="col">用途</th></tr></thead>
                 <tbody>
                     <tr><td>电路仿真</td><td>免费仿真器搭 LED + 限流电阻 + 按键</td><td>练欧姆定律、上下拉、串并联，不烧元件</td></tr>
                     <tr><td>先学基础（无硬件）</td><td>先读 <a href="courses.html">编程与电路基础</a> 与 <a href="c-language.html">《嵌入式 C 语言》专栏</a></td><td>把指针、位运算、内存布局先练熟</td></tr>
@@ -131,7 +131,7 @@
             <h3 class="tpl-sub3">档位 1 · 入门最小套（约 ¥100–200，最推荐）</h3>
             <p class="tpl-p">这套能覆盖阶段 0–3 的绝大多数实验，包括 <a href="tutorial.html">15 天 STM32 跟练课</a> 与 <a href="spi-labs.html">SPI 外设跟做实验</a>。</p>
             <table class="tpl-table">
-                <thead><tr><th>器材</th><th>最低规格</th><th>数量</th><th>参考价</th><th>买来做什么</th></tr></thead>
+                <thead><tr><th scope="col">器材</th><th scope="col">最低规格</th><th scope="col">数量</th><th scope="col">参考价</th><th scope="col">买来做什么</th></tr></thead>
                 <tbody>
                     <tr><td>STM32F103C8T6 核心板（蓝板 / 最小系统板）</td><td>64KB Flash、20KB RAM、3.3V</td><td>1–2 块</td><td>¥15–30</td><td>阶段 0–4 的主角；备一块以防第一块接错烧掉</td></tr>
                     <tr><td>ST-Link V2 调试器</td><td>SWDIO / SWCLK / 3.3V / GND</td><td>1 个</td><td>¥15–35</td><td>烧录与在线调试，比串口 bootloader 可靠</td></tr>
@@ -146,7 +146,7 @@
 
             <h3 class="tpl-sub3">档位 2 · 进阶排查套（在档位 1 基础上 +¥100–300）</h3>
             <table class="tpl-table">
-                <thead><tr><th>追加器材</th><th>最低规格</th><th>什么时候才买</th></tr></thead>
+                <thead><tr><th scope="col">追加器材</th><th scope="col">最低规格</th><th scope="col">什么时候才买</th></tr></thead>
                 <tbody>
                     <tr><td>8 通道逻辑分析仪</td><td>≥24MHz 采样，支持 UART / I²C / SPI 解码</td><td>进入阶段 3 看波形、做 <a href="spi-labs.html">SPI 实验</a> 时</td></tr>
                     <tr><td>SSD1306 OLED 模块</td><td>I²C / SPI 接口，3.3V</td><td>练 I²C/SPI 显示驱动时</td></tr>
@@ -161,7 +161,7 @@
         <section class="tpl-section" id="avoid">
             <h2 class="tpl-sub">买器材的 6 个坑</h2>
             <table class="tpl-table">
-                <thead><tr><th>坑</th><th>后果</th><th>怎么避</th></tr></thead>
+                <thead><tr><th scope="col">坑</th><th scope="col">后果</th><th scope="col">怎么避</th></tr></thead>
                 <tbody>
                     <tr><td>USB-TTL 只支持 5V 或在 5V 档接线</td><td>5V 串口 TX 倒灌进 3.3V 引脚，可能损坏 MCU</td><td>选明确支持 3.3V 的模块并切到 3.3V，TX/RX 交叉、共地</td></tr>
                     <tr><td>买 5V-only 传感器直接接 STM32</td><td>输入超限或读出错误电平</td><td>先看数据手册引脚容忍电压，必要时加分压或电平转换</td></tr>
@@ -176,7 +176,7 @@
         <section class="tpl-section" id="first">
             <h2 class="tpl-sub">第一周怎么用这套器材</h2>
             <table class="tpl-table">
-                <thead><tr><th>天</th><th>动手内容</th><th>验收现象</th></tr></thead>
+                <thead><tr><th scope="col">天</th><th scope="col">动手内容</th><th scope="col">验收现象</th></tr></thead>
                 <tbody>
                     <tr><td>Day 1</td><td>面包板 LED + 330Ω 电阻，万用表量压降与电流</td><td>LED 亮，实测值与欧姆定律对得上（<a href="hardware-start.html#lesson0">第 0 课</a>）</td></tr>
                     <tr><td>Day 2</td><td>加按键与上拉电阻，GPIO 输入控制 LED</td><td>按下亮、松开灭，能解释上拉作用</td></tr>
@@ -244,9 +244,9 @@
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <style>
 .kq-wrap { display: grid; gap: 14px; margin: 18px 0; }

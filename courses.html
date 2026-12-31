@@ -34,7 +34,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">解决的问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#electronics">电子与电路基础</a></td><td>电压电流电阻、上拉下拉、推挽开漏、去耦、驱动能力、万用表、面包板</td></tr>
                     <tr><td>2</td><td><a href="#datasheet">怎么读数据手册</a></td><td>型号怎么解码、五张必查表、绝对最大额定、时序图、5V 能不能直连</td></tr>
@@ -58,7 +58,7 @@
 
         <h3 class="tpl-sub">① 三个基本量：电压、电流、电阻</h3>
         <table class="tpl-table">
-            <thead><tr><th>量</th><th>符号</th><th>单位</th><th>水管类比</th></tr></thead>
+            <thead><tr><th scope="col">量</th><th scope="col">符号</th><th scope="col">单位</th><th scope="col">水管类比</th></tr></thead>
             <tbody>
                 <tr><td>电压</td><td>U</td><td>伏特 V</td><td>水压 —— 推动水流动的"劲"</td></tr>
                 <tr><td>电流</td><td>I</td><td>安培 A（常用 mA）</td><td>水流 —— 单位时间流过的水量</td></tr>
@@ -99,7 +99,7 @@ P = I² × R = 0.0045² × 330 ≈ <span class="t-num">6.7mW</span>   <span clas
 
         <h3 class="tpl-sub">② 串联与并联</h3>
         <table class="tpl-table">
-            <thead><tr><th>接法</th><th>电流</th><th>电压</th><th>总阻值</th><th>典型用途</th></tr></thead>
+            <thead><tr><th scope="col">接法</th><th scope="col">电流</th><th scope="col">电压</th><th scope="col">总阻值</th><th scope="col">典型用途</th></tr></thead>
             <tbody>
                 <tr><td>串联</td><td>处处相同</td><td>分压相加</td><td>R = R1 + R2</td><td>分压采样、多颗 LED 串接</td></tr>
                 <tr><td>并联</td><td>分流相加</td><td>处处相同</td><td>1/R = 1/R1 + 1/R2</td><td>多负载共用一个电源</td></tr>
@@ -125,7 +125,7 @@ Vout = 12V × 3.3k / (10k + 3.3k) ≈ <span class="t-num">2.98V</span>   <span c
         </p>
 
         <table class="tpl-table">
-            <thead><tr><th>配置</th><th>默认电平</th><th>按键按下时</th><th>常见场景</th></tr></thead>
+            <thead><tr><th scope="col">配置</th><th scope="col">默认电平</th><th scope="col">按键按下时</th><th scope="col">常见场景</th></tr></thead>
             <tbody>
                 <tr><td>上拉 10kΩ → 3.3V</td><td>高电平 1</td><td>变低电平 0</td><td>按键接地、开漏总线、I²C</td></tr>
                 <tr><td>下拉 10kΩ → GND</td><td>低电平 0</td><td>变高电平 1</td><td>高电平有效的使能/中断</td></tr>
@@ -134,7 +134,7 @@ Vout = 12V × 3.3k / (10k + 3.3k) ≈ <span class="t-num">2.98V</span>   <span c
 
         <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.8;margin:12px 0;"><b>阻值怎么选：</b></p>
         <table class="tpl-table">
-            <thead><tr><th>阻值</th><th>按下时耗电（3.3V）</th><th>问题</th></tr></thead>
+            <thead><tr><th scope="col">阻值</th><th scope="col">按下时耗电（3.3V）</th><th scope="col">问题</th></tr></thead>
             <tbody>
                 <tr><td>100Ω</td><td>33mA</td><td>太费电，电池设备撑不住</td></tr>
                 <tr><td>4.7k ~ 10k</td><td>0.33 ~ 0.7mA</td><td>推荐区间，兼顾省电与抗干扰</td></tr>
@@ -161,7 +161,7 @@ HAL_GPIO_Init(GPIOB, &amp;gpio);
 
         <h3 class="tpl-sub">④ 推挽输出 vs 开漏输出</h3>
         <table class="tpl-table">
-            <thead><tr><th>模式</th><th>输出能力</th><th>高电平从哪来</th><th>能否"线与"</th><th>典型用途</th></tr></thead>
+            <thead><tr><th scope="col">模式</th><th scope="col">输出能力</th><th scope="col">高电平从哪来</th><th scope="col">能否"线与"</th><th scope="col">典型用途</th></tr></thead>
             <tbody>
                 <tr><td>推挽 Push-Pull</td><td>主动拉高 + 主动拉低</td><td>芯片内部</td><td>否</td><td>LED、普通数字输出、SPI</td></tr>
                 <tr><td>开漏 Open-Drain</td><td>只能拉低</td><td>外部上拉电阻</td><td>是</td><td>I²C、共享中断线、电平转换</td></tr>
@@ -190,7 +190,7 @@ gpio.Mode = GPIO_MODE_OUTPUT_PP;   <span class="t-comment">// 绝大多数普通
         </p>
 
         <table class="tpl-table">
-            <thead><tr><th>容值</th><th>作用</th><th>放哪里</th></tr></thead>
+            <thead><tr><th scope="col">容值</th><th scope="col">作用</th><th scope="col">放哪里</th></tr></thead>
             <tbody>
                 <tr><td>0.1µF（104）</td><td>高频瞬态电流</td><td>每个 VDD 引脚旁，越近越好</td></tr>
                 <tr><td>4.7–10µF</td><td>中低频储能</td><td>电源入口、板级</td></tr>
@@ -208,7 +208,7 @@ gpio.Mode = GPIO_MODE_OUTPUT_PP;   <span class="t-comment">// 绝大多数普通
         </p>
 
         <table class="tpl-table">
-            <thead><tr><th>负载</th><th>典型电流</th><th>能否直连 MCU</th></tr></thead>
+            <thead><tr><th scope="col">负载</th><th scope="col">典型电流</th><th scope="col">能否直连 MCU</th></tr></thead>
             <tbody>
                 <tr><td>LED（串限流电阻）</td><td>&lt; 10mA</td><td>可以</td></tr>
                 <tr><td>有源蜂鸣器（小）</td><td>&lt; 20mA</td><td>勉强可以，建议加三极管</td></tr>
@@ -241,7 +241,7 @@ Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
 
         <h3 class="tpl-sub">⑦ 万用表四个档位怎么用</h3>
         <table class="tpl-table">
-            <thead><tr><th>档位</th><th>怎么接</th><th>能测什么</th><th>禁忌</th></tr></thead>
+            <thead><tr><th scope="col">档位</th><th scope="col">怎么接</th><th scope="col">能测什么</th><th scope="col">禁忌</th></tr></thead>
             <tbody>
                 <tr><td>通断 / 蜂鸣</td><td>并联在两点</td><td>断线、短路、焊点是否虚焊</td><td>必须断电测量</td></tr>
                 <tr><td>直流电压 V⎓</td><td>并联在被测点</td><td>电源电压、引脚电平</td><td>别用电流档去测电压</td></tr>
@@ -266,7 +266,7 @@ Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
         </div>
 
         <table class="tpl-table">
-            <thead><tr><th>规则</th><th>说明</th></tr></thead>
+            <thead><tr><th scope="col">规则</th><th scope="col">说明</th></tr></thead>
             <tbody>
                 <tr><td>芯片跨凹槽</td><td>DIP 芯片骑在中间凹槽上，左右两排引脚各占一侧，否则左右引脚会被短接</td></tr>
                 <tr><td>电源轨可能断开</td><td>830 孔大板的电源轨常在中间断开，用之前拿通断档量一下</td></tr>
@@ -298,7 +298,7 @@ Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
 
         <h3 class="tpl-sub">① 四种文档，别搞混</h3>
         <table class="tpl-table">
-            <thead><tr><th>文档</th><th>英文 / 编号</th><th>回答什么问题</th><th>什么时候查</th></tr></thead>
+            <thead><tr><th scope="col">文档</th><th scope="col">英文 / 编号</th><th scope="col">回答什么问题</th><th scope="col">什么时候查</th></tr></thead>
             <tbody>
                 <tr><td>数据手册</td><td>Datasheet（DS5319）</td><td>电气参数、引脚定义、封装、极限值</td><td>接线前、选型时</td></tr>
                 <tr><td>参考手册</td><td>Reference Manual（RM0008）</td><td>寄存器、外设工作原理、位定义</td><td>写驱动代码时</td></tr>
@@ -315,7 +315,7 @@ Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
         <div class="tpl-decode">
             <div class="tpl-decode-head">逐段拆解</div>
             <table>
-                <thead><tr><th>字段</th><th>含义</th><th>本例</th></tr></thead>
+                <thead><tr><th scope="col">字段</th><th scope="col">含义</th><th scope="col">本例</th></tr></thead>
                 <tbody>
                     <tr><td>STM32</td><td>32 位 MCU 家族</td><td>—</td></tr>
                     <tr><td>F</td><td>产品类型：F 通用 / L 低功耗 / H 高性能 / G 主流 / W 无线</td><td>通用型</td></tr>
@@ -329,14 +329,14 @@ Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
         </div>
 
         <table class="tpl-table">
-            <thead><tr><th>引脚代码</th><th>T</th><th>C</th><th>R</th><th>V</th><th>Z</th><th>I</th><th>B</th></tr></thead>
+            <thead><tr><th scope="col">引脚代码</th><th scope="col">T</th><th scope="col">C</th><th scope="col">R</th><th scope="col">V</th><th scope="col">Z</th><th scope="col">I</th><th scope="col">B</th></tr></thead>
             <tbody>
                 <tr><td>引脚数</td><td>36</td><td>48</td><td>64</td><td>100</td><td>144</td><td>176</td><td>208</td></tr>
             </tbody>
         </table>
 
         <table class="tpl-table">
-            <thead><tr><th>Flash 代码</th><th>4</th><th>6</th><th>8</th><th>B</th><th>C</th><th>D</th><th>E</th><th>G</th></tr></thead>
+            <thead><tr><th scope="col">Flash 代码</th><th scope="col">4</th><th scope="col">6</th><th scope="col">8</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">G</th></tr></thead>
             <tbody>
                 <tr><td>容量</td><td>16K</td><td>32K</td><td>64K</td><td>128K</td><td>256K</td><td>384K</td><td>512K</td><td>1024K</td></tr>
             </tbody>
@@ -348,7 +348,7 @@ Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
 
         <h3 class="tpl-sub">③ 必查的五张表</h3>
         <table class="tpl-table">
-            <thead><tr><th>表名</th><th>英文</th><th>用来回答</th></tr></thead>
+            <thead><tr><th scope="col">表名</th><th scope="col">英文</th><th scope="col">用来回答</th></tr></thead>
             <tbody>
                 <tr><td>引脚定义表</td><td>Pinouts and pin description</td><td>这个脚能干什么？是否 5V 容忍？复位后默认什么功能？</td></tr>
                 <tr><td>极限参数表</td><td>Absolute maximum ratings</td><td>超过就会永久损坏的红线在哪</td></tr>
@@ -360,7 +360,7 @@ Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
 
         <h3 class="tpl-sub">④ "绝对最大额定"不是"正常工作范围"</h3>
         <table class="tpl-table">
-            <thead><tr><th>参数</th><th>绝对最大</th><th>正常工作</th><th>说明</th></tr></thead>
+            <thead><tr><th scope="col">参数</th><th scope="col">绝对最大</th><th scope="col">正常工作</th><th scope="col">说明</th></tr></thead>
             <tbody>
                 <tr><td>VDD</td><td>4.0V</td><td>2.0 – 3.6V</td><td>4.0V 是"再高就坏"，不是"能用到 4.0V"</td></tr>
                 <tr><td>I/O 输入（TTa 脚）</td><td>VDD + 0.3V</td><td>0 – 3.3V</td><td>非 5V 容忍脚接 5V 会灌电流</td></tr>
@@ -379,7 +379,7 @@ Ib = (3.3 − 0.7) / 1000Ω = <span class="t-num">2.6mA</span>
             时序图回答的是"我这样操作，芯片来不来得及反应"。以 I²C 400kHz（快速模式）为例，必须同时满足：
         </p>
         <table class="tpl-table">
-            <thead><tr><th>参数</th><th>要求</th><th>不满足会怎样</th></tr></thead>
+            <thead><tr><th scope="col">参数</th><th scope="col">要求</th><th scope="col">不满足会怎样</th></tr></thead>
             <tbody>
                 <tr><td>SCL 频率</td><td>≤ 400kHz</td><td>从机来不及响应，读回 0xFF 或无应答</td></tr>
                 <tr><td>数据建立时间 tSU;DAT</td><td>≥ 100ns</td><td>数据未被正确采样</td></tr>
@@ -417,7 +417,7 @@ Vout = 5V × 15k / (10k + 15k) = <span class="t-num">3.0V</span>   <span class="
         <div class="tpl-decode">
             <div class="tpl-decode-head">看手册时最常撞见的词</div>
             <table>
-                <thead><tr><th>英文</th><th>中文</th><th>注意点</th></tr></thead>
+                <thead><tr><th scope="col">英文</th><th scope="col">中文</th><th scope="col">注意点</th></tr></thead>
                 <tbody>
                     <tr><td>Typical (typ.)</td><td>典型值</td><td>25°C 的常见值，不能当保证值用</td></tr>
                     <tr><td>Min / Max</td><td>最小 / 最大保证值</td><td>设计要按最坏情况留余量</td></tr>
@@ -935,9 +935,9 @@ plt.<span class="t-fn">show</span>()</code></pre>
 
 <!-- ==================== HARDWARE ==================== -->
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

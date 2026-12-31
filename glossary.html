@@ -35,7 +35,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 按阶段跳转（点标题直达分类）</div>
             <table>
-                <thead><tr><th>阶段</th><th>分类</th><th>典型场景</th></tr></thead>
+                <thead><tr><th scope="col">阶段</th><th scope="col">分类</th><th scope="col">典型场景</th></tr></thead>
                 <tbody>
                     <tr><td>阶段 0</td><td><a href="#g-circuit">电路与元件</a></td><td>看懂接线、点亮第一颗 LED</td></tr>
                     <tr><td>阶段 0 / 2</td><td><a href="#g-mcu">单片机与最小系统</a></td><td>认识芯片、烧录、时钟与中断</td></tr>
@@ -62,7 +62,7 @@
     <div class="container">
         <h2 class="section-title">电路与元件 <span class="section-subtitle">阶段 0 · 先把线接对</span></h2>
         <table class="tpl-table glossary-table">
-            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <thead><tr><th scope="col">中文术语</th><th scope="col">英文 / 缩写</th><th scope="col">一句话解释</th><th scope="col">去哪学</th></tr></thead>
             <tbody>
                 <tr data-k="电压 voltage v 电位差"><td>电压</td><td>Voltage / V</td><td>两点之间的「电势差」，像水压；STM32 常用 3.3 V，USB 是 5 V。</td><td><a href="hardware-start.html#lesson0">硬件第 0 课</a></td></tr>
                 <tr data-k="电流 current a 安培"><td>电流</td><td>Current / A</td><td>电荷流动的速率，像水流量；单位是安培（A），板子上常用 mA。</td><td><a href="hardware-start.html#lesson0">硬件第 0 课</a></td></tr>
@@ -98,7 +98,7 @@
     <div class="container">
         <h2 class="section-title">单片机与最小系统 <span class="section-subtitle">阶段 0 / 2 · 认识芯片和调试入口</span></h2>
         <table class="tpl-table glossary-table">
-            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <thead><tr><th scope="col">中文术语</th><th scope="col">英文 / 缩写</th><th scope="col">一句话解释</th><th scope="col">去哪学</th></tr></thead>
             <tbody>
                 <tr data-k="mcu 单片机 微控制器 microcontroller"><td>单片机 / MCU</td><td>Microcontroller Unit</td><td>把 CPU、内存、Flash 和各种外设都塞进一颗芯片的小电脑。</td><td><a href="courses.html">编程与电路基础</a></td></tr>
                 <tr data-k="stm32 st 意法半导体"><td>STM32</td><td>STMicroelectronics 32-bit MCU</td><td>意法半导体出的 32 位 ARM 单片机系列，本站点灯与跟练课的主力芯片。</td><td><a href="hardware.html">硬件选型与速查</a></td></tr>
@@ -133,7 +133,7 @@
     <div class="container">
         <h2 class="section-title">C 语言与内存 <span class="section-subtitle">阶段 1 · 看懂指针和内存布局</span></h2>
         <table class="tpl-table glossary-table">
-            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <thead><tr><th scope="col">中文术语</th><th scope="col">英文 / 缩写</th><th scope="col">一句话解释</th><th scope="col">去哪学</th></tr></thead>
             <tbody>
                 <tr data-k="指针 pointer 地址 解引用"><td>指针</td><td>Pointer</td><td>存「变量地址」的变量；<code>*p</code> 表示取这个地址上的值。</td><td><a href="c-language.html#pointers">嵌入式 C 语言</a></td></tr>
                 <tr data-k="数组 array 下标 连续内存"><td>数组</td><td>Array</td><td>一串连续排列的同类型元素，数组名在多数表达式里会退化成首元素地址。</td><td><a href="c-language.html#memory">嵌入式 C 语言</a></td></tr>
@@ -167,7 +167,7 @@
     <div class="container">
         <h2 class="section-title">外设与驱动 <span class="section-subtitle">阶段 2 · 让芯片和真实世界打交道</span></h2>
         <table class="tpl-table glossary-table">
-            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <thead><tr><th scope="col">中文术语</th><th scope="col">英文 / 缩写</th><th scope="col">一句话解释</th><th scope="col">去哪学</th></tr></thead>
             <tbody>
                 <tr data-k="pwm 脉宽调制 调光 舵机"><td>PWM</td><td>Pulse Width Modulation</td><td>靠快速开关输出「等效电压」，用来调 LED 亮度、舵机角度和电机转速。</td><td><a href="drivers.html">外设驱动开发</a></td></tr>
                 <tr data-k="占空比 duty cycle pwm"><td>占空比</td><td>Duty Cycle</td><td>一个 PWM 周期里高电平所占的比例，50% 表示一半时间高、一半时间低。</td><td><a href="tools.html">计算工具箱</a></td></tr>
@@ -207,7 +207,7 @@
     <div class="container">
         <h2 class="section-title">通信协议与测量 <span class="section-subtitle">阶段 3 · 让两块板子说同一种话</span></h2>
         <table class="tpl-table glossary-table">
-            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <thead><tr><th scope="col">中文术语</th><th scope="col">英文 / 缩写</th><th scope="col">一句话解释</th><th scope="col">去哪学</th></tr></thead>
             <tbody>
                 <tr data-k="uart 串口 usart异步 收发"><td>UART / USART</td><td>Universal Async Receiver/Transmitter</td><td>最常见的异步串口，只需 TX、RX、GND 三根线，调试打印首选。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
                 <tr data-k="tx rx 发送 接收 交叉接"><td>TX / RX</td><td>Transmit / Receive</td><td>发送脚与接收脚；两块板子对接时 TX 接 RX、RX 接 TX，别直连同名脚。</td><td><a href="protocols.html">通信协议详解</a></td></tr>
@@ -238,7 +238,7 @@
     <div class="container">
         <h2 class="section-title">RTOS 与工程化 <span class="section-subtitle">阶段 4 · 从「跑起来」到「可交付」</span></h2>
         <table class="tpl-table glossary-table">
-            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <thead><tr><th scope="col">中文术语</th><th scope="col">英文 / 缩写</th><th scope="col">一句话解释</th><th scope="col">去哪学</th></tr></thead>
             <tbody>
                 <tr data-k="rtos 实时操作系统 freertos"><td>RTOS</td><td>Real-Time Operating System</td><td>实时操作系统，把复杂功能拆成多个并发任务，按优先级调度；本站以 FreeRTOS 为主。</td><td><a href="courses.html#rtos">编程与架构</a></td></tr>
                 <tr data-k="任务 task 线程"><td>任务</td><td>Task / Thread</td><td>RTOS 里独立运行的一段程序，有自己的栈和优先级。</td><td><a href="tutorial.html">15 天 STM32 跟练课</a></td></tr>
@@ -274,7 +274,7 @@
     <div class="container">
         <h2 class="section-title">Linux、物联网与制板 <span class="section-subtitle">阶段 5–6 · 选方向后的高频词</span></h2>
         <table class="tpl-table glossary-table">
-            <thead><tr><th>中文术语</th><th>英文 / 缩写</th><th>一句话解释</th><th>去哪学</th></tr></thead>
+            <thead><tr><th scope="col">中文术语</th><th scope="col">英文 / 缩写</th><th scope="col">一句话解释</th><th scope="col">去哪学</th></tr></thead>
             <tbody>
                 <tr data-k="交叉编译工具链 toolchain arm-none-eabi gnueabihf"><td>交叉编译工具链</td><td>Toolchain</td><td>跑在 PC 上、产出 ARM 目标代码的编译器套装，如 <code>arm-none-eabi-gcc</code>。</td><td><a href="tool-guide.html#tool-cross-gcc">交叉编译工具链</a></td></tr>
                 <tr data-k="设备树 dts dtb device tree 硬件描述"><td>设备树</td><td>Device Tree / DTS / DTB</td><td>用文本描述板子上有哪些硬件和地址，内核启动时据此加载对应驱动。</td><td><a href="linux.html">嵌入式 Linux</a></td></tr>
@@ -343,8 +343,8 @@
     });
 })();
 </script>
-<script src="js/common.js?v=14.26"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 </body>
 </html>

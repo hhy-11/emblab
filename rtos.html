@@ -36,7 +36,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>要弄懂的问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">要弄懂的问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#why">什么时候该上 RTOS，什么时候不该</a></td><td>轮询、状态机与 RTOS 的边界</td></tr>
                     <tr><td>2</td><td><a href="#sched">实验 1 · 就绪表与优先级抢占</a></td><td>谁在决定下一个运行的任务</td></tr>
@@ -66,7 +66,7 @@
         <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">裸机超循环（while(1) 顺序执行）加中断，在只有一个明确主流程、所有操作都能在几毫秒内跑完时最简单也最可靠。当系统里出现「按键要毫秒级响应 + 屏幕要刷新 + 通信要收包 + 采样要严格按周期 + 还要做日志与 OTA」这类彼此独立的时限，超循环里任何一个阻塞都会拖垮其他功能，RTOS 才开始体现价值。</p>
 
         <table class="tpl-table">
-            <thead><tr><th>维度</th><th>裸机超循环</th><th>RTOS</th></tr></thead>
+            <thead><tr><th scope="col">维度</th><th scope="col">裸机超循环</th><th scope="col">RTOS</th></tr></thead>
             <tbody>
                 <tr><td>响应性</td><td>最坏情况取决于整个循环长度</td><td>高优先级就绪任务可抢占低优先级，延迟上界更可分析</td></tr>
                 <tr><td>资源开销</td><td>几乎只有全局变量与栈</td><td>每个任务独立栈、调度器与内核对象，占 RAM / ROM 更多</td></tr>
@@ -277,7 +277,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
         <p class="section-subtitle">每一练都留一个「能打点、能解释」的验收结果</p>
 
         <table class="tpl-table">
-            <thead><tr><th>时间</th><th>做什么</th><th>过关标准</th></tr></thead>
+            <thead><tr><th scope="col">时间</th><th scope="col">做什么</th><th scope="col">过关标准</th></tr></thead>
             <tbody>
                 <tr><td>第 1–2 天</td><td>读 <a href="#why">选型边界</a>，完成<a href="#sched">练习 1</a>：建 2–3 个不同优先级任务并打点</td><td>能解释抢占与阻塞让出的差别</td></tr>
                 <tr><td>第 3–4 天</td><td>完成<a href="#switch">练习 2</a>：DWT 测切换开销，对比队列批量传输</td><td>记录本板平均切换周期与测试条件</td></tr>
@@ -352,9 +352,9 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

@@ -36,7 +36,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">解决的问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#why">为什么嵌入式 C 不一样</a></td><td>没有操作系统兜底时，写错代码会是什么表现</td></tr>
                     <tr><td>2</td><td><a href="#memory">变量住在哪里：内存布局</a></td><td>Flash / .data / .bss / 堆 / 栈，各放什么、谁初始化</td></tr>
@@ -66,7 +66,7 @@
         <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">在电脑上写 C，程序崩了操作系统会告诉你“段错误”，内存越界通常不会立刻出事；在单片机上，写错一个字节可能表现为<b>灯不亮、串口乱码、偶尔重启、跑几天才死机</b>，没有任何提示。差别来自下面这几条：</p>
 
         <table class="tpl-table">
-            <thead><tr><th>方面</th><th>电脑上的 C 程序</th><th>裸机 MCU 程序</th></tr></thead>
+            <thead><tr><th scope="col">方面</th><th scope="col">电脑上的 C 程序</th><th scope="col">裸机 MCU 程序</th></tr></thead>
             <tbody>
                 <tr><td>启动</td><td>操作系统加载可执行文件，准备好堆栈和库</td><td>复位后从向量表取栈顶和复位入口，启动文件拷贝 .data、清零 .bss 再进 main</td></tr>
                 <tr><td>内存</td><td>虚拟内存，几 GB 随便用</td><td>物理 SRAM 几十 KB，Flash 几十到几百 KB，栈通常只有几百字节到几 KB</td></tr>
@@ -108,7 +108,7 @@ SRAM 0x20000000
         </div>
 
         <table class="tpl-table">
-            <thead><tr><th>段</th><th>位置</th><th>放什么</th><th>谁负责初始化</th></tr></thead>
+            <thead><tr><th scope="col">段</th><th scope="col">位置</th><th scope="col">放什么</th><th scope="col">谁负责初始化</th></tr></thead>
             <tbody>
                 <tr><td>.isr_vector</td><td>Flash</td><td>栈顶地址 + 各异常/中断入口地址</td><td>启动文件里写好，烧录后固定</td></tr>
                 <tr><td>.text / .rodata</td><td>Flash</td><td>函数机器码、只读常量、字符串字面量</td><td>烧录时写入，运行时只读</td></tr>
@@ -237,7 +237,7 @@ int main(void)
 
         <h3 class="tpl-sub">① 指针与数组：三个必须分清的表达</h3>
         <table class="tpl-table">
-            <thead><tr><th>写法</th><th>含义</th><th>结果</th></tr></thead>
+            <thead><tr><th scope="col">写法</th><th scope="col">含义</th><th scope="col">结果</th></tr></thead>
             <tbody>
                 <tr><td><code>*p++</code></td><td>先取 <code>*p</code> 作为表达式的值，然后 p 指向下一个元素</td><td>常用于遍历数组或缓冲区</td></tr>
                 <tr><td><code>(*p)++</code></td><td>p 不动，把 p 指向的那个值加 1</td><td>修改的是数据，不是指针</td></tr>
@@ -337,7 +337,7 @@ void run_cmd(const char *name, int argc, char **argv)
         <p class="section-subtitle">四个词，决定编译器“敢不敢优化”、链接器“看不看得见”</p>
 
         <table class="tpl-table">
-            <thead><tr><th>关键字</th><th>解决什么问题</th><th>典型场景</th><th>用错的后果</th></tr></thead>
+            <thead><tr><th scope="col">关键字</th><th scope="col">解决什么问题</th><th scope="col">典型场景</th><th scope="col">用错的后果</th></tr></thead>
             <tbody>
                 <tr><td><code>volatile</code></td><td>告诉编译器：这个对象的值可能在程序流程之外被改变，每次都老老实实去内存读写</td><td>内存映射寄存器；中断里修改的全局变量；DMA 目标缓冲区</td><td>被优化成“只读一次”，循环里等不到变化</td></tr>
                 <tr><td><code>const</code></td><td>承诺只读，让编译器帮你抓修改，也允许放进 Flash</td><td>只读查表数组、命令名、配置常量</td><td>误以为它只影响性能，其实写 const 对象是编译错误</td></tr>
@@ -413,7 +413,7 @@ void set_flag_from_isr(void) { flag = 1; }</code></pre>
 
         <h3 class="tpl-sub">① 四步流程</h3>
         <table class="tpl-table">
-            <thead><tr><th>阶段</th><th>做什么</th><th>产物</th><th>常见选项</th></tr></thead>
+            <thead><tr><th scope="col">阶段</th><th scope="col">做什么</th><th scope="col">产物</th><th scope="col">常见选项</th></tr></thead>
             <tbody>
                 <tr><td>预处理</td><td>展开 #include、#define、条件编译</td><td>.i</td><td><code>gcc -E</code></td></tr>
                 <tr><td>编译</td><td>C 代码 → 汇编</td><td>.s</td><td><code>gcc -S -O2 -Wall</code></td></tr>
@@ -501,7 +501,7 @@ RAM 静态占用 = data + bss           = 232 + 3120  = 3352 字节
         <p class="section-subtitle">在电脑上“碰巧能跑”的代码，换一颗芯片、换一个优化等级就可能出事</p>
 
         <table class="tpl-table">
-            <thead><tr><th>写法</th><th>问题</th><th>正确做法</th></tr></thead>
+            <thead><tr><th scope="col">写法</th><th scope="col">问题</th><th scope="col">正确做法</th></tr></thead>
             <tbody>
                 <tr><td><code>int x = INT_MAX; x + 1</code></td><td>有符号整数溢出是未定义行为，编译器可以“假定不会发生”而删掉你的判断</td><td>需要回绕时用 <code>uint32_t</code>；做加法前判断上界</td></tr>
                 <tr><td><code>arr[i]</code> 不检查 i</td><td>越界写会踩坏相邻变量，越界读得到垃圾值</td><td>进入循环前检查 <code>i &lt; len</code>，函数入口检查 <code>len &lt;= sizeof(arr)</code></td></tr>
@@ -574,7 +574,7 @@ int buf_append(uint8_t *dst, size_t cap, size_t *used,
         <p class="section-subtitle">每天 40–60 分钟，全部在电脑上就能完成前 3 周</p>
 
         <table class="tpl-table">
-            <thead><tr><th>周</th><th>学什么</th><th>动手做</th><th>过关标准</th></tr></thead>
+            <thead><tr><th scope="col">周</th><th scope="col">学什么</th><th scope="col">动手做</th><th scope="col">过关标准</th></tr></thead>
             <tbody>
                 <tr><td>第 1 周</td><td><a href="#why">第 1–2 章</a>：内存布局、栈与堆、指针与数组</td><td>在 gcc 上打印各类变量地址；手写环形缓冲区并配单元测试</td><td>能画出 Flash / SRAM 各段并解释 .data 为什么要拷贝</td></tr>
                 <tr><td>第 2 周</td><td><a href="#bitops">第 3–4 章</a>：位操作、结构体映射寄存器、函数指针表</td><td>不看库代码，用寄存器点亮 PC13；写一张命令表</td><td>能默写五个位操作宏并解释 <code>1u</code></td></tr>
@@ -585,7 +585,7 @@ int buf_append(uint8_t *dst, size_t cap, size_t *used,
 
         <h3 class="tpl-sub">配套书目（按阅读顺序）</h3>
         <table class="tpl-table">
-            <thead><tr><th>书</th><th>读哪部分</th><th>为什么读它</th></tr></thead>
+            <thead><tr><th scope="col">书</th><th scope="col">读哪部分</th><th scope="col">为什么读它</th></tr></thead>
             <tbody>
                 <tr><td>《C 程序设计语言》（K&amp;R）</td><td>第 1–6 章</td><td>薄，指针与数组那一章的表述至今没有对手</td></tr>
                 <tr><td>《C 和指针》（Pointers on C）</td><td>指针、数组、结构体、链接属性几章</td><td>把“指针到底是什么”讲透，适合当阶段 1 的教材</td></tr>
@@ -656,9 +656,9 @@ int buf_append(uint8_t *dst, size_t cap, size_t *used,
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

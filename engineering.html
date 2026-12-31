@@ -36,7 +36,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">解决的问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#why">为什么嵌入式更需要工程化</a></td><td>「我这边是好的」为什么在项目里代价最高</td></tr>
                     <tr><td>2</td><td><a href="#git">Git：让每一次改动可追溯</a></td><td>提交粒度、分支、忽略规则、第三方库怎么管</td></tr>
@@ -66,7 +66,7 @@
         <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">个人练习时，点开 IDE 改两行、点下载，能跑就行。一旦代码要给同事、要交给客户、要半年后回来维护，下面这些场景就会反复出现：</p>
 
         <table class="tpl-table">
-            <thead><tr><th>常见翻车</th><th>根因</th><th>工程化对应的做法</th></tr></thead>
+            <thead><tr><th scope="col">常见翻车</th><th scope="col">根因</th><th scope="col">工程化对应的做法</th></tr></thead>
             <tbody>
                 <tr><td>「我这边是好的，你那边不行」</td><td>编译器版本、宏定义、头文件路径、生成文件不一致</td><td>构建脚本 + 工具链版本写进仓库，一条命令重建</td></tr>
                 <tr><td>回滚找不到能用的旧版本</td><td>整个工程只留一个目录，靠复制粘贴备份</td><td>Git 提交 + tag，任何一次发布都能取回源码</td></tr>
@@ -126,7 +126,7 @@ out/
 
         <h3 class="tpl-sub">③ 提交粒度与分支</h3>
         <table class="tpl-table">
-            <thead><tr><th>做法</th><th>说明</th></tr></thead>
+            <thead><tr><th scope="col">做法</th><th scope="col">说明</th></tr></thead>
             <tbody>
                 <tr><td>一次提交只做一件事</td><td>「修复串口波特率计算」和「整理目录结构」分两次提交，回滚才不会连带丢功能</td></tr>
                 <tr><td>提交信息说清「为什么」</td><td>标题写动作，如 <code>fix(uart): use 16-bit BRR divisor for f103</code>；正文写现象与原因</td></tr>
@@ -246,7 +246,7 @@ cmake --build build</code></pre>
 
         <h3 class="tpl-sub">④ Makefile 还是 CMake</h3>
         <table class="tpl-table">
-            <thead><tr><th></th><th>Makefile</th><th>CMake</th></tr></thead>
+            <thead><tr><th scope="col"></th><th scope="col">Makefile</th><th scope="col">CMake</th></tr></thead>
             <tbody>
                 <tr><td>适合</td><td>单芯片、小工程、想看清每条编译命令</td><td>多目标（固件 + 主机测试）、多平台、要接 IDE 或 CI</td></tr>
                 <tr><td>上手成本</td><td>低，但复杂规则容易写乱</td><td>略高，生成器抽象统一</td></tr>
@@ -325,7 +325,7 @@ int main(void) { UNITY_BEGIN(); RUN_TEST(test_empty_and_full); return UNITY_END(
 ./build/test_ring</code></pre>
         </div>
         <table class="tpl-table">
-            <thead><tr><th>框架</th><th>特点</th></tr></thead>
+            <thead><tr><th scope="col">框架</th><th scope="col">特点</th></tr></thead>
             <tbody>
                 <tr><td>Unity</td><td>单个 .c/.h，零依赖，最适合 C 嵌入式入门</td></tr>
                 <tr><td>CMocka</td><td>支持 mock，适合给硬件接口打桩、测调用顺序</td></tr>
@@ -412,7 +412,7 @@ cmake --build build</code></pre>
 
         <h3 class="tpl-sub">② 命名与头文件约定</h3>
         <table class="tpl-table">
-            <thead><tr><th>对象</th><th>建议</th><th>例子</th></tr></thead>
+            <thead><tr><th scope="col">对象</th><th scope="col">建议</th><th scope="col">例子</th></tr></thead>
             <tbody>
                 <tr><td>文件</td><td>小写 + 下划线，模块名与文件名一致</td><td><code>ring_buf.c</code> / <code>ring_buf.h</code></td></tr>
                 <tr><td>函数 / 变量</td><td>小写下划线；模块内私有函数加 <code>static</code></td><td><code>ring_push()</code>、<code>static void sync_tail()</code></td></tr>
@@ -424,7 +424,7 @@ cmake --build build</code></pre>
 
         <h3 class="tpl-sub">③ 静态分析工具</h3>
         <table class="tpl-table">
-            <thead><tr><th>工具</th><th>管什么</th><th>常用命令</th></tr></thead>
+            <thead><tr><th scope="col">工具</th><th scope="col">管什么</th><th scope="col">常用命令</th></tr></thead>
             <tbody>
                 <tr><td>clang-format</td><td>缩进、换行、空格，自动格式化</td><td><code>clang-format -i Core/Src/*.c</code></td></tr>
                 <tr><td>cppcheck</td><td>越界、未初始化、冗余判断等常见缺陷</td><td><code>cppcheck --enable=warning,performance -I Core/Inc Core/</code></td></tr>
@@ -481,7 +481,7 @@ CFLAGS += -DFW_VERSION=\"$(shell git describe --tags --always)\" \
 
         <h3 class="tpl-sub">② 语义化版本与发布包</h3>
         <table class="tpl-table">
-            <thead><tr><th>版本号</th><th>什么时候升</th><th>例子</th></tr></thead>
+            <thead><tr><th scope="col">版本号</th><th scope="col">什么时候升</th><th scope="col">例子</th></tr></thead>
             <tbody>
                 <tr><td>MAJOR</td><td>协议/接口不兼容，升级需要改上位机或硬件</td><td>1.0.0 → 2.0.0</td></tr>
                 <tr><td>MINOR</td><td>加新功能，向下兼容</td><td>1.0.0 → 1.1.0</td></tr>
@@ -506,7 +506,7 @@ CFLAGS += -DFW_VERSION=\"$(shell git describe --tags --always)\" \
         <p class="section-subtitle">跟着做完，第二个实战项目就可以按交付标准来写</p>
 
         <table class="tpl-table">
-            <thead><tr><th>周</th><th>学什么</th><th>动手做</th><th>过关标准</th></tr></thead>
+            <thead><tr><th scope="col">周</th><th scope="col">学什么</th><th scope="col">动手做</th><th scope="col">过关标准</th></tr></thead>
             <tbody>
                 <tr><td>第 1 周</td><td><a href="#why">第 1–2 章</a>：工程化动机、Git 工作流</td><td>整理已有工程为规范仓库；练习 1</td><td>换目录 clone 后能构建，历史里没有编译产物</td></tr>
                 <tr><td>第 2 周</td><td><a href="#build">第 3 章</a>、<a href="#test">第 4 章</a>：构建与单元测试</td><td>写 Makefile / CMake；实现 ring 并写 4 个测试；练习 2、3</td><td>一条命令重建固件与跑测试，知道 Flash/RAM 占用</td></tr>
@@ -516,7 +516,7 @@ CFLAGS += -DFW_VERSION=\"$(shell git describe --tags --always)\" \
 
         <h3 class="tpl-sub">配套工具速查</h3>
         <table class="tpl-table">
-            <thead><tr><th>用途</th><th>工具</th><th>站内延伸</th></tr></thead>
+            <thead><tr><th scope="col">用途</th><th scope="col">工具</th><th scope="col">站内延伸</th></tr></thead>
             <tbody>
                 <tr><td>版本控制与托管</td><td>Git、GitHub / Gitee</td><td><a href="resources.html">调试与面试手册</a> · 开源项目与 Git 资料</td></tr>
                 <tr><td>交叉编译与构建</td><td>arm-none-eabi-gcc、Make、CMake、Ninja</td><td><a href="tool-guide.html">工具使用指南</a></td></tr>
@@ -588,9 +588,9 @@ CFLAGS += -DFW_VERSION=\"$(shell git describe --tags --always)\" \
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

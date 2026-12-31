@@ -44,7 +44,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 学习顺序</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>学完能做到</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">学完能做到</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#p1">认识产品：读懂类型和规格书</a></td><td>拿到任意一张卡，能说出它是几口、多快、走什么总线、主要用在哪里</td></tr>
                     <tr><td>2</td><td><a href="#p2">看板子：8 个关键器件</a></td><td>对着实物指出控制器、PHY、变压器、RJ45、EEPROM、晶振、电源、LED</td></tr>
@@ -65,7 +65,7 @@
 
         <h3 class="tpl-sub">① 先认识几类常见网卡</h3>
         <table class="tpl-table">
-            <thead><tr><th>产品类型</th><th>端口和速率</th><th>常见总线 / 形态</th><th>主要用途与特点</th></tr></thead>
+            <thead><tr><th scope="col">产品类型</th><th scope="col">端口和速率</th><th scope="col">常见总线 / 形态</th><th scope="col">主要用途与特点</th></tr></thead>
             <tbody>
                 <tr><td>双口千兆电口卡</td><td>2 个 RJ45 网口，千兆</td><td>通常是 PCIe x4 一类</td><td>办公、工控和服务器都常见；部分版本支持时间同步、虚拟化等功能</td></tr>
                 <tr><td>双口万兆电口卡</td><td>2 个 RJ45 网口，万兆，常向下兼容</td><td>通常需要更多 PCIe 通道</td><td>适合高速铜缆组网；速率高，散热和网线要求也更高</td></tr>
@@ -91,7 +91,7 @@
             以一张<b>双口千兆电口卡</b>为例，按这个顺序看，5 分钟就能建立完整印象：
         </p>
         <table class="tpl-table">
-            <thead><tr><th>顺序</th><th>看什么</th><th>为什么先看它</th><th>这类卡的常见描述</th></tr></thead>
+            <thead><tr><th scope="col">顺序</th><th scope="col">看什么</th><th scope="col">为什么先看它</th><th scope="col">这类卡的常见描述</th></tr></thead>
             <tbody>
                 <tr><td>1</td><td>端口数与接口类型</td><td>决定这张卡的用途和面板结构</td><td>2 个 RJ45 电口</td></tr>
                 <tr><td>2</td><td>速率与协议</td><td>决定能接什么线、什么交换机</td><td>千兆，通常向下兼容百兆、十兆</td></tr>
@@ -124,7 +124,7 @@
         </div>
 
         <table class="tpl-table">
-            <thead><tr><th>#</th><th>器件</th><th>长什么样 / 在哪</th><th>怎么确认</th><th>它坏了会怎样</th></tr></thead>
+            <thead><tr><th scope="col">#</th><th scope="col">器件</th><th scope="col">长什么样 / 在哪</th><th scope="col">怎么确认</th><th scope="col">它坏了会怎样</th></tr></thead>
             <tbody>
                 <tr><td>1</td><td>金手指（PCIe 接口）</td><td>板子底部一排镀金触点，有长短不一的缺口</td><td>数一下是 x1/x4/x8/x16 的长度</td><td>不识别、只跑 x1</td></tr>
                 <tr><td>2</td><td>主控芯片</td><td>板上最大的一块方形 BGA，通常带散热片</td><td>看位置、大小和丝印，再结合规格书确认</td><td>完全不枚举</td></tr>
@@ -166,7 +166,7 @@
         <p class="section-subtitle">每周一个产出物，不追求看完所有资料</p>
 
         <table class="tpl-table">
-            <thead><tr><th>周</th><th>做什么</th><th>产出物</th><th>验收标准</th></tr></thead>
+            <thead><tr><th scope="col">周</th><th scope="col">做什么</th><th scope="col">产出物</th><th scope="col">验收标准</th></tr></thead>
             <tbody>
                 <tr><td>第 1 周</td><td>读懂一张卡的原理图分区与关键网络</td><td>手绘分区图 + 标注 5 个关键网络</td><td>能指着图说出每路电源给谁供电</td></tr>
                 <tr><td>第 2 周</td><td>跟着做一次样卡上电调试</td><td>上电检查清单（自己写的）</td><td>能在不插主机的情况下确认各路电压与时序</td></tr>
@@ -195,7 +195,7 @@
 
         <h3 class="tpl-sub">用双口万兆电口卡理解"万兆电口为什么难做"</h3>
         <table class="tpl-table">
-            <thead><tr><th>维度</th><th>千兆电口卡</th><th>万兆电口卡</th></tr></thead>
+            <thead><tr><th scope="col">维度</th><th scope="col">千兆电口卡</th><th scope="col">万兆电口卡</th></tr></thead>
             <tbody>
                 <tr><td>每口功耗</td><td>约 1W 量级</td><td>明显更高，整卡需认真算散热</td></tr>
                 <tr><td>信号完整性</td><td>要求一般</td><td>对变压器、走线、端接非常敏感</td></tr>
@@ -380,7 +380,7 @@ sudo ip link set dev ethX up
             下表里的 <code>igb</code>、<code>i40e</code>、<code>ice</code> 是 Linux 中的<b>驱动名称</b>，不是让你背的网卡型号。实际驱动以 <code>ethtool -i</code> 的输出为准。
         </p>
         <table class="tpl-table">
-            <thead><tr><th>常见方案</th><th>Linux 驱动（举例）</th><th>读什么</th></tr></thead>
+            <thead><tr><th scope="col">常见方案</th><th scope="col">Linux 驱动（举例）</th><th scope="col">读什么</th></tr></thead>
             <tbody>
                 <tr><td>千兆服务器网卡的常见成熟方案</td><td>igb</td><td>probe 里的资源申请顺序、收发队列初始化</td></tr>
                 <tr><td>万兆服务器网卡的常见成熟方案</td><td>i40e 一类</td><td>多队列与中断映射、速率协商的处理</td></tr>
@@ -416,7 +416,7 @@ sudo ip link set dev ethX up
         </p>
 
         <table class="tpl-table">
-            <thead><tr><th>环节</th><th>国外成熟方案</th><th>国产新主控通常要补的课</th></tr></thead>
+            <thead><tr><th scope="col">环节</th><th scope="col">国外成熟方案</th><th scope="col">国产新主控通常要补的课</th></tr></thead>
             <tbody>
                 <tr><td>驱动</td><td>主干内核自带，发行版开箱即用</td><td>需厂商提供源码或预编译包，跟随内核版本维护</td></tr>
                 <tr><td>操作系统</td><td>Windows / Linux / VMware / 各家国产 OS 全覆盖</td><td>要逐个 OS 版本适配与认证</td></tr>
@@ -432,7 +432,7 @@ sudo ip link set dev ethX up
 
         <h3 class="tpl-sub">新人能立刻上手的三件事</h3>
         <table class="tpl-table">
-            <thead><tr><th>任务</th><th>具体做法</th><th>产出</th></tr></thead>
+            <thead><tr><th scope="col">任务</th><th scope="col">具体做法</th><th scope="col">产出</th></tr></thead>
             <tbody>
                 <tr><td>兼容性矩阵</td><td>把公司主推卡 × 主流 OS 版本做成表格，逐格打勾并记录异常</td><td>一张可交付的矩阵表 + 问题清单</td></tr>
                 <tr><td>一键测试脚本</td><td>用 shell 或 Python 把 lspci/ethtool/iPerf 串起来，自动出报告</td><td>可复用的测试工具</td></tr>
@@ -448,7 +448,7 @@ sudo ip link set dev ethX up
         <p class="section-subtitle">可以直接拿去和主管对齐</p>
 
         <table class="tpl-table">
-            <thead><tr><th>阶段</th><th>硬件线</th><th>驱动线</th><th>共同产出</th></tr></thead>
+            <thead><tr><th scope="col">阶段</th><th scope="col">硬件线</th><th scope="col">驱动线</th><th scope="col">共同产出</th></tr></thead>
             <tbody>
                 <tr><td>第 1–2 周</td><td>分清产品类型、读规格书、认 8 个器件</td><td>lspci/ethtool 熟练，能读懂设备 ID</td><td>产品参数对照表</td></tr>
                 <tr><td>第 3–4 周</td><td>原理图分区、上电检查清单</td><td>最小 PCI 驱动跑通</td><td>上电检查清单 + 驱动 demo</td></tr>
@@ -461,7 +461,7 @@ sudo ip link set dev ethX up
 
         <h3 class="tpl-sub">转正/面试常被问的 8 个问题</h3>
         <table class="tpl-faq">
-            <thead><tr><th>问题</th><th>参考答案要点</th></tr></thead>
+            <thead><tr><th scope="col">问题</th><th scope="col">参考答案要点</th></tr></thead>
             <tbody>
                 <tr><td>网卡插上不识别，你怎么查？</td><td>分层：先量供电与时钟 → 看金手指/插槽 → lspci 是否枚举 → dmesg 有无报错 → 换槽换机交叉验证</td></tr>
                 <tr><td>为什么 PCIe 差分要做 100Ω 阻抗控制？</td><td>阻抗不匹配会反射、眼图闭合，导致链路训练降速甚至失败</td></tr>
@@ -484,9 +484,9 @@ sudo ip link set dev ethX up
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

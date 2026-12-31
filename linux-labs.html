@@ -36,7 +36,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📎 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>要弄懂的问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">要弄懂的问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#why">这条链解决什么</a></td><td>六环命令链与每环验收标准</td></tr>
                     <tr><td>2</td><td><a href="#shell">环 1 · Shell 与现场信息收集</a></td><td>几分钟摸清一台陌生机器的架构、进程与日志</td></tr>
@@ -59,7 +59,7 @@
     <div class="container">
         <h2 class="section-title">这条链解决什么</h2>
         <p class="section-subtitle">不要一上来就啃《深入理解 Linux 内核》</p>
-<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">嵌入式 Linux 的入门难点往往不是某一行 C 代码，而是<b>环节太多、每个环节都可能静默失败</b>：主机和目标板架构不同、编译通过了却跑不起来、串口没输出、设备树改了没生效、模块加载了却找不到设备节点。这条链把常见工作拆成 6 个可独立验收的环节，每一环都给出可直接复制的命令、测试环境和过关标准，先把系统跑通再逐步深入内核。</p><table class="tpl-table"><thead><tr><th>环节</th><th>可交付产出</th><th>最常见卡点</th></tr></thead><tbody>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">嵌入式 Linux 的入门难点往往不是某一行 C 代码，而是<b>环节太多、每个环节都可能静默失败</b>：主机和目标板架构不同、编译通过了却跑不起来、串口没输出、设备树改了没生效、模块加载了却找不到设备节点。这条链把常见工作拆成 6 个可独立验收的环节，每一环都给出可直接复制的命令、测试环境和过关标准，先把系统跑通再逐步深入内核。</p><table class="tpl-table"><thead><tr><th scope="col">环节</th><th scope="col">可交付产出</th><th scope="col">最常见卡点</th></tr></thead><tbody>
       <tr><td>1 Shell</td><td>一份现场信息快照</td><td>不知道该看哪个日志、权限与路径混乱</td></tr>
       <tr><td>2 交叉编译</td><td>能在目标板跑的 hello</td><td>混用本机 gcc 与交叉编译器、动态库缺失</td></tr>
       <tr><td>3 启动链</td><td>带阶段标注的串口日志</td><td>串口无输出、rootfs 挂载失败</td></tr>
@@ -242,7 +242,7 @@ sudo lsof /dev/hello_chr</code></pre></div><h3 class="tpl-sub">练习 6 · 制�
     <div class="container">
         <h2 class="section-title">3 周训练计划</h2>
         <p class="section-subtitle">按每天 2–3 小时业余安排；全天学习约减半</p>
-<table class="tpl-table"><thead><tr><th>时间</th><th>做什么</th><th>过关判定</th></tr></thead><tbody>
+<table class="tpl-table"><thead><tr><th scope="col">时间</th><th scope="col">做什么</th><th scope="col">过关判定</th></tr></thead><tbody>
       <tr><td>Week 1 Day 1–2</td><td>环 1 Shell 快照 + 环 2 交叉编译</td><td>能编译 ARM 程序并用 file/readelf 验证，在板子或 qemu 跑通</td></tr>
       <tr><td>Week 1 Day 3–5</td><td>环 3 启动链与串口日志</td><td>完整保存开机日志，能标出 5 个阶段与 bootargs 来源</td></tr>
       <tr><td>Week 2 Day 1–3</td><td>环 4 设备树与 sysfs</td><td>改一个节点并让 /proc/device-tree 与 /sys 生效</td></tr>
@@ -307,9 +307,9 @@ sudo lsof /dev/hello_chr</code></pre></div><h3 class="tpl-sub">练习 6 · 制�
         </details>
     </div>
 </section>
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

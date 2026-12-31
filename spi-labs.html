@@ -36,7 +36,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>验收现象</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">验收现象</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#why">先搞清 SPI 的四个易错点</a></td><td>能判断模式与片选问题</td></tr>
                     <tr><td>2</td><td><a href="#bus">实验 0 · 总线底座与环回自测</a></td><td>MOSI 发出 0x5A，MISO 收回 0x5A</td></tr>
@@ -65,7 +65,7 @@
         <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">UART 有起始位和波特率，I²C 有地址应答，而 SPI 只有时钟与数据线：主机给时钟，从机被动移出数据。它快、协议简单，但也正因为没有「协议层纠错」，接线或模式错一位就只会得到一片 0x00 或 0xFF。动手前先记住四个检查点：</p>
 
         <table class="tpl-table">
-            <thead><tr><th>易错点</th><th>症状</th><th>正确做法</th></tr></thead>
+            <thead><tr><th scope="col">易错点</th><th scope="col">症状</th><th scope="col">正确做法</th></tr></thead>
             <tbody>
                 <tr><td>片选 CS / NSS</td><td>读到的全是 0xFF 或 0x00，示波器上看不到时钟</td><td>多数外设要求低电平有效；软件管理 CS 时，在收发前后手动拉低 / 拉高，别依赖硬件 NSS 引脚</td></tr>
                 <tr><td>CPOL / CPHA 模式</td><td>数据错位一位、偶发校验失败</td><td>先查从机数据手册的 Mode 0–3；W25Q64 与 SSD1306 常用 Mode 0，MCP3008 也是 Mode 0</td></tr>
@@ -88,7 +88,7 @@
 
         <h3 class="tpl-sub">① 接线与初始化</h3>
         <table class="tpl-table">
-            <thead><tr><th>STM32F103 引脚</th><th>接到哪里</th><th>配置</th></tr></thead>
+            <thead><tr><th scope="col">STM32F103 引脚</th><th scope="col">接到哪里</th><th scope="col">配置</th></tr></thead>
             <tbody>
                 <tr><td>PA5 (SPI1_SCK)</td><td>后续所有从机的 SCK</td><td>复用推挽输出</td></tr>
                 <tr><td>PA7 (SPI1_MOSI)</td><td>后续所有从机的 MOSI</td><td>复用推挽输出</td></tr>
@@ -159,7 +159,7 @@ static void flash_wait_busy(void) {
 
         <h3 class="tpl-sub">② 三条必须记住的硬件约束</h3>
         <table class="tpl-table">
-            <thead><tr><th>约束</th><th>原因</th></tr></thead>
+            <thead><tr><th scope="col">约束</th><th scope="col">原因</th></tr></thead>
             <tbody>
                 <tr><td>页写一次最多 256 字节，且不能跨 256 字节页边界</td><td>地址低 8 位会自动回绕到页首，跨页写会覆盖页开头</td></tr>
                 <tr><td>NOR Flash 只能把 1 写成 0，不能把 0 写成 1</td><td>覆盖旧数据前必须先擦除；擦除最小单位是 4 KB 扇区，不是单字节</td></tr>
@@ -276,7 +276,7 @@ while (1) {
 
         <h3 class="tpl-sub">排查清单（按顺序做，不要凭感觉改代码）</h3>
         <table class="tpl-table">
-            <thead><tr><th>层级</th><th>怎么查</th><th>典型结论</th></tr></thead>
+            <thead><tr><th scope="col">层级</th><th scope="col">怎么查</th><th scope="col">典型结论</th></tr></thead>
             <tbody>
                 <tr><td>① 供电与共地</td><td>万用表量每个从机 VCC 与 GND</td><td>3.3 V / 5 V 电平不匹配，或忘共地</td></tr>
                 <tr><td>② 引脚与片选</td><td>示波器看 CS 是否在收发期间拉低</td><td>NSS 配置成硬件模式却没接对应引脚</td></tr>
@@ -356,9 +356,9 @@ while (1) {
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

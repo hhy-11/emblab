@@ -273,11 +273,19 @@ function initSitePolish() {
         var wrap = document.createElement('div');
         wrap.className = 'tbl-wrap t-cols-' + cols;
         wrap.setAttribute('role', 'region');
-        wrap.setAttribute('aria-label', '数据表（窄屏可左右滑动查看）');
-        wrap.setAttribute('tabindex', '0');
+        var capTxt = ((tbl.caption && tbl.caption.textContent) || (tbl.querySelector('thead th') && tbl.querySelector('thead th').textContent) || '').trim().slice(0, 24);
+        wrap.setAttribute('aria-label', '数据表' + (capTxt ? '：' + capTxt : '') + '（窄屏可左右滑动查看）');
         tbl.parentNode.insertBefore(wrap, tbl);
         wrap.appendChild(tbl);
     });
+    var syncTableFocus = function () {
+        document.querySelectorAll('.tbl-wrap[role="region"]').forEach(function (wrap) {
+            if (wrap.scrollWidth > wrap.clientWidth + 1) wrap.setAttribute('tabindex', '0');
+            else wrap.removeAttribute('tabindex');
+        });
+    };
+    syncTableFocus();
+    window.addEventListener('resize', syncTableFocus);
 
     // Mark div-grid tables (.kn-table) with true column counts and keep fr tracks from collapsing
     document.querySelectorAll('.kn-table').forEach(function (kt) {
@@ -397,8 +405,8 @@ function buildSeqNav(curFile) {
         { f: 'projects.html', s: '阶段 5–6', t: '实战项目精选', rel: [['engineering.html', '嵌入式工程化'], ['videos.html', '视频课程']] },
         { f: 'linux.html', s: '方向 B', t: '嵌入式 Linux', rel: [['projects.html', '实战项目精选'], ['tool-guide.html', '工具使用指南']] },
         { f: 'linux-labs.html', s: '方向 B', t: 'Linux 实操链', rel: [['linux.html', '嵌入式 Linux'], ['engineering.html', '嵌入式工程化']] },
-        { f: 'nic.html', s: '方向 A', t: '网卡原理与设计', rel: [['nic-dev.html', '网卡硬件实战'], ['glossary.html', '术语表']] },
-        { f: 'nic-dev.html', s: '方向 A', t: '网卡硬件实战', rel: [['nic.html', '网卡原理与设计'], ['projects.html', '实战项目精选']] }
+        { f: 'nic.html', s: '进阶 · D + B 细分方向', t: '网卡原理与设计', rel: [['nic-dev.html', '网卡硬件实战'], ['glossary.html', '术语表']] },
+        { f: 'nic-dev.html', s: '进阶 · D + B 细分方向', t: '网卡硬件实战', rel: [['nic.html', '网卡原理与设计'], ['projects.html', '实战项目精选']] }
     ];
     var S = function (f) { return seq.filter(function (x) { return x.f === f; })[0]; };
     var byFile = {};

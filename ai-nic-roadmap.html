@@ -37,7 +37,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">解决的问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#ai-net-choose">先分清两条“AI 路”</a></td><td>为什么选智算网络（基础设施），不硬转算法岗</td></tr>
                     <tr><td>2</td><td><a href="#ai-net-gap">起点与终点差距</a></td><td>功能测试 vs AI 网络测试，到底差在哪几项</td></tr>
@@ -79,9 +79,9 @@
             <b>怎么用这本字典？</b>本页涉及操作系统、PCIe 硬件、RDMA、交换机数通、AI 集群五个领域，很多术语第一次出现时来不及展开。下面按<b>阅读时会遇到的场景</b>分成 6 张小表，每条都用一句大白话讲清“它是什么 + 在测试里管什么用”。正文关键难点处另有图解细讲，字典负责随查随忘随看。
         </div>
 
-        <h4>① 网卡、驱动与硬件管理</h4>
+        <h3>① 网卡、驱动与硬件管理</h3>
         <table class="tpl-table">
-            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <thead><tr><th scope="col">术语 / 缩写</th><th scope="col">大白话解释与测试场景</th></tr></thead>
             <tbody>
                 <tr><td><code>NIC</code> / <code>HCA</code></td><td><b>NIC</b>（Network Interface Card）就是普通网卡（如 Intel E810、Mellanox 普通以太网模式）；<b>HCA</b>（Host Channel Adapter）是支持 InfiniBand/RDMA 的主机通道适配卡——同一张 ConnectX 物理卡插上去既能当 NIC 也能当 HCA，所以 Linux 里两种叫法都指它。</td></tr>
                 <tr><td><code>DPU</code>（数据处理单元）</td><td>“带独立大脑的智能网卡”：在普通网卡基础上多塞了一颗 ARM/x86 CPU、内存和自己的操作系统（如 NVIDIA BlueField），可以把防火墙、存储、虚拟化交换卸载到网卡上自己算，不占服务器 CPU。测试岗面试常问它和普通网卡的区别。</td></tr>
@@ -94,9 +94,9 @@
             </tbody>
         </table>
 
-        <h4>② PCIe 与内存/中断硬件机制</h4>
+        <h3>② PCIe 与内存/中断硬件机制</h3>
         <table class="tpl-table">
-            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <thead><tr><th scope="col">术语 / 缩写</th><th scope="col">大白话解释与测试场景</th></tr></thead>
             <tbody>
                 <tr><td><code>LTSSM</code></td><td>PCIe 链路训练状态机（Link Training and Status State Machine）。开机那几毫秒里，CPU 和网卡“你支持多快、几条 lane？”的自动谈判过程就叫链路训练，<code>LnkSta</code> 显示的就是谈判结果。</td></tr>
                 <tr><td><code>Relaxed Ordering</code>（宽松排序）</td><td>PCIe 默认规定“先来的数据包必须先送达”，有时会堵在路上。开启宽松排序后，允许没有先后依赖的读数据/写完成包“插队超车”，提高 PCIe 带宽利用率。前提是驱动和固件正确处理内存一致性。</td></tr>
@@ -109,9 +109,9 @@
             </tbody>
         </table>
 
-        <h4>③ RDMA 与 Verbs 编程</h4>
+        <h3>③ RDMA 与 Verbs 编程</h3>
         <table class="tpl-table">
-            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <thead><tr><th scope="col">术语 / 缩写</th><th scope="col">大白话解释与测试场景</th></tr></thead>
             <tbody>
                 <tr><td><code>RDMA</code> 与 <code>Verbs</code></td><td><b>RDMA</b>（远程直接内存访问）：一台机器的网卡直接读写另一台机器内存里指定的一块区域，两边 CPU 都不用来回搬数据。<b>Verbs</b> 英文直译“动词/动作”，指操作系统暴露给应用程序的那套 RDMA 操作指令集（如 <code>ibv_post_send</code>、<code>ibv_reg_mr</code>）。</td></tr>
                 <tr><td><code>QP</code>、<code>SQ</code>、<code>RQ</code>、<code>CQ</code></td><td><b>QP</b>（队列对）是 RDMA 通信的端点，成对包含：发送队列 <b>SQ</b>（存“我要发/写”的任务）+ 接收队列 <b>RQ</b>（存“收到数据放哪”的空位/任务）。<b>CQ</b>（完成队列）则专门放“哪件事已经做完了”的完成回执。</td></tr>
@@ -132,9 +132,9 @@
             </tbody>
         </table>
 
-        <h4>④ 以太网、TCP 与无损网络</h4>
+        <h3>④ 以太网、TCP 与无损网络</h3>
         <table class="tpl-table">
-            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <thead><tr><th scope="col">术语 / 缩写</th><th scope="col">大白话解释与测试场景</th></tr></thead>
             <tbody>
                 <tr><td>二层 / 三层与 MAC</td><td><b>二层</b>指数据链路层（以太网层），用 MAC 地址（网卡物理地址，如 <code>00:1a:2b:3c:4d:5e</code>）在同一个广播域内送货，典型设备是二层交换机；<b>三层</b>指网络层，用 IP 地址跨网段路由转发，典型设备是路由器和三层交换机（Leaf-Spine 的 Spine 层常跑三层 BGP 路由）。</td></tr>
                 <tr><td><code>MTU</code> 与分片、<code>DF</code></td><td><b>MTU</b>（最大传输单元）：一层网络一次最多允许装进一个帧里的最大 IP 包字节数（不含以太网头尾）。标准以太网是 1500 字节，Jumbo Frame（巨帧）常设 9000。如果包比 MTU 大且 IP 头里 <b>DF</b>（Don't Fragment 禁止分片）位是 1（Linux TCP 默认置 1），包会被直接丢弃并回 ICMP 报错——这就是“ping 小包通、传大包卡死”的经典原因。</td></tr>
@@ -150,9 +150,9 @@
             </tbody>
         </table>
 
-        <h4>⑤ 数通路由与数据中心组网</h4>
+        <h3>⑤ 数通路由与数据中心组网</h3>
         <table class="tpl-table">
-            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <thead><tr><th scope="col">术语 / 缩写</th><th scope="col">大白话解释与测试场景</th></tr></thead>
             <tbody>
                 <tr><td><code>OSPF</code> / <code>IS-IS</code> / <code>BGP</code></td><td>三种动态路由协议（让路由器自动学会“去某个网段该往哪个口走”）：<b>OSPF</b>（开放最短路径优先）和 <b>IS-IS</b>（中间系统到中间系统）都是 IGP（域内路由协议），在单个组织内部用链路状态算法算最短路径，配置直观，中小园区/机房常用；<b>BGP</b>（边界网关协议）原本是运营商之间交换互联网路由的协议，特点是极其灵活、稳定、支持海量路由与策略控制——现代智算 Leaf-Spine 架构最爱用 BGP 做 Underlay（底层直连路由）。</td></tr>
                 <tr><td><code>AS 号</code> 与 <code>TCP 179</code></td><td><b>AS</b>（自治系统）是一个统一路由管理区域（比如一个数据中心或运营商），用唯一数字编号 <b>AS 号</b> 标识。两台直连 BGP 邻居若属于不同 AS 就是 EBGP（跨域邻居，互联口直连，AS 号不能相同，否则设备认为收到自己的路由环路而拒绝）。<b>TCP 179</b> 是 BGP 的专用端口号——BGP 邻居必须先建立 TCP 179 三次握手连接，之后才能交换路由，所以防火墙放行 BGP 就是放行 TCP 179。</td></tr>
@@ -165,9 +165,9 @@
             </tbody>
         </table>
 
-        <h4>⑥ AI 集群、Linux 工具与求职认证</h4>
+        <h3>⑥ AI 集群、Linux 工具与求职认证</h3>
         <table class="tpl-table">
-            <thead><tr><th>术语 / 缩写</th><th>大白话解释与测试场景</th></tr></thead>
+            <thead><tr><th scope="col">术语 / 缩写</th><th scope="col">大白话解释与测试场景</th></tr></thead>
             <tbody>
                 <tr><td>梯度、<code>NCCL</code> 与 <code>rank</code></td><td>大模型训练时，每张 GPU 算完自己那批数据会得到一组“参数该怎么改”的修正量，叫<b>梯度</b>。多卡训练必须把这些梯度跨卡求平均/求和，大家用一样的梯度更新参数。<b>NCCL</b>（NVIDIA Collective Communications Library，英伟达集合通信库）就是专门干这个跨 GPU 通信的底层软件库。<b>rank</b>（进程/设备序号）：参加通信的队伍里每个成员的编号，8 卡单机通常 8 个 rank（0–7），128 台 8 卡服务器共 1024 个 rank。</td></tr>
                 <tr><td><code>GPUDirect RDMA</code></td><td>让网卡 DMA 直接读写 GPU 显存的技术——数据从一台机器的显卡显存直接飞到另一台机器的显卡显存，不经过两边 CPU 内存倒手，也不消耗 CPU 去拷贝。如果关掉 GPUDirect，数据得先从显存拷到系统内存再走网卡，多一跳延迟、多占内存带宽。测试 GPU 集群网络性能时必查这项是否启用（<code>nvidia-smi topo -m</code> 辅助看拓扑）。</td></tr>
@@ -190,7 +190,7 @@
         <p class="section-subtitle">很多人一说转 AI 就去背神经网络，结果浪费了半年时间</p>
 
         <table class="tpl-table">
-            <thead><tr><th>对比项</th><th>路线 A：AI 基础设施 / 智算网络（推荐你走）</th><th>路线 B：AI 算法 / 大模型开发（不建议硬转）</th></tr></thead>
+            <thead><tr><th scope="col">对比项</th><th scope="col">路线 A：AI 基础设施 / 智算网络（推荐你走）</th><th scope="col">路线 B：AI 算法 / 大模型开发（不建议硬转）</th></tr></thead>
             <tbody>
                 <tr><td><b>干什么</b></td><td>搭 GPU 集群网络、调 RDMA/RoCE、测高速网卡吞吐与时延、定位拥塞与丢包、保障万卡训练不掉速</td><td>写 Python/PyTorch 训模型、微调、做 RAG 应用、调网络结构与超参</td></tr>
                 <tr><td><b>日常语言/工具</b></td><td>Linux、ethtool、perftest、交换机配置（PFC/ECN/BGP）、Python/Shell 写自动化测试脚本</td><td>Python、PyTorch、Transformers、CUDA、数学推导</td></tr>
@@ -212,7 +212,7 @@
         <p class="section-subtitle">你现在做的功能性测试并不低级，它只是这条链条的第一层</p>
 
         <table class="tpl-table">
-            <thead><tr><th>维度</th><th>现在：基础功能 / 管理面测试</th><th>目标：AI 网络 / 性能测试</th><th>需要补的动作</th></tr></thead>
+            <thead><tr><th scope="col">维度</th><th scope="col">现在：基础功能 / 管理面测试</th><th scope="col">目标：AI 网络 / 性能测试</th><th scope="col">需要补的动作</th></tr></thead>
             <tbody>
                 <tr><td><b>测试对象</b></td><td>网卡能不能识别、灯亮不亮、IP 能不能配、LLDP/热插拔/带外管理是否正常</td><td>网卡在极限并发、拥塞、多流干扰下还能跑多少 Gbps、多少微秒时延</td><td>从“用例通过/不通过”转向“指标测量与瓶颈归因”</td></tr>
                 <tr><td><b>协议栈位置</b></td><td>以太网二层链路、ICMP ping、常规 TCP 打流</td><td>TCP/IP 拥塞控制、UDP 可靠传输（RoCE v2 基于 UDP）、RDMA Verbs</td><td>补数通核心协议（随 HCIP-Datacom 一起学）</td></tr>
@@ -279,7 +279,7 @@ iperf3 -c &lt;对端IP&gt; -t 60 -P 8 -J &gt; result.json</code></pre>
         <h3>阶段 2 · 第 1–3 个月：拿下 HCIP-Datacom，把数通地基打牢</h3>
         <p>目标：考取 <b>HCIP-Datacom</b> 证书作为敲门砖，同时把智算网络真正用到的数通知识学会。HCIP-Datacom 需要通过 <b>2 门笔试</b>（无实验机试）：</p>
         <table class="tpl-table">
-            <thead><tr><th>科目代码</th><th>科目名称</th><th>考试费参考</th><th>对你的重要程度与学法</th></tr></thead>
+            <thead><tr><th scope="col">科目代码</th><th scope="col">科目名称</th><th scope="col">考试费参考</th><th scope="col">对你的重要程度与学法</th></tr></thead>
             <tbody>
                 <tr><td><b>H12-821</b></td><td>HCIP-Datacom-Core Technology（核心技术，必考）</td><td>300 USD</td><td>OSPF、IS-IS、BGP、路由引入与策略、组播、QoS、VLAN 进阶——智算网底层 BGP 和 QoS 就在这里</td></tr>
                 <tr><td><b>H12-831</b></td><td>HCIP-Datacom-Advanced Routing &amp; Switching Technology（选考中最通用）</td><td>180 USD</td><td>高级路由交换、<b>VXLAN / EVPN</b>、MPLS 等——数据中心 Spine-Leaf 网络核心，优先学透 VXLAN/EVPN</td></tr>
@@ -296,7 +296,7 @@ iperf3 -c &lt;对端IP&gt; -t 60 -P 8 -J &gt; result.json</code></pre>
 
         <h4>① 先搞懂 5 个核心概念（建议做成自己的笔记）</h4>
         <table class="tpl-table">
-            <thead><tr><th>概念</th><th>一句话人话解释</th><th>面试常怎么问</th></tr></thead>
+            <thead><tr><th scope="col">概念</th><th scope="col">一句话人话解释</th><th scope="col">面试常怎么问</th></tr></thead>
             <tbody>
                 <tr><td><b>Kernel Bypass（内核旁路）</b></td><td>应用程序直接读写网卡队列，数据收发不再经过 Linux 内核协议栈拷贝，省 CPU、降延迟</td><td>RDMA 为什么比 TCP Socket 延迟低、CPU 占用低？</td></tr>
                 <tr><td><b>Zero Copy（零拷贝）与 DMA</b></td><td>网卡用 DMA 直接读写应用预注册的内存（Pinned Memory），不做内存间来回拷贝</td><td>为什么 RDMA 要 pin memory？和你在 nic.html 学的 DMA 什么关系？</td></tr>
@@ -366,7 +366,7 @@ sudo rdma link add rxe0 type rxe netdev eth0    # 老版本内核命令是 rxe_c
         <h4>③ 实测记录模板（写进作品集仓库，别只贴命令）</h4>
         <p>每做一轮实验，把「环境 + 数字 + 结论」记成一张固定表；面试时这就是你能拿得出手的证据。</p>
         <table class="tpl-table">
-            <thead><tr><th>记录项</th><th>填什么</th><th>例子</th></tr></thead>
+            <thead><tr><th scope="col">记录项</th><th scope="col">填什么</th><th scope="col">例子</th></tr></thead>
             <tbody>
                 <tr><td>硬件与环境</td><td>网卡型号、固件、槽位、内核与工具版本</td><td>ConnectX-4 Lx 25G · fw 28.39.1002 · PCIe 3.0 x8 · Ubuntu 22.04 / rdma-core 46</td></tr>
                 <tr><td>链路与队列</td><td><code>LnkCap</code> / <code>LnkSta</code>、队列数、Ring 大小</td><td>LnkCap x8 8GT/s，LnkSta x8 8GT/s；combined 8，ring 1024</td></tr>
@@ -442,7 +442,7 @@ sudo rdma link add rxe0 type rxe netdev eth0    # 老版本内核命令是 rxe_c
         <h4>4）重点别混：PCIe 里的 lane 和光口/网线里的 lane 不是同一批通道！</h4>
         <p>“lane”这个词在网卡上会在<b>两个完全不同的地方</b>出现。它们都叫 lane，但位置、线材和用途完全不同，很多资料不解释就直接混用：</p>
         <table class="tpl-table">
-            <thead><tr><th>对比项</th><th>① PCIe lane（主机侧通道）</th><th>② 以太网 / 光口 lane（端口侧 / SerDes 通道）</th></tr></thead>
+            <thead><tr><th scope="col">对比项</th><th scope="col">① PCIe lane（主机侧通道）</th><th scope="col">② 以太网 / 光口 lane（端口侧 / SerDes 通道）</th></tr></thead>
             <tbody>
                 <tr><td><b>在哪里跑</b></td><td>网卡金手指 ↔ 服务器主板 PCIe 插槽 ↔ CPU</td><td>网卡光模块/网口 ↔ 光纤/网线 ↔ 交换机端口</td></tr>
                 <tr><td><b>负责什么</b></td><td>把内存里的数据搬进/搬出网卡芯片（DMA 走这里）</td><td>把打好了以太网头的帧发到外部网络上去</td></tr>
@@ -455,7 +455,7 @@ sudo rdma link add rxe0 type rxe netdev eth0    # 老版本内核命令是 rxe_c
         <p><b>口侧 lane 的实例：为什么 100G 光模块不是一个点跑 100G，而是 4×25G？</b></p>
         <p>速率越高，单根线上信号衰减和失真越厉害。工程上的普遍解法是：<b>不追求一根线跑极端高速，而是多根线并行凑总速率</b>。这就像 100 吨货物，与其造一辆极限载重 100 吨的超级卡车，不如派 4 辆 25 吨的卡车并排跑：</p>
         <table class="tpl-table">
-            <thead><tr><th>接口标称速率</th><th>常见光模块封装</th><th>口侧 lane 拆分（简化记法）</th><th>实际工程要点</th></tr></thead>
+            <thead><tr><th scope="col">接口标称速率</th><th scope="col">常见光模块封装</th><th scope="col">口侧 lane 拆分（简化记法）</th><th scope="col">实际工程要点</th></tr></thead>
             <tbody>
                 <tr><td><b>10G</b></td><td>SFP+</td><td>1 × 10G（精确线速率 10.3125G）</td><td>1 条 lane 跑完全部流量</td></tr>
                 <tr><td><b>25G</b></td><td>SFP28</td><td>1 × 25G（精确线速率 25.78125G）</td><td>AI 集群服务器最常见单端口起点</td></tr>
@@ -517,7 +517,7 @@ MAC 加帧头/算 FCS ── ⑤ PHY / SerDes 编码 ── 网线/光纤发出
 
         <h4>先把 3 个最容易混的名词掰清楚</h4>
         <table class="tpl-table">
-            <thead><tr><th>名词</th><th>到底是什么</th><th>为什么测试岗要懂它</th></tr></thead>
+            <thead><tr><th scope="col">名词</th><th scope="col">到底是什么</th><th scope="col">为什么测试岗要懂它</th></tr></thead>
             <tbody>
                 <tr><td><b>描述符（Descriptor）</b></td><td>不是数据包本身，而是一张 16 或 32 字节的“取货单”：里面写着数据放在哪块内存地址、长度多少、读完没有</td><td>网卡和 CPU 通过描述符交接工作，互不阻塞地各干各的，这就是 DMA 异步收发的核心</td></tr>
                 <tr><td><b>Ring Buffer（描述符环）</b></td><td>一圈固定数量的描述符（如 512 / 1024 / 4096 个），CPU 和网卡各维护一个游标（head / tail），像环形停车场一样循环复用</td><td>Ring 开太小（默认 512），突发流量一来 CPU 还没来得及回收补货，网卡发现没空位就丢包，<code>ethtool -S</code> 里的 <code>rx_no_buffer</code> / <code>rx_dropped</code> 就会涨</td></tr>
@@ -559,7 +559,7 @@ PCIe 4.0 x8  : 理论 15.75 GB/s→ 工程可用约 13.8 GB/s（约 110 Gbps）<
 
         <h4>② 三道必会例题（面试也常直接口算）</h4>
         <table class="tpl-table">
-            <thead><tr><th>题目</th><th>计算过程</th><th>结论</th></tr></thead>
+            <thead><tr><th scope="col">题目</th><th scope="col">计算过程</th><th scope="col">结论</th></tr></thead>
             <tbody>
                 <tr><td><b>例 1：</b>单口 25G 网卡插 PCIe 3.0 x4 槽，单方向跑满够不够？</td><td>25 Gbps ÷ 8 = 3.125 GB/s；PCIe 3.0 x4 工程可用约 3.4 GB/s</td><td><b>单方向勉强够</b>，余量不到 10%；若开启双向同时压测或协议开销偏大，容易顶到 PCIe 瓶颈导致丢包</td></tr>
                 <tr><td><b>例 2：</b>双口 25G 插 PCIe 3.0 x8，两个口同时满速收数据够不够？</td><td>接收总流量 = 2 × 25 = 50 Gbps = 6.25 GB/s；PCIe 3.0 x8 工程可用约 6.9 GB/s（理论 7.88 GB/s）</td><td><b>紧张但理论可行</b>（余量约 9%）。一旦内存访问延迟抖动或包偏小包，实测可能只能到 45–48 Gbps</td></tr>
@@ -589,7 +589,7 @@ sudo lspci -vvv -s 0000:3b:00.0 | grep -E "LnkCap|LnkSta"
 #   LnkSta: Speed 2.5GT/s (downgraded), Width x4 (downgraded)</code></pre>
         </div>
         <table class="tpl-table">
-            <thead><tr><th>看哪一行</th><th>含义</th><th>怎么处理</th></tr></thead>
+            <thead><tr><th scope="col">看哪一行</th><th scope="col">含义</th><th scope="col">怎么处理</th></tr></thead>
             <tbody>
                 <tr><td><code>LnkCap</code></td><td>网卡和插槽协商能力上限里网卡自己支持的最高规格（8GT/s = Gen3，16GT/s = Gen4）</td><td>拿 <code>LnkSta</code> 跟它比，<code>LnkSta</code> 低于它就是当前没跑满</td></tr>
                 <tr><td><code>LnkSta ... (ok)</code></td><td>当前速率与宽度等于硬件上限</td><td>PCIe 链路没问题，去查队列/CPU/协议层</td></tr>
@@ -626,7 +626,7 @@ Other:          1
 Combined:       8</code></pre>
         </div>
         <table class="tpl-table">
-            <thead><tr><th>输出行</th><th>怎么看</th></tr></thead>
+            <thead><tr><th scope="col">输出行</th><th scope="col">怎么看</th></tr></thead>
             <tbody>
                 <tr><td><code>Speed</code> / <code>Duplex</code> / <code>Link detected</code></td><td>协商速率是否等于预期（插 25G DAC 线只协商出 10000Mb/s，先查对端端口配置、光模块规格与固件）；Half 半双工在现代数据中心网卡上几乎不该出现</td></tr>
                 <tr><td><code>Pre-set maximums: Combined: 32</code> vs <code>Current: Combined: 8</code></td><td>硬件最多支持 32 个收发组合队列，当前只开了 8 个。多流吞吐上不去时可用 <code>sudo ethtool -L eth0 combined 16</code> 增加队列数（不能超过 Max 值）</td></tr>
@@ -664,7 +664,7 @@ TX:             512</code></pre>
             <b>新手最常犯的错：</b>看到 <code>rx_dropped: 4182</code> 就紧张，以为现在正在丢包。错！这些都是<b>开机以来累计的总数</b>——可能是半年前插网线时留下的。正确姿势是<b>压测前记一次、压测 30 秒后再记一次，做减法算增量</b>。下面的实验 4 脚本帮你自动算差值。
         </div>
         <table class="tpl-table">
-            <thead><tr><th>增量上涨的计数器</th><th>指向哪一层</th><th>下一步查什么</th></tr></thead>
+            <thead><tr><th scope="col">增量上涨的计数器</th><th scope="col">指向哪一层</th><th scope="col">下一步查什么</th></tr></thead>
             <tbody>
                 <tr><td><code>rx_crc_errors</code> / <code>rx_symbol_err</code></td><td><b>物理层</b>（信号在传输中被破坏，FCS 校验不过）</td><td>换 DAC 线/光纤/光模块试试；查光模块收发光功率 <code>ethtool -m eth0</code>（收光过低或过高都会误码）</td></tr>
                 <tr><td><code>rx_no_buffer</code> / <code>rx_dropped</code> / <code>rx_out_of_buffer</code></td><td><b>主机侧来不及收</b>（Ring 太小、CPU 软中断处理不过来、PCIe 带宽不够）</td><td>看 Ring（<code>-g</code>）、看软中断（<code>mpstat -P ALL 1</code> 的 <code>%soft</code>）、看 PCIe（<code>LnkSta</code>）、加队列数</td></tr>
@@ -715,7 +715,7 @@ hca_id: mlx5_0
                         link_layer:             Ethernet</code></pre>
         </div>
         <table class="tpl-table">
-            <thead><tr><th>字段</th><th>精讲（含新手最容易误判的点）</th></tr></thead>
+            <thead><tr><th scope="col">字段</th><th scope="col">精讲（含新手最容易误判的点）</th></tr></thead>
             <tbody>
                 <tr><td><code>state</code></td><td><code>PORT_ACTIVE (4)</code> 才能跑通信；若是 <code>PORT_DOWN (1)</code> 先看物理链路/网线/IP；若是 <code>PORT_INIT (2)</code> 在 InfiniBand 里通常意味着还没分到 LID（SM 子网管理器没跑），在 RoCE 里结合链路状态排查</td></tr>
                 <tr><td><code>port_lid: 0</code> 和 <code>sm_lid: 0</code></td><td><b>跑 RoCE（<code>link_layer: Ethernet</code>）时显示 0 是完全正常的！</b>LID 是 InfiniBand 本地标识，RoCE 走普通以太网 IP 路由，靠 GID（IPv4 地址映射成 GID）寻址，不用 LID。新手常误以为 LID=0 是 IB 坏了</td></tr>
@@ -752,7 +752,7 @@ hca_id: mlx5_0
             <li><b>BW peak vs BW average：</b>写报告、做验收一律看 <code>BW average</code>（整段平均带宽），peak 只是跑得最好的那一小段时间瞬时值。</li>
             <li><b>MsgRate[Mpps] 为什么只有 0.0029？</b>0.0029 Mpps = 2900 个包/秒！因为每包是 1 MB（1,048,576 字节）：2900 × 1 MB × 8 ≈ 24.3 Gbps。<b>公式：带宽 = 包大小 × 每秒包数（MsgRate）。</b>反过来，如果用 <code>-s 64</code>（64 字节小包）测，你会发现带宽只有零点几个 Gbps，但 MsgRate 飙到十几甚至几十 Mpps——网卡每秒能处理多少个包（包转发率/pps）和每秒能搬多少字节（带宽）是两个不同维度的性能指标！所以行业惯例是：<b>大包（1MB/64KB）测带宽上限，小包（2B/64B）测时延和包处理速率上限</b>。</li>
             <li><b>表头几行参数别跳过：</b><code>Using SRQ : OFF</code> 表示没有启用“多个 QP 共享同一个接收队列”（SRQ 全名 Shared Receive Queue，用 SRQ 省内存、独立 RQ 隔离性好）；<code>TX depth : 128</code> 是发送队列一次最多挂 128 个未完成的工作请求（流水线深度），默认 128 能很好地把管道喂满；<code>PCIe relax order: ON</code> 就是前面说的 PCIe 宽松排序已开启，有助带宽跑高。</li>
-            <li><b><code>-D 30</code> 和 <code>-n 10000</code> 怎么选？</b><code>-D</code>（Duration）按秒数跑——上面命令跑满 30 秒停，<code>--report_gbits</code> 让结果以 Gbit/s 显示；<code>-n</code>（iterations）按消息次数跑——跑够指定次数就停，更适合小包时延统计。<code>-s</code>（size）指定每次消息字节数。</li>
+            <li><b><code>-D 30</code> 和 <code>-n 10000</code> 怎么选？</b><code>-D</code>（Duration）按秒数跑——上面命令跑满 10 秒停，<code>--report_gbits</code> 让结果以 Gbit/s 显示；<code>-n</code>（iterations）按消息次数跑——跑够指定次数就停，更适合小包时延统计。<code>-s</code>（size）指定每次消息字节数。</li>
         </ul>
 
 <h3 class="tpl-sub">第 4 课 · TCP Socket vs RDMA：为什么一个费 CPU，一个能“绕过”内核</h3>
@@ -813,7 +813,7 @@ CPU 执行 memcpy：把数据从内核缓冲区拷贝到【用户态】应用自
   ⑥ 应用 A 在用户态死循环轮询（poll CQ）检查 CQE 出现，确认发送完成</code></pre></div>
 
         <table class="tpl-table">
-            <thead><tr><th>对比项</th><th>TCP Socket</th><th>RDMA（WRITE / SEND）</th></tr></thead>
+            <thead><tr><th scope="col">对比项</th><th scope="col">TCP Socket</th><th scope="col">RDMA（WRITE / SEND）</th></tr></thead>
             <tbody>
                 <tr><td>数据进对端哪里</td><td>内核 Socket 缓冲区，再拷进应用内存</td><td>网卡 DMA 直接写进提前注册好的用户态内存</td></tr>
                 <tr><td>收数据时 CPU 干啥</td><td>CPU 跑中断、软中断、协议栈、memcpy</td><td>CPU 几乎不干活（纯硬件处理），应用只管轮询 CQ 拿完成通知</td></tr>
@@ -869,7 +869,7 @@ CPU 执行 memcpy：把数据从内核缓冲区拷贝到【用户态】应用自
    随后一段时间内没再收到 CNP，再缓慢【加性提速】→ 快速回升试探新上限</code></pre></div>
 
         <table class="tpl-table">
-            <thead><tr><th>对比维度</th><th>PFC</th><th>ECN / DCQCN</th></tr></thead>
+            <thead><tr><th scope="col">对比维度</th><th scope="col">PFC</th><th scope="col">ECN / DCQCN</th></tr></thead>
             <tbody>
                 <tr><td>作用层级与范围</td><td>二层链路级、<b>逐跳（Hop-by-Hop）</b>：只管让直连上游停发</td><td>三层端到端：<b>发送端到接收端整条路径</b>，降源头发送速率</td></tr>
                 <tr><td>动作</td><td>强制暂停（0 速），其他优先级不受影响</td><td>按比例降速（非归零），精细调速</td></tr>
@@ -907,7 +907,7 @@ RoCE v2（UDP/IP 封装，目前绝对主流）：
 
         <h4>② 中间的 BTH（Base Transport Header，12 字节）装的是什么？</h4>
         <table class="tpl-table">
-            <thead><tr><th>BTH 字段</th><th>大小</th><th>干什么用</th></tr></thead>
+            <thead><tr><th scope="col">BTH 字段</th><th scope="col">大小</th><th scope="col">干什么用</th></tr></thead>
             <tbody>
                 <tr><td><b>Opcode</b>（操作码）</td><td>1 字节</td><td>告诉对端这是哪种操作：RDMA WRITE First / Middle / Last / Only（一个 1 MB 写请求要拆成很多个包，靠这四个标记拼起来），还是 RDMA READ Request / Response、SEND 等</td></tr>
                 <tr><td><b>Flags（含 Solicited / MigReq 等）</b></td><td>1 字节（部分位）</td><td>标志位，比如 CNP 报文就是利用特定 Opcode（CNP 属于特殊的 RoCE 管理包类型）或标志位来标识拥塞通知</td></tr>
@@ -938,7 +938,7 @@ RoCE v2（UDP/IP 封装，目前绝对主流）：
         </div>
 <p><b>把上面 NCCL 的 4 卡环形接力一步步画出来（下面写“块 c 含 [0+1]”，意思是这块数值已经累加了卡 0 和卡 1 各自的原始第 c 块梯度）：</b></p>
         <table class="tpl-table">
-            <thead><tr><th>轮次</th><th>卡 0</th><th>卡 1</th><th>卡 2</th><th>卡 3</th></tr></thead>
+            <thead><tr><th scope="col">轮次</th><th scope="col">卡 0</th><th scope="col">卡 1</th><th scope="col">卡 2</th><th scope="col">卡 3</th></tr></thead>
             <tbody>
                 <tr><td><b>Reduce-Scatter 第 1 轮</b><br>（先发各自原始块）</td><td>发块0给卡1<br>收卡3的块3，加进自己块3 → 块3含[0+3]</td><td>发块1给卡2<br>收卡0的块0，加进自己块0 → 块0含[0+1]</td><td>发块2给卡3<br>收卡1的块1，加进自己块1 → 块1含[1+2]</td><td>发块3给卡0<br>收卡2的块2，加进自己块2 → 块2含[2+3]</td></tr>
                 <tr><td><b>Reduce-Scatter 第 2 轮</b><br>（转发上轮刚加过的块）</td><td>发块3给卡1<br>收卡3的块2，加进自己块2 → 块2含[0+2+3]</td><td>发块0给卡2<br>收卡0的块3，加进自己块3 → 块3含[0+1+3]</td><td>发块1给卡3<br>收卡1的块0，加进自己块0 → 块0含[0+1+2]</td><td>发块2给卡0<br>收卡2的块1，加进自己块1 → 块1含[1+2+3]</td></tr>
@@ -958,7 +958,7 @@ RoCE v2（UDP/IP 封装，目前绝对主流）：
         <p class="section-subtitle">按预算和实验室条件挑一档，别因为没买卡就停在第 3 阶段门口</p>
 
         <table class="tpl-table">
-            <thead><tr><th>档位</th><th>需要什么</th><th>能练到哪一步</th><th>练不到什么</th></tr></thead>
+            <thead><tr><th scope="col">档位</th><th scope="col">需要什么</th><th scope="col">能练到哪一步</th><th scope="col">练不到什么</th></tr></thead>
             <tbody>
                 <tr><td><b>0 元 · 软件模拟</b></td><td>两台 Linux 虚拟机（同网段互通），安装 <code>rdma-core</code> / <code>perftest</code> / <code>iperf3</code>，用 <code>rdma_rxe</code> 建 Soft-RoCE</td><td>熟悉 <code>rdma link</code>、<code>ibv_devinfo</code>、<code>ib_write_bw</code> / <code>ib_write_lat</code> 的参数与输出，把 Verbs 流程跑通</td><td>软件模拟走 CPU，测不出真实微秒级时延、PCIe 瓶颈与 PFC/ECN 硬件行为</td></tr>
                 <tr><td><b>入门 · 单卡直连</b></td><td>一台带空余 PCIe x8 以上槽位的主机 + 二手 Mellanox ConnectX-4 Lx（25G，支持 RoCE v2）+ DAC 线直连另一台机器</td><td>真实 <code>ib_write_bw</code> 带宽/时延测试、PCIe 降速排查、队列与中断绑核、多流吞吐</td><td>没有交换机，复现不了 PFC 暂停帧、ECN 标记与多跳拥塞</td></tr>
@@ -1033,12 +1033,12 @@ iperf3 -c 192.168.100.1 -t 30 -P 8</code></pre></div>
 [  5]   0.00-30.00  sec  46.2 GBytes  13.2 Gbits/sec  412   2.98 MBytes   sender
 [  5]   0.00-30.04  sec  46.1 GBytes  13.1 Gbits/sec        receiver</code></pre></div>
         <table class="tpl-table">
-            <thead><tr><th>输出字段</th><th>精讲</th></tr></thead>
+            <thead><tr><th scope="col">输出字段</th><th scope="col">精讲</th></tr></thead>
             <tbody>
                 <tr><td><code>Bitrate</code></td><td>每秒比特率。对比理论线速：25GbE 扣除以太网帧间隙、前导码、IP/TCP 头等开销后，纯 TCP 载荷理论极限大约是 <b>23.8–24.5 Gbps</b>（不是整数 25.0，所以测到 23.9 已经很顶了！）</td></tr>
                 <tr><td><code>Retr</code>（TCP 重传段数）</td><td>整个压测过程中发送方因为没收到 ACK 或收到重复 ACK 而重发的次数。<b>如果 Retr 几千上万地跳</b>，说明链路上有明显丢包（查 <code>ethtool -S</code> 增量或中间链路拥塞）；同机房直连健康值通常是 0 或极少的个位数/十几</td></tr>
                 <tr><td><code>Cwnd</code>（拥塞窗口）</td><td>发送端最多允许“在途未确认”的字节数。结合公式 <code>吞吐 ≈ 窗口大小 ÷ 往返时延 RTT</code>：跨机房 RTT 如果是 30 ms，窗口只有 4 MB，那单流上限就只有 4MB×8 / 0.03s ≈ 1.07 Gbps！这就是高延迟链路必须调大 TCP 缓冲区（<code>sysctl net.ipv4.tcp_rmem</code>/<code>tcp_wmem</code> 或 iperf3 的 <code>-w</code> 参数）的原因。这里的 <code>tcp_rmem</code>（收缓冲）和 <code>tcp_wmem</code>（发缓冲）在 <code>sysctl</code> 里查到的值是三个数字，如 <code>4096 131072 6291456</code>——分别代表<b>最小值、默认值、最大值（单位都是字节）</b>，内核平时会在这范围内自动帮你调大缓冲区；而 iperf3 手动加 <code>-w 8M</code> 会把缓冲区强行固定成 8 MB（同时也关闭了自动调节）</td></tr>
-                <tr><td>表头 <code>Interval</code> / <code>Transfer</code> 两列</td><td><b>Interval</b> 是统计的时间段（如 0.00–1.00 秒，每 1 秒打一行）；<b>Transfer</b> 是这一秒内实际传了多少字节的数据（如 165 MBytes）；同行的 <b>Bitrate</b> 就是用 Transfer × 8 ÷ 时间长度算出来的速率（165 MB × 8 ÷ 1 s ≈ 1.32 Gbps，加协议头后四舍五入为 1.38 Gbits/sec）。日常看最后的 <code>sender</code>（发端汇总）和 <code>receiver</code>（收端汇总）两行汇总值即可</td></tr>
+                <tr><td>表头 <code>Interval</code> / <code>Transfer</code> 两列</td><td><b>Interval</b> 是统计的时间段（如 0.00–1.00 秒，每 1 秒打一行）；<b>Transfer</b> 是这一秒内实际传了多少字节的数据（如 165 MBytes）；同行的 <b>Bitrate</b> 就是用 Transfer × 8 ÷ 时间长度算出来的速率（165 MBytes 是二进制 MiB 口径：165 × 1,048,576 × 8 ÷ 1 s ≈ 1.384 Gbit/s，iperf3 直接按实测字节数与时间算出 1.38 Gbits/sec，与协议头无关）。日常看最后的 <code>sender</code>（发端汇总）和 <code>receiver</code>（收端汇总）两行汇总值即可</td></tr>
                 <tr><td><code>receiver</code> 行的 Interval 变长了（如 30.04s）</td><td>说明最后有少量数据在 30 秒截止后才慢悠悠送达对端，receiver 统计的带宽是按它实际收完最后字节的时间算的，一般跟 sender 相差不大</td></tr>
             </tbody>
         </table>
@@ -1120,7 +1120,7 @@ watch -n 1 'cat /sys/class/infiniband/rxe0/ports/1/counters/port_rcv_data'</code
 
         <h4>⑤ 报错排查表（照症状对号入座）</h4>
         <table class="tpl-table">
-            <thead><tr><th>报错/现象</th><th>原因</th><th>解决办法</th></tr></thead>
+            <thead><tr><th scope="col">报错/现象</th><th scope="col">原因</th><th scope="col">解决办法</th></tr></thead>
             <tbody>
                 <tr><td><code>sudo rdma link add ...</code> 报 <code>Operation not supported</code> 或模块找不到</td><td>当前内核没加载 rxe 模块，或云服务器/精简内核裁剪了 <code>rdma_rxe</code></td><td>先执行 <code>sudo modprobe rdma_rxe</code> 看有没有报错；如果提示模块不存在（常见于云主机定制内核），换用 Ubuntu 官方 generic 内核的本地虚拟机（VMware/VirtualBox）</td></tr>
                 <tr><td><code>ibv_devinfo</code> 显示 <code>state: PORT_DOWN (1)</code></td><td>绑定的底层网卡 ens33 没启用（DOWN）或没配 IPv4 地址（rxe 必须靠底层网卡的 IPv4 地址生成 RoCE GID）</td><td>执行 <code>sudo ip link set ens33 up</code> 并配好 IP，然后再查 state</td></tr>
@@ -1248,7 +1248,7 @@ def run_iperf(server, parallels, duration):
     end = data.get("end", {})
     recv = end.get("sum_received") or end.get("sum") or {}
     bps = recv.get("bits_per_second")
-    retr = end.get("sum_retransmits")
+    retr = (end.get("sum_sent") or {}).get("retransmits")
     if bps is None:
         return None, None, "JSON 中缺少 bits_per_second 字段"
     return round(bps / 1e9, 2), retr, ""  # 网络速率统一按十进制 10^9 换算
@@ -1320,7 +1320,7 @@ python3 nic_bench.py --server 192.168.100.1 --iface enp3s0f0 --parallels 1 4 8 -
 
         <h4>③ 逐段精讲：这份脚本里的 4 个工程思维</h4>
         <table class="tpl-table">
-            <thead><tr><th>代码段落</th><th>它在解决什么实际问题</th></tr></thead>
+            <thead><tr><th scope="col">代码段落</th><th scope="col">它在解决什么实际问题</th></tr></thead>
             <tbody>
                 <tr><td><code>read_ethtool_counters</code> 与 <code>diff_counters</code></td><td>网卡计数器是开机累加的，绝对值没意义。所以每次压测<b>前</b>抓一次快照 <code>before</code>、压测<b>后</b>抓一次 <code>after</code>，遍历所有匹配 <code>drop|err|miss|no_buf|discard|crc</code> 的字段算增量（<code>new - old</code>）。这样“本轮 10 秒压测到底新增了几次 CRC 错误或丢包”一目了然，报告里不会出现误导人的历史旧账</td></tr>
                 <tr><td><code>run_iperf</code> 里加 <code>-J --forceflush</code></td><td><code>-J</code> 让 iperf3 输出标准 JSON 而不是带颜色字符和表格线的文本。解析 JSON 直接取 <code>data["end"]["sum_received"]["bits_per_second"]</code>，比用正则去抠文本列稳定得多（iperf3 3.9 和 3.15 的文本格式对齐略有不同，但 JSON 字段结构很稳）</td></tr>
@@ -1340,7 +1340,7 @@ python3 nic_bench.py --server 192.168.100.1 --iface enp3s0f0 --parallels 1 4 8 -
         <p class="section-subtitle">从「命令报错不知道查什么」到「按表逐层定位」，这张表比多背十道题更实用</p>
 
         <table class="tpl-table">
-            <thead><tr><th>现象</th><th>常见原因</th><th>先敲这几条命令</th></tr></thead>
+            <thead><tr><th scope="col">现象</th><th scope="col">常见原因</th><th scope="col">先敲这几条命令</th></tr></thead>
             <tbody>
                 <tr><td><code>ibv_devinfo</code> 看不到设备 / 找不到 <code>mlx5_0</code></td><td>驱动未加载、固件不兼容或内核模块被黑名单拦截</td><td><code>lspci -nn | grep -i mellanox</code> · <code>dmesg | grep -i mlx5</code> · <code>modinfo mlx5_core</code></td></tr>
                 <tr><td>两台机器 RoCE 直连打不通</td><td>IP 不同网段、VLAN 不一致、防火墙拦 UDP 4791、两端 RoCE MTU 不匹配</td><td><code>ip addr</code> · <code>sudo firewall-cmd --list-ports</code> · <code>ibv_devinfo -v | grep -i mtu</code></td></tr>
@@ -1375,7 +1375,7 @@ python3 nic_bench.py --server 192.168.100.1 --iface enp3s0f0 --parallels 1 4 8 -
         <p class="section-subtitle">不要一口气报五六张证：下面按优先级排好了（费用为常见参考，以官网实时价格为准）</p>
 
         <table class="tpl-table">
-            <thead><tr><th>优先级</th><th>认证</th><th>考试代码与科目数</th><th>费用参考</th><th>什么时候考 / 值不值得</th></tr></thead>
+            <thead><tr><th scope="col">优先级</th><th scope="col">认证</th><th scope="col">考试代码与科目数</th><th scope="col">费用参考</th><th scope="col">什么时候考 / 值不值得</th></tr></thead>
             <tbody>
                 <tr><td><b>首选（前 3 个月）</b></td><td>华为 HCIP-Datacom</td><td>H12-821（必考）+ H12-831（选考）共 2 门笔试</td><td>合计 480 USD（约 ¥3400–3600，按汇率波动）</td><td>国内数通/网络岗通用敲门砖，资料与模拟题多。注意有 3 年有效期，且两门建议间隔不要拖太久</td></tr>
                 <tr><td><b>进阶（第 4–6 月+）</b></td><td>NVIDIA NCP-AIN</td><td>NCP-AIN 单科专业考试</td><td>以官网为准</td><td>对口智算网络 / AI 集群网络，配合 RDMA 实操效果显著</td></tr>
@@ -1404,7 +1404,7 @@ python3 nic_bench.py --server 192.168.100.1 --iface enp3s0f0 --parallels 1 4 8 -
         </div>
         <div class="tpl-table">
             <table style="width:100%;margin:0;">
-                <thead><tr><th style="width:70px;">勾选</th><th>验收标准（对应阶段）</th></tr></thead>
+                <thead><tr><th scope="col" style="width:70px;">勾选</th><th scope="col">验收标准（对应阶段）</th></tr></thead>
                 <tbody>
                     <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-1" aria-label="自测1"></td><td>能手算 PCIe 4.0 x16 与 PCIe 3.0 x8 的可用带宽上限，并判断一块双口 100G 网卡插进去会不会有瓶颈（阶段 1）</td></tr>
                     <tr><td style="text-align:center;"><input type="checkbox" data-ai-check="ai-2" aria-label="自测2"></td><td>能在 10 分钟内用 <code>lspci</code>、<code>ethtool</code>、<code>/proc/interrupts</code> 对一台吞吐异常的服务器做完链路、队列、Ring、错误计数检查（阶段 1）</td></tr>
@@ -1440,7 +1440,7 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
 
         <h3>简历里“现在的工作”怎么改写更有竞争力</h3>
         <table class="tpl-table">
-            <thead><tr><th>平淡写法</th><th>有含金量的改写思路（务必基于你真实做过的事改，别编造）</th></tr></thead>
+            <thead><tr><th scope="col">平淡写法</th><th scope="col">有含金量的改写思路（务必基于你真实做过的事改，别编造）</th></tr></thead>
             <tbody>
                 <tr><td>负责网卡功能测试，执行测试用例</td><td>负责服务器网卡（X Gbps）功能与协议特性验证，覆盖链路协商、LLDP、热插拔、带外管理（通过主板 BMC 管理芯片远程运维：Redfish 是新式 HTTPS 接口协议，IPMI 是老牌带外管理协议）等场景，定位并推动闭环 X 个软硬件缺陷</td></tr>
                 <tr><td>会用 iperf 打流</td><td>使用 iPerf3 搭建多流并发吞吐测试环境，结合 ethtool 队列统计与 Linux 中断分布（/proc/interrupts）分析吞吐瓶颈，通过调整队列数/Ring Buffer/MTU 将吞吐从 X 提升至 Y</td></tr>
@@ -1451,7 +1451,7 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
         <h3>面试高频 10 问（自测能不能答到点子上）</h3>
         <div class="tpl-table">
             <table style="width:100%;margin:0;">
-                <thead><tr><th style="width:40px;">#</th><th>问题</th><th>回答要点提示</th></tr></thead>
+                <thead><tr><th scope="col" style="width:40px;">#</th><th scope="col">问题</th><th scope="col">回答要点提示</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td>RDMA 相比传统 TCP/IP 快在哪里？</td><td>内核旁路省上下文切换与系统调用、零拷贝省内存搬运、协议卸载到网卡硬件省 CPU、QP 队列由用户态直接下发</td></tr>
                     <tr><td>2</td><td>RoCE v1 和 RoCE v2 有什么区别？</td><td>v1 基于以太网二层（Ethertype 0x8915），不能跨三层路由；v2 封装在 UDP/IP 上（目的端口 4791），可路由、支持三层 Clos/Leaf-Spine 组网和 ECMP</td></tr>
@@ -1473,9 +1473,9 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

@@ -260,7 +260,7 @@
             </ul>
             <div class="hs-diagram-scroll">
                 <table class="kn-table l0-buy-table">
-                    <thead><tr><th>要买的东西</th><th>购物软件直接复制搜</th><th>参考价</th><th>小提醒</th></tr></thead>
+                    <thead><tr><th scope="col">要买的东西</th><th scope="col">购物软件直接复制搜</th><th scope="col">参考价</th><th scope="col">小提醒</th></tr></thead>
                     <tbody>
                         <tr><td>面包板</td><td><code>MB-102 面包板</code></td><td>¥8～15</td><td>选 830 孔标准款，红蓝电源轨清楚</td></tr>
                         <tr><td>导线</td><td><code>杜邦线 公对公 20cm</code></td><td>¥4～8</td><td>一排 40 根，买 1 排就够</td></tr>
@@ -398,7 +398,7 @@
             </div>
 
             <table class="tpl-table">
-                <thead><tr><th>你看到的现象</th><th>说明</th></tr></thead>
+                <thead><tr><th scope="col">你看到的现象</th><th scope="col">说明</th></tr></thead>
                 <tbody>
                     <tr><td>同一列两个孔响</td><td>内部金属弹片把这 5 个孔连在一起，插在这里的元件相当于接在同一个节点上</td></tr>
                     <tr><td>跨过凹槽不响</td><td>左右两半被隔开，需要用导线或元件跨接</td></tr>
@@ -511,7 +511,7 @@
             <h3 class="tpl-sub">接线表：一行一行接，不要凭感觉</h3>
             <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">下面用“列 + 行”表示孔位，例如 <code>e5</code> 是第 5 列的 e 行。你的面包板编号不同没关系，<b>只要保证“同一组孔”的关系一致</b>。</p>
             <table class="tpl-table">
-                <thead><tr><th>从哪里</th><th>到哪里</th><th>目的</th></tr></thead>
+                <thead><tr><th scope="col">从哪里</th><th scope="col">到哪里</th><th scope="col">目的</th></tr></thead>
                 <tbody>
                     <tr><td>电池盒正极（红）</td><td>+ 电源轨</td><td>提供 3V 电源</td></tr>
                     <tr><td>电池盒负极（黑）</td><td>− 电源轨 / GND</td><td>形成回到电池负极的通路</td></tr>
@@ -553,7 +553,7 @@
 
             <h3 class="tpl-sub">不亮？按这个顺序查，不要乱换线</h3>
             <table class="tpl-table">
-                <thead><tr><th>顺序</th><th>检查什么</th><th>具体动作</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">检查什么</th><th scope="col">具体动作</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td>电源有没有到面包板</td><td>第 3 课用直流电压档量 + / − 轨；现在可先换一对确认有电的电池</td></tr>
                     <tr><td>2</td><td>LED 方向</td><td>断电，把 LED 反过来试一次；长脚应朝向电阻和正极一侧</td></tr>
@@ -606,7 +606,7 @@
             </div>
 
             <table class="tpl-table">
-                <thead><tr><th>测量</th><th>黑表笔</th><th>红表笔</th><th>你会看到什么</th></tr></thead>
+                <thead><tr><th scope="col">测量</th><th scope="col">黑表笔</th><th scope="col">红表笔</th><th scope="col">你会看到什么</th></tr></thead>
                 <tbody>
                     <tr><td>电池 / 电源电压</td><td>− 电源轨</td><td>+ 电源轨</td><td>接近电池盒的实际电压；两节新电池可能高于 3.0V</td></tr>
                     <tr><td>LED 两端电压</td><td>LED 短脚所在组</td><td>LED 长脚所在组</td><td>常见红 LED 约 1.8–2.2V，颜色和电流不同会变化</td></tr>
@@ -665,7 +665,7 @@ LED 两端电压：______ V
         <p class="hs-small">下面是 8 周硬件主线；完整的 7 阶段嵌入式路线（含 C 语言、外设、协议调试、RTOS 与方向分流）见 <a href="roadmap.html" style="color:#7de6ff;">学习路线图</a>。</p>
         <div class="tpl-roadmap">
             <table>
-                <thead><tr><th>阶段</th><th>看什么 / 做什么</th><th>完成标准</th></tr></thead>
+                <thead><tr><th scope="col">阶段</th><th scope="col">看什么 / 做什么</th><th scope="col">完成标准</th></tr></thead>
                 <tbody>
                     <tr><td>第 1 周<br>电子手感</td><td>完成上面 4 课（第 0–3 课）；再用 <a href="hardware.html#p6">面包板布线规则</a> 和 <a href="tutorial.html#lesson-day3">按键控制 LED（Day 3 预览）</a> 对照两次</td><td>不照抄全部步骤，也能独立完成“电源—电阻—LED—GND”，并会量电压</td></tr>
                     <tr><td>第 2–3 周<br>单片机</td><td>C 语言与硬件并行：每天 1 小时补 <a href="roadmap.html#stage-1">嵌入式 C</a>（指针 / 位运算 / <code>volatile</code>），同时走本站 <a href="tutorial.html#lesson-day0">Day 0–1</a>，让板载 LED 闪烁；再学 <a href="tutorial.html#lesson-day3">按键</a> 和 <a href="tutorial.html#lesson-day5">串口</a>。不要只抄例程</td><td>能烧录程序，用按键控制灯，并让串口打印一行数据；能说清每一行配置在做什么</td></tr>
@@ -696,10 +696,10 @@ LED 两端电压：______ V
 </section>
 
 <script src="js/player.js?v=14.5"></script>
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
 <script src="js/tutorial-init.js?v=14.7"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

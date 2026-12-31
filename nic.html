@@ -35,7 +35,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>解决的问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">解决的问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#nic-arch">一张网卡由什么组成</a></td><td>控制芯片、PHY、变压器、RJ45 各自干什么</td></tr>
                     <tr><td>2</td><td><a href="#nic-form">接口与形态</a></td><td>PCIe 通道数与带宽怎么算、电口光口怎么选、bypass 是什么</td></tr>
@@ -84,7 +84,7 @@
         </div>
 
         <table class="tpl-table">
-            <thead><tr><th>模块</th><th>作用</th><th>出问题时的表现</th></tr></thead>
+            <thead><tr><th scope="col">模块</th><th scope="col">作用</th><th scope="col">出问题时的表现</th></tr></thead>
             <tbody>
                 <tr><td>网卡控制器</td><td>做 MAC 层收发、DMA 搬数据、算校验和、跑多队列；一颗芯片里集成 PCIe 端点和以太网 MAC</td><td>设备能识别但收发全挂、吞吐只有预期一成</td></tr>
                 <tr><td>PHY / SerDes</td><td>把数字信号变成适合线缆传输的模拟信号；电口用 PHY，光口用 SerDes 驱动光模块</td><td>链路不 up、速率协商不到、误码率高</td></tr>
@@ -109,7 +109,7 @@
 
         <h3 class="tpl-sub">① PCIe 带宽：先算，别猜</h3>
         <table class="tpl-table">
-            <thead><tr><th>代数</th><th>单 lane 速率</th><th>单 lane 有效带宽</th><th>x4</th><th>x8</th><th>x16</th></tr></thead>
+            <thead><tr><th scope="col">代数</th><th scope="col">单 lane 速率</th><th scope="col">单 lane 有效带宽</th><th scope="col">x4</th><th scope="col">x8</th><th scope="col">x16</th></tr></thead>
             <tbody>
                 <tr><td>PCIe 2.0</td><td>5 GT/s</td><td>约 500 MB/s</td><td>2 GB/s</td><td>4 GB/s</td><td>8 GB/s</td></tr>
                 <tr><td>PCIe 3.0</td><td>8 GT/s</td><td>约 985 MB/s</td><td>3.9 GB/s</td><td>7.9 GB/s</td><td>15.8 GB/s</td></tr>
@@ -136,7 +136,7 @@
 
         <h3 class="tpl-sub">② 电口还是光口</h3>
         <table class="tpl-table">
-            <thead><tr><th>对比项</th><th>电口（RJ45）</th><th>光口（SFP / SFP+ / QSFP）</th></tr></thead>
+            <thead><tr><th scope="col">对比项</th><th scope="col">电口（RJ45）</th><th scope="col">光口（SFP / SFP+ / QSFP）</th></tr></thead>
             <tbody>
                 <tr><td>常见速率</td><td>1G / 2.5G / 5G / 10G</td><td>1G / 10G / 25G / 40G / 100G</td></tr>
                 <tr><td>传输距离</td><td>100m 以内（Cat6a 可跑 10G）</td><td>多模几百米、单模几公里到几十公里</td></tr>
@@ -147,7 +147,7 @@
         </table>
 
         <table class="tpl-table">
-            <thead><tr><th>封装</th><th>速率</th><th>常见模块</th></tr></thead>
+            <thead><tr><th scope="col">封装</th><th scope="col">速率</th><th scope="col">常见模块</th></tr></thead>
             <tbody>
                 <tr><td>SFP</td><td>1G</td><td>1000BASE-SX（多模）/ LX（单模）</td></tr>
                 <tr><td>SFP+</td><td>10G</td><td>10GBASE-SR / LR；也插 DAC 直连铜缆</td></tr>
@@ -163,7 +163,7 @@
 
         <h3 class="tpl-sub">③ 常见形态与特殊功能</h3>
         <table class="tpl-table">
-            <thead><tr><th>形态 / 功能</th><th>说明</th><th>典型用途</th></tr></thead>
+            <thead><tr><th scope="col">形态 / 功能</th><th scope="col">说明</th><th scope="col">典型用途</th></tr></thead>
             <tbody>
                 <tr><td>单口 / 双口 / 四口</td><td>一块卡上几个独立网口，各自独立 MAC</td><td>双口做冗余或内外网分离</td></tr>
                 <tr><td>Bypass（旁路）</td><td>掉电或系统宕机时，用继电器把两个口直通，业务不断</td><td>防火墙、IDS、网关</td></tr>
@@ -186,7 +186,7 @@
         <p class="section-subtitle">选型时先看这张表，再去看 datasheet</p>
 
         <table class="tpl-table">
-            <thead><tr><th>厂商</th><th>代表型号</th><th>速率</th><th>PCIe</th><th>驱动</th><th>常见场景</th></tr></thead>
+            <thead><tr><th scope="col">厂商</th><th scope="col">代表型号</th><th scope="col">速率</th><th scope="col">PCIe</th><th scope="col">驱动</th><th scope="col">常见场景</th></tr></thead>
             <tbody>
                 <tr><td>Intel</td><td>i210 / i211</td><td>1G 单口</td><td>2.1 x1</td><td>igb</td><td>工控机、嵌入式、低功耗</td></tr>
                 <tr><td>Intel</td><td>i350</td><td>1G 双/四口</td><td>2.1 x4</td><td>igb</td><td>服务器千兆、虚拟化</td></tr>
@@ -207,7 +207,7 @@
 
         <h3 class="tpl-sub">怎么按需求选一颗芯片</h3>
         <table class="tpl-table">
-            <thead><tr><th>需求</th><th>筛选条件</th><th>容易忽略的点</th></tr></thead>
+            <thead><tr><th scope="col">需求</th><th scope="col">筛选条件</th><th scope="col">容易忽略的点</th></tr></thead>
             <tbody>
                 <tr><td>工控/嵌入式的千兆</td><td>1G、PCIe 2.0 x1、宽温、低功耗</td><td>是否要支持 PXE 无盘启动、是否要 TSN</td></tr>
                 <tr><td>服务器万兆</td><td>10G 双口、PCIe 3.0 x8、SR-IOV</td><td>电口功耗高（每口 3–5W），散热要算</td></tr>
@@ -240,7 +240,7 @@
 
         <h3 class="tpl-sub">② 描述符环（Descriptor Ring）</h3>
         <table class="tpl-table">
-            <thead><tr><th>概念</th><th>说明</th></tr></thead>
+            <thead><tr><th scope="col">概念</th><th scope="col">说明</th></tr></thead>
             <tbody>
                 <tr><td>RX Ring</td><td>驱动预先挂好一批空缓冲区，网卡收到包就取一个填进去</td></tr>
                 <tr><td>TX Ring</td><td>驱动把待发数据包的地址写进描述符，网卡自己取</td></tr>
@@ -275,7 +275,7 @@ grep eth0 /proc/interrupts</code></pre>
 
         <h3 class="tpl-sub">④ 中断合并与 NAPI</h3>
         <table class="tpl-table">
-            <thead><tr><th>机制</th><th>作用</th><th>代价</th></tr></thead>
+            <thead><tr><th scope="col">机制</th><th scope="col">作用</th><th scope="col">代价</th></tr></thead>
             <tbody>
                 <tr><td>中断合并</td><td>攒够 N 个包或等 T 微秒再中断一次</td><td>延迟变大；小包场景要调小</td></tr>
                 <tr><td>NAPI 轮询</td><td>第一个包触发中断，之后改为轮询批量收</td><td>CPU 占用上升，但避免中断风暴</td></tr>
@@ -291,7 +291,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">⑤ 硬件 offload：把活交给网卡</h3>
         <table class="tpl-table">
-            <thead><tr><th>功能</th><th>缩写</th><th>省掉什么</th></tr></thead>
+            <thead><tr><th scope="col">功能</th><th scope="col">缩写</th><th scope="col">省掉什么</th></tr></thead>
             <tbody>
                 <tr><td>校验和卸载</td><td>rx/tx checksum</td><td>CPU 逐包算 IP/TCP 校验和</td></tr>
                 <tr><td>大包分片</td><td>TSO / GSO</td><td>CPU 把大块数据切成 MSS 小包</td></tr>
@@ -306,7 +306,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">⑥ SR-IOV 与 RDMA</h3>
         <table class="tpl-table">
-            <thead><tr><th>技术</th><th>一句话</th><th>典型命令 / 检查</th></tr></thead>
+            <thead><tr><th scope="col">技术</th><th scope="col">一句话</th><th scope="col">典型命令 / 检查</th></tr></thead>
             <tbody>
                 <tr><td>SR-IOV</td><td>一张物理卡虚拟出多个 VF，直通给虚拟机，绕过虚拟交换机</td><td><code>sriov_numvfs</code>、<code>lspci</code> 看 Virtual Function</td></tr>
                 <tr><td>RDMA / RoCEv2</td><td>网卡直接读写对端内存，CPU 不参与，延迟微秒级</td><td><code>ibv_devinfo</code>、<code>rping</code></td></tr>
@@ -327,7 +327,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">① 电源树</h3>
         <table class="tpl-table">
-            <thead><tr><th>电压域</th><th>给谁供电</th><th>注意</th></tr></thead>
+            <thead><tr><th scope="col">电压域</th><th scope="col">给谁供电</th><th scope="col">注意</th></tr></thead>
             <tbody>
                 <tr><td>12V（PCIe）</td><td>主输入、PoE 升压</td><td>金手指载流有限，多口高功率要看 slot 供电能力</td></tr>
                 <tr><td>3.3V</td><td>PHY、LED、EEPROM、部分 IO</td><td>PCIe 3.3V 辅助电（3.3Vaux）用于待机唤醒</td></tr>
@@ -342,7 +342,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">② PCIe 差分与阻抗</h3>
         <table class="tpl-table">
-            <thead><tr><th>项目</th><th>要求</th><th>不满足的后果</th></tr></thead>
+            <thead><tr><th scope="col">项目</th><th scope="col">要求</th><th scope="col">不满足的后果</th></tr></thead>
             <tbody>
                 <tr><td>差分阻抗</td><td>100Ω ±10%</td><td>反射、眼图闭合、链路降速或训练失败</td></tr>
                 <tr><td>对内等长</td><td>通常 ±5 mil 以内</td><td>共模噪声、抖动变大</td></tr>
@@ -354,7 +354,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">③ 参考时钟</h3>
         <table class="tpl-table">
-            <thead><tr><th>时钟</th><th>频率</th><th>用途</th></tr></thead>
+            <thead><tr><th scope="col">时钟</th><th scope="col">频率</th><th scope="col">用途</th></tr></thead>
             <tbody>
                 <tr><td>PCIe RefClk</td><td>100MHz</td><td>PCIe 链路训练；主板通常经金手指提供</td></tr>
                 <tr><td>以太网 MAC 时钟</td><td>25MHz（常见）</td><td>由板上晶振提供，精度要求通常在 ±30ppm 内</td></tr>
@@ -368,7 +368,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">④ 隔离、ESD 与防护</h3>
         <table class="tpl-table">
-            <thead><tr><th>项目</th><th>做法</th><th>为什么</th></tr></thead>
+            <thead><tr><th scope="col">项目</th><th scope="col">做法</th><th scope="col">为什么</th></tr></thead>
             <tbody>
                 <tr><td>网络变压器</td><td>1:1 隔离，中心抽头接匹配/供电</td><td>隔离地环路、共模抑制、保护 PHY</td></tr>
                 <tr><td>共模扼流圈</td><td>差分对串共模电感</td><td>压制共模辐射，帮过 EMC</td></tr>
@@ -380,7 +380,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">⑤ MAC 地址与配置存储</h3>
         <table class="tpl-table">
-            <thead><tr><th>存储方式</th><th>说明</th><th>产线要做的事</th></tr></thead>
+            <thead><tr><th scope="col">存储方式</th><th scope="col">说明</th><th scope="col">产线要做的事</th></tr></thead>
             <tbody>
                 <tr><td>外部 EEPROM</td><td>93C46 / 93C56 等，存 MAC、厂商 ID</td><td>烧录 + 回读校验 + 贴标</td></tr>
                 <tr><td>Flash</td><td>存固件或更大配置</td><td>烧录固件版本、记录序列号</td></tr>
@@ -394,7 +394,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">⑥ 指示灯与面板</h3>
         <table class="tpl-table">
-            <thead><tr><th>灯</th><th>含义</th><th>常见接法</th></tr></thead>
+            <thead><tr><th scope="col">灯</th><th scope="col">含义</th><th scope="col">常见接法</th></tr></thead>
             <tbody>
                 <tr><td>Link/Act</td><td>常亮=链路建立，闪烁=有流量</td><td>控制器 LED 引脚直驱，串限流电阻</td></tr>
                 <tr><td>Speed</td><td>颜色或亮灭表示 1G / 10G</td><td>部分型号由控制器输出，部分需逻辑</td></tr>
@@ -410,7 +410,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
         <p class="section-subtitle">每个阶段交付什么，最容易死在哪</p>
 
         <table class="tpl-table">
-            <thead><tr><th>阶段</th><th>主要工作</th><th>交付物</th><th>最容易出问题</th></tr></thead>
+            <thead><tr><th scope="col">阶段</th><th scope="col">主要工作</th><th scope="col">交付物</th><th scope="col">最容易出问题</th></tr></thead>
             <tbody>
                 <tr><td>1 需求</td><td>速率、口数、形态、功耗、温度、认证</td><td>需求规格书</td><td>漏掉 EMC/安规要求，后期返工</td></tr>
                 <tr><td>2 选型</td><td>控制器、PHY、光模块、电源、连接器</td><td>选型表 + 供货周期</td><td>只看性能不看交期和生命周期</td></tr>
@@ -456,7 +456,7 @@ ethtool -c eth0   <span class="t-comment"># 查看当前值</span></code></pre>
 
         <h3 class="tpl-sub">② 必备命令</h3>
         <table class="tpl-table">
-            <thead><tr><th>目的</th><th>命令</th><th>看什么</th></tr></thead>
+            <thead><tr><th scope="col">目的</th><th scope="col">命令</th><th scope="col">看什么</th></tr></thead>
             <tbody>
                 <tr><td>找设备</td><td><code>lspci -nn | grep -i ethernet</code></td><td>有没有出现、厂商/设备 ID</td></tr>
                 <tr><td>看链路</td><td><code>lspci -vvv -s 03:00.0</code></td><td>LnkSta 的 Speed / Width</td></tr>
@@ -481,7 +481,7 @@ iperf3 -c 192.168.1.100 -t 30 -P 4</code></pre>
 
         <h3 class="tpl-sub">③ 九类常见故障速查</h3>
         <table class="tpl-faq">
-            <thead><tr><th>现象</th><th>可能原因</th><th>怎么确认</th></tr></thead>
+            <thead><tr><th scope="col">现象</th><th scope="col">可能原因</th><th scope="col">怎么确认</th></tr></thead>
             <tbody>
                 <tr><td>lspci 完全看不到设备</td><td>供电缺失、参考时钟没有、金手指脏、插槽/BIOS 问题</td><td>换槽换机；量 12V/3.3V；示波器看 100MHz RefClk</td></tr>
                 <tr><td>设备在，但链路只有 x1</td><td>金手指接触不良、差分阻抗超标、插槽本身是 x1</td><td><code>LnkSta</code> 对比 <code>LnkCap</code>；清洁金手指；换 x8/x16 槽</td></tr>
@@ -497,7 +497,7 @@ iperf3 -c 192.168.1.100 -t 30 -P 4</code></pre>
 
         <h3 class="tpl-sub">④ 硬件侧还要测什么</h3>
         <table class="tpl-table">
-            <thead><tr><th>测试项</th><th>工具</th><th>合格标准（示例）</th></tr></thead>
+            <thead><tr><th scope="col">测试项</th><th scope="col">工具</th><th scope="col">合格标准（示例）</th></tr></thead>
             <tbody>
                 <tr><td>电源纹波</td><td>示波器 + 弹簧地</td><td>核心电压纹波通常要求 &lt; 3%</td></tr>
                 <tr><td>上电时序</td><td>多通道示波器</td><td>各电压域顺序与间隔符合手册</td></tr>
@@ -527,7 +527,7 @@ iperf3 -c 192.168.1.100 -t 30 -P 4</code></pre>
         <p class="section-subtitle">网卡/网络硬件公司里，活是怎么分的</p>
 
         <table class="tpl-table">
-            <thead><tr><th>岗位</th><th>日常在做什么</th><th>核心技能</th><th>建议的入门项目</th></tr></thead>
+            <thead><tr><th scope="col">岗位</th><th scope="col">日常在做什么</th><th scope="col">核心技能</th><th scope="col">建议的入门项目</th></tr></thead>
             <tbody>
                 <tr><td>硬件工程师</td><td>原理图设计、器件选型、调试样机、写测试报告</td><td>电源设计、接口时序、看 datasheet、焊接与示波器</td><td>做一块 USB 转千兆网卡</td></tr>
                 <tr><td>PCB Layout</td><td>叠层、布线、阻抗与等长、散热铺铜</td><td>高速差分、回流路径、EMC 意识、EDA 工具</td><td>照参考设计重画一版 PCIe x4 卡</td></tr>
@@ -545,7 +545,7 @@ iperf3 -c 192.168.1.100 -t 30 -P 4</code></pre>
 
         <h3 class="tpl-sub">给新人的三个月路线</h3>
         <table class="tpl-table">
-            <thead><tr><th>时间</th><th>目标</th><th>具体动作</th></tr></thead>
+            <thead><tr><th scope="col">时间</th><th scope="col">目标</th><th scope="col">具体动作</th></tr></thead>
             <tbody>
                 <tr><td>第 1 月</td><td>看懂手上的产品</td><td>把公司主推的 3 款卡的框图、BOM、关键芯片 datasheet 各读一遍；会用 lspci/ethtool/iPerf</td></tr>
                 <tr><td>第 2 月</td><td>能独立调试</td><td>跟着做一次打样上电；独立完成一轮功能测试并写报告；学会用示波器量电源和时钟</td></tr>
@@ -559,9 +559,9 @@ iperf3 -c 192.168.1.100 -t 30 -P 4</code></pre>
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

@@ -220,22 +220,51 @@ function initCounter() {
 function initTabs() {
     const tabNavs = document.querySelectorAll('.tab-nav');
     tabNavs.forEach(nav => {
+        const btns = Array.from(nav.querySelectorAll('.tab-btn'));
+        btns.forEach(b => {
+            b.setAttribute('role', 'tab');
+            b.id = b.id || 'tab-btn-' + b.dataset.tab;
+            b.setAttribute('aria-controls', 'tab-' + b.dataset.tab);
+            const on = b.classList.contains('active');
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+            b.tabIndex = on ? 0 : -1;
+            const pane = document.getElementById('tab-' + b.dataset.tab);
+            if (pane) { pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', b.id); }
+        });
+        nav.setAttribute('role', 'tablist');
         nav.addEventListener('click', e => {
             const btn = e.target.closest('.tab-btn');
             if (!btn) return;
             const tabId = btn.dataset.tab;
             const parent = nav.parentElement;
-            nav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            nav.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1; });
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            btn.tabIndex = 0;
             parent.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
             const pane = document.getElementById('tab-' + tabId);
             pane?.classList.add('active');
+        });
+        nav.addEventListener('keydown', e => {
+            const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+            if (!keys.includes(e.key)) return;
+            let i = btns.indexOf(document.activeElement);
+            if (i < 0) i = btns.findIndex(b => b.classList.contains('active'));
+            if (i < 0) i = 0;
+            if (e.key === 'ArrowLeft') i = (i - 1 + btns.length) % btns.length;
+            else if (e.key === 'ArrowRight') i = (i + 1) % btns.length;
+            else if (e.key === 'Home') i = 0;
+            else i = btns.length - 1;
+            e.preventDefault();
+            btns[i].focus();
+            btns[i].click();
         });
     });
 }
 
 /* ---- Scroll Reveal ---- */
 function initScrollReveal() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const elements = document.querySelectorAll(
         '.path-card, .hw-chip, .proto-card, .project-card, .info-card, .code-block, ' +
         '.kn-card, .concept-item, .driver-card, .debug-card, .res-card, .iv-item, .stack-box, .pcb-rule, .rtos-row'
@@ -245,6 +274,10 @@ function initScrollReveal() {
         el.style.transform = 'translateY(20px)';
         el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     });
+    if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; el.style.transition = ''; });
+        return;
+    }
     const observer = new IntersectionObserver(entries => {
         entries.forEach((entry, i) => {
             if (entry.isIntersecting) {
@@ -267,35 +300,25 @@ function initCopyCode() {
         header.addEventListener('click', () => {
             const pre = header.parentElement.querySelector('pre');
             if (!pre) return;
-            copyText(pre.textContent, header);
+            const code = pre.querySelector('code') || pre;
+            copyText(code.innerText, header);
         });
-    });
-
-    // Tutorial code blocks: inject a copy button at the corner
-    document.querySelectorAll('.tpl-code').forEach(block => {
-        const pre = block.querySelector('pre');
-        if (!pre) return;
-        block.style.position = 'relative';
-        const btn = document.createElement('button');
-        btn.textContent = '复制';
-        btn.style.cssText = 'position:absolute;top:8px;right:8px;padding:3px 10px;font-size:11px;border-radius:6px;background:rgba(0,212,255,0.15);border:1px solid rgba(0,212,255,0.35);color:#00d4ff;cursor:pointer;opacity:0.75;transition:opacity .2s;';
-        btn.addEventListener('mouseenter', () => btn.style.opacity = '1');
-        btn.addEventListener('mouseleave', () => btn.style.opacity = '0.75');
-        btn.addEventListener('click', () => copyText(pre.textContent, btn));
-        block.appendChild(btn);
     });
 }
 
 function copyText(text, el) {
-    const orig = el.textContent;
-    const done = () => {
-        el.textContent = '✓ 已复制';
-        setTimeout(() => { el.textContent = orig; }, 1500);
+    const done = (ok) => {
+        const flag = document.createElement('span');
+        flag.className = 'copy-flag';
+        flag.style.cssText = 'margin-left:8px;font-size:12px;opacity:.9;';
+        flag.textContent = ok ? '✓ 已复制' : '✗ 复制失败';
+        el.appendChild(flag);
+        setTimeout(() => flag.remove(), 1500);
     };
     if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        navigator.clipboard.writeText(text).then(() => done(true)).catch(() => fallbackCopy(text, () => done(true)));
     } else {
-        fallbackCopy(text, done);
+        fallbackCopy(text, () => done(true));
     }
 }
 

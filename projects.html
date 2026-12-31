@@ -75,7 +75,7 @@
 
         <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
-          <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
+          <thead><tr><th scope="col">元件</th><th scope="col">型号 / 规格</th><th scope="col">数量</th><th scope="col">单价</th><th scope="col">用途</th></tr></thead>
           <tbody>
             <tr><td>主控</td><td>STM32F103C8T6 最小系统板</td><td>1</td><td>12 元</td><td>主控</td></tr>
             <tr><td>人体红外</td><td>AM312（3.3V 微功耗）</td><td>1</td><td>4 元</td><td>3–5 m 移动检测</td></tr>
@@ -89,7 +89,7 @@
 
         <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
-          <thead><tr><th>STM32 引脚</th><th>外设引脚</th><th>说明</th></tr></thead>
+          <thead><tr><th scope="col">STM32 引脚</th><th scope="col">外设引脚</th><th scope="col">说明</th></tr></thead>
           <tbody>
             <tr><td>PA1</td><td>AM312 OUT</td><td>有人输出高电平约 2 s</td></tr>
             <tr><td>PB6 / PB7</td><td>BH1750 SCL / SDA</td><td>I²C1，自带 4.7k 上拉；ADDR 悬空 = 0x23</td></tr>
@@ -205,7 +205,7 @@ void nightlight_task(void)
 
         <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
-          <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
+          <thead><tr><th scope="col">元件</th><th scope="col">型号 / 规格</th><th scope="col">数量</th><th scope="col">单价</th><th scope="col">用途</th></tr></thead>
           <tbody>
             <tr><td>主控</td><td>STM32F103C8T6 最小系统板</td><td>1</td><td>12 元</td><td>控制与协议</td></tr>
             <tr><td>驱动</td><td>L298N 双 H 桥模块</td><td>1</td><td>8 元</td><td>2 A/路，压降约 2 V</td></tr>
@@ -219,7 +219,7 @@ void nightlight_task(void)
 
         <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
-          <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
+          <thead><tr><th scope="col">STM32 引脚</th><th scope="col">接到</th><th scope="col">说明</th></tr></thead>
           <tbody>
             <tr><td>PA8 (TIM1_CH1)</td><td>L298N ENA</td><td>左轮 PWM，10 kHz</td></tr>
             <tr><td>PA11 (TIM1_CH4)</td><td>L298N ENB</td><td>右轮 PWM</td></tr>
@@ -332,7 +332,7 @@ void proto_feed(uint8_t b)
 
         <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
-          <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
+          <thead><tr><th scope="col">元件</th><th scope="col">型号 / 规格</th><th scope="col">数量</th><th scope="col">单价</th><th scope="col">用途</th></tr></thead>
           <tbody>
             <tr><td>主控</td><td>STM32L431CCT6 核心板</td><td>1</td><td>15 元</td><td>低功耗主控</td></tr>
             <tr><td>GPS</td><td>ATGM336H-5N（GPS+BDS）</td><td>1</td><td>25 元</td><td>冷启动 30 s</td></tr>
@@ -346,7 +346,7 @@ void proto_feed(uint8_t b)
 
         <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
-          <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
+          <thead><tr><th scope="col">STM32 引脚</th><th scope="col">接到</th><th scope="col">说明</th></tr></thead>
           <tbody>
             <tr><td>PA2 / PA3</td><td>GPS TX / RX</td><td>USART2，9600 8N1，只收也能工作</td></tr>
             <tr><td>PA5 / PA6 / PA7</td><td>SX1278 SCK / MISO / MOSI</td><td>SPI1，≤8 MHz</td></tr>
@@ -461,7 +461,7 @@ void proto_feed(uint8_t b)
 
         <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
-          <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
+          <thead><tr><th scope="col">元件</th><th scope="col">型号 / 规格</th><th scope="col">数量</th><th scope="col">单价</th><th scope="col">用途</th></tr></thead>
           <tbody>
             <tr><td>主控</td><td>STM32F407VET6 核心板</td><td>1</td><td>45 元</td><td>168 MHz，192KB RAM</td></tr>
             <tr><td>显示</td><td>ILI9341 2.8" 320×240 SPI TFT</td><td>1</td><td>35 元</td><td>波形与参数</td></tr>
@@ -475,7 +475,7 @@ void proto_feed(uint8_t b)
 
         <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
-          <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
+          <thead><tr><th scope="col">STM32 引脚</th><th scope="col">接到</th><th scope="col">说明</th></tr></thead>
           <tbody>
             <tr><td>PA0</td><td>前端输出</td><td>ADC1_IN0，前级必须缓冲</td></tr>
             <tr><td>PA4 / PA5 / PA7</td><td>TFT CS / SCK / MOSI</td><td>SPI1 42 MHz</td></tr>
@@ -590,7 +590,7 @@ void scope_task(void *arg)
 
         <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
-          <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
+          <thead><tr><th scope="col">元件</th><th scope="col">型号 / 规格</th><th scope="col">数量</th><th scope="col">单价</th><th scope="col">用途</th></tr></thead>
           <tbody>
             <tr><td>主控</td><td>ESP32-WROOM-32 DevKit（Type-C）</td><td>1</td><td>25 元</td><td>WiFi + 主控</td></tr>
             <tr><td>显示</td><td>ST7789 1.3" 240×240 SPI</td><td>1</td><td>20 元</td><td>彩屏 UI</td></tr>
@@ -603,7 +603,7 @@ void scope_task(void *arg)
 
         <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
-          <thead><tr><th>ESP32 引脚</th><th>接到</th><th>说明</th></tr></thead>
+          <thead><tr><th scope="col">ESP32 引脚</th><th scope="col">接到</th><th scope="col">说明</th></tr></thead>
           <tbody>
             <tr><td>GPIO21 / GPIO22</td><td>BMP280 SDA / SCL</td><td>I²C，地址 0x76 或 0x77</td></tr>
             <tr><td>GPIO18 / GPIO23</td><td>ST7789 SCLK / MOSI</td><td>SPI，40 MHz</td></tr>
@@ -713,7 +713,7 @@ fail:
 
         <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
-          <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
+          <thead><tr><th scope="col">元件</th><th scope="col">型号 / 规格</th><th scope="col">数量</th><th scope="col">单价</th><th scope="col">用途</th></tr></thead>
           <tbody>
             <tr><td>主控</td><td>STM32F103C8T6 最小系统板</td><td>1</td><td>12 元</td><td>采样与控制</td></tr>
             <tr><td>土壤湿度</td><td>电容式 v1.2（非电阻式）</td><td>1</td><td>8 元</td><td>0–3 V 模拟输出</td></tr>
@@ -727,7 +727,7 @@ fail:
 
         <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
-          <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
+          <thead><tr><th scope="col">STM32 引脚</th><th scope="col">接到</th><th scope="col">说明</th></tr></thead>
           <tbody>
             <tr><td>PA1</td><td>土壤传感器 AO</td><td>ADC1_IN1，12 位，采样时间 ≥55 周期</td></tr>
             <tr><td>PB0</td><td>继电器 IN</td><td>高电平吸合；光耦隔离，低有效模组要看清</td></tr>
@@ -831,7 +831,7 @@ void pump_task(uint8_t soil_pct, uint32_t now)
 
         <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
-          <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
+          <thead><tr><th scope="col">元件</th><th scope="col">型号 / 规格</th><th scope="col">数量</th><th scope="col">单价</th><th scope="col">用途</th></tr></thead>
           <tbody>
             <tr><td>主控</td><td>STM32F103C8T6（原生 USB）</td><td>1</td><td>12 元</td><td>HID 设备</td></tr>
             <tr><td>轴体</td><td>青轴 / 红轴（热插拔座可选）</td><td>6</td><td>2 元</td><td>触发宏</td></tr>
@@ -844,7 +844,7 @@ void pump_task(uint8_t soil_pct, uint32_t now)
 
         <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
-          <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
+          <thead><tr><th scope="col">STM32 引脚</th><th scope="col">接到</th><th scope="col">说明</th></tr></thead>
           <tbody>
             <tr><td>PA11 / PA12</td><td>USB D− / D+</td><td>差分线尽量等长，串 22 Ω 更稳</td></tr>
             <tr><td>PA0 – PA5</td><td>6 个轴一端</td><td>轴另一端经 1N4148 到 GND，内部上拉</td></tr>
@@ -944,7 +944,7 @@ static const step_t M_MAIL[] = {
 
         <h3 class="tpl-sub">③ BOM 清单</h3>
         <table class="tpl-table">
-          <thead><tr><th>元件</th><th>型号 / 规格</th><th>数量</th><th>单价</th><th>用途</th></tr></thead>
+          <thead><tr><th scope="col">元件</th><th scope="col">型号 / 规格</th><th scope="col">数量</th><th scope="col">单价</th><th scope="col">用途</th></tr></thead>
           <tbody>
             <tr><td>飞控 MCU</td><td>STM32F405RGT6 核心板</td><td>1</td><td>45 元</td><td>1 kHz 控制</td></tr>
             <tr><td>IMU</td><td>MPU6000 模块（SPI）</td><td>1</td><td>25 元</td><td>陀螺 ±2000°/s</td></tr>
@@ -958,7 +958,7 @@ static const step_t M_MAIL[] = {
 
         <h3 class="tpl-sub">④ 硬件接线（逐引脚）</h3>
         <table class="tpl-table">
-          <thead><tr><th>STM32 引脚</th><th>接到</th><th>说明</th></tr></thead>
+          <thead><tr><th scope="col">STM32 引脚</th><th scope="col">接到</th><th scope="col">说明</th></tr></thead>
           <tbody>
             <tr><td>PA5 / PA6 / PA7</td><td>MPU6000 SCK / MISO / MOSI</td><td>SPI1，10 MHz</td></tr>
             <tr><td>PA4 / PB0</td><td>MPU6000 CS / INT</td><td>数据就绪中断，8 kHz 采样</td></tr>
@@ -1032,9 +1032,9 @@ void control_loop(float dt)
 
 <!-- ==================== DEBUG & INTERVIEW ==================== -->
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){

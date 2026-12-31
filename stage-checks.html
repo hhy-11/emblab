@@ -40,7 +40,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📚 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>验收内容</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">验收内容</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#howto">怎么用这份出关自测</a></td><td>判定规则与进度共享</td></tr>
 <tr><td>2</td><td><a href="#s0">阶段 0 · 电子手感与工具</a></td><td>4 项出关标准 + 2 个现场演示</td></tr>
@@ -63,7 +63,7 @@
             <h2 class="tpl-sub">怎么用这份出关自测</h2>
             <p class="tpl-p">这是一份「验收表」，不是又一份教材。三条判定规则：</p>
             <table class="tpl-table">
-                <thead><tr><th>规则</th><th>具体做法</th><th>不算过关的情况</th></tr></thead>
+                <thead><tr><th scope="col">规则</th><th scope="col">具体做法</th><th scope="col">不算过关的情况</th></tr></thead>
                 <tbody>
                     <tr><td>脱稿复现</td><td>合上教程，从空白工程或空面包板独立做出验收现象</td><td>照着例程敲一遍、跑通就打勾</td></tr>
                     <tr><td>讲得清楚</td><td>能解释每个关键参数为什么这么选，而不是「例程这么写」</td><td>只会说「网上这么抄的」</td></tr>
@@ -91,7 +91,7 @@
             </div>
             <div class="stage-progress" data-stage-progress="0" aria-live="polite">本阶段进度：0 / 4</div>
             <table class="tpl-table">
-                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <thead><tr><th scope="col">现场演示</th><th scope="col">怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
                 <tbody><tr><td>现场演示 1</td><td>当面从空面包板接出 3.3V → 330Ω → LED → GND，用万用表量出电阻两端压降并与欧姆定律对照</td></tr><tr><td>现场演示 2</td><td>故意把按键上拉接成下拉，说出 LED 初始状态会怎么变，再用通断档找出接错的那根线</td></tr></tbody>
             </table>
             <p class="tpl-p">配套页面：<a href="hardware-start.html">硬件零基础入门</a> · <a href="hardware.html">硬件选型与速查</a> · <a href="tool-guide.html">工具使用指南</a> · <a href="roadmap.html#stage-0">回到路线图阶段 0</a></p>
@@ -109,7 +109,7 @@
             </div>
             <div class="stage-progress" data-stage-progress="1" aria-live="polite">本阶段进度：0 / 4</div>
             <table class="tpl-table">
-                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <thead><tr><th scope="col">现场演示</th><th scope="col">怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
                 <tbody><tr><td>现场演示 1</td><td>限时手写 volatile/const/static 的四行声明，并说明省掉 volatile 后寄存器轮询可能出的 bug</td></tr><tr><td>现场演示 2</td><td>不查资料写出 SET_BIT / CLR_BIT / TOG_BIT / READ_BIT 四个宏，解释 1u 与 1 的区别</td></tr></tbody>
             </table>
             <p class="tpl-p">配套页面：<a href="courses.html">编程与电路基础</a> · <a href="c-language.html">《嵌入式 C 语言》专栏</a> · <a href="glossary.html">嵌入式术语表</a> · <a href="roadmap.html#stage-1">回到路线图阶段 1</a></p>
@@ -127,7 +127,7 @@
             </div>
             <div class="stage-progress" data-stage-progress="2" aria-live="polite">本阶段进度：0 / 4</div>
             <table class="tpl-table">
-                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <thead><tr><th scope="col">现场演示</th><th scope="col">怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
                 <tbody><tr><td>现场演示 1</td><td>给定系统时钟和目标 1kHz/50%，手算 PSC、ARR 并配出 PWM，用示波器或逻辑分析仪核对周期</td></tr><tr><td>现场演示 2</td><td>把项目里所有 delay 换成定时器中断 + 状态机，再故意制造一次串口溢出并定位到环形缓冲</td></tr></tbody>
             </table>
             <p class="tpl-p">配套页面：<a href="drivers.html">外设驱动开发</a> · <a href="tutorial.html">15 天 STM32 跟练课</a> · <a href="tools.html">计算工具箱</a> · <a href="roadmap.html#stage-2">回到路线图阶段 2</a></p>
@@ -145,7 +145,7 @@
             </div>
             <div class="stage-progress" data-stage-progress="3" aria-live="polite">本阶段进度：0 / 4</div>
             <table class="tpl-table">
-                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <thead><tr><th scope="col">现场演示</th><th scope="col">怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
                 <tbody><tr><td>现场演示 1</td><td>看一段 I²C/SPI 波形，指出 SCL 是否被拉死、ACK 是否缺失、CPOL/CPHA 是否配错</td></tr><tr><td>现场演示 2</td><td>打开数据手册定位引脚复用与最大额定值，讲清一次真实故障的根因与排查记录</td></tr></tbody>
             </table>
             <p class="tpl-p">配套页面：<a href="protocols.html">通信协议详解</a> · <a href="spi-labs.html">《SPI 外设跟做实验》专栏</a> · <a href="resources.html">调试与面试手册</a> · <a href="roadmap.html#stage-3">回到路线图阶段 3</a></p>
@@ -163,7 +163,7 @@
             </div>
             <div class="stage-progress" data-stage-progress="4" aria-live="polite">本阶段进度：0 / 4</div>
             <table class="tpl-table">
-                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <thead><tr><th scope="col">现场演示</th><th scope="col">怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
                 <tbody><tr><td>现场演示 1</td><td>画出任务/队列/中断数据流图，说明每个任务优先级与栈大小的依据，并实测栈水位</td></tr><tr><td>现场演示 2</td><td>用 Git 提交一个可复现固件：README、架构图、引脚表、主机侧单测与一次异常恢复验证记录</td></tr></tbody>
             </table>
             <p class="tpl-p">配套页面：<a href="rtos.html">《RTOS 原理深入》专栏</a> · <a href="engineering.html">《嵌入式工程化》专栏</a> · <a href="resources.html">调试与面试手册</a> · <a href="roadmap.html#stage-4">回到路线图阶段 4</a></p>
@@ -181,7 +181,7 @@
             </div>
             <div class="stage-progress" data-stage-progress="5" aria-live="polite">本阶段进度：0 / 4</div>
             <table class="tpl-table">
-                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <thead><tr><th scope="col">现场演示</th><th scope="col">怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
                 <tbody><tr><td>现场演示 1</td><td>说出所选方向的 3 个核心技能和对应岗位关键词，并展示主项目现场演示</td></tr><tr><td>现场演示 2</td><td>对照招聘 JD 列出自己还不会的 3 件事，给出接下来 3 个月的具体补齐计划</td></tr></tbody>
             </table>
             <p class="tpl-p">配套页面：<a href="tracks.html">4 条终点路线</a> · <a href="roadmap.html#directions">路线图方向分流</a> · <a href="projects.html">实战项目精选</a> · <a href="roadmap.html#stage-5">回到路线图阶段 5</a></p>
@@ -199,7 +199,7 @@
             </div>
             <div class="stage-progress" data-stage-progress="6" aria-live="polite">本阶段进度：0 / 4</div>
             <table class="tpl-table">
-                <thead><tr><th>现场演示</th><th>怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
+                <thead><tr><th scope="col">现场演示</th><th scope="col">怎么验才算真过关（不看笔记、能复现）</th></tr></thead>
                 <tbody><tr><td>现场演示 1</td><td>不看稿用 3 分钟讲清主项目：需求、架构、难点、取舍、结果</td></tr><tr><td>现场演示 2</td><td>限时手写环形缓冲区、字符串处理、位操作和结构体对齐题，并讲清边界条件</td></tr></tbody>
             </table>
             <p class="tpl-p">配套页面：<a href="resources.html">调试与面试手册</a> · <a href="glossary.html">嵌入式术语表</a> · <a href="projects.html">实战项目精选</a> · <a href="roadmap.html#stage-6">回到路线图阶段 6</a></p>
@@ -260,9 +260,9 @@
     </div>
 </section>
 
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script>
 /* 与 roadmap.html 共用 emblab_roadmap_checks_v1，保证两页勾选同步 */

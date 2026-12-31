@@ -36,7 +36,7 @@
         <div class="tpl-roadmap">
             <div class="tpl-roadmap-head">📎 本页学习顺序（点标题跳转）</div>
             <table>
-                <thead><tr><th>顺序</th><th>章节</th><th>要弄懂的问题</th></tr></thead>
+                <thead><tr><th scope="col">顺序</th><th scope="col">章节</th><th scope="col">要弄懂的问题</th></tr></thead>
                 <tbody>
                     <tr><td>1</td><td><a href="#why">只学最小够用：哪些必懂、哪些先跳过</a></td><td>把有限时间花在真正会碰到的电路上</td></tr>
                     <tr><td>2</td><td><a href="#ohm">练习 1 · 限流电阻与分压</a></td><td>LED 限流怎么算，分压为什么不能当电源</td></tr>
@@ -59,7 +59,7 @@
     <div class="container">
         <h2 class="section-title">只学最小够用：哪些必懂、哪些先跳过</h2>
         <p class="section-subtitle">嵌入式硬件不需要先啃完两本教材再动手</p>
-<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">做 STM32 / ESP32 这类板级开发时，真正每天用到的模拟与数字知识其实很集中：<b>算电阻、看懂分压、知道电容在干什么、选对二极管与 MOS 管、分清逻辑电平</b>。放大器的小信号模型、运放频率补偿、开关电源的环路设计属于另一条专业路线，第一遍完全可以跳过，等做音频、精密测量或电源产品时再回来看。</p><table class="tpl-table"><thead><tr><th>现在必须懂（本页覆盖）</th><th>什么时候会用到</th><th>第一遍先跳过</th></tr></thead><tbody>
+<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.85;margin:12px 0;">做 STM32 / ESP32 这类板级开发时，真正每天用到的模拟与数字知识其实很集中：<b>算电阻、看懂分压、知道电容在干什么、选对二极管与 MOS 管、分清逻辑电平</b>。放大器的小信号模型、运放频率补偿、开关电源的环路设计属于另一条专业路线，第一遍完全可以跳过，等做音频、精密测量或电源产品时再回来看。</p><table class="tpl-table"><thead><tr><th scope="col">现在必须懂（本页覆盖）</th><th scope="col">什么时候会用到</th><th scope="col">第一遍先跳过</th></tr></thead><tbody>
       <tr><td>欧姆定律、功率与电阻功率余量</td><td>限流、上拉、采样电阻、保险丝</td><td>电阻噪声模型与精密温漂</td></tr>
       <tr><td>分压、RC 时间常数、去耦电容</td><td>ADC 量程匹配、按键消抖、电源滤波</td><td>传输线阻抗与信号完整性</td></tr>
       <tr><td>二极管压降、续流、稳压与防反接</td><td>继电器、电机、USB 防倒灌、TVS</td><td>开关电源拓扑与整流计算</td></tr>
@@ -148,7 +148,7 @@ Rp ≤ 300ns / (0.847 × 100pF) ≈ 3.5 kΩ   -&gt; 常用 2.2 kΩ
     <div class="container">
         <h2 class="section-title">2 周训练计划</h2>
         <p class="section-subtitle">按每天 2–3 小时业余安排；全天学习约减半</p>
-<table class="tpl-table"><thead><tr><th>时间</th><th>做什么</th><th>过关判定</th></tr></thead><tbody>
+<table class="tpl-table"><thead><tr><th scope="col">时间</th><th scope="col">做什么</th><th scope="col">过关判定</th></tr></thead><tbody>
       <tr><td>Day 1–2</td><td>欧姆定律、功率、LED 限流与电阻包识别</td><td>能独立算出 3.3 V / 5 V / 12 V 下的限流并选对功率</td></tr>
       <tr><td>Day 3</td><td>分压、ADC 量程匹配与电位器</td><td>实测分压误差并能解释后级负载影响</td></tr>
       <tr><td>Day 4–5</td><td>上拉下拉、RC 消抖、去耦电容</td><td>按键连按 20 次无误触发，知道去耦电容放哪</td></tr>
@@ -215,9 +215,9 @@ Rp ≤ 300ns / (0.847 × 100pF) ≈ 3.5 kΩ   -&gt; 常用 2.2 kΩ
         </details>
     </div>
 </section>
-<script src="js/common.js?v=14.26"></script>
-<script src="js/learn-path.js?v=1.5"></script>
-<script src="js/main.js?v=14.12"></script>
+<script src="js/common.js?v=14.27"></script>
+<script src="js/learn-path.js?v=1.6"></script>
+<script src="js/main.js?v=14.13"></script>
 <script>initLayout();</script>
 <script id="codeCopyScript">
 (function(){
