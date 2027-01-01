@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="从网卡功能测试转向 AI 智算网络 / AI 基础设施测试的 3–6 个月实战路线：网卡数据通路进阶、HCIP-Datacom 考证重点、RDMA 与 RoCE 入门、PFC/ECN 无损网络、NCCL 与集群通信认知、NVIDIA NCA-AIIO / NCP-AIN 认证选择、出关自测清单与面试题库，附 HCIP-Datacom 认证刷题库（100 道原题含答案解析）。">
+<meta name="description" content="从网卡功能测试转向 AI 智算网络 / AI 基础设施测试的 3–6 个月实战路线：网卡数据通路进阶、HCIP-Datacom 考证重点、RDMA 与 RoCE 入门、PFC/ECN 无损网络、NCCL 与集群通信认知、NVIDIA NCA-AIIO / NCP-AIN 认证选择、出关自测清单与面试题库，附 HCIP-Datacom 认证刷题库（434 道原题含答案解析）。">
 <meta name="theme-color" content="#f5f2e9">
 <script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
@@ -48,7 +48,7 @@
                     <tr><td>7</td><td><a href="#ai-net-pitfalls">常见坑与排错对照</a></td><td>8 个高频故障现象、原因与定位命令</td></tr>
                     <tr><td>8</td><td><a href="#ai-net-cert">考证组合与费用</a></td><td>HCIP-Datacom、NVIDIA NCP-AIN / NCA-AIIO 怎么排</td></tr>
                     <tr><td>9</td><td><a href="#ai-net-check">出关自测清单</a></td><td>12 条可勾选验收标准，确认自己真学会了</td></tr>
-                    <tr><td>10</td><td><a href="#ai-hcip-quiz">HCIP-Datacom 刷题库</a></td><td>100 道认证原题，先选后核对，阶段 2 冲刺用</td></tr>
+                    <tr><td>10</td><td><a href="#ai-hcip-quiz">HCIP-Datacom 刷题库</a></td><td>434 道认证原题，先选后核对，阶段 2 冲刺用</td></tr>
                     <tr><td>10</td><td><a href="#ai-net-job">求职关键词与面试 10 问</a></td><td>简历怎么写、搜什么岗位、必背面试题</td></tr>
                 </tbody>
             </table>
@@ -1478,7 +1478,7 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
 <!-- ==================== HCIP 题库 ==================== -->
 <section id="ai-hcip-quiz" class="section">
     <div class="container">
-        <h2 class="section-title">HCIP-Datacom 刷题库 · 100 道原题</h2>
+        <h2 class="section-title">HCIP-Datacom 刷题库 · 434 道原题</h2>
         <p class="section-subtitle">对应阶段 2 考证冲刺（H12-821 / H12-831）：先自己选答案，再点开核对；错题记进错题本，第二天重做</p>
         <div class="tpl-note" style="margin-bottom:16px"><b>用法：</b>每题先在心里选 A/B/C/D，再点开核对答案。稳定正确率 ≥ 80% 再进下一个学习阶段；连续错的考点回 <a href="roadmap.html#stage-2">阶段 2</a> 对应小节复习。</div>
         <h3>HCIA-Datacom 基础（25 题）</h3>
@@ -1984,6 +1984,1678 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
             <summary>100. 当虚拟路由器回应ARP请求时，使用主路由器的真实MAC地址。</summary>
             <p>正确<br>错误</p>
         <p><b>答案：错误。</b></p>
+        </details>
+        <h3>第三批：HCIA-Datacom 全题库扩充</h3>
+        <details class="tr-faq-item">
+            <summary>101. 网络管理员使用Ping来测试网络的连通性，在这个过程中下面哪些协议可能会被使用到?</summary>
+            <p>A. ARP<br>B. TCP<br>C. ICMP<br>D. UDP</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>102. config模式是华为设备上缺省的ACL匹配顺序。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>103. system-view [Huawei]command-privilege level 3 view user save 关于上面的配置命令说法正确的是（ ）。</summary>
+            <p>A. 修改用户视图命令的权限等级为3，并且保存配置<br>B. 修改用户的权限等级为3，并且保存配置<br>C. 修改用户视图下的save命令的权限等级为3<br>D. 修改某一用户使用的save命令的权限等级为3</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>104. 在配置Telnet登录用户界面时，必须配置认证方式，否则用户无法成功登录设备。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>105. 下列哪个OSPF协议的报文可以确保LSA更新的可靠性?</summary>
+            <p>A. LSACK<br>B. LSR<br>C. DD<br>D. LSU</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>106. 以下哪些IEEE 802.11标准支持工作在5GHz频段?</summary>
+            <p>A. 802.11g<br>B. 802.11n<br>C. 802.11a<br>D. 802.11ax</p>
+        <p><b>答案：BCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>107. 以下哪种协议不属于文件传输协议?</summary>
+            <p>A. SFTP<br>B. TFTP<br>C. FTP<br>D. HTTP</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>108. FIT AP可以通过DHCP Option获取AC的IP地址以此建立CAPWAP隧道，为此需要在DHCP服务器上配置哪个Option?</summary>
+            <p>A. Option 55<br>B. Option 82<br>C. Option 10<br>D. Option 43</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>109. [RTA] acl 2002 [RTA-acl-basic-2002] rule deny source 172.16.1.1 0.0.0.0 [RTA-acl-basic-2002] rule deny source 172.16.0.0 0.255.0.0 在路由器RTA上使用如上所示ACL匹配路由条目，则下面哪些条目将会被匹配上?</summary>
+            <p>A. 192.17.0.0/24<br>B. 172.16.1.1/32<br>C. 172.16.1.0/24<br>D. 172.48.0.0/16</p>
+        <p><b>答案：BD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>110. IPv6无状态地址自动配置使用以下哪些报文?</summary>
+            <p>A. NS<br>B. NA<br>C. RS<br>D. RA</p>
+        <p><b>答案：CD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>111. 如下命令属于哪种类型的ACL? rule permit 8021p 7</summary>
+            <p>A. 二层ACL<br>B. 基本ACL<br>C. 高级ACL<br>D. 中级ACL</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>112. 以下哪些不是华为网络设备开放接口?</summary>
+            <p>A. JSON<br>B. RESTCONF<br>C. NETCONF<br>D. XML</p>
+        <p><b>答案：AD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>113. IPv6地址总长度比IPv4增加了多少bit?</summary>
+            <p>A. 32<br>B. 96<br>C. 64<br>D. 128</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>114. 以下哪些不是华为控制器开放的接口?</summary>
+            <p>A. NETCONF<br>B. OpenFlow<br>C. RESTful<br>D. AAA</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>115. 如果IPv6的主机希望发出的报文最多经过10台路由器转发，则应该修改IPv6报文头中的哪个参数?</summary>
+            <p>A. Next Header<br>B. Version<br>C. Hop Limit<br>D. Traffic Class</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>116. 管理员要在路由器的G0/0/0接口上配置IP地址，那么使用下面哪一个地址才是正确的?</summary>
+            <p>A. 145.4.2.55/26<br>B. 237.6.1.2/24<br>C. 127.3.1.4/28<br>D. 192.168.10.112/30</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>117. OSPF协议存在以下哪种特性?</summary>
+            <p>A. 以跳数计算最短路径<br>B. 支持区域的划分<br>C. 触发更新<br>D. 易产生路由环路</p>
+        <p><b>答案：BC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>118. 一个网段150.25.0.0的子网掩码是255.255.224.0，那么（ ）是该网段中的有效的主机地址。</summary>
+            <p>A. 150.25.2.24<br>B. 150.15.3.30<br>C. 150.25.0.0<br>D. 150.25.1.255</p>
+        <p><b>答案：AD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>119. 一台主机可以直接使用以下哪一个IPv4地址直接访问Internet?</summary>
+            <p>A. 172.32.1.1/24<br>B. 172.16.255.254/24<br>C. 192.168.1.1/24<br>D. 10.255.255.254/24</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>120. RSTP协议存在几种端口状态?</summary>
+            <p>A. 2<br>B. 4<br>C. 3<br>D. 1</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>121. 下面关于生成树指定端口的描述正确的是</summary>
+            <p>A. 根交换机上的端口一定不是指定端口<br>B. 每台交换机只有一个指定端口<br>C. 根交换机上的端口一定是指定端口<br>D. 指定端口可以向与其相连的网段转发配置BPDU报文</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>122. 运行OSPF协议的路由器在完成LSDB同步后才能达到FULL状态。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>123. 用户不能将VLAN ID配置为0。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>124. 在路由表中不包含以下哪项内容?</summary>
+            <p>A. MAC<br>B. Destination/Mask<br>C. Cost<br>D. NextHop</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>125. 单臂路由的方式实现VLAN间路由互通，有以下哪种优势?</summary>
+            <p>A. 减少路由表条目<br>B. 减少设备数量<br>C. 减少链路连接的数量<br>D. 减少IP地址的使用</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>126. 关于OSPF中的DD报文和LSA描述正确的是（ ）。</summary>
+            <p>A. LSA的头部可以唯一标识一个LSA<br>B. DD报文中仅包含LSA的头部信息<br>C. DD报文中包含LSA的详细信息<br>D. LSA头部只是LSA的一小部分</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>127. 关于以太网子接口描述正确有哪些?</summary>
+            <p>A. 子接口不能配置IP地址<br>B. 一个子接口可以绑定多个VLAN<br>C. 子接口的IP地址不能属于同一网段<br>D. 子接口ID要与VLAN ID相同</p>
+        <p><b>答案：BC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>128. 表示AP上每个VAP的数据链路层MAC地址的是?</summary>
+            <p>A. BSS<br>B. ESS<br>C. SSID<br>D. BSSID</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>129. 以太网帧在交换机内部都是以带VLAN TAG的形式来被处理和转发的。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>130. 在WLAN中标识一个AP覆盖范围的是?</summary>
+            <p>A. BSS<br>B. BSSID<br>C. SSID<br>D. ESS</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>131. 在WLAN网络构架中，支持802.11标准的终端设备被称为?</summary>
+            <p>A. AP<br>B. Client<br>C. AC<br>D. STA</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>132. IPv6报文头部中的Traffic Class字段的长度为多少bit?</summary>
+            <p>A. 4<br>B. 8<br>C. 2<br>D. 6</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>133. 网络管理系统通过SNMP协议只能查看设备运行状态而不能下发配置。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>134. DHCP设备唯一标识符DUID有多少种生成方式?</summary>
+            <p>A. 3<br>B. 2<br>C. 4<br>D. 1</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>135. 以下哪个IPv6地址是全球单播地址?</summary>
+            <p>A. FF02::1<br>B. FE80::2E0:FCFF:FEEF:FEC<br>C. 2001::12:1<br>D. FF02::2E0:FCFF:FEEF:FEC</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>136. 下面关于IPv6描述正确的是（ ）。</summary>
+            <p>A. IPv6的地址长度为128 bits<br>B. IPv6的地址长度为64 bits<br>C. 当一个IPv6报文有多个扩展头部时，扩展头部必须有序地出现<br>D. 当一个IPv6报文有多个扩展头部时，扩展头部可以随机的出现</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>137. NFV（Network Functional Virtualization）。网络功能虚拟化，实现了以软件化的方式部署网络应用。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>138. 通过抓包工具捕获到一个以太网帧，发现该帧的Type/Length字段的值为0x0800，下面对该帧的描述，正确的是（ ）。</summary>
+            <p>A. 该帧承载的是一个IPX报文<br>B. 该帧承载的是一个IP报文<br>C. 该帧的帧结构是Ethernet_II格式<br>D. 该帧的帧结构是802.3格式</p>
+        <p><b>答案：BC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>139. 关于ARP协议的作用和报文封装，描述正确的是（ ）。</summary>
+            <p>A. ARP协议基于Ethernet封装<br>B. ARP协议支持在PPP链路与HDLC链路上部署<br>C. 网络设备上的ARP缓存只可以通过ARP协议得到<br>D. 通过ARP协议可以获取目的端的MAC地址和UUID的地址</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>140. 某台交换机MAC地址表如下，如果交换机从Eth0/0/2端口收到一个目的MAC为5489-9885-18a8的数据帧，下列说法中正确的是?</summary>
+            <p>A. 将这个数据帧从Eth0/0/2端口转发出去<br>B. 将这个数据帧从Eth0/0/1端口转发出去<br>C. 将这个数据帧丢弃<br>D. 将这个数据帧泛洪出去</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>141. 一台主机和其它主机进行通信一定要配置网关。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>142. 管理员计划通过配置静态浮动路由来实现路由备份，则正确的实现方法是（ ）。</summary>
+            <p>A. 管理员需要为主用静态路由和备用静态路由配置不同的协议优先级值<br>B. 管理员需要为主用静态路由和备用静态路由配置不同的度量值<br>C. 管理员需要为主用静态路由和备用静态路由配置不同的TAG<br>D. 管理员只需配置两个静态路由</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>143. 下列关于OSPF区域描述正确的是（ ）。</summary>
+            <p>A. 区域的编号范围是从0.0.0.0到255.255.255.255<br>B. 在配置OSPF区域之前必须给路由器的loopback接口配置IP地址<br>C. 骨干区域的编号不能为2<br>D. 所有的网络都应在区域0中宣告</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>144. 路由器的主要功能，以下说法错误的是?</summary>
+            <p>A. 通过多种协议建立路由表<br>B. 根据路由表指导数据转发<br>C. 根据收到数据包的源IP地址进行转发<br>D. 实现相同网段设备之间相互通信</p>
+        <p><b>答案：CD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>145. 管理员发现无法通过TFTP传输文件到华为AR200路由器，则可能的原因是什么?</summary>
+            <p>A. TFTP服务器的TCP 69号端口被禁用<br>B. TFTP服务器上的用户名不存在<br>C. TFTP服务器上的用户名和密码被修改<br>D. TFTP服务器的UDP 69号端口被禁用</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>146. 现有一台交换机通过某端口与一个指定端口相连，但是该端口不转发任何报文，却可以通过接收BPDU来监听网络变化，那么该端口的角色应该是（ ）。</summary>
+            <p>A. Root端口<br>B. Disables端口<br>C. Designated<br>D. Alternate端口</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>147. 下面关于PPP描述正确的是（ ）。</summary>
+            <p>A. PPP支持将多条物理链路捆绑为逻辑链路以增大带宽<br>B. PPP支持明文和密文认证<br>C. PPP扩展性不好，不可以部署在以太网链路上<br>D. 对物理层而言，PPP支持异步链路和同步链路<br>E. PPP支持多种网络层协议，如IPCP、IPXCP</p>
+        <p><b>答案：ABDE。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>148. 如果配置的ACL规则存在包含关系，应注意严格条件的规则编号需要排序靠前，宽松条件的规则编号需要排序靠后，避免报文因命中宽松条件的规则而停止往下继续匹配，从而使其无法命中严格条件的规则。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>149. PPPoE客户端向Server发送PADI报文，Server回复PADO报文。其中，PADO报文是一个什么帧?</summary>
+            <p>A. 组播<br>B. 广播<br>C. 单播<br>D. 任播</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>150. 基本ACL的编号范围是?</summary>
+            <p>A. 4000~4999<br>B. 3000-3999<br>C. 6000~6031<br>D. 2000-2999</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>151. 路由器某个ACL中存在如下规则: rule deny tcp source 192.168.1.0 0.0.0.255 destination 172.16.10.1 0.0.0.0 destination-port eq 21 下列说法正确的是?</summary>
+            <p>A. 源IP为192.168.1.1，目的IP为172.16.10.1，并且目的端口号为21的所有TCP报文匹配这条规则<br>B. 源IP为192.168.1.1，目的IP为172.16.10.2，并且目的端口号为21的所有TCP报文匹配这条规则<br>C. 源IP为192.168.1.1，目的IP为172.16.10.3，并且目的端口号为21的所有TCP报文匹配这条规则<br>D. ACL的类型为基本的ACL</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>152. 无线接入控制器（AC, Access Controller）作为FIT AP架构中的统一管理、控制设备，以下关于AC的作用描述错误的是?</summary>
+            <p>A. 用户接入认证<br>B. AP配置下发<br>C. 用户接入控制<br>D. 无论何种数据转发方式，用户的数据报文都由AC进行转发</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>153. 下列哪个IPv6扩展报头能出现两次?</summary>
+            <p>A. 目的选项扩展报头<br>B. 分片扩展报头<br>C. 上层协议数据报文<br>D. 逐跳选项扩展报头</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>154. AP通过以下哪项报文从AC请求软件版本?</summary>
+            <p>A. VRP System Request<br>B. Image Data Request<br>C. Software Request<br>D. Image package Request</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>155. 主机使用无状态地址自动配置方案来获取IPv6地址时，无法获取DNS服务器地址信息。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>156. FIT AP无需AC也可以独立工作。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>157. DHCPv6客户端在向DHCPv6服务器发送请求报文之前，会发送以下哪个报文?</summary>
+            <p>A. RA<br>B. RS<br>C. NA<br>D. NS</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>158. 下面选项中关于NFV架构的概念描述正确的是?</summary>
+            <p>A. NFVO（NFV Orchestrator），负责业务的编排。<br>B. VNFM.虚拟网络功能管理，负责VNF的生命周期管理。<br>C. VIM（Virtualised Infrastructure Manager）虚拟资源管理，负责实现基础设施的虚拟化。<br>D. MANO由NFVO、VNFM和VIM组成。</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>159. IPv6地址FE80::2E0:FCFF:FE6F:4F36属于哪一类?</summary>
+            <p>A. 组播地址<br>B. 链路本地地址<br>C. 全球单播地址<br>D. 任播地址</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>160. OSPF协议使用哪种报文发现和维护邻居关系?</summary>
+            <p>A. DD<br>B. HELLO<br>C. LSU<br>D. LSR</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>161. DHCPv6无状态自动分配方案中，主机不需要发送任何DHCPv6报文。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>162. 华为交换机上可以使用命令vlan batch批量创建多个VLAN，简化配置过程。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>163. IPv4最后一个选项字段（option）是可变长的可选信息，该字段最大长度为?</summary>
+            <p>A. 40B<br>B. 20B<br>C. 60B<br>D. 10B</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>164. STP中根交换机的选举依据是比较交换机优先级，而在RSTP中，会同时比较交换机优先级与MAC地址。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>165. IEEE802.1Q定义的VLAN帧格式中VLAN ID总共有多少bit?</summary>
+            <p>A. 10<br>B. 12<br>C. 8<br>D. 6</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>166. 以下说法正确的是?</summary>
+            <p>A. 交换机工作在网络层<br>B. 路由器工作在物理层<br>C. 交换机工作在物理层<br>D. 路由器工作在网络层</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>167. 链路聚合的LACP模式采用LACPDU选举主动端，以下哪项信息不会在LACPDU中携带?</summary>
+            <p>A. 接口描述<br>B. 设备优先级<br>C. 接口优先级<br>D. MAC地址</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>168. 一台路由器通过RIP、OSPF和静态路由都学习到了到达同一目的地址的路由。默认情况下，VRP将最终选择通过哪种协议学习到的路由?</summary>
+            <p>A. 三种协议学习到的路由都选择<br>B. 静态路由<br>C. OSPF<br>D. RIP</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>169. RSTP协议使用P/A机制加快了上游端口转到Forwarding状态的速度，但是却没有出现临时环路的原因是什么?</summary>
+            <p>A. 通过同步机制保证不会出现临时环路<br>B. 缩短了Forward Delay的时间<br>C. 加快了端口角色选举的速度<br>D. 引入了边缘端口</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>170. 如果网络管理员没有配置骨干区域，则路由器会自动创建骨干区域。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>171. 设备链路聚合支持哪些模式?</summary>
+            <p>A. 混合模式<br>B. 手工负载分担模式<br>C. 手工主备模式<br>D. LACP模式</p>
+        <p><b>答案：BD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>172. 以下哪种类型的ACL不能匹配网络层信息?</summary>
+            <p>A. 高级ACL<br>B. 基本ACL<br>C. 二层ACL<br>D. 用户ACL</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>173. 以下关于DHCP协议的使用场景说法正确的是?</summary>
+            <p>A. 网络中不允许出现多个DHCP服务器<br>B. 如果DHCP客户端和DHCP服务器不在同一个网段，需要通过DHCP中继来转发DHCP报文<br>C. DHCP客户端和DHCP服务器必须连接到同一个交换机<br>D. DHCP中继接收到DHCP请求或应答报文后，不修改报文格式直接进行转发</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>174. PPP协议LCP协商阶段，如果完全接受对方发送的参数，则发送以下哪个报文?</summary>
+            <p>A. Configure-Request<br>B. Configure-Reject<br>C. Configure-Nak<br>D. Configure-Ack</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>175. OSPFv3在以下哪种类型网络中需要选举DR?</summary>
+            <p>A. P2P网络<br>B. P2MP网络<br>C. CLNP网络<br>D. 广播网络</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>176. Telnetlib中telnet.read_very_eager()的作用是非阻塞的读取数据。通常需要和time模块一起使用。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>177. 与IPv4相比，IPv6报头中不存在IHL字段。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>178. 经典的网络转发方式是基于路由表路由表转发。OpenFlow交换机的转发方式是基于流表转发。对于这两种转发方式，说法正确的是?</summary>
+            <p>A. 路由表的匹配方式是匹配拥有最长掩码的目的网段路由。<br>B. 流表是变长的。一台网络设备只能有一张流表。<br>C. 路由表是定长的。一台设备只能有一张公共的路由表。<br>D. 流表的匹配方式是同时匹配流量的MAC地址和IP地址。</p>
+        <p><b>答案：AD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>179. 现在需要实现一个Python自动化脚本Telnet到设备上查看设备运行配置。以下说法错误的是？</summary>
+            <p>A. telnet.close()用在每一次输入命令后，作用是用户等待交换机回显信息。<br>B. Telnetlib可以实现这个功能。<br>C. 可以使用telnet.write(b"display current-configuration\n")向设备输入查看当前配置的命令。<br>D. 使用telnet.Telnet(host)连接到Telnet服务器。</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>180. 某公司申请到一个C类IP地址段，需要平均分配给8个子公司，最大的一个子公司有14台计算机，不同的子公司必须在各自不同的网段中，则子网掩码应设为（ ）。</summary>
+            <p>A. 255.255.255.240<br>B. 255.255.255.192<br>C. 255.255.255.0<br>D. 255.255.255.128</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>181. WLAN漫游时STA所连接的AP同属于相同的？</summary>
+            <p>A. ESS<br>B. BSS<br>C. BSSID<br>D. VLAN</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>182. 二层以太网交换机中的默认VLAN有以下哪些特点？</summary>
+            <p>A. 必须先创建默认VLAN，才能为它分配端口<br>B. 在交换机上配置的IP地址只会被应用到默认VLAN的成员端口<br>C. 默认VLAN无法被手动删除<br>D. 缺省情况下，交换机所有端口都是默认VLAN的成员端口</p>
+        <p><b>答案：CD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>183. 如下选项中的配置，哪些属于二层ACL?</summary>
+            <p>A. rule 10 permit protocol arp<br>B. rule 25 permit source 192.168.1.1 0.0.0.0<br>C. rule 20 permit source-mac 0203-0405-0607<br>D. rule 15 permit vlan-id 100</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>184. 根桥交换机上所有的端口都是指定端口。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>185. 在PPP中，当通信双方的两端检测到物理链路激活时，就会从链路不可用阶段转换到链路建立阶段，在这个阶段主要是通过（）协议进行链路参数的协商。</summary>
+            <p>A. NCP<br>B. LCP<br>C. DHCP<br>D. IP</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>186. IPv6报文头部包含以下哪些字段?</summary>
+            <p>A. Version<br>B. Next Header<br>C. TOS<br>D. Traffic Class</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>187. FIT AP获取AC的IP地址之后首先执行的操作是？</summary>
+            <p>A. 升级软件版本<br>B. 下载配置文件<br>C. 建立CAPWAP隧道<br>D. 请求配置文件</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>188. 交换机和主机之间相连，交换机常用的端口链路类型为?</summary>
+            <p>A. 干线链路<br>B. Hybrid链路<br>C. Access链路<br>D. Trunk链路</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>189. WLAN所使用的加密算法安全强度最高的是？</summary>
+            <p>A. CCMP<br>B. TKIP<br>C. WEP<br>D. AES</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>190. 关于RSTP协议提供的保护功能说法正确的有?</summary>
+            <p>A. Root保护功能只能在指定端口上配置生效<br>B. 环路保护功能只能在根端口或Alternate端口上配置生效<br>C. 启用防TC-BPDU报文攻击功能后，可以避免频繁的删除MAC地址表项<br>D. 交换设备上启动了BPDU保护功能后，如果边缘端口收到RST BPDU, 边缘端口将被error-down，但是边缘端口属性不变，同时通知网管系统</p>
+        <p><b>答案：ABC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>191. AC使用CAPWAP的控制隧道传输对FIT AP的管理报文。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>192. 在AC上配置数据转发方式为直接转发的命令为？</summary>
+            <p>A. forward-mode direct-forward<br>B. forward-mode direct<br>C. forward-mode capwap-forward<br>D. forward-mode tunnel</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>193. 华为AR路由器的命令行界面下，Save命令的作用是保存当前的系统时间。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>194. 以下哪些是指网络通信？</summary>
+            <p>A. 使用计算机访问公司的官方网页<br>B. 从公司的邮箱下载邮件到自己的电脑中<br>C. 使用计算机在线观看视频<br>D. 使用即时通信软件（如：QQ、微信）与好友聊天</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>195. 192.168.1.127/25代表的是( )地址。</summary>
+            <p>A. 主机<br>B. 组播<br>C. 网络<br>D. 广播</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>196. 以下哪些与封装和解封装的目的有关？</summary>
+            <p>A. 缩短报文的长度<br>B. 不同网络之间的互通<br>C. 封装和解封装可以完成网络故障的定位<br>D. 封装和解封装是实现不同协议功能的重要步骤</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>197. 如果EUI-64地址CA9E-93FF-FE7B-057B是根据MAC地址计算得到，则其对应的MAC地址应该为?</summary>
+            <p>A. C89E-9DFF-057B<br>B. A89E-9D7B-057B<br>C. CA9E-9D7B-057B<br>D. C89E-9D7B-057B</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>198. 园区网规划时，可以按照业务类型进行VLAN的规划</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>199. IPv6协议使用NS和NA报文进行重复地址检测(DAD)。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>200. 使用SNMPv1协议管理网络设备时，网管系统使用下列哪条命令完成对网络设备的配置?</summary>
+            <p>A. Get-Next Request<br>B. Get-Request<br>C. Set-Request<br>D. Response</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>201. 某私有网络内有主机需要访问Internet,为实现此需求，管理员应该在该网络的边缘路由器上做如下哪些配置?</summary>
+            <p>A. STP<br>B. NAT Easy-IP<br>C. 默认路由<br>D. DHCP</p>
+        <p><b>答案：BC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>202. 运行SNMP协议的网络设备本地都运行一个代理进程。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>203. 对于PPP链路建立过程的描述，下面说法错误的是（）。</summary>
+            <p>A. 在Network阶段，PPP链路进行NCP协商。通过NCP协商来选择和配置一个网络层协议，并进行网络层参数协商<br>B. NCP协商成功后，PPP链路将保持通信状态，并且进入Terminate阶段<br>C. 在Establish阶段，PPP链路进行LCP参数协商。协商内容包括最大接收单元MRU、认证方式、魔术字等选项<br>D. Dead阶段也称为物理层不可用阶段。当通信双方的两端检测到物理线路激活时，就会从Dead阶段迁移至Establish阶段，即链路建立阶段<br>E. PPP链路支持半双工和全双工两种模式</p>
+        <p><b>答案：CD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>204. 动态路由协议的主要作用是?</summary>
+            <p>A. 管理路由器<br>B. 生成路由表<br>C. 生成IP地址<br>D. 控制路由器接口状态</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>205. 我们在笔记本电脑上搜索可接入无线网络时，显示出来的网络名称实际是？</summary>
+            <p>A. BSS<br>B. ESS<br>C. BSSID<br>D. SSID</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>206. 关于OSPF协议区域划分说法错误的是?</summary>
+            <p>A. 同一个OSPF区域中的路由器中LSDB是完全一致的<br>B. Area 0是骨干区域，其他区域都必须与此区域相连<br>C. 只有ABR才能作为ASBR<br>D. 划分OSPF区域可以缩小路由器的LSDB规模</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>207. IEEE 802.11n标准支持在哪些频率下工作？</summary>
+            <p>A. 2.4GHz<br>B. 5GHz<br>C. 6GHz<br>D. 2.5GHz</p>
+        <p><b>答案：AB。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>208. 运行STP的交换机会发送BPDU。下面关于BPDU的说法正确的是（ ）</summary>
+            <p>A. BPDU帧的Control字段值为3<br>B. BPDU使用的是IEEE 802.3标准的帧<br>C. BPDU帧的目的MAC地址为广播地址<br>D. BPDU使用的是Ethernet II标准的帧</p>
+        <p><b>答案：AB。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>209. 如果一个网络的广播地址为172.16.1.255，那么它的网络地址可能是</summary>
+            <p>A. 172.16.1.253<br>B. 172.16.1.1<br>C. 172.16.1.128<br>D. 172.16.2.0</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>210. 在系统视图下键入什么命令可以切换到用户视图？</summary>
+            <p>A. system-view<br>B. router<br>C. user-view<br>D. quit</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>211. 掩码长度为12位可以表示为?</summary>
+            <p>A. 255.248.0.0<br>B. 255.255.0.0<br>C. 255.240.0.0<br>D. 255.255.255.0</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>212. 园区网络规划时，设备互联IP地址推荐使用以下哪种掩码长度？</summary>
+            <p>A. 24<br>B. 30<br>C. 16<br>D. 32</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>213. OSPF协议使用哪种报文请求本地缺少的LSA?</summary>
+            <p>A. LSU<br>B. LSACK<br>C. HELLO<br>D. LSR</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>214. 在Python的telnetlib中以下哪个方法可以非阻塞的读取数据？</summary>
+            <p>A. telnet.read_all()<br>B. telnet.read_very_lazy()<br>C. telnet.read_eager()<br>D. telnet.read_very_eager()</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>215. OSPF协议数据包在网络层的协议号是?</summary>
+            <p>A. 1<br>B. 6<br>C. 0<br>D. 89</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>216. 关于IPv6地址2031:0000:720C:0000:0000:09E0:839A:130B，下面哪些缩写是正确的？</summary>
+            <p>A. 2031::720C::9E0:839A:130B<br>B. 2031:0:720C:0:0:9E:839A:130B<br>C. 2031:0:720C::9E0:839A:130B<br>D. 2031:0:720C:0:0:9E0:839A:130B</p>
+        <p><b>答案：CD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>217. 为了实现VLAN接口上的网络层功能，需要在VLAN接口上配置?</summary>
+            <p>A. 子网掩码<br>B. MAC地址<br>C. IP地址<br>D. IP前缀</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>218. 运行SNMPv1协议的网络设备使用哪种报文类型主动发送告警信息？</summary>
+            <p>A. Response<br>B. Trap<br>C. Get-Request<br>D. Get-Next Request</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>219. 管理员在某台路由器上配置OSPF，但该路由器上未配置loopback接口，以下关于Router ID的正确描述是( )。</summary>
+            <p>A. 该路由器物理接口的最大IP地址将会成为Router ID<br>B. 该路由器的优先级将会成为Router ID<br>C. 该路由器物理接口的最小IP地址将会成为Router ID<br>D. 该路由器管理接口的IP地址将会成为Router ID</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>220. FAT AP无需AC即可独立完成无线用户接入、无线用户认证、业务数据转发的工作。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>221. 当两台交换机之间使用链路聚合技术进行互连时，各个成员端口需要满足以下哪些条件?</summary>
+            <p>A. 两端相连的物理口速率一致<br>B. 两端相连的物理口物理编号一致<br>C. 两端相连的物理口双工模式一致<br>D. 两端相连的物理口数量一致<br>E. 两端相连的物理口使用的光模块型号一致</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>222. 企业场景下的WLAN部署方案中一般会涉及哪些设备？</summary>
+            <p>A. AC（Access Controller）<br>B. AP<br>C. PoE交换机<br>D. CPE</p>
+        <p><b>答案：ABC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>223. SNMP由以下哪些部分组成?</summary>
+            <p>A. 被管对象<br>B. 代理进程<br>C. 管理信息库<br>D. 网络管理系统</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>224. VRP系统中的登录超时时间只能在VTY接口下设置。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>225. 路由表中某条路由信息的Proto为Direct，则此路由的优先级一定为0</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>226. IP组播地址的前4bit是固定的1110，对应组播MAC地址的高25bit。IP组播地址的后28bit中，只有23bit被映射到MAC地址，因此丢失了5bit的地址信息，直接结果是有32个组播MAC地址映射到同一个组播IP地址上。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>227. 路由器获得路由条目的来源有哪三种?</summary>
+            <p>A. 静态路由<br>B. 聚合路由<br>C. 动态路由<br>D. 直连路由</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>228. 一条路由条目包含多个要素，下列说法错误的是?</summary>
+            <p>A. NextHop显示此路由条目对应的本地接口地址<br>B. Pre显示此路由协议的优先级<br>C. Destination/Mask显示目的网络/主机的地址和掩码长度<br>D. Proto显示学习此路由的来源</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>229. 通过以下哪一选项的命令可以查看OSPF进程下路由计算的统计信息？</summary>
+            <p>A. display ospf spf-statistics<br>B. display ospf cumulative<br>C. display ospf request-queue<br>D. display ospf global-statistics</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>230. 在WLAN发展历史中，初级移动办公时代的主要无线协议标准不包括以下哪项?</summary>
+            <p>A. 802.11g<br>B. 802.11a<br>C. 802.11b<br>D. 802.11ac</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>231. IPv6基本报头首部长度为多少Byte？</summary>
+            <p>A. 64<br>B. 40<br>C. 48<br>D. 32</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>232. 2.4GHz频段中的14个可用频段不存在信道重叠。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>233. 一台网络设备有哪几个平面？</summary>
+            <p>A. 数据平面<br>B. 控制平面<br>C. 业务平面<br>D. 管理平面</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>234. 为加入无线网络STA需要先获取无线网络信息，STA采用以下哪种报文主动获得SSID信息?</summary>
+            <p>A. Discovery<br>B. Probe<br>C. Join<br>D. Beacon</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>235. 下列关于SNMP协议各个版本说法正确的有？</summary>
+            <p>A. SNMPv3报文具有身份验证和加密处理的功能。<br>B. SNMPv2c报文具有身份验证和加密处理的功能。<br>C. SNMPv2c沿用了v1版本定义的5种协议操作并额外新增了两种操作。<br>D. SNMPv1采用UDP作为传输层协议，而SNMPv2c和SNMPv3采用TCP作为传输层协议，因此可靠性更高。</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>236. 为检测CAPWAP隧道的连通状态，在CAPWAP隧道建立之后AC使用以下哪些CAPWAP报文进行探测?</summary>
+            <p>A. Hello<br>B. DPD<br>C. Keepalive<br>D. Echo</p>
+        <p><b>答案：CD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>237. CAPWAP隧道建立阶段，AC收到AP发送的Join Request报文之后，AC会对AP进行合法性检查，以下哪些项是AC支持的认证方式？</summary>
+            <p>A. SN认证<br>B. MAC认证<br>C. Password认证<br>D. 不认证</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>238. WLAN的二层组网指的是STA将AC做为自己的网关。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>239. STA发现无线网络的方式只有通过AP对外发送的Beacon帧。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>240. 运行SNMP协议的网络设备可以主动上报告警信息以便网络管理员及时发现故障。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>241. IPv6地址包含以下哪些类型?</summary>
+            <p>A. 广播地址<br>B. 单播地址<br>C. 任播地址<br>D. 组播地址</p>
+        <p><b>答案：BCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>242. 两台路由器间通过串口相连且链路层协议为PPP，如果想在两台路由器上通过配置PPP认证功能来提高安全性，则下面哪种PPP认证方式更安全？</summary>
+            <p>A. SSH<br>B. CHAP<br>C. PAP<br>D. MD5</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>243. 园区网规划时，业务VLAN可以按照以下哪些方式进行划分?</summary>
+            <p>A. 按人员结构划分VLAN<br>B. 按业务类型划分VLAN<br>C. 按逻辑区域划分VLAN<br>D. 按地理区域划分VLAN</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>244. PPP中，CHAP使用的加密算法是什么？</summary>
+            <p>A. AES<br>B. 不使用加密算法<br>C. DES<br>D. MD5</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>245. VTY用户界面的"maximum-vty"命令可以配置多少个用户可以同时登录Telnet登录设备。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>246. NAPT可以对哪些元素进行转换？</summary>
+            <p>A. IP地址+端口号<br>B. MAC地址+端口号<br>C. MAC地址+端口号<br>D. 只有MAC地址</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>247. 网络管理员给网络中的某台主机分配的IPv4地址为192.168.1.1/28,则这个主机所在的网络还可以增加多少台主机?</summary>
+            <p>A. 15<br>B. 12<br>C. 13<br>D. 14</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>248. DNS协议的主要作用是？</summary>
+            <p>A. 邮件传输<br>B. 文件传输<br>C. 域名解析<br>D. 远程接入</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>249. 以下关于链路聚合LACP模式选举active端口的说法，正确的是?</summary>
+            <p>A. 先比较接口优先级，无法判断出较优者继续比较接口编号，越小越优。<br>B. 只比较接口编号<br>C. 只比较接口优先级<br>D. 比较设备优先级</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>250. RSTP在STP基础上进行了改进，实现了网络拓扑快速收敛。关于RSTP和STP，以下描述正确的有哪些选项？</summary>
+            <p>A. RSTP和STP在某些场景中都可能会导致交换网络的转发路径不是最优的问题。<br>B. STP无法实现数据流量的负载均衡，但是RSTP可以基于VLAN实现流量的负载均衡。<br>C. RSTP无法向下兼容STP。<br>D. RSTP和STP都可能会阻塞一些冗余链路，造成带宽资源的浪费。</p>
+        <p><b>答案：AD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>251. 以下关于链路聚合LACP模式选举主动端的说法，正确的是?</summary>
+            <p>A. 优先级数值小的优先，如果相同则比较设备MAC，越小越优。<br>B. 系统优先级数值小的设备作为主动端<br>C. 比较接口编号<br>D. MAC地址小的设备作为主动端</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>252. IEEE802.1Q定义的VLAN帧格式总长度为多少字节?</summary>
+            <p>A. 4<br>B. 1<br>C. 2<br>D. 3</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>253. OSPF包括以下哪些报文类型？</summary>
+            <p>A. Hello<br>B. Link State Acknowledge<br>C. Database Description<br>D. Link State Update<br>E. Link State Advertisement</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>254. 网络中出现故障后，管理员通过排查发现某台路由器的配置被修改了，那么管理员该采取哪些措施来避免这种状况的再次发生?</summary>
+            <p>A. 管理员应该在路由的管理端口上启用port-security<br>B. 管理员应该通过配置ACL来控制只有管理员能够登录设备<br>C. 管理员应该配置AAA来对登录设备的用户进行认证和授权<br>D. 管理员应该配置除管理员之外的所有账户登录设备的权限级别为0</p>
+        <p><b>答案：BC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>255. OSPF进程的Router ID可以是任意IP地址格式（即x.x.x.x格式）的数字，即使网络中并不存在此IP地址，例如0.0.0.0或者0.0.255.255。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>256. WiFi-6实际是指IEEE 802.11ax标准。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>257. RIP协议用default-route originate命令向邻居发送一条缺省路由时，可以用此命令同时设置该缺省路由的哪一属性？</summary>
+            <p>A. AS_Path<br>B. Interface<br>C. Next-hop<br>D. Cost</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>258. VLAN中可以部署的用户认证方式有?</summary>
+            <p>A. MAC认证<br>B. Radius认证<br>C. Portal认证<br>D. 802.1X认证</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>259. OSPF支持以下哪些下发缺省路由的方式？</summary>
+            <p>A. 可以在ABR上下发<br>B. 只能强制下发<br>C. 可以在ASBR上下发<br>D. 可以非强制下发</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>260. Wi-Fi6所对应的IEEE 802.11标准为?</summary>
+            <p>A. 802.11ac<br>B. 802.11ax<br>C. 802.11au<br>D. 802.11at</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>261. 在以太网这种多点访问网络上，PPPoE服务器可以通过一个以太网端口与很多PPPoE客户端建立起PP连接，因此服务器必须为每个PPP会话建立唯一的会话标识符以区分不同的连接。PPPoE会使用什么参数建立会话标识符?</summary>
+            <p>A. IP地址与MAC地址<br>B. MAC地址<br>C. MAC地址与Session-ID<br>D. MAC地址与PPP-ID</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>262. DHCPv6服务器支持为主机提供DNS服务器地址等其他配置信息。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>263. 以下哪些网络属于局域网?</summary>
+            <p>A. 宽带城域网<br>B. 一个家庭网络<br>C. 某公司办公网络<br>D. 因特网</p>
+        <p><b>答案：BC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>264. OSPFv3包含有以下哪些报文类型？</summary>
+            <p>A. LSU报文（Link State Update packet）<br>B. DD报文（Database Description packet）<br>C. Hello报文<br>D. LSR报文（Link State Request packet）</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>265. 以下哪个层次不属于中型园区网络架构中常见的网络层次?</summary>
+            <p>A. 核心层<br>B. 接入层<br>C. 汇聚层<br>D. 网络层</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>266. 在PPPoE的发现阶段，PPPoE服务器端将会为每个客户端分配一个Session-ID，该Session-ID将被包含在哪种报文里？</summary>
+            <p>A. PADS<br>B. PADI<br>C. PADR<br>D. PADO</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>267. 在以PPP作为数据链路层协议的接口上，可以通过指定下一跳地址或出接口来配置静态路由。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>268. 以下关于手动负载均衡模式的链路聚合说法正确的是？</summary>
+            <p>A. 手工负载分担模式下链路两端的设备相互发送LACP报文<br>B. 手工负载分担模式下最多只能有4个活动端口<br>C. 手工负载分担模式下所有活动接口都参与数据的转发，分担负载流量<br>D. 手工负载分担模式下可以配置活动端口的数量</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>269. 骨干区域内的路由器有其它所有区域的完整链路状态信息。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>270. 堆叠、集群技术有以下哪些优势?</summary>
+            <p>A. 简化设备管理，管理一台逻辑上的设备即可<br>B. 有效避免单点故障<br>C. 可以部署跨物理设备的链路聚合<br>D. 扩展端口数量</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>271. 两台路由器间通过串口相连且链路层协议为PPP，但是PPP链路两端接口的MRU值不一致，则下面关于PPP中LCP协商描述正确的是</summary>
+            <p>A. LCP协商失败<br>B. LCP协商使用较小的那个MRU值<br>C. LCP协商使用标准值1500<br>D. LCP协商使用较大的那个MRU值</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>272. 哪些WLAN安全策略支持Open方式的链路认证方式?</summary>
+            <p>A. WPA<br>B. WEP<br>C. WPA2-PSK<br>D. WPA2-802.1X</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>273. 国家码的配置会影响实际传输使用的频率以及最大传输功率。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>274. 缺省情况下，AR G3系列路由器采用的DUID格式是DUID-LL。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>275. 在IPv4网络中，AP支持静态和DHCP两种方式获取IP地址。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>276. 一张图片文件在发送方使用应用软件通过网络传递时，经过的TCP/IP封装流程为：数据-数据段-数据包-数据帧-数据流。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>277. AC上可以手动指定创建CAPWAP隧道的源地址或者源接口。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>278. PPPoE会话建立和终结过程中不包括以下哪个阶段?</summary>
+            <p>A. 数据转发阶段<br>B. 会话终结阶段<br>C. 会话阶段<br>D. 发现阶段</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>279. 使用命令"vlan batch 10 20"和"vlan batch 10 to 20"，分别能创建的VLAN数量是</summary>
+            <p>A. 2和11<br>B. 11和11<br>C. 2和2<br>D. 11和2</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>280. 华为AR G3系列路由器默认存在SNMP的所有版本（SNMPv1、SNMPv2c和SNMPv3）</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>281. 参考以下配置，可以判断此设备GigabitEthernet0/0/0接口的IP地址配置有误，因为接口的IP地址不可能以0结尾。 [Huawei]interface GigabitEthernet0/0/0 [Huawei-GigabitEthernet0/0/0]ip address 19.224.17.0 255.255.128.0</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>282. IEEE802.1Q定义的TPID的值为多少？</summary>
+            <p>A. 0x9100<br>B. 0x7200<br>C. 0x8200<br>D. 0x8100</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>283. 以下哪个IPv6地址可以简写为2FFF:DAC:ABEF:CDAA:732?</summary>
+            <p>A. 2FFF:0DAC:ABEF:0000:0000:CDAA:0732<br>B. 2FFF:0DAC:ABEF:0000:0000:0000:CDAA:0732<br>C. 2FFF:0DAC:ABEF:0000:0000:0000:CDAA:7320<br>D. 2FFF:DAC0:ABEF:000:0000:0000:CDAA:0732</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>284. 以下关于Python语言说法错误的是?</summary>
+            <p>A. print()的作用是输出括号内的内容。<br>B. Python一般都会按照次序从头到尾执行代码。<br>C. Python语言支持自动缩进，在写代码时候不需要关注。<br>D. 在写代码时注意多使用注释，帮助读代码人的理解。注释以#开头。</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>285. 从项目割接角度而言，VRP系统升级时无需备份或调整配置文件，因为丢失的文件可以在回收站中找回。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>286. 以下选项中，不属于SDN网络架构的是?</summary>
+            <p>A. 设备层<br>B. 芯片层<br>C. 应用协同层<br>D. 控制器层</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>287. IPv6协议又可以称为？</summary>
+            <p>A. IPng<br>B. NextIP<br>C. IP+<br>D. RIPng</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>288. 下列协议中属于链路状态路由协议的是?</summary>
+            <p>A. FTP<br>B. Static<br>C. OSPF<br>D. Direct</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>289. IPv6报头中的Hop Limit字段的取值范围是？</summary>
+            <p>A. 0-15<br>B. 0-255<br>C. 0-31<br>D. 0-7</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>290. 下列关于静态路由的配置命令中，正确的是( )。</summary>
+            <p>A. ip route-static 129.1.0.0 16 serial 0/0/0<br>B. ip route-static 129.1.0.0 16 10.0.0.2<br>C. ip route-static 129.1.0.0 255.255.0.0 10.0.0.2<br>D. ip route-static 10.0.0.2 16 129.1.0.0</p>
+        <p><b>答案：ABC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>291. 当采用LACP模式进行链路聚合时，华为交换机的默认系统优先级是?</summary>
+            <p>A. 4096<br>B. 32768<br>C. 36864<br>D. 24576</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>292. 链路聚合的LACP模式采用LACPDU选举主动端，LACPDU中的哪些信息是选举LACP主动端的依据?</summary>
+            <p>A. 接口优先级<br>B. 设备优先级<br>C. 接口编号<br>D. MAC地址</p>
+        <p><b>答案：BD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>293. 每个DHCPv6客户端可以有多少个DUID？</summary>
+            <p>A. 1<br>B. 2<br>C. 3<br>D. 4</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>294. 与STP相比，以下哪些端口角色是RSTP中新定义的?</summary>
+            <p>A. Alternate端口<br>B. Backup端口<br>C. 指定端口<br>D. 根端口</p>
+        <p><b>答案：AB。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>295. 以下哪种路由协议的优先级可以通过配置修改？</summary>
+            <p>A. OSPF<br>B. Direct<br>C. RIP<br>D. Static</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>296. 二层以太网交换机根据端口所接收到以太网帧的( )生成MAC地址表的表项。</summary>
+            <p>A. 源MAC地址<br>B. 目的IP地址<br>C. 源IP地址<br>D. 目的MAC地址</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>297. 网络管理员在路由器设备上使用了TracertRoute功能后，路由器发出的第一个数据包中，IPv4首部的TTL字段取值为？</summary>
+            <p>A. 0<br>B. 254<br>C. 1<br>D. 255</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>298. 交换机某个端口配置信息如图，下列说法错误的是? interface GigabitEthernet0/0/1 port link-type trunk port trunk pvid vlan 100 port trunk allow-pass vlan 100 200</summary>
+            <p>A. 如果数据帧携带的VLAN TAG为100，则交换机剥离VLAN TAG发出<br>B. 该端口类型为Trunk类型<br>C. 如果数据帧携带的VLAN TAG为200，则交换机剥离TAG发出<br>D. 如果该端口收到不带VLAN TAG的数据帧则，则交换机需要添加VLAN TAG 100</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>299. 下列关于OSPFv3 Router-ID说法正确的有？</summary>
+            <p>A. Router-ID只能手工配置<br>B. Router-ID必须和路由器某个接口的IPv6地址一致<br>C. Router-ID总长度为32bit<br>D. 如果修改OSPFv3的Router-ID，必须先把原Router-ID删除</p>
+        <p><b>答案：ABC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>300. 网络中部署了一台DHCP服务器，但是管理员发现部分主机并没有正确获取到该DHCP服务器所指定的地址，请问可能的原因有哪些?</summary>
+            <p>A. 部分主机无法与该DHCP服务器正常通信，这些主机客户端系统自动生成了169.254.0.0范围内的地址<br>B. 网络中存在另外一台工作效率更高的DHCP服务器<br>C. 部分主机无法与该DHCP服务器正常通信，这些主机客户端系统自动生成了127.0.0.0范围内的地址<br>D. DHCP服务器的地址池已经全部分配完毕</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>301. 链路聚合接口只能作为二层接口。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>302. DHCP客户端在租期到达哪个比例时第一次发送续租报文?</summary>
+            <p>A. 1<br>B. 0.875<br>C. 0.25<br>D. 0.5</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>303. 某路由器上G0/0/1接口的MAC地址是00E0-FC03-AA73，此接口的IPv6地址是2001::2E0:FCFF:FE03:AA73，根据这些信息，可以判断出此接口的interface identifier是基于（）得到的。</summary>
+            <p>A. EUI-64<br>B. ARP<br>C. DHCPv6<br>D. Auto-link</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>304. Wi-Fi6相比于Wi-Fi5的优势不包括以下哪项?</summary>
+            <p>A. 更高的带宽<br>B. 更低的传输时延<br>C. 更高每AP接入终端数<br>D. 更高的功耗</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>305. 主机使用IP地址192.168.1.2访问Internet一定要经过NAT。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>306. WLAN架构中FIT AP无法独立进行工作，需要由AC进行统一管理。FIT AP与AC之间通过以下哪种协议进行通信?</summary>
+            <p>A. WAP<br>B. WEP<br>C. IPsec<br>D. CAPWAP</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>307. FIT AP上线的过程中一定会从AC下载软件版本。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>308. 配置黑洞MAC地址后，源MAC地址或目的MAC地址是该MAC的报文将会被丢弃</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>309. 下列关于IPv6中的RA和RS报文说法正确的是?</summary>
+            <p>A. RA用于回复地址前缀信息<br>B. RA用于请求地址前缀信息<br>C. RS用于请求地址前缀信息<br>D. RS用于回复地址前缀信息</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>310. PING 10.0.0.2: 56 data bytes, press CTRL_C to break Reply from 10.0.0.2: bytes=800 Sequence=1 ttl=255 time=2 ms Reply from 10.0.0.2: bytes=800 Sequence=2 ttl=255 time=10 ms --10.0.0.2 ping statistics--- 2 packet(s) transmitted 2 packet(s) received 0.00% p</summary>
+            <p>A. 目的地10.0.0.2不可达<br>B. 网络管理员使用的命令是ping -c 2 -s 800 10.0.0.2<br>C. 网络管理员使用的命令是ping -a 2 -v 800 10.0.0.2<br>D. 网络管理员修改了默认的TTL值为255</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>311. SDN的起源是转控分离。转控分离是实现SDN的一种方法而不是本质。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>312. 楼宇布线中存在以下哪些子系统？</summary>
+            <p>A. 水平子系统<br>B. 接入子系统<br>C. 垂直子系统<br>D. 骨干子系统<br>E. 交换子系统</p>
+        <p><b>答案：ABC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>313. Telnetlib是Python自带的实现Telnet协议的模块。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>314. 园区网搭建的生命周期中哪个阶段是一个项目的开端?</summary>
+            <p>A. 网络实施<br>B. 网络运维<br>C. 规划与设计<br>D. 网络优化</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>315. DHCPv6设备的DUID可以采用以下哪些方式生成？</summary>
+            <p>A. 基于链路层地址（LL）<br>B. 基于链路层地址与主机名组合（LLN）<br>C. 基于链路层地址与时间组合（LLT）<br>D. 基于链路层地址与操作系统组合（LLOS）</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>316. 以下哪些不是小型园区网络的特点?</summary>
+            <p>A. 网络需求简单<br>B. 用户数量较少<br>C. 覆盖范围广<br>D. 网络层次简单</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>317. DHCPv6包含以下哪些报文类型？</summary>
+            <p>A. Advertise<br>B. Solicit<br>C. Offer<br>D. Discover</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>318. 在路由表中存在到达同一个目的网络的多个路由条目，这些路由称之为?</summary>
+            <p>A. 次优路由<br>B. 等价路由<br>C. 默认路由<br>D. 多径路由</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>319. 在VRP系统中配置DHCPv6，则下列哪些形式的DUID可以被配置？</summary>
+            <p>A. DUID-LLC<br>B. DUID-LLT<br>C. DUID-LL<br>D. DUID-EN</p>
+        <p><b>答案：BC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>320. STP协议中端口处于哪个工作状态时可以不经过其它状态转为Forwarding状态?</summary>
+            <p>A. Listening<br>B. Learning<br>C. Disabled<br>D. Blocking</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>321. 如果一个接口的MAC地址为EEE0-AABB-CD7B，则其对应的EUI-64地址为？</summary>
+            <p>A. CCE0-AABB-FFFE-CD7B<br>B. CCE0-AAFF-FEBB-CD7B<br>C. ECE0-AAFF-FEBB-CD7B<br>D. EEE0-AAFF-FEBB-CD7B</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>322. 交换机堆叠支持两台以上设备，通过堆叠可以将多台交换机组建成逻辑上的一台设备</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>323. 管理信息库MIB（Management Information Base）是一个虚拟的数据库，这个数据库只存在于NMS上。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>324. 华为设备上的高级ACL可以用于过滤下面哪些内容?</summary>
+            <p>A. 基于特定源地址的网络流量<br>B. 基于特定端口号的网络流量<br>C. 基于特定用户名的网络流量<br>D. 基于特定源MAC地址的流量<br>E. 基于特定目的地址的网络流量</p>
+        <p><b>答案：ABE。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>325. 在AC上配置国家码的命令为?</summary>
+            <p>A. nation-code<br>B. country-code<br>C. province-code<br>D. state-code</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>326. 只有WPA2-PSK的安全策略才支持使用TKIP进行数据加密。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>327. 在园区网络中通过使用链路聚合、堆叠技术可以提高网络可靠性。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>328. CAPWAP的控制隧道和数据隧道传输采用的端口号一致。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>329. 以下关于无线设备的描述，说法正确的是?</summary>
+            <p>A. FIT AP一般独立完成用户接入、认证、业务转发等功能<br>B. FAT AP一般与无线控制器配合工作<br>C. 无线控制器AC一般位于整个网络的汇聚层，提供高速、安全、可靠的WLAN业务<br>D. 无线设备没有有线接口</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>330. 以下IEEE 802.11标准中不支持5GHz频段进行通信的是?</summary>
+            <p>A. 802.11n<br>B. 802.11ac wave2<br>C. 802.11ac wave1<br>D. 802.11g</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>331. 完成链路认证后，STA会继续发起链路服务协商，具体的协商是通过以下哪项报文实现?</summary>
+            <p>A. Negotiate<br>B. Handshake<br>C. Join<br>D. Association</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>332. 局域网中的一台主机的IPv4地址为192.168.1.1/30，则主机会处理将下列哪些IP地址作为目的地址的IP包?</summary>
+            <p>A. 192.168.1.3<br>B. 192.168.1.1<br>C. 255.255.255.255<br>D. 192.168.1.2</p>
+        <p><b>答案：AD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>333. STA关联到AP之前需要通过一些报文交互获取SSID，这些报文为?</summary>
+            <p>A. Beacon<br>B. Probe Request<br>C. Discovery<br>D. Probe Response</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>334. 以下关于防火墙的描述，说法错误的是?</summary>
+            <p>A. 防火墙可以隔离不同安全级别的网络<br>B. 防火墙不能实现网络地址转换<br>C. 防火墙能够实现用户身份认证<br>D. 防火墙能够实现不同网络之间的访问控制</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>335. 在WLAN中用于标识无线网络，区分不同的无线网络的是?</summary>
+            <p>A. SSID<br>B. BSSID<br>C. AP Name<br>D. VAP</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>336. 以下说法中，哪些关于园区网络的VLAN设计与规划是正确的?</summary>
+            <p>A. VLAN编号建议连续分配，以保证VLAN资源合理利用。<br>B. 预留一定数量的VLAN以方便后续扩展。<br>C. 最常用的VLAN划分方式是基于端口进行划分的方式<br>D. 最常用的VLAN划分方式是基于MAC进行划分的方式</p>
+        <p><b>答案：ABC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>337. 以下关于路由器的描述，说法错误的是?</summary>
+            <p>A. 路由器可以作为网关设备<br>B. 路由器不能隔离广播域<br>C. 路由器工作在网络层<br>D. 路由器能够实现IP报文转发</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>338. 华为路由器中Tracert诊断工具被用来跟踪数据的转发路径。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>339. 园区网络搭建时，使用以下哪种协议可以避免出现二层环路?</summary>
+            <p>A. RSTP<br>B. NAT<br>C. SNMP<br>D. OSPF</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>340. OSPF协议使用哪种状态表示邻接关系已经建立?</summary>
+            <p>A. Attempt<br>B. Down<br>C. 2-way<br>D. Full</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>341. 当AP与AC处于不同的三层网络时，推荐使用何种方式让AP发现AC?</summary>
+            <p>A. DHCP<br>B. AP上手动指定<br>C. 广播方式<br>D. DNS</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>342. Access类型的端口在发送报文时，会（ ）</summary>
+            <p>A. 剥离报文的VLAN信息，然后再发送出去<br>B. 发送带Tag的报文<br>C. 添加报文的VLAN信息，然后再发送出去<br>D. 打上本端口的PVID信息，然后再发送出去</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>343. 控制器是SDN的核心组件。控制器通过南向接口连接设备。以下属于控制器南向协议的是?</summary>
+            <p>A. PCEP<br>B. OpenFlow<br>C. NETCONF<br>D. SNMP</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>344. Telnetlib中telnet.read_all()的作用是直到EOF。如果回显没有返回EOF则会一直阻塞。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>345. SNMP报文是通过UDP来承载的。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>346. 以下关于Python说法不正确的是?</summary>
+            <p>A. Python可以用于自动化运维脚本、人工智能、数据科学等诸多领域。<br>B. Python是一门完全开源的高级编程语言。<br>C. Python具有丰富的第三方库。<br>D. Python拥有清晰的语法结构，简单易学同时运行效率高。</p>
+        <p><b>答案：ABC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>347. CSS是指将两台支持集群特性的交换机设备组合在一起，从逻辑上组合成一台交换设备。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>348. 管理员想要更新华为路由器的VRP版本，则正确的方法有（ ）</summary>
+            <p>A. 管理员把路由器配置为TFTP客户端，通过TFTP来传输VRP软件<br>B. 管理员把路由器配置为TFTP服务器，通过TFTP来传输VRP软件<br>C. 管理员把路由器配置为FTP服务器，通过FTP来传输VRP软件<br>D. 管理员把路由器配置为FTP客户端，通过FTP来传输VRP软件</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>349. 关于冲突域和广播域，描述正确的是（ ）</summary>
+            <p>A. 一台HUB上所有端口上连接的设备属于一个冲突域<br>B. 一台HUB所有端口上连接的设备属于一个广播域<br>C. 一台采用默认配置的二层交换机所有端口上连接的设备属于一个冲突域<br>D. 一台采用默认配置的二层交换机所有端口上连接的设备属于一个广播域<br>E. 一台路由器所连接的设备属于一个广播域</p>
+        <p><b>答案：ABD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>350. 关于SNMP协议说法正确的是?</summary>
+            <p>A. SNMP协议只支持在以太网链路上发送管理消息<br>B. SNMP采用UDP作为传输层协议<br>C. SNMP采用ICMP作为网络层协议<br>D. SNMP协议采用组播的方式发送管理消息</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>351. PPPoE会话只能使用CHAP认证。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>352. 广义上构成无线局域网WLAN的传输介质不包括?</summary>
+            <p>A. 红外线<br>B. 射线<br>C. 无线电波<br>D. 激光</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>353. 对于设备的控制平面，以下说法正确的是?</summary>
+            <p>A. 控制平面提供了设备监控能力。<br>B. 控制平面负责生成IP路由表。<br>C. 控制平面负责指导数据转发。<br>D. 控制平面负责设备之间路由协议的交互。</p>
+        <p><b>答案：BD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>354. 为实现FIT AP的上线，FIT AP首先需要获取AC的IP地址，FIT AP获取AC的IP地址方式不包含以下哪项?</summary>
+            <p>A. 广播方式<br>B. 组播方式<br>C. AP上静态指定方式<br>D. DHCP Option方式</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>355. 以下不属于数据通信网络的常见设备的是?</summary>
+            <p>A. Agile Controller<br>B. 路由器<br>C. 交换机<br>D. 防火墙</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>356. CAPWAP协议规定了AC与AP之间的通信标准，以下关于CAPWAP协议说法正确的是?</summary>
+            <p>A. CAPWAP为减少对AP的负担，使用一个隧道同时进行控制报文、数据报文的传输<br>B. CAPWAP是基于TCP传输的应用层协议<br>C. 为建立CAPWAP隧道，FIT AP只能通过广播形式的报文发现AC<br>D. AP可以将用户的数据报文封装在CAPWAP中交由AC转发</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>357. AP的一个射频上只能绑定一个SSID。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>358. 下列哪项IEEE 802.11标准的理论协商速率可以在5Gbps以上?</summary>
+            <p>A. 802.11n<br>B. 802.11b<br>C. 802.11a<br>D. 802.11ax</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>359. 以下关于交换机的描述，说法错误的是?</summary>
+            <p>A. 交换机一般工作在数据链路层<br>B. 交换机一般作为网络的出口设备<br>C. 交换机能够完成数据帧的交换工作<br>D. 交换机可以为终端设备（PC、服务器）提供网络接入服务</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>360. NAS设备对用户的管理是基于域的，每个用户都属于一个域，一个域是由属于同一个域的用户构成的群体。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>361. 缺省情况下运行SNMPv2c协议的网络设备使用以下哪个端口号向网络管理系统发送Trap消息?</summary>
+            <p>A. 161<br>B. 162<br>C. 17<br>D. 6</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>362. 200.200.200.200/30所对应的广播地址为?</summary>
+            <p>A. 200.200.200.200<br>B. 200.200.200.255<br>C. 200.200.200.252<br>D. 200.200.200.203</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>363. 华为企业级AP支持的工作模式有以下哪几种?</summary>
+            <p>A. FIT<br>B. Local<br>C. Cloud<br>D. FAT</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>364. 当交换网络存在冗余链路时，使用STP可以解决交换网络中的环路问题。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>365. RADIUS是实现AAA的常见协议</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>366. 使用传统座机进行通话，是网络通信的一种方式。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>367. 在AP上为区分不同的用户，提供不同的网络服务，可以在通过配置以下哪项内容实现?</summary>
+            <p>A. VAP<br>B. WAP<br>C. VAC<br>D. VT</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>368. 在华为路由器上，缺省情况下OSPF协议内部路由优先级的数值为?</summary>
+            <p>A. 0<br>B. 30<br>C. 20<br>D. 10</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>369. 园区网络规划时，服务器建议采用静态IP地址。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>370. SDN架构中协同层的作用是基于用户意图完成业务部署。OpenStack属于业务协同层。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>371. 在配置PPP认证方式为PAP时，下面哪些操作是必须的?</summary>
+            <p>A. 配置与对端设备相连接口的数据链路层封装类型为PPP<br>B. 设置PPP的认证模式为CHAP<br>C. 在被认证方配置向认证方发送的用户名和密码<br>D. 把被认证方的用户名和密码加入到认证方的本地用户列表</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>372. 以下IEEE 802.11标准中只支持2.4GHz频段进行通信的是?</summary>
+            <p>A. 802.11g<br>B. 802.11n<br>C. 802.11n<br>D. 802.11ax</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>373. 使用FTP进行文件传输时，会建立多少个TCP连接?</summary>
+            <p>A. 4<br>B. 1<br>C. 2<br>D. 3</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>374. 在AC上添加AP的方式有?</summary>
+            <p>A. 在线添加<br>B. 手工确认未认证列表中的AP<br>C. 自动发现AP<br>D. 离线导入AP</p>
+        <p><b>答案：BCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>375. 交换机通过堆叠、集群之后成为一台逻辑上的交换机，可以部署跨物理设备的Eth-Trunk以提高网络可靠性。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <h3>第三批：HCIE 笔试与网络自动化（59 题）</h3>
+        <details class="tr-faq-item">
+            <summary>376. 以下哪一项算法是数据加密算法?</summary>
+            <p>A. MD5<br>B. SHA1<br>C. DES<br>D. SHA-256</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">DES 属于加密算法；MD5、SHA1、SHA-256 属于验证（哈希）算法。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>377. 以下哪项不属于割接方案的前期准备?</summary>
+            <p>A. 现场守局<br>B. 割接目标<br>C. 现网描述<br>D. 风险评估</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">割接方案前期准备包括割接目标、现网描述和风险评估，现场守局不属于前期准备。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>378. 通过BGP EVPN动态建立VXLAN隧道的场景中，BGP EVPN使用以下哪一项路由进行MAC地址通告、ARP信息通告以及IRB路由通告?</summary>
+            <p>A. Type1<br>B. Type3<br>C. Type4<br>D. Type2</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">EVPN Type2 路由用于主机 MAC 通告、ARP 通告以及 IRB 路由通告。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>379. 如果通过display current-configuration命令能够查到IS-IS的配置，而通过display saved-configuration命令查不到IS-IS的配置，则可能的原因是以下哪一项？</summary>
+            <p>A. 内存正在运行的IS-IS配置，没有保存到Flash<br>B. 未输入任何IS-IS的命令<br>C. Flash正在运行的IS-IS配置，没有保存到内存<br>D. 内存正在运行的IS-IS配置，已保存到Flash</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">current-configuration 查看内存中当前生效配置，saved-configuration 查看已保存配置；前者有而后者无，说明配置尚未保存到 Flash。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>380. BGP协议的ORF功能可以控制邻居发送的路由条目。为了达到该目的，BGP路由器需要使用以下哪种工具？</summary>
+            <p>A. Filter-Policy<br>B. IP Prefix List<br>C. ACL<br>D. Route-Policy</p>
+        <p><b>答案：B。</b>　<span style="color:var(--text-secondary,#94a3b8)">BGP ORF 通常使用 IP Prefix List 将过滤列表发送给邻居。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>381. 以下描述中不可能是VRRP备份组双主故障原因的是哪一项？</summary>
+            <p>A. Master设备1秒发送1个通告报文<br>B. 两端的VRRP备份组ID不同<br>C. 传输VRRP通告报文的链路故障<br>D. 低优先级的VRRP备份组将收到的VRRP通告报文作为非法报文丢弃</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">Master 设备每隔一秒发送一个通告报文属于正常机制，不会导致双主。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>382. 华为iMaster NCE-WAN控制器的南向管理采用以下哪一项协议？</summary>
+            <p>A. SNMP<br>B. HTTP/2<br>C. NETCONF over DTLS<br>D. NETCONF over SSH</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">华为 SD-WAN 使用 SSH 作为传输层协议承载 NETCONF。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>383. 当客户端调用iMaster NCE-Campus RESTful API时，如果服务器端返回状态码401，以下描述正确的是哪一项?</summary>
+            <p>A. 请求的资源不存在<br>B. 未授权<br>C. 不允许访问<br>D. 服务不可用</p>
+        <p><b>答案：B。</b>　<span style="color:var(--text-secondary,#94a3b8)">状态码 401 表示未授权访问，服务器需要身份验证才能访问资源。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>384. SD-WAN解决方案适合如下哪个场景?</summary>
+            <p>A. 企业分支互联<br>B. 企业数据中心网络内部互联<br>C. 企业园区无线网络部署</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">SD-WAN 即软件定义广域网，用于连接广阔地理范围的企业网络、数据中心、互联网应用及云服务。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>385. 某企业有多条链路，希望能够充分利用线路带宽，基于链路带宽进行负载分担，请问此时应该选用以下哪项智能选路策略?</summary>
+            <p>A. 基于链路优先级选路<br>B. 基于链路质量选路<br>C. 基于应用优先级选路<br>D. 基于链路带宽选路</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">智能选路中基于带宽的策略可进行负载分担。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>386. SNMP与NETCONF都可以用于网络设备的管理，以下关于这两种协议的描述中，正确的是哪一项?</summary>
+            <p>A. 当需要通过NETCONF管理华为交换机时，缺省情况下必须手工配置每一台交换机的NETCONF参数<br>B. 两种协议均采用Client/Server架构，NMS作为服务端，被管理的网络设备作为客户端<br>C. 当需要通过SNMP管理华为交换机时，缺省情况下必须手工配置每一台交换机的SNMP参数<br>D. 两种协议均通过网络设备上的MIB对不同的对象进行管理</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">SNMP 管理缺省需手工配置每台交换机的 SNMP 参数；NETCONF 支持 SSH/SOAP，可通过设备用户界面配置，并非 Client/Server 架构，且基于 YANG 模型而非 MIB。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>387. iMaster NCE-Campus对于RESTful API进行了一定的规范限制，若客户端使用GET请求调用RESTful接口获取iMaster NCE-Campus上的站点信息，那么请求头部应该包含以下哪类字段?</summary>
+            <p>A. ACCESS-TOKEN<br>B. X-ACCEPT-TOKEN<br>C. ACCEPT-TOKEN<br>D. X-ACCESS-TOKEN</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>388. 以下关于SR-MPLS BE和SR-MPLS TE的描述中，正确的是哪一项?</summary>
+            <p>A. SR-MPLS BE支持同时指定Node SID与Adjacency SID的方式创建隧道<br>B. SR-MPLS BE和SR-MPLS TE均支持以指定必经Adjacency SID的方式创建隧道<br>C. SR-MPLS TE支持同时指定Node SID与Adjacency SID的方式创建隧道<br>D. 在创建SR-MPLS BE时，可指定必经的路由器</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">SR-TE 可使用 Node SID 与 Adjacency SID 构建转发路径；SR-BE 与 IGP 最短路径一致，不能指定必经路径。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>389. 以下哪一种协议不支持SR-MPLS？</summary>
+            <p>A. BGP<br>B. IS-IS<br>C. OSPF<br>D. RSVP-TE</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">IS-IS 通过扩展 TLV、OSPF 通过 LSA10 支持 SR，BGP 通过 BGP-LU 和 BGP-LS 支持 SR。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>390. 安全MAC地址可以执行的安全保护动作不包括以下哪一项？</summary>
+            <p>A. Remark<br>B. Shutdown<br>C. Restrict<br>D. Protect</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">可执行动作包括 Restrict、Protect、Shutdown。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>391. 以下关于BGP/MPLS IP VPN网络架构的描述，错误的是哪一项？</summary>
+            <p>A. 一般情况下，CE设备感知不到VPN的存在，且CE设备不需要支持MPLS、MP-BGP等<br>B. P设备只需具备基本MPLS转发能力，不维护VPN相关信息<br>C. BGP/MPLS IP VPN网络架构由CE(Customer Edge)、PE(Provider Edge)和P(Provider)三部分组成，其中PE和P是运营商设备，CE是BGP/MPLS IP VPN用户设备<br>D. 站点之间可以通过VPN互访，一个站点只可以属于一个VPN。</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">一个站点可以属于多个 VPN。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>392. 工程师想要远程登录华为设备，在编写SSH Python脚本时采用Paramiko库编写了以下代码：Cli=ssh.invoke_shell() Cli.send('screen-length 0 temporary\n') 其中screen-length 0 temporary的作用是以下哪一项?</summary>
+            <p>A. 取消分屏显示<br>B. 进行自动换行<br>C. 取消自动换行<br>D. 进行分屏显示</p>
+        <p><b>答案：A。</b>　<span style="color:var(--text-secondary,#94a3b8)">screen-length 0 temporary 临时取消终端界面的分屏显示，不保存到配置文件。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>393. 当使用华为iMaster NCE-IP配置SR-MPLS TE隧道时，控制器使用以下哪种协议采集设备运行状态等信息?</summary>
+            <p>A. BGP-LS<br>B. Telnet<br>C. IS-IS<br>D. Telemetry</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">控制器通过 Telemetry 推模式周期采集设备接口流量、CPU、内存等运行状态信息；BGP-LS 用于收集网络拓扑信息。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>394. 华为开放式可编程系统(OPS)使用HTTP方法访问受管对象来管理网络设备。为了便于脚本编译，华为OPS提供了Python脚本模板。在Python脚本模板中，HTTP请求数据包头中的Content-Type和Accept字段的内容是什么?</summary>
+            <p>A. text/xml、text/json<br>B. text/xml、text/xml<br>C. text/json、text/json<br>D. text/json、text/xml</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>395. iMaster NCE业务开放可编程使用以下哪种协议完成设备配置?</summary>
+            <p>A. BGP<br>B. SNMP<br>C. NETCONF<br>D. CLI/SSH</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">NCE 业务开放可编程主要使用 NETCONF 协议与网元通信完成配置。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>396. 通过iMaster NCE-Campus部署的虚拟化园区网络场景中，以下关于“添加设备”的描述中，错误的是哪一项?</summary>
+            <p>A. iMaster NCE-Campus支持批量添加设备<br>B. iMaster NCE-Campus支持通过设备角色添加设备<br>C. iMaster NCE-Campus支持通过设备ESN添加设备<br>D. iMaster NCE-Campus支持通过设备类型添加设备</p>
+        <p><b>答案：B。</b>　<span style="color:var(--text-secondary,#94a3b8)">手工添加设备支持“通过型号添加”和“通过ESN添加”两种方式，不支持通过设备角色添加。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>397. 某企业有三类业务，语音与视频都是关键业务需要重点保证，FTP为非重点业务。以下哪一种调度方式最匹配业务需求?</summary>
+            <p>A. IP语音使用PQ调度，视频使用PQ调度，FTP下载使用PQ调度<br>B. IP语音使用LPQ调度，视频使用PQ调度，FTP下载使用WFQ调度<br>C. IP语音使用WFQ调度，视频使用WFQ调度，FTP下载使用WFQ调度<br>D. IP语音使用PQ调度，视频使用PQ调度，FTP下载使用WFQ调度</p>
+        <p><b>答案：D。</b>　<span style="color:var(--text-secondary,#94a3b8)">语音、视频等重点业务使用 PQ 调度保证优先转发，FTP 等非重点业务使用 WFQ。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>398. 以下关于OPS功能应用场景的描述，错误的是哪一项?</summary>
+            <p>A. 使用OPS功能实现空配置设备自动部署的场景中，Python脚本的作用是用来获取软件和配置文件服务器地址并下载系统软件和配置文件<br>B. 使用OPS功能，在某些情况下可以减轻网络环境的影响，如向服务器传输采集的信息时，Python脚本中可以实现当网络不通时，将执行结果暂存在设备，等网络恢复后再传输到服务器的功能<br>C. 用户需要实现网络设备配置被保存后，自动发送配置文件到服务器的功能，可以通过维护助手创建定时器类型触发条件，定时执行Python脚本来实现<br>D. 使用OPS可以实现自动检查设备健康状态的功能</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">实现配置保存后自动备份配置文件，应通过维护助手订阅“配置文件保存事件”触发 Python 脚本，而不是创建定时器类型触发条件。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>399. 在配置基于VLAN的MAC地址漂移检测功能后，如果MAC地址发生漂移，则可根据需求配置接口做出的动作。以下哪一项不是可以配置的动作?</summary>
+            <p>A. 接口阻断<br>B. 发送告警<br>C. 流量过滤<br>D. MAC地址阻塞</p>
+        <p><b>答案：C。</b>　<span style="color:var(--text-secondary,#94a3b8)">检测到地址漂移后接口可执行阻断、MAC 地址阻塞、发送告警等动作，不包括流量过滤。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>400. 以下哪些原因可能会引起IS-IS邻居关系故障?</summary>
+            <p>A. 链路两端的接口的IP地址不在同一网段<br>B. 链路两端的设备配置的System ID相同<br>C. 链路两端的IS-IS Level不匹配<br>D. 建立IS-IS Level-1邻居时，链路两端设备的区域号不匹配</p>
+        <p><b>答案：ABCD。</b>　<span style="color:var(--text-secondary,#94a3b8)">同层次相邻、Level-1 区域号一致、接口网络类型一致、地址同网段、System ID 不冲突均为建立邻居的条件。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>401. Python Paramiko库以脚本的方式实现了SSH协议，在Python Paramiko模块中，以下哪些方法可以建立SSH连接?</summary>
+            <p>A. Channel类中的connect方法<br>B. SFTPClient类中的from_transport方法<br>C. SSHClient类中的connect方法<br>D. Transport类中的connect方法</p>
+        <p><b>答案：CD。</b>　<span style="color:var(--text-secondary,#94a3b8)">Channel 类中没有 connect 方法；SFTPClient.from_transport 是在已建立 SSH 连接的基础上打开 SFTP 会话。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>402. 华为CloudCampus解决方案支持以下哪些智能运维功能?</summary>
+            <p>A. 使用遥测技术来监控AP、无线电和用户的无线网络质量。<br>B. 提供基于网络健康状况的网络质量可视化监控。<br>C. 根据单个和组故障分析网络故障。<br>D. 提供基于大数据和人工智能的预测智能优化能力。</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>403. 以下哪些原因可能会引起BGP邻居关系故障?</summary>
+            <p>A. 用Loopback口建立EBGP邻居未配置peer ebgp-max-hop<br>B. ACL过滤了TCP的179端口<br>C. 用Loopback口建立邻居时没有配置peer connect-interface<br>D. 邻居的Router ID冲突</p>
+        <p><b>答案：ABCD。</b>　<span style="color:var(--text-secondary,#94a3b8)">BGP 基于 TCP 179 端口，EBGP 默认 max-hop 为 1，使用 Loopback 建邻居需指定更新源，Router ID 冲突也会导致邻居建立失败。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>404. 关于ASPF和Server-map的说法，正确的是（）。</summary>
+            <p>A. Server-map通常只是用于检查首个报文，通道建立后的报文还是根据会话表来转发<br>B. 通道建立后的报文还是根据Server-map来转发<br>C. Server-map表项由于一直没有报文匹配，经过老化时间后就会被删除。这种机制保证了Server-map表项这种较为宽松的通道能够及时被删除，保证了网络的安全性。当后续发起新的数据连接时会重新触发建立Server-map表项<br>D. 只有ASPF会生成Server-map</p>
+        <p><b>答案：AC。</b>　<span style="color:var(--text-secondary,#94a3b8)">Server-map 通常只检查首个报文，后续报文根据会话表转发；除 ASPF 外，NAT Server 等特性也会生成 Server-map 表项。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>405. 一个route-policy下可以有多个节点，不同的节点号用node标识，每个节点下可以有多个if-match和apply子句，下面哪些描述是错误的?</summary>
+            <p>A. 每个节点下的if-match子句之间是“与”的关系<br>B. 每个节点下的if-match子句之间是“或”的关系<br>C. 不同节点之间是“与”的关系<br>D. 不同节点之间是“或”的关系</p>
+        <p><b>答案：BC。</b>　<span style="color:var(--text-secondary,#94a3b8)">同一节点内多个 if-match 为“与”关系，不同节点之间为“或”关系，故错误描述为 BC。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>406. RR发布路由的规则破坏了IBGP水平分割的规则，因此有可能会在AS内引起环路。RR使用了哪些路由属性从而防止环路产生?</summary>
+            <p>A. Cluster List<br>B. Originator ID<br>C. Next hop<br>D. AS-PATH</p>
+        <p><b>答案：AB。</b>　<span style="color:var(--text-secondary,#94a3b8)">Cluster List 和 Originator ID 用于标识路由来源，防止路由反射产生环路。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>407. ping -a X -c Y -s Z -vpn-instance M 10.5.16.2，以下关于该命令的描述，正确的是哪一项?</summary>
+            <p>A. 该ping包属于VPN实例M<br>B. 该ping发送Y个ICMP请求<br>C. 该ping包的源IP地址是X<br>D. 该ping的ICMP请求，报文大小为Z(不含IP和ICMP头)</p>
+        <p><b>答案：ABCD。</b>　<span style="color:var(--text-secondary,#94a3b8)">-a 指定源 IP，-c 指定发送数量，-s 指定数据包大小，-vpn-instance 指定 VPN 实例。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>408. iMaster NCE业务开放可编程的实现依托于以下哪些软件包?</summary>
+            <p>A. 网元设备包(NE Device Package, NDP)<br>B. 业务包(Specific Service Plugin, SSP)<br>C. 业务驱动包(Service Driver Plugin, SDP)<br>D. 网元驱动包(Specific NE Driver, SND)</p>
+        <p><b>答案：BD。</b>　<span style="color:var(--text-secondary,#94a3b8)">依托 SND（网元驱动包）和 SSP（业务包）两个关键软件包。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>409. 以下关于MPLS L3VPN跨域解决方案的描述正确的是哪些项?</summary>
+            <p>A. 跨域Option B解决方案中，ASBR不需要为每个VPN实例绑定接口<br>B. 跨域Option C解决方案中，ASBR之间转发用户数据时携带两层MPLS标签<br>C. 跨域Option A解决方案中，ASBR之间互联的接口一定要使能MPLS<br>D. 跨域Option C解决方案中，不同AS的PE之间可以直接传递VPNv4路由</p>
+        <p><b>答案：ABD。</b>　<span style="color:var(--text-secondary,#94a3b8)">Option A 中 ASBR 之间使用 IP 转发，不运行 MPLS。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>410. BGP Notification报文ErrorCode为2时表示OPEN消息错误，其中包含如下哪些错误子码?</summary>
+            <p>A. 不支持的版本号<br>B. 错误的属性列表<br>C. 错误的对等体AS号<br>D. 错误的BGP Router ID</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>411. Protobuf是一种与语言无关、平台无关的序列化结构数据的方法，更关注于效率，导致空间、速度、读写速度差。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">Protobuf 更关注可扩展性，其空间、速度、读写性能相对较差。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>412. 静态VXLAN隧道的MAC地址学习依赖主机之间的报文交互(如ARP报文交互)。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b>　<span style="color:var(--text-secondary,#94a3b8)">静态VXLAN隧道手工建立，需流量触发，远端设备MAC地址学习依赖主机之间的报文交互（如ARP）。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>413. 流量整形技术会将超出转发阈值的数据暂时缓存，对于缓存中的数据可以使用拥塞管理技术提前从缓存队列中丢弃数据包，避免缓存队列被充满。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">对缓存中的数据提前丢弃以避免队列被充满的是拥塞避免技术。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>414. 华为iMaster NCE-WAN控制器通过NETCONF协议下发配置到CPE上。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>415. 某园区部署了IPv6进行业务测试，部署初期，工程师想要通过IPv6静态路由实现网络互通。在创建IPv6静态路由时，可以同时指定出接口和下一跳，或者只指定出接口或只指定下一跳。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">需区分接口网络类型：MA 接口可同时指定出接口和下一跳或只指定下一跳；PPP 接口可同时指定或只指定出接口/下一跳，不能一概而论。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>416. SR是一种基于源IP地址转发数据包的技术。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">SR 是源路由转发，但基于标签转发而非基于IP地址转发。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>417. 华为云广域网中，控制器可以实时规划路径，并通过PCEP或BGP-LS下发路径信息。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>418. 在虚拟化园区网络场景中，VXLAN域内所有设备都必须支持VXLAN特性。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">VXLAN 域内设备不一定都支持 VXLAN 特性，只需支持三层转发功能即可。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>419. 在华为SD-WAN解决方案中，CPE上线后会自动选择RR，不需要iMaster NCE-WAN控制器参与。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">来源解析：CPE 上线后虽可能自动选择 RR，但仍需 iMaster NCE-WAN 控制器参与以保证网络高效稳定。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>420. 在SRv6中，每经过一个SRv6 endpoint节点，Segments Left字段减1，IPv6目的地址信息变换一次。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b>　<span style="color:var(--text-secondary,#94a3b8)">transit 节点不发生变化，endpoint 节点会发生变化。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>421. OSPF直接运行于TCP协议之上，使用TCP端口号179。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">OSPF 直接封装在 IP 头部之后，协议号为 89。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>422. 在中小型园区场景中，为实现链路可靠性部署交换机堆叠以及跨设备的链路聚合。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b>　<span style="color:var(--text-secondary,#94a3b8)">交换机之间可通过部署多条链路并捆绑为 Eth-Trunk 提高链路可靠性。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>423. 以太网中部署端口隔离技术可以实现二层互通三层隔离，使组网更加灵活。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b>　<span style="color:var(--text-secondary,#94a3b8)">端口隔离技术是为了实现报文之间的二层隔离，不是三层隔离。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>424. 当BitString长度为256 bit时，BIER域中最多只能有256个BFR。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b>　<span style="color:var(--text-secondary,#94a3b8)">BitString 每个比特代表一个 BFER 节点，256 bit 最多可描述 256 个 BFER。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>425. 用户利用华为网络设备OPS（Open Programmability System，开放可编程系统）功能，编写Python脚本并将其上传到网络设备后安装运行。OPS Python脚本的运行方式除了命令行手动运行，还可以通过维护助手运行，维护助手又分为命令行维护助手和脚本维护助手两种。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>426. 设备的数据生成引擎可以分为：线路卡包转发引擎、线路卡CPU、主控板CPU。对于Telemetry采集器而言，它可以和设备的线路卡CPU建立gRPC隧道，进行Telemetry订阅。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>427. SNMP（Simple Network Management Protocol，简单网络管理协议）定义了多种操作类型，用来完成网络管理系统NMS（Network Management System）与被管理设备的代理进程Agent之间的信息交换，其中Set操作的报文是从___发送到___，用于设置相关参数。</summary>
+            <p>A. NMS，Agent<br>B. Agent，NMS<br>C. network，NMS<br>D. 以上答案都不正确</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>428. 正则表达式是一个特殊的字符序列，它能帮助开发者方便地检查一个字符串是否与某种模式匹配。在Python中我们使用re模块实现正则表达式的功能。对于以下正则表达式，描述错误的是？</summary>
+            <p>A. ^表示匹配字符串的开始位置<br>B. *表示匹配零次到多次<br>C. $表示匹配单个字符<br>D. +表示匹配一次到多次(至少有一次)</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>429. Telemetry采用YANG模型定义设备可获取数据源，它支持多种YANG模型。以下哪个不属于华为设备Telemetry支持的YANG模型？</summary>
+            <p>A. Huawei-YANG<br>B. IETF-YANG<br>C. OpenConfig-YANG<br>D. Telemetry-YANG</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>430. 华为CloudCampus位置服务（Wi-Fi方案）可以获取基于Wi-Fi的位置数据，并上报至开发者的LBS应用。开发者可以使用数据，计算范围内的Wi-Fi终端位置信息。该方案中，采用的定位技术是如下哪个？</summary>
+            <p>A. RSSI三角定位技术<br>B. UWB超带宽定位<br>C. ZigBee室内定位技术<br>D. AOA到达角交汇技术</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>431. iMaster NCE-Campus增值业务API可以实现哪些功能?</summary>
+            <p>A. 支持Portal在线用户、用户上下线日志、基于站点和设备维度的用户流量信息查询。<br>B. 支持站点和设备维度连接终端数历史数据查询。<br>C. 支持站点维度TopN终端流量数据查询、设备网络速率历史数据查询。<br>D. 支持站点维度TopN设备或者全部设备的上行流量、下行流量查询。</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>432. 华为CloudCampus解决方案中，对于Wi-Fi终端定位方案，AP会向服务器上报哪些数据？</summary>
+            <p>A. 终端MAC<br>B. AP MAC<br>C. RSSI<br>D. 时间</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>433. 对于如下Python代码，描述正确的是？ f=open("text.txt",'w+')  Str=input("请输入要写入的内容:")  f.write(Str)  f.close()</summary>
+            <p>A. f=open("text.txt",'w+')表示打开文件text.txt，打开方式为写入<br>B. 若本地不存在text.txt文件，Python代码不会新建该文件<br>C. 控制台的输入内容被赋值给了Str<br>D. 若代码运行成功，则本地text.txt文件会含有控制台的输入内容</p>
+        <p><b>答案：ACD。</b>　<span style="color:var(--text-secondary,#94a3b8)">w+ 模式会新建或清空文件；input 的返回值赋给 Str；写入后文件含有控制台输入内容，故 A、C、D 正确、B 错误。</span></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>434. 安全传输层为NETCONF客户端和服务端之间交互提供通信路径，NETCONF协议可以使用任何符合基本要求的传输层协议承载，以下哪些协议可以作为NETCONF协议的安全传输层协议？</summary>
+            <p>A. BEEP<br>B. SSH<br>C. TLS<br>D. SOAP</p>
+        <p><b>答案：ABCD。</b></p>
         </details>
     </div>
 </section>
