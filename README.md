@@ -7,6 +7,7 @@
 - 站点主页：<https://hhy-11.github.io/emblab/>
 - 方向路线图（4 条终点路线 · 学完能做什么）：<https://hhy-11.github.io/emblab/tracks.html>
 - 学习路线图（7 阶段 · 28 条出关项 · 可勾选进度）：<https://hhy-11.github.io/emblab/roadmap.html>
+- 华为认证刷题库（1414 道原题，先选后核对，含答案解析）：<https://hhy-11.github.io/emblab/quiz-bank.html>
 - 15 天 STM32 跟练课：<https://hhy-11.github.io/emblab/tutorial.html>
 - 嵌入式 C 语言专栏（内存布局 / 位运算 / 指针与函数表 / 链接脚本 · 6 练习 + 12 自测）：<https://hhy-11.github.io/emblab/c-language.html>
 - 嵌入式工程化专栏（Git / Makefile 与 CMake / 单测 / CI / 静态分析 / 可复现发布 · 6 练习 + 12 自测）：<https://hhy-11.github.io/emblab/engineering.html>
