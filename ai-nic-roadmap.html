@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="从网卡功能测试转向 AI 智算网络 / AI 基础设施测试的 3–6 个月实战路线：网卡数据通路进阶、HCIP-Datacom 考证重点、RDMA 与 RoCE 入门、PFC/ECN 无损网络、NCCL 与集群通信认知、NVIDIA NCA-AIIO / NCP-AIN 认证选择、出关自测清单与面试题库，附 HCIP-Datacom 认证刷题库（50 道原题含答案解析）。">
+<meta name="description" content="从网卡功能测试转向 AI 智算网络 / AI 基础设施测试的 3–6 个月实战路线：网卡数据通路进阶、HCIP-Datacom 考证重点、RDMA 与 RoCE 入门、PFC/ECN 无损网络、NCCL 与集群通信认知、NVIDIA NCA-AIIO / NCP-AIN 认证选择、出关自测清单与面试题库，附 HCIP-Datacom 认证刷题库（100 道原题含答案解析）。">
 <meta name="theme-color" content="#f5f2e9">
 <script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
@@ -48,7 +48,7 @@
                     <tr><td>7</td><td><a href="#ai-net-pitfalls">常见坑与排错对照</a></td><td>8 个高频故障现象、原因与定位命令</td></tr>
                     <tr><td>8</td><td><a href="#ai-net-cert">考证组合与费用</a></td><td>HCIP-Datacom、NVIDIA NCP-AIN / NCA-AIIO 怎么排</td></tr>
                     <tr><td>9</td><td><a href="#ai-net-check">出关自测清单</a></td><td>12 条可勾选验收标准，确认自己真学会了</td></tr>
-                    <tr><td>10</td><td><a href="#ai-hcip-quiz">HCIP-Datacom 刷题库</a></td><td>50 道认证原题，先选后核对，阶段 2 冲刺用</td></tr>
+                    <tr><td>10</td><td><a href="#ai-hcip-quiz">HCIP-Datacom 刷题库</a></td><td>100 道认证原题，先选后核对，阶段 2 冲刺用</td></tr>
                     <tr><td>10</td><td><a href="#ai-net-job">求职关键词与面试 10 问</a></td><td>简历怎么写、搜什么岗位、必背面试题</td></tr>
                 </tbody>
             </table>
@@ -1478,10 +1478,10 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
 <!-- ==================== HCIP 题库 ==================== -->
 <section id="ai-hcip-quiz" class="section">
     <div class="container">
-        <h2 class="section-title">HCIP-Datacom 刷题库 · 50 道原题</h2>
+        <h2 class="section-title">HCIP-Datacom 刷题库 · 100 道原题</h2>
         <p class="section-subtitle">对应阶段 2 考证冲刺（H12-821 / H12-831）：先自己选答案，再点开核对；错题记进错题本，第二天重做</p>
         <div class="tpl-note" style="margin-bottom:16px"><b>用法：</b>每题先在心里选 A/B/C/D，再点开核对答案。稳定正确率 ≥ 80% 再进下一个学习阶段；连续错的考点回 <a href="roadmap.html#stage-2">阶段 2</a> 对应小节复习。</div>
-        <h3>一、HCIA-Datacom 基础（25 题）（25 题）</h3>
+        <h3>HCIA-Datacom 基础（25 题）</h3>
         <details class="tr-faq-item">
             <summary>1. 路由器某接口开启DHCP服务器功能，DHCP客户端可能获取到以下哪个IP地址？</summary>
             <p>A. 11.0.1.1<br>B. 11.0.1.100<br>C. 11.0.1.254<br>D. 11.0.1.255</p>
@@ -1607,7 +1607,7 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
             <p>A. MAC<br>B. Destination/Mask<br>C. Cost<br>D. NextHop</p>
         <p><b>答案：A。</b></p>
         </details>
-        <h3>二、HCIP-Datacom 进阶（25 题）（25 题）</h3>
+        <h3>HCIP-Datacom 进阶（25 题）</h3>
         <details class="tr-faq-item">
             <summary>26. 在采用LDP建立LSP的MPLS网络中，若Transit节点无需收到上游Ingress节点的标签请求消息，并且只有收到下游Egress节点的标签映射消息，才会向上游Ingress分发标签，那么此时采用的标签发布方式和标签分配控制方式的组合是以下哪一项？</summary>
             <p>A. DU + Ordered<br>B. DU + Independent<br>C. DoD + Independent<br>D. DoD + Ordered</p>
@@ -1732,6 +1732,258 @@ DPU 测试 / 智能网卡测试 / 云网络性能测试 / 网络性能测试工�
             <summary>50. 以下关于OSPFv3的描述，正确的有哪些项？</summary>
             <p>A. OSPFv3的Router LSA和Network LSA里不包含IP地址<br>B. OSPFv3的LSA报文里添加了LSA的泛洪范围<br>C. 广播、NBMA及P2MP网络中，邻居不再由IP地址标识，只由Router ID标识<br>D. OSPFv3支持一个链路上多个进程</p>
         <p><b>答案：ABCD。</b></p>
+        </details>
+        <h3>第二批：HCIA-Datacom 补充 25 题（H26–H50）</h3>
+        <details class="tr-faq-item">
+            <summary>51. 网络管理员捕获到一个数据帧，其目的MAC地址是01-00-5E-A0-B1-C3，关于该MAC地址的说法正确的是？</summary>
+            <p>A. 它是一个单播MAC地址<br>B. 它是一个广播MAC地址<br>C. 它是一个组播MAC地址<br>D. 它是一个非法MAC地址</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>52. 以下哪项不是CSMA/CD的工作原理？</summary>
+            <p>A. 边发边听<br>B. 延迟固定时间后重发<br>C. 冲突停发<br>D. 随机延迟后重发<br>E. 先听后发</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>53. 主机的IPv4地址为200.200.200.201/30，拥有下列哪个IPv4地址的主机与其通信不需要经过路由器转发？</summary>
+            <p>A. 200.200.200.1<br>B. 200.200.200.202<br>C. 200.200.200.200<br>D. 200.200.200.203</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>54. 如果以太网数据帧Length/Type=0x0806，下列说法正确的是？</summary>
+            <p>A. 此数据帧为Ethernet II帧<br>B. 此数据帧为IEEE 802.3帧<br>C. 此数据帧的源MAC地址一定不是FFFF-FFFF-FFFF<br>D. 此数据帧的目的MAC地址一定是FFFF-FFFF-FFFF</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>55. 使能Proxy ARP功能的路由器收到一个ARP请求报文时，发现其所请求的IP地址不是自己，则会进行哪些操作？</summary>
+            <p>A. 如果查到有到该目的地址的路由，则将自己的MAC地址发给ARP请求方<br>B. 丢弃报文<br>C. 广播ARP请求报文<br>D. 查找有无到该目的地址的路由</p>
+        <p><b>答案：AD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>56. 以下哪些存储介质是华为路由器常用的存储介质？</summary>
+            <p>A. SDRAM<br>B. NVRAM<br>C. Flash<br>D. Hard Disk<br>E. SD Card</p>
+        <p><b>答案：ABCE。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>57. VRP操作系统命令划分为访问级、监控级、配置级、管理级4个级别，能运行各种业务配置命令但不能操作文件系统的是哪一级？</summary>
+            <p>A. 访问级<br>B. 监控级<br>C. 配置级<br>D. 管理级</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>58. VRP界面下，使用命令delete或unreserved vrpcfg.zip无法删除文件，必须在回收站中清空才能彻底删除文件。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>59. 缺省情况下，STP协议Forward Delay时间是多少秒？</summary>
+            <p>A. 20<br>B. 15<br>C. 10<br>D. 5</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>60. 在STP协议中，假设所有交换机优先级相同，交换机1~4的MAC地址分别为00-e0-fc-00-00-40、00-e0-fc-00-00-10、00-e0-fc-00-00-20、00-e0-fc-00-00-80，则根交换机应当为？</summary>
+            <p>A. 交换机1<br>B. 交换机2<br>C. 交换机3<br>D. 交换机4</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>61. 下面哪个OSPF版本适用于IPv6？</summary>
+            <p>A. OSPFv2<br>B. OSPFv3<br>C. OSPFv4<br>D. OSPFv1</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>62. 以下哪个命令可以查看OSPF是否已经正确建立邻居关系？</summary>
+            <p>A. display ospf neighbor<br>B. display ospf brief<br>C. display ospf peer<br>D. display ospf interface</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>63. 对于到达同一个目的网络的多条路径，路由器通过比较Cost值的大小进行选择；如果Cost取值相同，则依据Preference值的大小进行选择。</summary>
+            <p>对<br>错</p>
+        <p><b>答案：错。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>64. 路由表由多个要素组成，下列说法错误的是？</summary>
+            <p>A. Proto显示学习此路由的路由协议<br>B. NextHop显示此路由的本地接口地址<br>C. Pre显示此路由协议的优先级<br>D. Destination/Mask显示目的网络/主机的地址和掩码长度</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>65. 关于命令 ip route-static 10.0.2.2 255.255.255.255 10.0.12.2 preference 20，说法正确的是？</summary>
+            <p>A. 该路由可以指导目的IP地址为10.0.2.2的数据包转发<br>B. 该路由可以指导目的IP地址为10.0.12.2的数据包转发<br>C. 该路由优先级为20<br>D. 该路由的NextHop为10.0.12.2</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>66. 如果DHCP客户端申请的IP地址已经被占用，DHCP服务器会使用哪种报文作为应答？</summary>
+            <p>A. DHCP ACK<br>B. DHCP RELEASE<br>C. DHCP NAK<br>D. DHCP DISCOVER</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>67. DHCP客户端想要离开网络时发送哪种DHCP报文？</summary>
+            <p>A. DHCP DISCOVER<br>B. DHCP RELEASE<br>C. DHCP REQUEST<br>D. DHCP ACK</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>68. 华为设备可以使用Telnet协议进行管理，关于该管理功能，以下哪个说法是正确的？</summary>
+            <p>A. Telnet默认使用的端口号为22，不可以修改<br>B. Telnet必须开启VTY接口，且最大为15<br>C. Telnet不支持基于用户名和密码的认证<br>D. Telnet不支持部署ACL来增加安全性</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>69. VLANIF接口通过数据帧的哪个信息判断进行二层转发或者三层转发？</summary>
+            <p>A. 目的MAC<br>B. 源IP<br>C. 目的端口<br>D. 源MAC</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>70. VLAN标签中的Priority字段可以标识数据帧的优先级，此优先级的范围是？</summary>
+            <p>A. 0-15<br>B. 0-63<br>C. 0-7<br>D. 0-3</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>71. 基于端口划分VLAN的特点是？</summary>
+            <p>A. 根据报文携带的IP地址给数据帧添加VLAN标签<br>B. 根据数据帧的协议类型、封装格式来分配VLAN ID<br>C. 主机移动位置不需要重新配置VLAN<br>D. 主机移动位置需要重新配置VLAN</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>72. PPP帧格式中的Protocol字段为0xC223，表示该协议是？</summary>
+            <p>A. CHAP<br>B. PAP<br>C. NCP<br>D. LCP</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>73. PPPoE客户端使用哪种方式向Server发送PADI报文？</summary>
+            <p>A. 广播<br>B. 单播<br>C. 组播<br>D. 任播</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>74. 缺省情况下在SNMP协议中，代理进程使用哪个端口号向NMS发送告警消息？</summary>
+            <p>A. 163<br>B. 161<br>C. 162<br>D. 164</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>75. 两台路由器之间转发的数据包一定不携带VLAN TAG。</summary>
+            <p>对<br>错</p>
+        <p><b>答案：错。</b></p>
+        </details>
+        <h3>第二批：HCIP-Datacom 补充 25 题（P26–P50）</h3>
+        <details class="tr-faq-item">
+            <summary>76. 下面关于OSPF的特殊区域，描述错误的是？</summary>
+            <p>A. Totally Stub Area允许ABR发布缺省的三类LSA，不接受五类LSA和细化三类LSA<br>B. NSSA Area和Stub区域的不同在于该区域允许自治系统外部路由的引入，由ABR发布LSA7通告给本区域<br>C. Stub Area与Totally Stub区域的不同在于Stub区域允许区域间细化路由信息<br>D. Totally Stub区域与NSSA区域的不同在于Totally Stub区域不接受域间路由信息</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>77. 下面关于OSPF邻居关系和邻接关系描述，正确的是？</summary>
+            <p>A. 邻接关系由OSPF的DD报文维护<br>B. OSPF路由器在交换Hello报文之前必须建立邻接关系<br>C. 邻居关系是从邻接关系中选出的、为了交换路由信息而形成的关系<br>D. 并非所有的邻居关系都可以成为邻接关系</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>78. 与华为NetEngine智能路由器共同构建IP广域承载网络解决方案的关键组件是？</summary>
+            <p>A. iMaster NCE-Fabric<br>B. iMaster NCE-IP<br>C. iMaster NCE-Campus<br>D. iMaster NCE-WAN</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>79. BGP协议有一种消息是在BGP邻居之间周期性发送，用以维护邻居关系，这种消息是？</summary>
+            <p>A. Update<br>B. Hello<br>C. Open<br>D. Keepalive</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>80. 在没有启用BGP路径负载分担的情况下，哪种BGP路由会发送给BGP邻居？</summary>
+            <p>A. 从所有邻居学到的所有BGP路由<br>B. 只有被BGP优选的最佳路由<br>C. 只有从IBGP学到的路由<br>D. 只有从EBGP学到的路由</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>81. 在IS-IS的广播网络中，Level-1路由器使用哪个组播MAC地址作为发送IIH的目的地址？</summary>
+            <p>A. 0180-c200-0000<br>B. 0180-c200-0015<br>C. 0100-5E00-0001<br>D. 0180-c200-0014</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>82. 在IS-IS的广播网络中，Level-2路由器使用哪个组播MAC地址作为发送IIH的目的地址？</summary>
+            <p>A. 0180-c200-0016<br>B. 0180-c200-0014<br>C. 0180-c200-0015<br>D. 0100-5E00-0002</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>83. 以下关于OSPF协议报文说法错误的是？</summary>
+            <p>A. OSPF所有报文的头部格式相同<br>B. OSPF所有报文头部都携带了Router-ID字段<br>C. OSPF协议使用五种报文完成路由信息的传递<br>D. OSPF报文采用UDP报文封装，并且端口号是89</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>84. BFD检测可以同哪些协议模块进行联动？</summary>
+            <p>A. OSPF<br>B. VRRP<br>C. BGP<br>D. 静态路由</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>85. VRRP与BFD进行联动的配置命令是？</summary>
+            <p>A. vrrp vrid 1 track bfd-session session-name 1 reduced 100<br>B. bfd-session vrrp vrid 1 track session-name 1 reduced 100<br>C. vrrp vrid 1 track bfd-session-name 1 reduced 100<br>D. track vrrp vrid 1 bfd-session session-name 1 reduced 100</p>
+        <p><b>答案：A。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>86. 关于网络地址端口转换（NAPT）与仅转换网络地址（No-PAT）的描述，下列说法正确的是？</summary>
+            <p>A. No-PAT支持网络层的协议地址转换<br>B. No-PAT只支持传输层的协议端口转换<br>C. 经过NAPT转换后，对于外网用户，所有报文都只会来自于同一个IP地址<br>D. NAPT只支持网络层的协议地址转换</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>87. 当采用无状态地址配置的方式配置主机的IPv6地址，且通过DHCPv6获得除地址外的其他参数时，RA报文中M位与O位该如何设置？</summary>
+            <p>A. M=1,O=1<br>B. M=0,O=0<br>C. M=1,O=0<br>D. M=0,O=1</p>
+        <p><b>答案：D。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>88. 关于BGP可靠的路由更新，描述正确的是？</summary>
+            <p>A. BGP工作在UDP之上，传输层协议是179<br>B. BGP无需周期性通告路由信息<br>C. BGP每次路由更新都发送完整的路由表信息<br>D. BGP采用组播更新</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>89. 下列关于VRRP的描述，错误的是？</summary>
+            <p>A. VRRP根据优先级来确定虚拟路由器中每台路由器的地位<br>B. 如果已经存在Master，Backup也会进行抢占<br>C. 当两台优先级相同的路由器同时竞争Master时，比较接口IP地址大小，接口地址大者当选为Master<br>D. 如果Backup路由器工作在非抢占方式下，则只要Master路由器没有出现故障，Backup路由器即使随后被配置更高的优先级也不会成为Master路由器</p>
+        <p><b>答案：B。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>90. VRRP报文的IP协议号是？</summary>
+            <p>A. 116<br>B. 114<br>C. 112<br>D. 118</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>91. 以下关于OSPF报文合法性的描述中，错误的是哪一项？</summary>
+            <p>A. 如果接收端口的网络类型为点对点类型或者虚链路，则不检查Network Mask字段<br>B. 所接收的Hello报文中RouterDeadInterval字段必须和接收端口的配置一致<br>C. 如果接收端口的网络类型是广播型、点到多点或者NBMA，所接收的Hello报文中Network Mask字段和接口端的可以不一致<br>D. 所接收的Hello报文中Options字段中的E-bit必须和相关区域的配置一致</p>
+        <p><b>答案：C。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>92. iMaster NCE-Campus支持通过NETCONF实现对华为网络设备进行管理，并且支持通过SNMP对第三方设备进行管理。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：正确。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>93. 作为网络管理员，可以使用下列哪些协议用于网络设备配置？</summary>
+            <p>A. LLDP<br>B. SNMP<br>C. NETCONF<br>D. SSH</p>
+        <p><b>答案：BCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>94. 以下哪些动态路由协议可以应用在IPv6网络？</summary>
+            <p>A. IS-IS<br>B. BGP+<br>C. IS-ISv6<br>D. OSPFv3</p>
+        <p><b>答案：BCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>95. OSPF支持如下哪些缺省路由下发方式？</summary>
+            <p>A. 可以非强制下发<br>B. 只能强制下发<br>C. 可以在ASBR上下发<br>D. 可以在ABR上下发</p>
+        <p><b>答案：ACD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>96. 下列关于BFD检测模式说法正确的是？</summary>
+            <p>A. 异步模式是常用的BFD检测模式<br>B. 在查询模式下，一旦BFD会话建立，系统就不再周期性发送BFD控制报文<br>C. 异步检测模式不支持回声功能<br>D. 在异步模式下，系统之间会按照协商好的周期发送BFD控制报文，如果某个系统在检测时间内没有收到对端发来的BFD控制报文，就宣告BFD会话的状态为Down</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>97. 一个route-policy下可以有多个节点，不同的节点用node标识，每个节点下可以有多个if-match和apply子句，下面哪些描述是错误的？</summary>
+            <p>A. 每个节点下的if-match子句之间是"或"的关系<br>B. 每个节点下的if-match子句之间是"与"的关系<br>C. 不同节点之间是"与"的关系<br>D. 不同节点之间是"或"的关系</p>
+        <p><b>答案：AC。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>98. BGP AS_PATH属性是一种可选过渡属性。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>99. 华为iMaster NCE产品可以实现哪些功能？</summary>
+            <p>A. 可跨厂家管理设备<br>B. 网络自动化<br>C. 提供多种开放的API接口<br>D. 基于大数据和AI的预测性维护</p>
+        <p><b>答案：ABCD。</b></p>
+        </details>
+        <details class="tr-faq-item">
+            <summary>100. 当虚拟路由器回应ARP请求时，使用主路由器的真实MAC地址。</summary>
+            <p>正确<br>错误</p>
+        <p><b>答案：错误。</b></p>
         </details>
     </div>
 </section>
