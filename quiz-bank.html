@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="2263 道华为认证原题题库：HCIA-Datacom、HCIP-Datacom H12-821 / H12-831、HCIE 笔试与 SDN / VXLAN / 网络自动化方向，全部含答案与解析，先选后核对。">
+<meta name="description" content="2432 道华为认证原题题库：HCIA-Datacom、HCIP-Datacom H12-821 / H12-831、HCIE 笔试与 SDN / VXLAN / 网络自动化方向，全部含答案与解析，先选后核对。">
 <meta name="theme-color" content="#f5f2e9">
 <script>(function(){var t='light';try{var s=localStorage.getItem('emblab_theme');if(s==='dark'||s==='light')t=s;}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f5f2e9':'#0a0e17');})();</script>
 <meta property="og:type" content="website">
@@ -11,7 +11,7 @@
 <meta property="og:title" content="AI 智算网络进阶路线（网卡测试转型）· EmbLab">
 <meta property="og:description" content="不写模型代码也能进 AI 行业：从网卡功能测试切入 AI 基础设施 / 智算网络测试的考证 + 实操路线。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>华为认证刷题库 · 2263 道原题（HCIA/HCIP/HCIE-Datacom） | AI-NIC 学习站</title>
+<title>华为认证刷题库 · 2432 道原题（HCIA/HCIP/HCIE-Datacom） | AI-NIC 学习站</title>
 <link rel="stylesheet" href="css/style.css?v=14.8">
 <link rel="stylesheet" href="css/content.css?v=14.5">
 <link rel="stylesheet" href="css/tutorial.css?v=14.5">
@@ -30,8 +30,8 @@
     <div class="container">
         <div class="tpl-hero page-hero">
             <div class="tpl-hero-badge">华为认证 · HCIA / HCIP / HCIE-Datacom</div>
-            <h1 class="tpl-title">华为认证刷题库 · 2263 道原题</h1>
-            <p class="tpl-desc">共 2263 道公开渠道收集的认证原题，按 HCIA-Datacom、HCIP-Datacom（H12-821 / H12-831）、HCIE 笔试与 SDN / VXLAN / 网络自动化方向分组，每题附答案与解析：<b>先自己选，再展开核对</b>。配套学习路线见 <a href="ai-nic-roadmap.html">AI-NIC 路线图页</a>。</p>
+            <h1 class="tpl-title">华为认证刷题库 · 2432 道原题</h1>
+            <p class="tpl-desc">共 2432 道公开渠道收集的认证原题，按 HCIA-Datacom、HCIP-Datacom（H12-821 / H12-831）、HCIE 笔试与 SDN / VXLAN / 网络自动化方向分组，每题附答案与解析：<b>先自己选，再展开核对</b>。配套学习路线见 <a href="ai-nic-roadmap.html">AI-NIC 路线图页</a>。</p>
         </div>
 
         
@@ -39,10 +39,36 @@
 <!-- ==================== HCIP 题库 ==================== -->
 <section id="ai-hcip-quiz" class="section">
     <div class="container">
-        <h2 class="section-title">华为认证刷题库 · 2263 道原题</h2>
-        <p class="section-subtitle">HCIA-Datacom / HCIP-Datacom H12-821、H12-831 / HCIE 笔试与 SDN·VXLAN·网络自动化：点选你的答案再点「核对」，即时判分；错题记入错题本，第二天重做</p>
-        <div class="tpl-note" style="margin-bottom:16px"><b>用法：</b>点选每题的 A/B/C/D 选项（多选可点多个），点「核对答案」即时判分——对的选项亮绿、错的亮红、漏选的正确项淡绿标出。手机端为全宽触控目标。不启用脚本时可直接展开题目查看答案。稳定正确率 ≥ 80% 再进下一个学习阶段；连续错的考点回 <a href="roadmap.html#stage-2">阶段 2</a> 对应小节复习。</div>
+        <h2 class="section-title">华为认证刷题库 · 2432 道原题</h2>
+        <p class="section-subtitle">HCIA-Datacom / HCIP-Datacom H12-821、H12-831 / HCIE 笔试与 SDN·VXLAN·网络自动化：刷题练习器逐题作答即时判分，错题本自动收集，背题模式快速复习</p>
+        <div class="tpl-note" style="margin-bottom:16px"><b>用法：</b>默认进入「刷题练习」——逐题卡片点选即判（多选点完点「确认答案」），支持顺序 / 乱序 / 背题 / 错题重做 / 收藏夹五种模式、答题卡跳题、进度与正确率统计（键盘 ← → 切题、1-6 选选项、Enter 下一题）。切「题库浏览」按组平铺查看全部题目（不启用脚本时的完整降级模式）。稳定正确率 ≥ 80% 再进下一个学习阶段；连续错的考点回 <a href="roadmap.html#stage-2">阶段 2</a> 对应小节复习。</div>
         <div class="quiz-scorebar" id="quizScorebar" aria-live="polite"></div>
+        <div class="quiz-tabs" id="quizTabs" hidden>
+            <button type="button" class="quiz-tab quiz-tab-on" data-tab="practice">📝 刷题练习</button>
+            <button type="button" class="quiz-tab" data-tab="browse">📖 题库浏览</button>
+        </div>
+        <div id="quizPractice" hidden>
+            <div class="qp-modes" id="qpModes">
+                <button type="button" class="qp-mode qp-mode-on" data-mode="seq">顺序练习</button>
+                <button type="button" class="qp-mode" data-mode="rand">随机乱序</button>
+                <button type="button" class="qp-mode" data-mode="recite">背题模式</button>
+                <button type="button" class="qp-mode" data-mode="wrong">错题重做 <span id="qpWrongN"></span></button>
+                <button type="button" class="qp-mode" data-mode="fav">收藏夹 <span id="qpFavN"></span></button>
+            </div>
+            <div class="qp-progress" id="qpProgress"></div>
+            <div class="qp-progbar"><i id="qpProgFill"></i></div>
+            <div id="qpCard" class="qp-card"></div>
+            <div class="qp-navbar">
+                <button type="button" id="qpPrev" class="qp-navbtn">← 上一题</button>
+                <button type="button" id="qpGridBtn" class="qp-navbtn qp-navbtn-mid">答题卡</button>
+                <button type="button" id="qpNext" class="qp-navbtn">下一题 →</button>
+            </div>
+            <div id="qpGridWrap" class="qp-gridwrap" hidden>
+                <div class="qp-grid-head"><b>答题卡</b><button type="button" id="qpGridClose">收起</button></div>
+                <div id="qpGrid"></div>
+            </div>
+        </div>
+        <div id="quizBrowse">
         <h3>HCIA-Datacom 基础（25 题）</h3>
         <details class="tr-faq-item quiz-item" data-ans="C">
             <summary>1. 路由器某接口开启DHCP服务器功能，DHCP客户端可能获取到以下哪个IP地址？</summary>
@@ -11379,6 +11405,854 @@
             <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
             <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
         </details>
+        <h3>HCIE 笔试 H12-891 补充（115 题）</h3>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2264. 以下关于Ping和Tracert作用的描述，正确的是哪一项?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Tracert与Ping的作用相同，只是名称不同而已</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">Tracert一定能够追踪到从源到目的地中间的每一跳IP地址</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Ping验证了从本端到对端的可达性，不代表对端到本端一定可达</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">Ping通过单向的icmpechorequest报文检测与对端的双向可达性</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2265. 以下哪些原因可能导致局域网同一VLAN内的主机无法互通?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">交换机上配置了错误的端口和MAC地址绑定</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">交换机上配置了端口隔离</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">交换机MAC地址学习错误</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">接口被人为shutdown或物理接口损坏</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2266. 已知SSH客户端采用用户名密码认证，在用户认证阶段，SSH客户端发送SSH_MSG_USERAUTH_REQUEST报文，该报文不含以下哪个字段？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">会话ID</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">用户名</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">认证方法</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">口令</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="CD">
+            <summary>2267. 在VXLAN场景中，为了减少VTEP之间的ARP报文泛洪，可以开启以下哪些特性？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">主机信息收集</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">端口隔离</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">本地ARP代理</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">ARP广播抑制</span></li></ul>
+            <div class="quiz-verdict"><b>答案：CD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2268. 防火墙双机热备场景下，以下哪种类型的报文需要配置安全策略？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">配置和表项备份报文</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">免费ARP报文</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">心跳链路探测报文</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">DHCP报文</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2269. 在VXLAN实现中，VNI与BD的映射关系是以下哪一项?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">N:M</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">1:N</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">N:1</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">1:1</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2270. 华为云广域网络解决方案中，能基于真实业务流量进行性能检测的技术是以下哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">TWAMP</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">iFIT</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Telemetry</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">BGPFlowSpec</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2271. 以下哪些操作可能会影响客户网络的正常运行？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">软件升级</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">路由协议配置变更</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">设备命名</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">硬件扩容</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2272. 防火墙双机热备场景下，当VGMP工作在负载分担模式时，为了避免在来回路径不一致的场景下回程流量因没有匹配到会话表项而丢弃的现象，防火墙需要开启以下哪种功能？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">手工批量备份</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">自动备份</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">开启BFD检测</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">会话快速备份</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2273. 从用户的角度出发，凡是影响业务的现象都可以定义为故障。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2274. VXLAN报文的VNI字段长度为24bit。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2275. 当采用DHCPOption148对交换机进行开局时，DHCP服务器不会向待开局交换机提供以下哪项信息？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">云管理平台的端口号</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">待开局设备的端口号</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">云管理平台的IP地址</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">待开局设备的IP地址</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2276. 在数据头部中，以下哪一字段不能用于简单流分类？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Protocol</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">802.1P</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">EXP</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">DSCP</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="BD">
+            <summary>2277. 以下关于MPLS转发机制的描述，正确的是哪些项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">如果TunnelID值不为0x0，则进入正常的IP转发流程</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">系统自动为给使用隧道的上层应用分配一个ID，也称为TunnelID</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">如果TunnelID值为0x0，则进入MPLS转发流程</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">当IP报文进入MPLS域时，首先查看的是FIB表</span></li></ul>
+            <div class="quiz-verdict"><b>答案：BD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2278. R1执行操作ping -a 10.1.1.1 10.5.16.2，以下关于该命令的描述，正确的是哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">ping包的源IP地址是R1的任意一个直连接口地址</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">ping包的源IP地址是10.1.1.1</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">ping包的源IP地址是R1指向10.5.16.2的最优IP路由的出接口地址，且不是10.1.1.1</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">ping包的目的IP地址是10.1.1.1和10.5.16.2</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2279. 使用iMaster NCE-Campus部署的VXLAN虚拟园区网络支持以下哪些外部网络类型?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">L2共享出口</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">L3独占出口</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">L2独占出口</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">L3共享出口</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2280. 以下哪些原因可能导致OSPF邻居无法达到Full状态?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">链路两端OSPF的网络类型不一致</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">邻居的RouterID相同</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">链路工作异常</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">接口OSPFMTU配置不同</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="BC">
+            <summary>2281. 以下关于OSPFv3报文格式的描述，正确的是哪些项?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Hello报文不再包含地址信息，携带InterfaceID</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">移除了Authentication、AuthType字段</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">OSPF版本号从2变成了3</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">Hello报文的option字段没有任何变化</span></li></ul>
+            <div class="quiz-verdict"><b>答案：BC。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2282. 在MA网络环境中，所有IS-IS路由器使能SR-MPLS功能，以下描述正确的是哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">DIS生成的LSP会描述网络中所有的IS-IS路由器</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">DIS将会搜集MA网络中每台设备的SRGB，并通告给其它路由器</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">如果使能SR-MPLS，则不需要选举DIS</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">DIS会产生特殊的NodeID</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2283. 流量整形只能用在出方向，作用是对输出报文的速率进行控制。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2284. DSCP的取值范围是0~63,其中部分取值有专有名称。以下哪种DSCP值代表EF？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">22</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">46</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">30</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">38</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2285. SSH用户认证阶段若采用了公钥认证，则该公钥需要提前传递给服务器端。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2286. 在进行企业广域承载网核心层设备的选择时，不需要考虑以下哪种因素？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">物理位置</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">业务量</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">节点数量</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">设备命名规则</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="BCD">
+            <summary>2287. 在HQos的场景中，流队列和用户队列可以使用以下哪些队列调度方式？(多选)</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">WFQ+WRR</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">WFQ</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">WFQ+PQ</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">PQ</span></li></ul>
+            <div class="quiz-verdict"><b>答案：BCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2288. GRE隧道有以下哪些优势？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">GRE隧道扩展了跳数受限网络协议的工作范围，支持企业灵活设计网络拓扑</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">GRE隧道可用于组建VPN网络</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">GRE隧道可以封装ARP报文</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">GRE隧道可以封装组播数据</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ACD">
+            <summary>2289. 以下哪些项是区分服务模型的常用技术?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">流量限速技术</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">广域网加速技术</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">拥塞避免技术</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">拥塞管理技术</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ACD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2290. 某企业的广域承载网中存在各种不同的业务，若想在网络出现拥塞时保证协议报文的转发和处理，则应该将协议报文的优先级设置为以下哪个？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">CS6/CS7</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">EF</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">BE</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">AF4</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2291. 基于VXLAN的虚拟化园区网络中，Edge节点是业务数据从物理网络进入VN的边界点，Edge节点会根据用户的IP地址将数据送往不同的VN。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2292. OSPF协议的LSA头部中包含了多个字段，其中链路状态类型（Link State Type）、链路状态ID（Link State ID）、通告路由器（Adv Router）三元组唯一地标识了一个LSA。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2293. SSH连接通常建立在TCP/IP连接上，少数情况下可建立在UDP连接上。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2294. 华为AR系列路由器配置IPsec隧道时，必需创建IPsec隧道接口，否则用户数据无法被加密。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2295. 中小型园区网络设计中当分支之间需要互访，且分支数量较多(过百)时，推荐使用以下哪项互联组网模型？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Full-Mesh(全互联)组网</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">Hub-Spoke组网</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Partial-Mesh(部分互联)组网</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">Direct组网</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2296. SRv6Policy可以在设备上静态配置，也可以由控制器上动态生成然后传递给设备。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ACD">
+            <summary>2297. 端口安全(PortSecurity)通过将部分MAC地址转换为安全MAC地址，阻止除安全MAC之外的主机通过本接口和设备通信，从而增强设备的安全性。以下哪些项属于安全MAC？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">StickyMAC地址</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">ProtectedMAC地址</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">安全静态MAC地址</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">安全动态MAC地址</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ACD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2298. 以下关于IS-IS设备配置LSP分片的目的的描述，正确的是哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">让该设备无法学习IS-IS路由信息</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">没有任何实际目的</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">让该设备无法建立IS-IS邻居</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">让该设备能够支持更多ISIS路由条目</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2299. 以下关于IPSG的描述，错误的是哪一项？单选</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">可以通过IPSG防止主机私自更改IP地址</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">IPSG可以开启IP报文检查告警功能，联动网管进行告警</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">IPSG可以防范IP地址欺骗攻击</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">IPSG是一种基于三层接口的源IP地址过滤技术</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2300. 在LDPsession建立过程中，主动方首先会发送Initialization信息进行参数的协商，如果被动方不接受协商参数，则将发送以下哪种消息？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">InitializationMessage</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">HelloMessage</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">KeepaliveMessage</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">ErrorNotificationMessage</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2301. 某中小型网络中部署OSPF协议，当查看某台设备的路由表时发现只存在直连路由。以下哪一项操作不可能引起该故障？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">配置的用户权限过低</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">端口地址配置问题</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">路由协议配置错误</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">路由策略配置有误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2302. 路由器根据转发表直接指导数据的转发。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2303. 当某一无线用户通过Portal认证之后，不支持对该用户授权以下哪项参数？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">free-rule</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">IP地址</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">ACL</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">UCL</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2304. 以下MPLS L3VPN跨域解决方案中，ASBR之间需要传送VPNv4路由的是哪一项？(单选)</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">OptionB</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">OptionD</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">OptionA</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">OptionC</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2305. 在华为SD-WAN解决方案中，CPE上线后会自动选择RR,不需要iMaster NCE-WAN控制器参与。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2306. 通过iMaster NCE-Campus部署的虚拟化网络场景中，配置完用户账号后，需要配置认证授权。认证授权的配置步骤不包括以下哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">认证规则</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">授权结果</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">认证结果</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">授权规则</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2307. 防火墙双机热备场景下，业务接口需要加入安全区域，心跳接口不需要加入安全区域。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2308. SSH连接建立需要依次经历多个阶段，以下描述正确的是哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">版本协商阶段、算法协商阶段、密钥交换阶段、用户认证阶段、会话交互阶段</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">版本协商阶段、密钥交换阶段、算法协商阶段、用户认证阶段、会话交互阶段</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">版本协商阶段、用户认证阶段、密钥交换阶段、算法协商阶段、会话交互阶段</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">版本协商阶段、用户认证阶段、算法协商阶段、密钥交换阶段、会话交互阶段</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2309. 基于DiffServ模型的QoS存在以下哪些问题？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">队列少，无法针对特定用户做SLA保障，无法提供确定性的时延保障</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">只是单跳行为，没有改变网络拓扑架构</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">不改变业务行为，单条流如果突发流量过大.依然会存在拥塞</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">无法为用户提供独立的物理资源</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2310. 在基于华为云园区网络解决方案的虚拟化园区网络场景中，虚拟网络通常根据园区的业务来划分，将独立的业务部署为一个VN,VN之间需要手工配置业务隔离。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2311. 在SR网络中，如果使用IS-IS传递SID，缺省情况下Level-2路由器发布的NodeSID只在同一个区域内传递。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2312. 部署BGP/MPLSIPVPN时，当两个VPN有共同的站点，则该共同站点一定不能与两个VPN其他站点使用重叠的地址空间。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2313. Protobuf全称为protocolbuffers，它是一种语言无关、平台无关、可扩展的序列化结构数据的方法，它可用于数据通信协议、数据存储等。相较于XML、JSON，Protobuf更注重数据序列化，更关注效率、空间、速度，导致可读性差。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2314. 对于Telemetry设备侧而言，Telemetry编码格式既支持GPB编码，也支持JSON编码。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABC">
+            <summary>2315. 以下关于BGP4+的描述，正确的是哪些项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">BGP4+通过MP_REACH_NLRI属性携带IPv6路由的前缀以及掩码长度</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">BGP4+通过MP_REACH_NLRI属性中的Network Address of Next Hop字段携带路由的下一跳地址</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">BGP4+中并不存在NEXT_HOP属性</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">BGP4+通过NEXT_HOP属性携带IPv6路由的下一跳地址</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABC。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2316. 对于无线商超、门店等场景，若想在给消费者提供无线接入的同时还可以向消费者推送门店活动等信息，则可以采用以下哪一项认证方式？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">PSK</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">Portal</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">MAC</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">802.1X</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2317. 通过BGPEVPN动态建立VXLAN隧道的场景中，BGPEVPNType2路由携带的RT值为对应的IPVPN实例的ExportRT值。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2318. 网络设备的统一监控和性能管理是运维平台的重要功能。设备的监控数据不包括以下哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">监控平面数据</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">管理平面数据</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">数据平面数据</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">控制平面数据</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2319. 在接口下配置IS-IS IPv6 cost 50，该命令的含义是以下哪项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">该接口的IS-IS IPv6的Level-1 cost为50</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">该接口的IS-IS IPv6的Level-1、Level-2 cost都为50</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">该接口的IS-IS IPv6的Level-2 cost为50</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">该接口的IS-IS IPv6的Level-1、Level-2 cost都为60</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2320. 遇到大型的网络割接项目，可以将其划分成多个相对独立、但是前后又有关联的小割接。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2321. 通过以下哪些方式可以将流量引入SR MPLS TE隧道？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">通过配置静态路由，将静态路由的出接口指定为SR MPLS TE的隧道接口</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">将SR MPLS TE隧道当做逻辑链路参与IGP路由计算</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">在策略路由的执行语句中，使用SR MPLS TE隧道接口作为出接口</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">通过配置隧道策略的方式</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2322. 在SSH连接建立的过程中，通信双方进行版本协商。双方发送的版本协商报文不包含以下哪一项数据？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">次协议版本号</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">主协议版本号</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">客户端设备类型</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">软件版本号</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2323. 流量整形使用的是以下哪种令牌桶技术？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">单桶单速</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">双桶双速</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">双桶单速</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">单桶双速</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2324. DU标签分发方式下，如果采用Liberal保持方式，则设备都会保留所有LDPPeer分发的标签，无论该LDPPeer是否为到达目的网段的最优下一跳。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2325. 某公司主要有两种网络业务：1.基于UDP的实时视频流业务2，基于TCP的FTP下载业务。该公司的网络管理员经常收到投诉表示公司的FTP业务下载很慢，或者时快时慢。导致该问题的原因可能是哪些项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">设备对于FTP做了流量限速，且限速过小</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">视频业务优先级较高，抢占了FTP业务的带宽</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">设备对于FTP业务进行了PQ调度，对于视频业务使用了WFQ调度，导致FTP带宽被抢占</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">设备使用了尾丢弃技术，导致TCP全局同步影响FTP速率</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2326. 以下哪一项是OSPFv3中泛洪范围为整个自治系统内的LSA?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Inter-Area-Prefix-LSA</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">AS-external-LSA</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Link-LSA</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">Intra-Area-Prefix-LSA</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2327. 公钥是公开的，无需保密。私钥是由个体持有的，不对外公开和传播。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2328. 使用BGPEVPN作为VXLAN的控制平面，可以完全避免VXLAN网络中的流量泛洪，如ARP广播报文。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2329. 网络准入认证可以根据实际需求部署在网络的不同层次，相比较在网络的汇聚层或核心层部署认证，在接入层部署认证更有利于实现权限的细颗粒度管理和网络的高安全性。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2330. iMaster NCECampus控制器不支持通过SNMP纳管设备。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2331. 以下哪一项描述不会引起VRRP备份组震荡？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Backup设备接口丢包</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">传输VRRP通告报文的链路震荡</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">通告报文的时间间隔过小</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">两端的VRRP备份组抢占延时配置不一致</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2332. 在基于华为云园区网络解决方案的虚拟化园区网络场景中，Edge节点是业务数据从物理网络进入VN的边界点，根据用户所属的VLAN进入不同的VN。以下关于动态授权VLAN的描述中，错误的是哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">若无线用户通过Portal认证，则该用户的接入VLAN是下发到设备上的授权VLAN</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">若无线用户通过802.1x认证，则该用户的接入VLAN是下发到设备上的授权VLAN</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">若有线用户通过MAC认证，则该用户的接入VLAN是下发到设备上的授权VLAN</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">若有线用户通过802.1x认证，则该用户的接入VLAN是下发到设备上的授权VLAN</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2333. 同一台设备上，拥塞避免优于拥塞管理。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2334. 在华为SD-WAN组网方案中，RR必须使用独立设备，不能与CPE部署在同一台设备上。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2335. 缺省情况下，以下哪种安全MAC地址类型的表项在设备重启后会丢失？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">stickyMAC地址</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">黑洞MAC地址</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">安全静态MAC地址</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">安全动态MAC地址</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2336. 当DHCP客户端与DHCP服务器之间存在中继设备时，如果DHCP服务器全局地址池中的IP地址与中继设备上连接客户端的VLANIF接口的IP地址不在同一个网段，则会引起DHCP故障</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2337. 若在园区网络中部署了网络准入控制，当某一终端设备未通过准入认证时，该终端无法访问所有的网络资源。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2338. BGP/MPLSIPVPN只能使用LDP来构建公网隧道。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2339. 在业务随行中，若认证点设备和策略执行点设备属于同一台设备，需要通过订阅IP-Group表项来查看用户IP-Group信息。(判断)</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2340. 在IPv4网络向IPv6网络过渡后期IPv6网络已被大量部署，而IPv4网络只是被IPv6网络隔离开的局部网络，使用以下哪种技术可实现IPv4网络通过IPv6公网访问其他IPv4网络？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">6PE</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">ISATAP隧道</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">NAT64</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">IPv4overIPv6隧道</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2341. Telemetry数据订阅定义了数据发送端和数据获取端的交互关系，以下哪项不属于Telemetry静态订阅的流程？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">分析器分析读取到采样数据，并将分析结果发给控制器</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">支持Telemetry的设备在完成GRPC服务的相关配置后，由采集器下发配置到设备，完成数据采集</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">网络设备依据控制器的配置要求，将采集完成的数据，上报给采集器进行接收和存储</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">分析器读取采集器存储的采样数据</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2342. 通过iMaster NCE-Campus部署的虚拟化园区网络场景中，以下关于"添加设备"的描述中，错误的是哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">iMaster NCE-Campus支持通过设备类型添加设备</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">iMaster NCE-Campus支持通过设备角色添加设备</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">iMaster NCE-Campus支持通过设备ESN码添加设备</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">iMaster NCE-Campus支持批量添加设备</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2343. 以下MPLS L3VPN跨域解决方案中，ASBR之间不需要运行MPLS的是哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">OptionA</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">OptionD</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">OptionB</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">OptionC</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2344. 在基于华为云园区网络解决方案的中小型园区网络中，控制器部署模式推荐使用On-Premise模式。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2345. 除了虚连接之外，OSPFv3的Hello报文源IPv6地址是以下哪种类型的IPv6地址？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">唯一本地地址</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">全球单播地址</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">IPv6任播地址</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">链路本地地址</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2346. IETF利用OSPF扩展性强的特点，对OSPF的功能进行了扩展，使其能够支持IPv6网络，功能扩展后的协议称为OSPFv3。OSPFv3与OSPFv2可以兼容。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2347. 以下哪一项不是缓存队列的丢弃策略？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">WRR</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">尾丢弃</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">WRED</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">RED</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2348. 以下关于802.1X认证的描述中，正确的有哪些项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">当使用EAP中继方式时，EAP报文被网络接入设备直接封装到RADIUS报文中（EAP over RADIUS，简称为EAPOR），网络接入设备通过EAPOR与AAA服务器进行认证、授权和计费</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">当使用EAP终结方式时，EAP报文在网络接入设备端终结并重新封装到RADIUS报文中，网络接入设备和AAA服务器之间利用标准RADIUS协议完成认证、授权和计费</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">802.1X认证使用EAPOL（Extensible Authentication Protocol over LAN，局域网可扩展认证协议）实现客户端、设备端和认证服务器之间认证信息的交换</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">EAPOL定义了在使用IEEE 802.3协议的网络上的EAP封装，在使用IEEE 802.11协议的网络上需要使用EAPOW来实现EAP封装</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2349. 在VXLAN-L3网关上存在远端主机的32位主机路由的前提下，该L3网关可以在VBDIF接口下开启本地ARP代理，减少ARP报文的广播。对于前往该远端主机的报文，该L3网关将会匹配主机路由进行三层转发。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2350. LDP会话用于LSR之间交换标签映射、释放等消息。以下关于LDP会话建立过程的描述，正确的是哪些项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">两台LSR之间通过交换Hello消息来触发LDPsession的建立</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">KeepAliveMessage用来监控LDPSession的TCP连接的完整性</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">InitializationMessage用来在LDPSession建立过程中协商参数</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">当入节点LSR收到标签映射消息时，就完成了LDP会话的建立</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2351. 园区的WLAN组网构架中，以下哪一项组网中AP可以独立工作，也可以管理少量AP，实现基本的漫游功能，并且成本较低，对网络维护人员的技术要求低？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">FATAP</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">敏捷分布式AP</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">LeaderAP</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">AC+FITAP</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2352. 在客户端SSH登陆仅配置了用户名密码认证的服务器的过程中，不会经过密钥交换阶段(不会产生密钥)。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2353. 在割接的测试阶段中，表明已经完成测试的标准是以下哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">测试网络业务正常为标准</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">网络承载的上层应用业务测试正常为标准</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">IP设备的配置查看结果正常为标准</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">查看网络运行正常为标准</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2354. 在进行WLAN规划设计时，对于2.4G频段，建议选择1、6、11信道，如果是高密场景可以采用1、5、9、13，但对于5G频段建议相邻AP高低频信道错开。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2355. 以下关于BGP/MPLSIPVPN数据转发的描述，错误的是哪一项?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">PE发给CE的数据为IPv4报文</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">数据转发时的内层标签由MP-BGP分配</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">数据在BGP/MPLSIPVPN骨干网传递时，总是携带两层标签</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">数据转发时的外层标签可由LDP分配</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2356. 华为云园区网络解决方案的中小型园区场景中，针对无线用户支持多种限速方式，以下哪一项方式适合针对每个用户流量进行精细化管控的场景。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">基于用户的限速</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">基于射频的限速</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">基于ACL的限速</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">基于SSID的限速</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2357. 以下哪些原因可能会引起IS-IS邻居关系故障？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">链路两端的设备配置的SystemID相同</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">链路两端的接口的IP地址不在同一网段</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">建立IS-ISLevel-1邻居时，链路两端设备的区域号不匹配</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">链路两端的IS-ISLevel不匹配</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2358. 在SSH连接的建立过程中，服务端和客户端双方需要协商多种算法，以下哪种算法可用于SSH用户认证过程？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">aes128-ctr</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">3des-cbc</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">ssh-dss</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">hmac-sha1</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2359. SR-MPLSTE隧道的路径可以由控制器或者隧道头节点计算得出。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="BC">
+            <summary>2360. 以下哪种MPLS L3VPN跨域解决方案中，VPN用户的数据在AS之间转发时需要携带MPLS标签？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">OptionA</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">OptionB</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">OptionC</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">OptionD</span></li></ul>
+            <div class="quiz-verdict"><b>答案：BC。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2361. 某企业希望对上网流量进行集中安全管控，则以下哪一项上网方式比较合适？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">按优先级上网</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">本地上网</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">混合上网</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">集中上网</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2362. 割接前的信息采集可以用于判断割接前后业务是否正常。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2363. 传统的BGP-4只能管理IPv4单播路由信息，MP-BGP为了提供对多种网络层协议的支持，对BGP-4进行了扩展。其中，MP-BGP对IPv6单播网络的支持特性称为BGP4+，BGP4+通过Next_Hop属性携带路由下一跳地址信息。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2364. NETCONF协议提供一套管理网络设备的机制,可以分为以下哪些层？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">加密传输层、消息层、操作层、内容层</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">加密传输层、消息.层、配置层、内容层</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">安全传输层、消息层、配置层、内容层</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">安全传输层、消息层、操作层、内容层</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2365. 华为网络设备OPS功能集成了哪种语言的运行环境？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Java</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">c语言</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Python</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">C++</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2366. MPLS L3VPN跨域OptionB解决方案中，ASBR一定要关闭RT过滤功能，否则无法传递任何VPNv4路由。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2367. 当IPv6有且只有一个拓展头部SRH(SegmentRoutingHeader)时，IPv6基础头部中的NextHeader字段取值为以下哪一项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">50</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">51</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">43</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">41</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2368. 以下哪一种协议不支持SR-MPLS</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">IS-IS</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">BGP</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">OSPF</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">RSVP-TE</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2369. OSPFv2演进到OSPFv3时LSA格式及作用完全相同，只是LSA中的网络层地址由IPv4变为IPv6</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABC">
+            <summary>2370. SRv6相较于SR MPLS有更强的网络编程能力，这种能力体现在SRH的哪些字段？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Flags</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">Optional TLV</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Segment List</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">一个SRv6 SID</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABC。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2371. 在广域承载网络调优场景中，当控制器进行路径计算后，可选择是否将计算结果应用到网络，控制器不支持通过以下哪种技术下发算路结果？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">PCEP</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">BGPSRPolicy</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">NETCONF/YANG</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">BGP-LS</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2372. 在华为SD-WAN解决方案中，使用以下哪种协议上报设备性能数据？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">NetFlow</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">BGP</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">HTTP/2</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">SNMP</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2373. 在MA网络中，如果使用IS-IS发布AdjacencySID，由于每一台IS-IS路由器都会发布AdjacencySID，所以此时不需要选举DIS。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2374. 华为SD-WAN解决方案支持以下哪些ZTP开局方式？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">邮件开局</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">命令行开局</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">DHCP开局</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">U盘开局</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2375. 假设你需要部署一家医院病房区的无线网络，以下哪一项的部署方式最适合低成本地实现无线覆盖？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">LeaderAP</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">云管理AP</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">敏捷分布式AP</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">AC+FITAP</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="BCD">
+            <summary>2376. 某园区同时部署了IPV4和IPv6网络进行业务测试，运行IS-IS实现网络的互联互通。IS-IS路由协议具有良好的扩展性，在现网中得到广泛的应用。以下关于IS-IS扩展性的描述，正确的是哪些项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">NLPID是IS-IS为了支持IPv6新增的一种TLV</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">IS-IS使用TLV结构构建报文，使IS-IS更具灵活性和扩展性</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">IS-IS为了支持IPv6,需要新增TLV携带IPv6地址信息</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">对于IS-IS而言,增加新特性只需增加新的TLV即可</span></li></ul>
+            <div class="quiz-verdict"><b>答案：BCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2377. BIER作为新型的转发技术，采用基础的IGP路由协议和单播路由转发机制，使得组播接受者和组播路由器之间不需要再运行IGMP。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2378. 下面是路由器Huawei的部分输出配置，关于该部分配置描述正确的是： [Huawei]ip ip-prefix P1 index 5 deny 10.0.0.0 8 greater-equal 8 less-equal 32 [Huawei]ip ip-prefix P1 index 10 deny 172.16.0.0 12 greater-equal 16 less-equal 32 [Huawei]ip ip-prefix P1 index 15 deny 192.168.0.0 16 greater-equal 16 less-equal 32 [Huawei]ip ip-prefix P1 index 20 permit 0.0.0.0 16 less-equal 32 [Huawei]bgp 100 [Huawei-bgp]peer 12.12.12.2 ip-prefix P1 export</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">该路由器在向BGP邻居12.12.12.2通告自己的BGP路由时，会过滤掉所有路由</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">该路由器在向BGP邻居12.12.12.2通告自己的BGP路由时，会过滤掉172.16.0.0/12（172.16.0.0~172.31.255.255）的路由</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">该路由器在向BGP邻居12.12.12.2通告自己的BGP路由时，会允许通告10.0.0.0/8的路由</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">该路由器在向BGP邻居12.12.12.2通告自己的BGP路由时，会允许通告172.16.0.0/12的路由</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <h3>H12-831 深挖补充（54 题）</h3>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2379. 为了支持多拓扑功能，IS-IS新增加了以下哪一种TLV?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">229号TLV</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">236号TLV</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">129号TLV</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">232号TLV</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="C">
+            <summary>2380. 流量接入骨干网时需进行VPN隔离，此时某PE路由器接口配置如下所示，若管理员需要将该接口绑定到VPN1，且接口IP地址保持不变，那么以下关于管理员操作的描述，正确的是哪一项? interface GigabitEthernet 0/0/1 ip address 192.168.100.2 24</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">管理员在接口视图下键入命令ip binding vpn-instance VPN1后，还需要绑定VPN1的RD值</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">管理员在接口视图下键入命令ip binding vpn-instance VPN1后，还需要绑定VPN1的RT值</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">管理员在接口视图下键入命令ip binding vpn-instance VPN1后，还需要重新配置接口IP地址</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">管理员在接口视图下键入命令ip binding vpn-instance VPN1即可</span></li></ul>
+            <div class="quiz-verdict"><b>答案：C。</b> <span class="quiz-exp">执行ip binding vpn-instance命令时，如果你将某个接口与一个VPN实例进行绑定，那么原本这个接口上已经设置好的IP地址、路由协议等网络层面的特性就会被清除掉。换句话说，这些设置会失效。如果你之后还需要这些特性，你需要手动重新进行配置。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2381. 管理员为了防止广播风暴问题导致流量泛洪，准备在设备接口视图的入方向部署流量抑制功能，那么此时可以按照以下哪些参数对广播报文进行流量抑制?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">比特速率</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">包速率</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">MTU值</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">百分比</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="CD">
+            <summary>2382. IPSG能够防御IP地址欺骗攻击，那么以下关于IPSG的描述，错误的有哪些项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">IPSG可以利用DHCP Snooping绑定表对报文进行匹配检查</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">IPSG的信任接口/非信任接口就是DHCP Snooping中的信任接口/非信任接口</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">IPSG支持在二层物理接口或者VLAN上应用，也支持在三层物理接口或VLANIF等逻辑接口上应用</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">IPSG可以匹配检查主机发送的IP、ARP、PPPoE等报文</span></li></ul>
+            <div class="quiz-verdict"><b>答案：CD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2383. MPLS支持承载多种网络协议业务，包括单播IPv4业务、组播IPv4业务、单播IPv6业务、组播IPv6业务等。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">MPLS（多协议标签交换）是一种用于数据包交换的网络技术，它支持承载多种网络协议业务，包括单播IPv4业务、组播IPv4业务、单播IPv6业务、组播IPv6业务等。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2384. 网络工程师需要撰写一份设备升级指导书，在该指导书中需要包括以下哪些内容？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">新旧版本之间的命令变化</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">获取版本文件的途径</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">修改sysname的方法</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">版本回退的操作流程</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">修改sysname的命令是唯一的，不需要写；如果新版本的系统运行不稳定或出现了其他问题，网络工程师可能需要执行版本回退。指导书中包含此内容可以帮助他们更容易实现此操作； 一些命令可能在新版本中有所改变，或有新的命令可以使用。这些信息可以帮助网络工程师更顺利地使用新版本； 帮助网络工程师知道从何处下载新的版本文件，这也是升级过程中的关键一步。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2385. 某台IS-IS路由器的进程中配,置了"set-overload"命令，缺省情况下，该路由器重启后，经过多长时间退出过载状态?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">900s</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">600s</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">500s</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">1200s</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2386. MP_REACH_NLRI的地址族信息域由2字节的地址族标识AF1和1字节的子地址族标识SAFI组成。当BGP-IPv4单播地址族下传递公网IPv4路由时，SAFI是1，当BGP-IPv6单播地址族下传递公网IPv6路由时，SAFI也是1。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2387. 网络管理员在接入交换机上部署了DHCP Snooping功能，其中以下哪些方案可以用来降低攻击者恶意申请IP地址，导致DHCP server拒绝服务的影响?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">配置DHCP Snooping检查DHCP Request报文中的CHADDR字段</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">通过DHCP Snooping限制交换机接口学习MAC地址数量</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">将交换机上与合法DHCP Server互联的接口设为信任接口</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">开启设备根据DHCP Snooping绑定表生成接口的静态MAC表项功能</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">将交换机上与合法DHCP Server互联的接口设为信任接口只能确定合法的DHCP服务器的接入方向，并不会降低攻击者恶意申请IP地址。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="CD">
+            <summary>2388. MPLS网络中的三台设备已成功建立了LDP会话，此时管理员配,置或修改以下哪些信息，会导致本地LDP会话重新建立?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">配置PHP特性</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">配置MPLS对TTL的处理模式</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">修改LDP传输地址</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">修改标签发布方式</span></li></ul>
+            <div class="quiz-verdict"><b>答案：CD。</b> <span class="quiz-exp">修改LDP传输地址和修改标签发布方式的更改会影响到设备之间的通信方式和会话状态，从而触发重新建立会话的过程。而配置PHP特性和MPLS对TTL的处理模式，通常情况下不会影响到LDP会话的建立和维持，因此不会导致重新建立。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2389. 在配置VLAN聚合时，将Sub-VLAN加入Super-VLAN之前，必须删除该Sub-VLAN对应的VLANIF接口。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">在配置VLAN聚合时，将Sub-VLAN加入Super-VLAN之前，必须删除该Sub-VLAN对应的VLANIF接口。这是因为在将一个VLAN加入另一个VLAN聚合时，必须确保两者在物理层上是分离的。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2390. 华为NetEngine AR6120和AR6121均有两个业务接口卡槽位，且这两个槽位可以合并为1个槽位。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2391. 为了保证BGP协议免受攻击，可以在BGP邻居之间使用MD5认证来降低被攻击的可能性。MD5算法配置简单，配置后生成单一密码，需要人为干预才可以更换密码。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2392. OSPF与BFD联动就是将BFD和OSPF协议关联起来，加快OSPF协议对于网络拓扑变化的响应。BFD状态变为UP后，OSPF邻居状态才能达到Full状态。BFD状态变为Down后，OSPF邻居状态才能变为Down状态。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">OSPF邻居先通过Hello报文完成状态机转换，达到Full状态后，才会触发BFD会话建立，最终BFD状态变为UP。并非BFD先UP，OSPF才能进入Full状态。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2393. OSPF邻居之间周期性发送Hello报文建立和维护邻接关系，并且Hello定时器的时间间隔要保持一致，否则不能建立邻接关系。为了加速OSPF收敛，网络工程师可以将Hello报文的时间间隔设置为1ms。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2394. BGP协议支持使用"filter-policy acl-nunber import"命令对接收的路由信息进行过滤，acl-number的取值范围是2000-3999。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">acl-number的取值范围是2000-2999</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2395. 当IP报文进入MPLS域中，入节点会检查源IP地址对应的Tunnel ID，当Tunnel ID不为0x0时，入节点会对该报文执行MPLS转发</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2396. MAC地址表中的表项分为动态表项、静态表项和黑洞表项。同时交换机的MAC地址表中还存在一种业务类型的MAC地址表项，这类表项一般是通过动态表项转换来的。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2397. 在MPLS网络中，用LSR ID来唯一标识一个LSR（Label Switching Router），LSR ID缺省为设备某个物理接口IP地址，可以手工配置为Loopback接口地址。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">缺省情况下没有LSR ID，必须手工配置为设备上存在的IP地址。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2398. MPLS根据数据的转发方向确定上、下游关系，MPLS标签报文从上游LSR发出，被下游LSR接收并处理;同理，MPLS标签的发布也是从上游向下游逐个分配。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2399. 在执行割接项目时，网络工程师可集中在客户的网络维护中心进行远程操作，并且指导现场施工人员完成硬件相关的操作，例如设备上电、设备连线等。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">在执行割接项目时，网络工程师确实可以在客户的网络维护中心进行远程操作。在大型网络环境中，许多任务都可以通过远程管理软件或系统进行。例如，配置更改、软件更新和故障排除等操作都可以远程完成。同时，如果需要进行更具物理性质的操作，例如设备上电、设备连接线路等，网络工程师可以通过电话或视频会议等方式指导现场施工人员进行。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2400. 虽然广播网中IS-IS同一网段上的同一级别的路由器之间都会形成邻接关系，即包括所有的非DIS路由器之间也会形成邻接关系。但在IS-IS与BFD联动的实现上，只在DIS和非DIS之间建立BFD会话，非DIS之间不启动BFD会话。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2401. AS-path属性是BGP协议的私有属性，“if-match as-path-filter“命令仅对BGP路由有效。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2402. 当Is-IS网络中有多条冗余链路时，可能会出现多条等价路由，针对等价路由中的某一条路由，网络管理员可以通过"nexthop x.x.x.x weight value”命令调整其优先级，value值越小，表示优先级越高。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2403. OSPFv3报文封装在IPv6报文内，可以采用单播、组播和广播的形式发送。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="CD">
+            <summary>2404. OSPF协议要求同一个区域中的路由器保存相同的链路状态数据库LSDB。随着网络上路由数量不断增加，一些路由器由于系统资源有限，不能再承载如此多的路由信息，这种状态就被称为数据库超限。假如OSPF网络中所有路由器均配置了“lsdb-over flow-limit number 7”，则以下哪些场景可能会导致路由器进入overflow状态?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">Type3 LSA数量超过7条</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">Type4 LSA数量超过7条</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Type7 LSA数量超过7条</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">Type5 LSA数量超过7条</span></li></ul>
+            <div class="quiz-verdict"><b>答案：CD。</b> <span class="quiz-exp">lsdb-overflow-limit命令用来设置OSPF的LSDB中External LSA的最大条目数。当OSPF引入的外部路由（Type5 LSA和Type7 LSA）数量超过允许的范围，会导致超出的外部路由无法得到正常处理，丢失引入的路由。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2405. 根据本地维护的LSDB，运行OSPF协议的设备通过SPF算法计算出以自己为根的最短路径树，并根据这一最短路径树决定到目的网络的下一跳。如果网络频繁变化，可以将SPF计算的最长间隔设置为0，从而提升路由收敛速度</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">SPF计算的最长间隔是为了避免在网络状态频繁变化时导致计算过于频繁从而消耗过多计算资源。将它设置为0意味着任何微小改动都会引发立即的SPF计算，这反而可能导致路由器的CPU负载过重，严重影响设备性能和网络稳定性。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2406. 在MPLS网络中，当一台LSR(Label SwitchingRouter)接收到对端发送过来的Hello消息后，会建立LDP邻接体关系，其中Hello消息会采用组播或单播的形式发送。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">当一台LSR接收到对端发送的Hello消息后，会建立LDP邻接关系，并且Hello消息的确可以采取组播或单播两种形式发送。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2407. 随着企业网络规模的不断扩大，某一个企业计划将分散部署的服务器集中移动到同一个机房统一管理，在搬迁的某一个阶段，工作内容为硬件搬迁。在此阶段，网络工程师不需要执行设备调测，因此网络工程师无需制定割接方案。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">机房搬迁虽然不需要执行设备调测，制定迁接方案仍然是必要的。迁接方案不仅仅关注设备的调试，而且包括设备的拆卸、包装、搬运、安装，以及确保设备在搬迁过程和搬迁后到达新位置后可以正常工作。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2408. 在BGP/MPLS IP VPN网络中，CE和PE设备之间只能通过IGP或BGP协议进行路由打通。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2409. 为防止攻击者伪造BGP报文对设备进行攻击，可以通过配置GTS功能检测IP报文头中的TTL值的范围来对设备进行保护。如果某台设备配置了“peer x.x.x.x valid-ttl-hops 100”，则被检测的报文的TTL值有效范围为[155，255].</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2410. IP报文在MPLS网络中经过的路径称为标签交换路径LSP,LSP是一个双向路径，指明了数据流的传递方向。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2411. MpLs支持多层标签嵌套，当设备收到MPLS报文后，会先处理靠近二层首部的标签，即栈顶MPLS标签。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2412. 在BGP/MPLS IP VPN网络中，为了保留引入的OSPF路由信息，BGP在MP_REACH_NLRI属性中携带Domain ID来标识和区分不同的OSPF域</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="D">
+            <summary>2413. 网络工程师在设备上输入"dir"，获取到以下选项中的文件名，请问以下哪一项最有可能是设备的版本文件?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">V300R022000SPC100.cfg</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">startup_v1.rdb</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Ca.cer</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">V300R022C00SPC100.cc</span></li></ul>
+            <div class="quiz-verdict"><b>答案：D。</b> <span class="quiz-exp">在华为设备中，系统软件的版本文件通常以 “.cc” 为扩展名；“startup_v1.rdb” 是数据库文件，通常用于存储启动配置信息，而不是版本信息。；.cfg 是配置文件；.cer 是证书文件.</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2414. 为了保证BGP协议免受攻击，可以在BGP邻居之间使用Keychain认证来降低被攻击的可能性。其中keychain具有一组密码，可以根据配置自动切换，适用于对安全性能要求比较高的网络。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2415. 设备产生的信息可以向控制台、远程终端、Log缓冲区、日志文件、SNMP代理等方向输出信息。缺省情况下，以下哪些输出方向可接收trap信检查标记?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">控制台</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">远程终端</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">Trap缓冲区</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">SNMP代理</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2416. 在大型BGP网路中，对等体的数目众多，配置和维护极为不便。对于存在相同配置的BGP对等体，可以将它们加入一个BGP对等体组进行批量配置，简化管理的难度，并提高路由发布效率。配置IBGP对等体组时，不需要指定对等体组的AS号，配置EBGP对等体组时，必须指定对等体组的AS号。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2417. 在创建IPv6静态路由时，对于点到点接口，必须指定出接口。对于广播类型接口，必须指定下一跳。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2418. 当网络中短时间内出现大量MAC地址漂移现象，一般是因为网络中存在环路，可以通过STP生成树协议消除二层环路。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2419. LSR(Label Switching Router)通过LDP发现机制发现LDP对等体，从而建立LDP会话。以下关于LDP会话的描述，正确的有哪些项?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">LSR通过发送组播或单播Hello消息发现LDP对等体</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">LSR基于UDP发送Hello消息</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">传输地址较大的LSR主动发起建立TCP链接</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">LSR基于LDP发现机制可以建立本地LDP会话或远端LDP会话</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2420. 在CE多归属场景，若P使能了BGP的AS号替换功能，还可以配置SOO特性来避免环路，即在PE与CE的EBGP对等体通过命令peer soo使能该特性。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">在BGP/MPLS IP VPN中，SOO属性用于防止路由反向传播回原VPN而引发的环路。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2421. 使用“display ospfv3 peer verbose”查看OSPFv3邻居信息，在输出信息中可以看到对端的Router ID，对端接口的全局单播地址，邻居的状态等内容。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2422. 在路由器上使用“display current-configuration |include 10.0.2.*”命令，可以看到当前配置中包含“10.0.2”的全部信息。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">使用“display current-configuration | include 10.0.2.”命令可以查看当前配置中包含“10.0.2”开头的所有信息。在这里"|"代表管道，表示将前一个命令的输出作为后一个命令的输入。"include"用于查询包含特定字符串的行；而"10.0.2.“则是所要查询的内容；”*"代表零个或多个字符</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="A">
+            <summary>2423. LSP快速扩散特性可以加快LSP的扩散速度，正常情况下，当IS-IS收到其它路由器发来的LSP时，如果此LSP比本地LSDB中相应的LSP要新，则更新LSDB中的LSP，并用一个定时器定期将LSDB内已更新的LSP扩散出去，而使能了LSP快速扩散特性的设备收到一个或多个较新的LSP时，在路由计算之前，先将小于指定数目的LSP扩散出去，加快LSDB的同步过程。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：A。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2424. 在MPLS网络中，管理员同时部署了端到端的QoS功能，那么MPLS网络中的倒教第二跳设备可以基于PHP特性将MPLS标签弹出，从而让Egress能够基于内层报文的QoS优先级进行报文处理。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">部署QoS的场景下，标签被弹出后，其中的优先级也会一并丢失。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2425. 在同一个交换机接口上，管理员只能配置对广播、未知组播、未知单播、已知组播和已知单播报文中的一种进行流量抑制。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">在一般的现代交换机上，网络管理员可以同时对广播、未知组播、未知单播、已知组播和已知单播报文进行流量抑制。这些类型的流量抑制可以单独或者同时被应用到交换机接口上，这有助于防止交换机接口被特定类型的流量淹没，从而保护网络质量。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2426. 每个OSPFv3路由器都会为每个链路产生一个Link-LSA，描述此链路上的link-local地址、IPv6前缀地址以及接口编号等信息，并提供将会在Network-LSA中设置的链路选项，它仅在本链路内传播。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">Link-LSA是作用于本地链路的，没有描述接口编号信息</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABCD">
+            <summary>2427. 某台BGP路由器收到一条BGP路由，其携带的AS_Path属性为“100 200 300”。如果该路由器想要拒绝这条路由，可以使用以下哪些as-path-filter?</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">ip as-path-filter 1 deny .*</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">ip as-path-filter 1 deny 200</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">ip as-path-filter 1 deny 00$</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">ip as-path-filter 1 deny 00.*30</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABCD。</b> <span class="quiz-exp">对 AS_Path 串 "100 200 300" 逐条验证： A .* 匹配任意串→命中拒绝； B 200 命中子串"200"→拒绝； C 00$ 要求串以"00"结尾，"100 200 300"末两位恰为"00"（来自 300）→命中拒绝； D 00.*30 含"00"（100/200/300 中均有）且含"30"（300）→命中拒绝。 故 A/B/C/D 四条均拒绝该路由，正确为 ABCD。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2428. 如果交换机连接的用户变动比较频繁，可以通过端口安全把动态MAC地址转换为Sticky mac地址。这样可以在用户变动时，通过表项老化及时清除绑定的旧MAC地址表项。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2429. 在BGP/MPLS IP VPN网络中，两个站点的CE设备之间需建立MP-EBGP对等体关系，从而实现VPN路由端到端的传递</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">端到端的VPN路由是通过PE设备，而不是直接通过CE设备来实现的。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="ABD">
+            <summary>2430. 设备作为SSH客户端登录其他设备，使用公钥认证登录失败，可能的原因有以下哪些项？</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">服务器上保存的用户公钥不正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">客户端未使能首次认证功能</span></li><li class="quiz-opt" data-k="C"><span class="quiz-opt-k">C</span><span class="quiz-opt-t">客户端上保存的服务器私钥不正确</span></li><li class="quiz-opt" data-k="D"><span class="quiz-opt-k">D</span><span class="quiz-opt-t">缺少本地密钥对</span></li></ul>
+            <div class="quiz-verdict"><b>答案：ABD。</b> <span class="quiz-exp">客户端不会保存服务器的私钥。私钥应该只留在服务器上，并保持秘密。客户端只需要知道服务器的公钥，以便在连接过程中验证服务器的身份。</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2431. 当交换机配置了端口隔离功能后，缺省情况下，属于同一VLAN的不同主机无法进行一层和三层通信。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">原页无解析</span></div>
+        </details>
+        <details class="tr-faq-item quiz-item" data-ans="B">
+            <summary>2432. 为了保证LDP消息的可靠发送，LDP的Discovery消息、Session消息、Advertisement消息和Notification消息都使用TCP传输。</summary>
+            <ul class="quiz-opts"><li class="quiz-opt" data-k="A"><span class="quiz-opt-k">A</span><span class="quiz-opt-t">正确</span></li><li class="quiz-opt" data-k="B"><span class="quiz-opt-k">B</span><span class="quiz-opt-t">错误</span></li></ul>
+            <div class="quiz-verdict"><b>答案：B。</b> <span class="quiz-exp">为保证LDP消息的可靠发送,除了Discovery(Hello)消息使用UDP(端口646)外,LDP的Session消息、Advertisement消息和Notification消息都使用TCP(端口646)传输。</span></div>
+        </details>
+        </div>
     </div>
     <style>
 .quiz-scorebar{display:none;margin:0 0 18px;padding:10px 16px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-card);color:var(--text-secondary,#94a3b8);font-size:.95rem}
@@ -11401,6 +12275,60 @@
 .quiz-multi-tag{font-style:normal;font-size:.78em;font-weight:700;color:var(--accent-warning);border:1px solid var(--accent-warning);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .quiz-item>summary{min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(min-width:640px){.quiz-check{width:auto;display:inline-block}}
+/* 刷题练习器样式（quiz-bank.html 刷题模式）—— 依赖主题变量，无 JS 时容器 hidden 不渲染 */
+.quiz-tabs{display:flex;gap:8px;margin:4px 0 16px}
+.quiz-tab{flex:1;min-height:44px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-card);color:var(--text-secondary,#94a3b8);font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.quiz-tab-on{border-color:var(--accent-primary);color:var(--accent-primary);background:rgba(0,212,255,.08)}
+.qp-modes{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
+.qp-modes::-webkit-scrollbar{display:none}
+.qp-mode{flex:none;min-height:40px;padding:8px 16px;border:1px solid var(--border-color);border-radius:999px;background:var(--bg-card);color:var(--text-secondary,#94a3b8);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.qp-mode-on{border-color:var(--accent-primary);color:var(--accent-primary);background:rgba(0,212,255,.08);font-weight:700}
+.qp-progress{margin-top:10px;font-size:14px;color:var(--text-secondary,#94a3b8);line-height:1.6}
+.qp-progbar{height:6px;background:var(--border-color);border-radius:3px;margin-top:8px;overflow:hidden}
+.qp-progbar i{display:block;height:100%;width:0;background:var(--accent-primary);transition:width .3s}
+.qp-card{margin-top:16px;padding:18px;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-card)}
+.qp-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qp-no{font-weight:700;color:var(--accent-primary)}
+.qp-group{font-size:12px;color:var(--text-secondary,#94a3b8);border:1px solid var(--border-color);border-radius:999px;padding:2px 10px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qp-fav{margin-left:auto;flex:none;min-height:36px;padding:6px 14px;border:1px solid var(--accent-warning,#f59e0b);border-radius:999px;background:transparent;color:var(--accent-warning,#f59e0b);font:inherit;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qp-fav-on{background:var(--accent-warning,#f59e0b);color:#fff}
+.qp-stem{margin:14px 0 4px;line-height:1.75;font-size:16px;white-space:pre-wrap}
+.qp-opts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.qp-opts.qp-locked{pointer-events:none}
+.qp-opt{display:flex;align-items:flex-start;gap:10px;min-height:48px;padding:11px 14px;box-sizing:border-box;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-card);line-height:1.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qp-opt:active{background:var(--bg-card-hover)}
+.qp-opt-k{flex:none;min-width:16px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent-primary)}
+.qp-opt-t{word-break:break-word}
+.qp-opt-sel{border-color:var(--accent-primary);background:rgba(0,212,255,.08)}
+.qp-opt-right{border-color:var(--accent-success);background:rgba(34,197,94,.12)}
+.qp-opt-right .qp-opt-k{color:var(--accent-success)}
+.qp-opt-dim{border-color:var(--accent-success);background:rgba(34,197,94,.05)}
+.qp-opt-wrong{border-color:var(--accent-danger);background:rgba(239,68,68,.12)}
+.qp-opt-wrong .qp-opt-k{color:var(--accent-danger)}
+.qp-confirm,.qp-redo{display:block;width:100%;margin-top:12px;padding:12px 18px;min-height:46px;border:1px solid var(--accent-primary);border-radius:10px;background:var(--accent-primary);color:#fff;font:inherit;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qp-redo{background:transparent;color:var(--text-secondary,#94a3b8);border-color:var(--border-color);font-weight:600}
+.qp-verdict{margin-top:14px;padding:10px 14px;border-radius:10px;font-weight:700;line-height:1.6}
+.qp-v-ok{border:1px solid var(--accent-success);background:rgba(34,197,94,.10);color:var(--accent-success)}
+.qp-v-bad{border:1px solid var(--accent-danger);background:rgba(239,68,68,.10);color:var(--accent-danger)}
+.qp-exp{margin-top:10px;padding:10px 14px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-elev,var(--bg-card));line-height:1.7;color:var(--text-secondary,#94a3b8);white-space:pre-wrap}
+.qp-navbar{position:sticky;bottom:0;display:flex;gap:8px;margin-top:14px;padding:10px 0 12px;background:linear-gradient(to top,var(--bg-body,#0a0f1a) 72%,transparent);z-index:5}
+.qp-navbtn{flex:1;min-height:48px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-card);color:var(--text-primary,#e2e8f0);font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qp-navbtn:active{background:var(--bg-card-hover)}
+.qp-navbtn-mid{flex:0 0 108px;border-color:var(--accent-primary);color:var(--accent-primary)}
+.qp-gridwrap{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;z-index:50;border-top:2px solid var(--accent-primary);background:var(--bg-body,#0a0f1a);padding:14px 14px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.45)}
+.qp-grid-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.qp-grid-head b{color:var(--text-primary,#e2e8f0)}
+.qp-grid-head button{min-height:36px;padding:6px 14px;border:1px solid var(--border-color);border-radius:8px;background:var(--bg-card);color:var(--text-secondary,#94a3b8);font:inherit;cursor:pointer}
+.qp-gname{font-size:13px;color:var(--text-secondary,#94a3b8);margin:8px 0;font-weight:700;line-height:1.5}
+.qp-gcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.qp-cell{min-height:40px;border:1px solid var(--border-color);border-radius:8px;background:var(--bg-card);color:var(--text-secondary,#94a3b8);font:inherit;font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qp-c-ok{border-color:var(--accent-success);color:var(--accent-success);background:rgba(34,197,94,.12)}
+.qp-c-bad{border-color:var(--accent-danger);color:var(--accent-danger);background:rgba(239,68,68,.12)}
+.qp-c-fav{box-shadow:inset 0 -3px 0 var(--accent-warning,#f59e0b)}
+.qp-c-cur{outline:2px solid var(--accent-primary);outline-offset:1px;font-weight:700;color:var(--accent-primary)}
+.qp-empty{padding:28px 16px;text-align:center;color:var(--text-secondary,#94a3b8);border:1px dashed var(--border-color);border-radius:12px;line-height:1.8}
+@media(max-width:640px){.qp-card{padding:14px}.qp-stem{font-size:15px}.qp-navbtn-mid{flex:0 0 92px}}
+
     </style>
     <script>
 (function(){
@@ -11445,5 +12373,6 @@
 <script src="js/common.js?v=14.27"></script>
 <script src="js/main.js?v=14.13"></script>
 
+<script src="js/quiz-practice.js?v=1.0"></script>
 </body>
 </html>
